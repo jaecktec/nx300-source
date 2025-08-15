@@ -1,0 +1,101 @@
+<?xml version="1.0"?>
+<modifier_decoration_table>
+  <modifier_decoration_record>
+    <name>spacekey</name>
+    <display_part_background>false</display_part_background>
+    <background_image_path>
+      <image display_state="portrait" key_modifier_state="direction_left">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="portrait" key_modifier_state="direction_right">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up_left">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up_right">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down_left">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down_right">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="landscape" key_modifier_state="direction_left">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="landscape" key_modifier_state="direction_right">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up_left">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up_right">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down_left">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down_right">../../korean/image/textinput_moa_button1_press_drag.png</image>
+    </background_image_path>
+  </modifier_decoration_record>
+  <modifier_decoration_record>
+    <name>moakey</name>
+    <display_part_background>false</display_part_background>
+    <background_image_path>
+      <image display_state="portrait" key_modifier_state="direction_left">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="portrait" key_modifier_state="direction_right">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up_left">../../korean/image/textinput_moa_button1_press_drag_back_Diagonal.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up_right">../../korean/image/textinput_moa_button1_press_drag_back_Diagonal.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down_left">../../korean/image/textinput_moa_button1_press_drag_back_Diagonal.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down_right">../../korean/image/textinput_moa_button1_press_drag_back_Diagonal.png</image>
+      <image display_state="portrait" key_modifier_state="direction_left_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="portrait" key_modifier_state="direction_right_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up_left_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up_right_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down_left_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down_right_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="landscape" key_modifier_state="direction_left">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="landscape" key_modifier_state="direction_right">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down">../../korean/image/textinput_moa_button1_press_drag.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up_left">../../korean/image/textinput_moa_button1_press_drag_back_Diagonal.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up_right">../../korean/image/textinput_moa_button1_press_drag_back_Diagonal.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down_left">../../korean/image/textinput_moa_button1_press_drag_back_Diagonal.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down_right">../../korean/image/textinput_moa_button1_press_drag_back_Diagonal.png</image>
+      <image display_state="landscape" key_modifier_state="direction_left_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="landscape" key_modifier_state="direction_right_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up_left_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up_right_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down_left_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down_right_return">../../korean/image/textinput_moa_button1_press_drag_back.png</image>
+    </background_image_path>
+  </modifier_decoration_record>
+  <modifier_decoration_record>
+    <name>moakeypopup</name>
+    <display_part_background>true</display_part_background>
+    <background_image_path>
+      <image display_state="portrait" key_modifier_state="direction_left">../../korean/image/moa_popup_01_p_focusout.png</image>
+      <image display_state="portrait" key_modifier_state="direction_right">../../korean/image/moa_popup_01_p_focusout.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up">../../korean/image/moa_popup_01_p_focusout.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down">../../korean/image/moa_popup_01_p_focusout.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up_left">../../korean/image/moa_popup_01_p_focusout_diagonal.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up_right">../../korean/image/moa_popup_01_p_focusout_diagonal.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down_left">../../korean/image/moa_popup_01_p_focusout_diagonal.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down_right">../../korean/image/moa_popup_01_p_focusout_diagonal.png</image>
+      <image display_state="portrait" key_modifier_state="direction_left_return">../../korean/image/moa_popup_01_p_focusout_re.png</image>
+      <image display_state="portrait" key_modifier_state="direction_right_return">../../korean/image/moa_popup_01_p_focusout_re.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up_return">../../korean/image/moa_popup_01_p_focusout_re.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down_return">../../korean/image/moa_popup_01_p_focusout_re.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up_left_return">../../korean/image/moa_popup_01_p_focusout_re.png</image>
+      <image display_state="portrait" key_modifier_state="direction_up_right_return">../../korean/image/moa_popup_01_p_focusout_re.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down_left_return">../../korean/image/moa_popup_01_p_focusout_re.png</image>
+      <image display_state="portrait" key_modifier_state="direction_down_right_return">../../korean/image/moa_popup_01_p_focusout_re.png</image>
+      <image display_state="landscape" key_modifier_state="direction_left">../../korean/image/moa_h_popup_01_p_focusout.png</image>
+      <image display_state="landscape" key_modifier_state="direction_right">../../korean/image/moa_h_popup_01_p_focusout.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up">../../korean/image/moa_h_popup_01_p_focusout.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down">../../korean/image/moa_h_popup_01_p_focusout.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up_left">../../korean/image/moa_h_popup_01_p_focusout_diagonal.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up_right">../../korean/image/moa_h_popup_01_p_focusout_diagonal.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down_left">../../korean/image/moa_h_popup_01_p_focusout_diagonal.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down_right">../../korean/image/moa_h_popup_01_p_focusout_diagonal.png</image>
+      <image display_state="landscape" key_modifier_state="direction_left_return">../../korean/image/moa_h_popup_01_p_focusout_re.png</image>
+      <image display_state="landscape" key_modifier_state="direction_right_return">../../korean/image/moa_h_popup_01_p_focusout_re.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up_return">../../korean/image/moa_h_popup_01_p_focusout_re.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down_return">../../korean/image/moa_h_popup_01_p_focusout_re.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up_left_return">../../korean/image/moa_h_popup_01_p_focusout_re.png</image>
+      <image display_state="landscape" key_modifier_state="direction_up_right_return">../../korean/image/moa_h_popup_01_p_focusout_re.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down_left_return">../../korean/image/moa_h_popup_01_p_focusout_re.png</image>
+      <image display_state="landscape" key_modifier_state="direction_down_right_return">../../korean/image/moa_h_popup_01_p_focusout_re.png</image>
+    </background_image_path>
+  </modifier_decoration_record>
+</modifier_decoration_table>

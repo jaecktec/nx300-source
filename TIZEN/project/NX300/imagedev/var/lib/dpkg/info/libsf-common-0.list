@@ -1,0 +1,9 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libsf-common-0
+/usr/share/doc/libsf-common-0/changelog.Debian.gz
+/usr/share/doc/libsf-common-0/buildinfo.gz
+/usr/lib
+/usr/lib/libsf_common.so

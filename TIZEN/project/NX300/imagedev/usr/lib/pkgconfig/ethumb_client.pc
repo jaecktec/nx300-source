@@ -1,0 +1,11 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: ethumb_client
+Description: Thumbnail Client Library
+Requires: 
+Version: 1.0.0-beta
+Libs: -L${libdir} -lethumb_client
+Cflags: -I${includedir}/ethumb-1

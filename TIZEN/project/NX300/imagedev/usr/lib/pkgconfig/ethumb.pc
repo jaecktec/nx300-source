@@ -1,0 +1,11 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: ethumb
+Description: Thumbnail Generator Library
+Requires: eina >= 1.2.0 evas >= 1.2.0 ecore >= 1.2.0 ecore-evas >= 1.2.0 ecore-file >= 1.2.0 edje >= 1.2.0 libexif
+Version: 1.0.0-beta
+Libs: -L${libdir} -lethumb
+Cflags: -I${includedir}/ethumb-1

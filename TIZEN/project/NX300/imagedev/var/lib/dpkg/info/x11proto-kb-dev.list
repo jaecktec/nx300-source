@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/include
+/usr/include/X11
+/usr/include/X11/extensions
+/usr/include/X11/extensions/XKBsrv.h
+/usr/include/X11/extensions/XKB.h
+/usr/include/X11/extensions/XKBproto.h
+/usr/include/X11/extensions/XKBstr.h
+/usr/include/X11/extensions/XKBgeom.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/kbproto.pc

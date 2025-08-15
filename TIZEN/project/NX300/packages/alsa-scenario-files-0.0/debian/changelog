@@ -1,0 +1,419 @@
+alsa-scenario-scn-data-0-codec (0.0.51) unstable; urgency=low
+
+  * wm8994: NX300 external mic support
+  * Git : slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.51
+
+ -- Han Oh <han.oh@samsung.com>  Wed, 7 Nov 2012 14:41:12 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.50) unstable; urgency=low
+
+  * wm8994: NX300 support
+  * Git : slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.50
+
+ -- Han Oh <han.oh@samsung.com>  Fri, 10 Aug 2012 16:00:00 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.49) unstable; urgency=low
+
+  * wm1811: submic & stereo mic support
+  * Git : slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.49
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 10 May 2012 09:16:18 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.48) unstable; urgency=low
+
+  * mc1n2: update stereo mic support
+  * Git : slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.48
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 09 May 2012 17:13:11 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.47) unstable; urgency=low
+
+  * mc1n2: add dock audio path
+  * Git : slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.47
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 26 Apr 2012 15:25:26 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.46) unstable; urgency=low
+
+  * wm1811: fix mainmic_to_ap
+  * Git : slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.46
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 24 Apr 2012 08:18:46 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.45) unstable; urgency=low
+
+  * wm1811: add dock audio path
+  * Git : slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.45
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Fri, 20 Apr 2012 14:57:56 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.44) unstable; urgency=low
+
+  * wm1811: fix earphone call path
+  * Git : slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.44
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 12 Apr 2012 12:15:40 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.43) unstable; urgency=low
+
+  * mc1n2: fix bt call loopback problem
+  * Git : slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.43
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 10 Apr 2012 12:02:24 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.42) unstable; urgency=low
+
+  * mc1n2: decrease gain of fmradio_to_ap_gain
+  * Git : slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.42
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 28 Mar 2012 16:04:39 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.41) unstable; urgency=low
+
+  * mc1n2: fix fmradio_to_ap_pre
+  * Git : slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.41
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 22 Mar 2012 09:53:15 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.40) unstable; urgency=low
+
+  * mc1n2: fix fmradio_to_ap path
+  * Git : slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.40
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 22 Mar 2012 08:55:04 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.39) unstable; urgency=low
+
+  * mc1n2: update fm radio path
+  * Git : slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.39
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 20 Mar 2012 14:05:29 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.37) unstable; urgency=low
+
+  * ALL : fix incorrect file name
+  * Git : slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.37
+
+ -- WonSeok Lee <wseok.lee@samsung.com>  Thu, 08 Mar 2012 20:36:12 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.36) unstable; urgency=low
+
+  * ALL : remove unused scenario files
+  * Git: slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.36
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 07 Mar 2012 13:58:38 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.35) unstable; urgency=low
+
+  * ALL : change alsa scenario files installation path
+  *       from /opt/etc/sound to /usr/etc/sound
+  * Git: slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.35
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 07 Mar 2012 09:24:15 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.34) unstable; urgency=low
+
+  * wm1811 : increase earmic input gain
+  * Git: slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.34
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 29 Feb 2012 09:11:09 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.33) unstable; urgency=low
+
+  * adjust wm1811 ap gain
+  * Git: slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.33
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 22 Feb 2012 11:28:34 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.32) unstable; urgency=low
+
+  * ALL : change alsa scenario files installation path
+  *       from /usr/share/ascenario to /opt/etc/sound
+  * Git: slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.32
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Mon, 20 Feb 2012 18:06:08 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.31) unstable; urgency=low
+
+  * msm7x27: Modify alsa scenario files.
+  * Git: slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.31
+
+ -- WonSeok Lee <wseok.lee@samsung.com>  Mon, 20 Feb 2012 10:13:24 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.30) unstable; urgency=low
+
+  * msm7x27: Add alsa scenario files.
+  * Git: slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.30
+ 
+ -- WonSeok Lee <wseok.lee@samsung.com>  Thu, 16 Feb 2012 18:20:49 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.29) unstable; urgency=low
+
+  * wm1811: modify ap_to_headset path.
+            changed to route via "output mixer" from "direct to headset mux"
+  * Git: slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.29
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 15 Feb 2012 18:59:53 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.28) unstable; urgency=low
+
+  * wm1811: update alsa scenario files for wm1811.
+  * Git: slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.28
+
+ -- DeokIl Kim <deokil.kim@samsung.com>  Tue, 07 Feb 2012 11:48:49 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.27) unstable; urgency=low
+
+  * msm: Add alsa scenario files.
+  * Git: slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.27
+
+ -- Elbert kim <elbert.kim@samsung.com>  Fri, 27 Jan 2012 20:15:16 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.26) unstable; urgency=low
+
+  * wm1811: Add alsa scenario files
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.26
+
+ -- DeokIl Kim <deokil.kim@samsung.com>  Wed, 30 Nov 2011 15:29:57 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.25) unstable; urgency=low
+
+  * mc1n2: Add 'Disable Codec' kcontrol to support runtime-pm
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.25
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Mon, 17 Oct 2011 15:48:52 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.24) unstable; urgency=low
+
+  * mc1n2: adjust fmradio speaker scenario gain
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.24
+
+ -- DeokIl Kim <deokil.kim@samsung.com>  Thu,  8 Sep 2011 21:41:00 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.23) unstable; urgency=low
+
+  * wm8994:adjust fmradio speaker scenario gain
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.23
+
+ -- DeokIl Kim <deokil.kim@samsung.com>  Fri,  1 Jul 2011 19:50:10 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.22) unstable; urgency=low
+
+  * mc1n2: add bt_to_cp_gain for voice-call BT Tx
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.22
+
+ -- DeokIl Kim <deokil.kim@samsung.com>  Fri, 27 May 2011 10:50:10 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.21) unstable; urgency=low
+
+  * wm8994: Volume up during voice-call
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.21
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Fri, 13 May 2011 16:42:28 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.20) unstable; urgency=low
+
+  * Modify the input gain of FM-radio to remove "acustic shock" issue
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.20
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Thu, 14 Apr 2011 11:43:46 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.19) unstable; urgency=low
+
+  * Change the path of scenario file (/oal/opt/etc/sound -> /usr/share/ascenario)
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.19
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Fri, 08 Apr 2011 19:54:10 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.18) unstable; urgency=low
+ 
+  * adjust voice call gain
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.18
+ 
+ -- DeokIl Kim <deokil.kim@samsung.com>  Mon, 4 Apr 2011 11:39:11 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.17) unstable; urgency=low
+
+  * Add TWL6040 files to alsa-scenario-scn-data-0-wm8994 package
+  *  to support three board by using one SLP Platform binary.
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.17
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Tue, 29 Mar 2011 13:58:46 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.16) unstable; urgency=low
+
+  * Add TWL6040 scenario file
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.16
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Tue, 29 Mar 2011 13:44:56 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.15) unstable; urgency=low
+
+  * Fix bug of file path (wm8994.postinst)
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.15
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Fri, 25 Mar 2011 13:54:32 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.14) unstable; urgency=low
+
+  * Change scenario file path ( -> /oal/opt/etc/sound)
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.14
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Thu, 24 Mar 2011 13:55:58 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.13) unstable; urgency=low
+ 
+  * add necessary parameters in reset script
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.13
+ 
+ -- DeokIl Kim <deokil.kim@samsung.com>  Tue, 15 Mar 2011 17:53:11 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.12) unstable; urgency=low
+
+  * Add "Enable Codec" kcontrol to control the power of codec
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.12
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Wed, 09 Mar 2011 18:48:51 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.11) unstable; urgency=low
+
+  * 1. Remove kcontrol id on scenario(wm8994, mc1n2, levante)
+  * 2. Make empty file on "default" for LIMO contribution
+  * 3. Enable codec during sleep mode if voice-call is executed
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.11
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Fri, 04 Mar 2011 15:45:01 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.10) unstable; urgency=low
+
+  * modify the path of bt to ap with audio driver for VT BT call operations
+  * Modified pkg list
+  * - base / wm8994 / mc1n2 / levante
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.10
+
+ -- DeokIl <deokil.kim@samsung.com>  Thr, 20 Jan 2011 12:24:11 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.9) unstable; urgency=low
+
+  * Use group id instead of group name 
+  *  because build envirnorment haven't included "soundpath" group name in /etc/group
+  * Modified pkg list
+  * - base / wm8994 / mc1n2 / levante
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.9
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Mon, 17 Jan 2011 14:45:11 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.8) unstable; urgency=low
+
+  * Bug fix (change group of file when user id is "root")
+  * Modified pkg list
+  * - base / wm8994 / mc1n2 / levante
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.8
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Mon, 17 Jan 2011 13:42:24 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.7) unstable; urgency=low
+
+  * Revert this patch(0.0.5) because "soundpath" group isn't added to /etc/group
+  * Modified pkg lisg
+  * - base / wm8994 / mc1n2 / levante
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.7
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Mon, 17 Jan 2011 11:51:58 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.6) unstable; urgency=low
+
+  * Delete un-used scenario file for levante
+  * Modified pkg list
+  * - levante pkg
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.6
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Mon, 17 Jan 2011 09:47:15 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.5) unstable; urgency=low
+
+  * Change group of scenario file (root:root -> root:soundpath)
+  * MM part requested this operation which change group of file, to support security policy
+  * Modified pkg list 
+  * - base / wm8994 / mc1n2 / levante pkg
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.5
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Mon, 17 Jan 2011 09:36:08 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.4) unstable; urgency=low
+
+  * Delete alsa-scenario-scn-data-0-wm8994-mc1n2
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.4
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Fri, 24 Dec 2010 12:44:52 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.3) unstable; urgency=low
+
+  * mc1n2: Modify scenario file of MC1N2 codec to support all of sound-path
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.3
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Thu, 23 Dec 2010 13:18:40 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.2) unstable; urgency=low
+
+  * Add the file of MC1N2 codec to alsa-scenario-scn-data-0-wm8994 package
+  * Git: 165.213.180.234:/slp/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.2
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Wed, 22 Dec 2010 16:23:15 +0900
+
+alsa-scenario-scn-data-0-codec (0.0.1) unstable; urgency=low
+
+  * Change source name from "alsa-scenario-scn" to "alsa-scenario-scn-data-0-codec"
+  * Git: 165.213.180.234:/git/kernel/alsa-scenario-files-0.0
+  * Tag: alsa-scenario-scn-data-0-codec_0.0.1
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Mon, 29 Nov 2010 17:55:01 +0900

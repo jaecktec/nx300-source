@@ -1,0 +1,1 @@
+/home/songha.choi/sbs/tools/usr/share/aclocal/liboptschk.m4

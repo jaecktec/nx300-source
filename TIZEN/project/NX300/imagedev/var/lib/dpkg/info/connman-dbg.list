@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/sbin
+/usr/lib/debug/usr/sbin/connmand
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/connman
+/usr/lib/debug/usr/lib/connman/plugins
+/usr/lib/debug/usr/lib/connman/plugins/telephony.so
+/usr/lib/debug/usr/lib/connman/plugins/ethernet.so
+/usr/lib/debug/usr/lib/connman/plugins/loopback.so

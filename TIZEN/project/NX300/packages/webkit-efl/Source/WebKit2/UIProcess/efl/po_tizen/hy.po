@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Սխալի էջ"
+
+msgid "Web page temporarily not available"
+msgstr "Կայքէջը ժամանակավորապես մատչելի չէ"
+
+msgid "Web page not available"
+msgstr "Կայքէջը մատչելի չէ"
+
+msgid "Failed to load frames"
+msgstr "Չհաջողվեց բեռնել շրջանակներ"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Հետևյալ սխալը տեղի ունեցավ %s կայքէջն առբերելու ընթացքում:"
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Անհնար է առբերել կայքէջը: (Հնարավոր է՝ կայքէջը ժամանակավորապես փակվել է կամ տեղափոխվել է նոր URL)"
+
+msgid "The most likely cause is given below"
+msgstr "Առավել հավանական պատճառը տրված է ստորև"
+
+msgid "Network connection not established normally"
+msgstr "Ցանցային միացումը նորմալ չի հաստատվել"
+
+msgid "Check Web page URL"
+msgstr "Ստուգեք կայքէջի URL-ը"
+
+msgid "Reload Web page later"
+msgstr "Կայքէջը վերաբեռնեք ավելի ուշ"
+

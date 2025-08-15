@@ -1,0 +1,206 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index b472726..359be3a 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,25 @@
++2011-12-15  Eunmi Lee  <eunmi15.lee@samsung.com>
++
++        [EFL] Change parameter names of callback function with suitable names.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Change 'Evas* eventType' to 'Evas* canvas' and 'Evas_Object* callback' to
++        'Evas_Object* ewkView' and adjust backslash(\) of macro.
++
++        * ewk/ewk_view.cpp:
++        (_ewk_view_on_focus_in):
++        (_ewk_view_on_focus_out):
++        (_ewk_view_on_mouse_wheel):
++        (_ewk_view_on_mouse_down):
++        (_ewk_view_on_mouse_up):
++        (_ewk_view_on_mouse_move):
++        (_ewk_view_on_key_down):
++        (_ewk_view_on_key_up):
++        * ewk/ewk_view_single.cpp:
++        (_ewk_view_single_on_del):
++
+ 2011-12-15  Raphael Kubo da Costa  <kubo@profusion.mobi>
+ 
+         [EFL] Clean up and refactor the memory cache functions in ewk_settings.
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index b30926e..1d619fe 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -215,53 +215,53 @@ struct _Ewk_View_Private_Data {
+ #define EWK_VIEW_TYPE_CHECK(ewkView, ...) do { } while (0)
+ #else
+ #define EWK_VIEW_TYPE_CHECK(ewkView, ...)                                     \
+-    do {                                                                \
++    do {                                                                      \
+         const char* _tmp_otype = evas_object_type_get(ewkView);               \
+         const Evas_Smart* _tmp_s = evas_object_smart_smart_get(ewkView);      \
+-        if (EINA_UNLIKELY(!_tmp_s)) {                                   \
+-            EINA_LOG_CRIT                                               \
++        if (EINA_UNLIKELY(!_tmp_s)) {                                         \
++            EINA_LOG_CRIT                                                     \
+                 ("%p (%s) is not a smart object!", ewkView,                   \
+-                _tmp_otype ? _tmp_otype : "(null)");                   \
+-            return __VA_ARGS__;                                         \
+-        }                                                               \
+-        const Evas_Smart_Class* _tmp_sc = evas_smart_class_get(_tmp_s); \
+-        if (EINA_UNLIKELY(!_tmp_sc)) {                                  \
+-            EINA_LOG_CRIT                                               \
++                _tmp_otype ? _tmp_otype : "(null)");                          \
++            return __VA_ARGS__;                                               \
++        }                                                                     \
++        const Evas_Smart_Class* _tmp_sc = evas_smart_class_get(_tmp_s);       \
++        if (EINA_UNLIKELY(!_tmp_sc)) {                                        \
++            EINA_LOG_CRIT                                                     \
+                 ("%p (%s) is not a smart object!", ewkView,                   \
+-                _tmp_otype ? _tmp_otype : "(null)");                   \
+-            return __VA_ARGS__;                                         \
+-        }                                                               \
+-        if (EINA_UNLIKELY(_tmp_sc->data != EWK_VIEW_TYPE_STR)) {        \
+-            EINA_LOG_CRIT                                               \
+-                ("%p (%s) is not of an ewk_view (need %p, got %p)!",    \
+-                ewkView, _tmp_otype ? _tmp_otype : "(null)",                 \
+-                EWK_VIEW_TYPE_STR, _tmp_sc->data);                     \
+-            return __VA_ARGS__;                                         \
+-        }                                                               \
++                _tmp_otype ? _tmp_otype : "(null)");                          \
++            return __VA_ARGS__;                                               \
++        }                                                                     \
++        if (EINA_UNLIKELY(_tmp_sc->data != EWK_VIEW_TYPE_STR)) {              \
++            EINA_LOG_CRIT                                                     \
++                ("%p (%s) is not of an ewk_view (need %p, got %p)!",          \
++                ewkView, _tmp_otype ? _tmp_otype : "(null)",                  \
++                EWK_VIEW_TYPE_STR, _tmp_sc->data);                            \
++            return __VA_ARGS__;                                               \
++        }                                                                     \
+     } while (0)
+ #endif
+ 
+-#define EWK_VIEW_SD_GET(ewkView, ptr)                                 \
++#define EWK_VIEW_SD_GET(ewkView, ptr)                                         \
+     Ewk_View_Smart_Data* ptr = static_cast<Ewk_View_Smart_Data*>(evas_object_smart_data_get(ewkView))
+ 
+-#define EWK_VIEW_SD_GET_OR_RETURN(ewkView, ptr, ...)          \
+-    EWK_VIEW_TYPE_CHECK(ewkView, __VA_ARGS__);                \
+-    EWK_VIEW_SD_GET(ewkView, ptr);                            \
+-    if (!ptr) {                                         \
+-        CRITICAL("no smart data for object %p (%s)",    \
+-                 ewkView, evas_object_type_get(ewkView));           \
+-        return __VA_ARGS__;                             \
++#define EWK_VIEW_SD_GET_OR_RETURN(ewkView, ptr, ...)                          \
++    EWK_VIEW_TYPE_CHECK(ewkView, __VA_ARGS__);                                \
++    EWK_VIEW_SD_GET(ewkView, ptr);                                            \
++    if (!ptr) {                                                               \
++        CRITICAL("no smart data for object %p (%s)",                          \
++                 ewkView, evas_object_type_get(ewkView));                     \
++        return __VA_ARGS__;                                                   \
+     }
+ 
+-#define EWK_VIEW_PRIV_GET(smartData, ptr)              \
++#define EWK_VIEW_PRIV_GET(smartData, ptr)                                     \
+     Ewk_View_Private_Data *ptr = smartData->_priv
+ 
+-#define EWK_VIEW_PRIV_GET_OR_RETURN(smartData, ptr, ...)               \
+-    EWK_VIEW_PRIV_GET(smartData, ptr);                                 \
+-    if (!ptr) {                                                 \
+-        CRITICAL("no private data for object %p (%s)",          \
++#define EWK_VIEW_PRIV_GET_OR_RETURN(smartData, ptr, ...)                      \
++    EWK_VIEW_PRIV_GET(smartData, ptr);                                        \
++    if (!ptr) {                                                               \
++        CRITICAL("no private data for object %p (%s)",                        \
+                  smartData->self, evas_object_type_get(smartData->self));     \
+-        return __VA_ARGS__;                                     \
++        return __VA_ARGS__;                                                   \
+     }
+ 
+ static void _ewk_view_smart_changed(Ewk_View_Smart_Data* smartData)
+@@ -503,7 +503,7 @@ static Eina_Bool _ewk_view_smart_run_javascript_prompt(Ewk_View_Smart_Data* smar
+ }
+ 
+ // Event Handling //////////////////////////////////////////////////////
+-static void _ewk_view_on_focus_in(void* data, Evas* eventType, Evas_Object* callback, void* eventInfo)
++static void _ewk_view_on_focus_in(void* data, Evas* canvas, Evas_Object* ewkView, void* eventInfo)
+ {
+     Ewk_View_Smart_Data* smartData = static_cast<Ewk_View_Smart_Data*>(data);
+     EINA_SAFETY_ON_NULL_RETURN(smartData->api);
+@@ -511,7 +511,7 @@ static void _ewk_view_on_focus_in(void* data, Evas* eventType, Evas_Object* call
+     smartData->api->focus_in(smartData);
+ }
+ 
+-static void _ewk_view_on_focus_out(void* data, Evas* eventType, Evas_Object* callback, void* eventInfo)
++static void _ewk_view_on_focus_out(void* data, Evas* canvas, Evas_Object* ewkView, void* eventInfo)
+ {
+     Ewk_View_Smart_Data* smartData = static_cast<Ewk_View_Smart_Data*>(data);
+     EINA_SAFETY_ON_NULL_RETURN(smartData->api);
+@@ -519,7 +519,7 @@ static void _ewk_view_on_focus_out(void* data, Evas* eventType, Evas_Object* cal
+     smartData->api->focus_out(smartData);
+ }
+ 
+-static void _ewk_view_on_mouse_wheel(void* data, Evas* eventType, Evas_Object* callback, void* eventInfo)
++static void _ewk_view_on_mouse_wheel(void* data, Evas* canvas, Evas_Object* ewkView, void* eventInfo)
+ {
+     Evas_Event_Mouse_Wheel* wheelEvent = static_cast<Evas_Event_Mouse_Wheel*>(eventInfo);
+     Ewk_View_Smart_Data* smartData = static_cast<Ewk_View_Smart_Data*>(data);
+@@ -528,7 +528,7 @@ static void _ewk_view_on_mouse_wheel(void* data, Evas* eventType, Evas_Object* c
+     smartData->api->mouse_wheel(smartData, wheelEvent);
+ }
+ 
+-static void _ewk_view_on_mouse_down(void* data, Evas* eventType, Evas_Object* callback, void* eventInfo)
++static void _ewk_view_on_mouse_down(void* data, Evas* canvas, Evas_Object* ewkView, void* eventInfo)
+ {
+     Evas_Event_Mouse_Down* downEvent = static_cast<Evas_Event_Mouse_Down*>(eventInfo);
+     Ewk_View_Smart_Data* smartData = static_cast<Ewk_View_Smart_Data*>(data);
+@@ -537,7 +537,7 @@ static void _ewk_view_on_mouse_down(void* data, Evas* eventType, Evas_Object* ca
+     smartData->api->mouse_down(smartData, downEvent);
+ }
+ 
+-static void _ewk_view_on_mouse_up(void* data, Evas* eventType, Evas_Object* callback, void* eventInfo)
++static void _ewk_view_on_mouse_up(void* data, Evas* canvas, Evas_Object* ewkView, void* eventInfo)
+ {
+     Evas_Event_Mouse_Up* upEvent = static_cast<Evas_Event_Mouse_Up*>(eventInfo);
+     Ewk_View_Smart_Data* smartData = static_cast<Ewk_View_Smart_Data*>(data);
+@@ -546,7 +546,7 @@ static void _ewk_view_on_mouse_up(void* data, Evas* eventType, Evas_Object* call
+     smartData->api->mouse_up(smartData, upEvent);
+ }
+ 
+-static void _ewk_view_on_mouse_move(void* data, Evas* eventType, Evas_Object* callback, void* eventInfo)
++static void _ewk_view_on_mouse_move(void* data, Evas* canvas, Evas_Object* ewkView, void* eventInfo)
+ {
+     Evas_Event_Mouse_Move* moveEvent = static_cast<Evas_Event_Mouse_Move*>(eventInfo);
+     Ewk_View_Smart_Data* smartData = static_cast<Ewk_View_Smart_Data*>(data);
+@@ -555,7 +555,7 @@ static void _ewk_view_on_mouse_move(void* data, Evas* eventType, Evas_Object* ca
+     smartData->api->mouse_move(smartData, moveEvent);
+ }
+ 
+-static void _ewk_view_on_key_down(void* data, Evas* eventType, Evas_Object* callback, void* eventInfo)
++static void _ewk_view_on_key_down(void* data, Evas* canvas, Evas_Object* ewkView, void* eventInfo)
+ {
+     Evas_Event_Key_Down* downEvent = static_cast<Evas_Event_Key_Down*>(eventInfo);
+     Ewk_View_Smart_Data* smartData = static_cast<Ewk_View_Smart_Data*>(data);
+@@ -564,7 +564,7 @@ static void _ewk_view_on_key_down(void* data, Evas* eventType, Evas_Object* call
+     smartData->api->key_down(smartData, downEvent);
+ }
+ 
+-static void _ewk_view_on_key_up(void* data, Evas* eventType, Evas_Object* callback, void* eventInfo)
++static void _ewk_view_on_key_up(void* data, Evas* canvas, Evas_Object* ewkView, void* eventInfo)
+ {
+     Evas_Event_Key_Up* upEvent = static_cast<Evas_Event_Key_Up*>(eventInfo);
+     Ewk_View_Smart_Data* smartData = static_cast<Ewk_View_Smart_Data*>(data);
+diff --git a/Source/WebKit/efl/ewk/ewk_view_single.cpp b/Source/WebKit/efl/ewk/ewk_view_single.cpp
+index 62c321b..c6a39ce 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_single.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_single.cpp
+@@ -31,7 +31,7 @@
+ 
+ static Ewk_View_Smart_Class _parent_sc = EWK_VIEW_SMART_CLASS_INIT_NULL;
+ 
+-static void _ewk_view_single_on_del(void* data, Evas* eventType, Evas_Object* callback, void* eventInfo)
++static void _ewk_view_single_on_del(void* data, Evas* canvas, Evas_Object* ewkView, void* eventInfo)
+ {
+     Evas_Object* clip = (Evas_Object*)data;
+     evas_object_del(clip);

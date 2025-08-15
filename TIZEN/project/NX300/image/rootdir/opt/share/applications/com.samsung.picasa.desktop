@@ -1,0 +1,10 @@
+Name=Picasa
+Exec=/opt/apps/com.samsung.picasa/bin/picasa
+Icon=com.samsung.picasa.png
+Type=Application
+nodisplay=TRUE
+x-tizen-taskmanage=False
+x-tizen-multiple=False
+x-tizen-removable=False
+x-tizen-svc=http://tizen.org/account/operation/signin|NULL|NULL;http://tizen.org/account/operation/view|NULL|NULL;http://tizen.org/appsvc/operation/send|NULL|image/jpeg;http://tizen.org/appsvc/operation/send|NULL|image/tiff;http://tizen.org/appsvc/operation/send|NULL|image/bmp;http://tizen.org/appsvc/operation/send|NULL|image/gif;http://tizen.org/appsvc/operation/send|NULL|image/vnd.adobe.photoshop;http://tizen.org/appsvc/operation/send|NULL|image/png;http://tizen.org/appsvc/operation/send|NULL|image/x-tga
+Version=0.1.0-0

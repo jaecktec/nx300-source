@@ -1,0 +1,6 @@
+kcontrol "speaker_rx" = "1"
+kcontrol "Voice" = "1"
+kcontrol "speaker_call_rx" = "1"
+kcontrol "speaker_call_tx" = "1"
+kcontrol "VoiceMute" = "1"
+kcontrol "Voice Call" = "1"

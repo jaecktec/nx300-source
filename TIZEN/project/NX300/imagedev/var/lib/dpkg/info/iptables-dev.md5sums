@@ -1,0 +1,13 @@
+02dd4eccb1dd59bdb4c632a8a50a32ba  usr/include/libiptc/ipt_kernel_headers.h
+57733f03fd86108f4918d152140e74ca  usr/include/libiptc/libip6tc.h
+4f26d2cac8f9dc03602a9959e51c9a90  usr/include/libiptc/libiptc.h
+47751e16c3235c55fd343ecdfdfacc2c  usr/include/libiptc/libxtc.h
+f4dd9c6fc4578a9b0e785519533aa1eb  usr/include/xtables.h
+397cb3d5e1846357853f199e8a6025ed  usr/lib/libip4tc.la
+668e20823392bb89dffdda1ec80d45e0  usr/lib/libip6tc.la
+e9113b164099d477cd5cc9a9fb51fbd3  usr/lib/libiptc.la
+33f8f60a3bb8e4fe95b8d9f19fa469b0  usr/lib/libxtables.la
+a552793dd6b1b369d92464ae6b03ba83  usr/lib/pkgconfig/libiptc.pc
+13579717c5256e0f5b1bebde4b71b0bc  usr/lib/pkgconfig/xtables.pc
+fe55bd1725e84e6dcee620627818a906  usr/share/doc/iptables-dev/changelog.Debian.gz
+ee6e3c245f8c16fcca2a082c5975de67  usr/share/doc/iptables-dev/copyright

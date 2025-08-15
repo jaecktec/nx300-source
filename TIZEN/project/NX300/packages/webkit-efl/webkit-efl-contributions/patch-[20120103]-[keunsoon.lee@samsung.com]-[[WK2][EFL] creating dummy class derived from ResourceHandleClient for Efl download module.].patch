@@ -1,0 +1,292 @@
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index 3019de3..bc33482 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,47 @@
++2012-01-03  Keunsoon Lee  <keunsoon.lee@samsung.com>
++
++        [WK2][EFL] creating dummy class derived from ResourceHandleClient for Efl download module.
++
++        EflDownloader is a practical class to operate file download.
++        It communicates with Download class to be ordered to start download
++        and to notify downloading states to user(e.g. client application).
++        Besides EflDownloader is a derived class from ResourceHandleClient.
++        So, it can receive chunked data from ResourceHandle directly
++        or redirect data flow which is started from MainResourceLoader
++        by mean of exchanging ResourceHandle's existing client for EflDownloader.
++
++        This patch has only dummy functions to make easy to review.
++        Working patch will be uploaded on another bug thread.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * PlatformEfl.cmake: added new file to compile.
++        * WebProcess/Downloads/Download.h: added EflDownloader's instance as a form of OwnPtr<EflDownloader>.
++        * WebProcess/Downloads/efl/DownloadEfl.cpp:
++        (WebKit::Download::start): calling to EflDownloader::start() to start download for passing ResourceRequest.
++        * WebProcess/Downloads/efl/EflDownloader.cpp: a practical class to operate file download.
++        (WebKit::EflDownloader::create): create function, which returns PassOwnPtr<EflDownloader>.
++        (WebKit::EflDownloader::EflDownloader): constructor, which receives Download* as a parameter.
++        (WebKit::EflDownloader::~EflDownloader): deconstructor.
++        (WebKit::EflDownloader::start): a function to start downloading for passed ResourceRequest.
++        It does nothing for now, but shows how Download class can call EflDownloader's function.
++        (WebKit::EflDownloader::didReceiveResponse): virtual function for ResourceHandleClient.
++        It will receive response header information from ResourceHandle.
++        (WebKit::EflDownloader::didReceiveData): virtual function for ResourceHandleClient.
++        It will receive chunk data from ResourceHandle.
++        (WebKit::EflDownloader::didFinishLoading): virtual function for ResourceHandleClient.
++        It will be notified loading is finished from ResourceHandle.
++        (WebKit::EflDownloader::didFail): virtual function for ResourceHandleClient.
++        It will be notified loading is fail with ResourceError from ResourceHandle.
++        (WebKit::EflDownloader::shouldUseCredentialStorage): virtual function for ResourceHandleClient.
++        It returns whether to use credential storage or not.
++        (WebKit::EflDownloader::didReceiveAuthenticationChallenge): virtual function for ResourceHandleClient.
++        It will receive AuthenticationChallenge.
++        (WebKit::EflDownloader::didCancelAuthenticationChallenge): virtual function for ResourceHandleClient.
++        It will be notified AuthenticationChallenge is canceled.
++        (WebKit::EflDownloader::receivedCancellation): virtual function for ResourceHandleClient.
++        * WebProcess/Downloads/efl/EflDownloader.h: Added.
++
+ 2012-01-01  Dan Bernstein  <mitz@apple.com>
+ 
+         EnvironmentUtilities::stripValuesEndingWithString enters an infinite loop if the search value
+diff --git a/Source/WebKit2/PlatformEfl.cmake b/Source/WebKit2/PlatformEfl.cmake
+index f83e4e7..ed2b99b 100644
+--- a/Source/WebKit2/PlatformEfl.cmake
++++ b/Source/WebKit2/PlatformEfl.cmake
+@@ -45,6 +45,7 @@ LIST(APPEND WebKit2_SOURCES
+     UIProcess/Plugins/efl/PluginProcessProxyEfl.cpp
+ 
+     WebProcess/Downloads/efl/DownloadEfl.cpp
++    WebProcess/Downloads/efl/EflDownloader.cpp
+ 
+     WebProcess/efl/WebProcessEfl.cpp
+     WebProcess/efl/WebProcessMainEfl.cpp
+diff --git a/Source/WebKit2/WebProcess/Downloads/Download.h b/Source/WebKit2/WebProcess/Downloads/Download.h
+index 0387efa..d1a3a8b 100644
+--- a/Source/WebKit2/WebProcess/Downloads/Download.h
++++ b/Source/WebKit2/WebProcess/Downloads/Download.h
+@@ -47,6 +47,10 @@ OBJC_CLASS WKDownloadAsDelegate;
+ #include <CFNetwork/CFURLDownloadPriv.h>
+ #endif
+ 
++#if PLATFORM(EFL)
++#include <EflDownloader.h>
++#endif
++
+ namespace CoreIPC {
+     class DataReference;
+ }
+@@ -69,6 +73,10 @@ class WebPage;
+ class QtFileDownloader;
+ #endif
+ 
++#if PLATFORM(EFL)
++class EflDownloader;
++#endif
++
+ class Download : public CoreIPC::MessageSender<Download> {
+     WTF_MAKE_NONCOPYABLE(Download);
+ public:
+@@ -146,6 +154,9 @@ private:
+     OwnPtr<WebCore::ResourceHandleClient> m_downloadClient;
+     RefPtr<WebCore::ResourceHandle> m_resourceHandle;
+ #endif
++#if PLATFORM(EFL)
++    OwnPtr<EflDownloader> m_eflDownloader;
++#endif
+ };
+ 
+ } // namespace WebKit
+diff --git a/Source/WebKit2/WebProcess/Downloads/efl/DownloadEfl.cpp b/Source/WebKit2/WebProcess/Downloads/efl/DownloadEfl.cpp
+index 7d098f1..1242105 100644
+--- a/Source/WebKit2/WebProcess/Downloads/efl/DownloadEfl.cpp
++++ b/Source/WebKit2/WebProcess/Downloads/efl/DownloadEfl.cpp
+@@ -20,6 +20,7 @@
+ #include "config.h"
+ #include "Download.h"
+ 
++#include "EflDownloader.h"
+ #include <WebCore/NotImplemented.h>
+ 
+ using namespace WebCore;
+@@ -28,7 +29,8 @@ namespace WebKit {
+ 
+ void Download::start(WebPage* initiatingWebPage)
+ {
+-    notImplemented();
++    m_eflDownloader = EflDownloader::create(this);
++    m_eflDownloader->start(initiatingWebPage, m_request);
+ }
+ 
+ void Download::startWithHandle(WebPage* initiatingPage, ResourceHandle* handle, const ResourceResponse& response)
+diff --git a/Source/WebKit2/WebProcess/Downloads/efl/EflDownloader.cpp b/Source/WebKit2/WebProcess/Downloads/efl/EflDownloader.cpp
+index e69de29..7f549b2 100755
+--- a/Source/WebKit2/WebProcess/Downloads/efl/EflDownloader.cpp
++++ b/Source/WebKit2/WebProcess/Downloads/efl/EflDownloader.cpp
+@@ -0,0 +1,91 @@
++/*
++ * Copyright (C) 2012 Samsung Electronics
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Library General Public
++ * License as published by the Free Software Foundation; either
++ * version 2 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Library General Public License for more details.
++ *
++ * You should have received a copy of the GNU Library General Public
++ * License along with this library; if not, write to the
++ * Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
++ * Boston, MA  02110-1301, USA.
++ */
++
++
++#include "config.h"
++#include "EflDownloader.h"
++
++#include <WebCore/NotImplemented.h>
++
++using namespace WebCore;
++
++namespace WebKit {
++
++PassOwnPtr<EflDownloader> EflDownloader::create(Download* download)
++{
++    return adoptPtr(new EflDownloader(download));
++}
++
++EflDownloader::EflDownloader(Download* download)
++    : m_download(download)
++{
++    ASSERT(download);
++}
++
++EflDownloader::~EflDownloader()
++{
++}
++
++void EflDownloader::start(WebPage*, ResourceRequest&)
++{
++    notImplemented();
++}
++
++
++void EflDownloader::didReceiveResponse(ResourceHandle*, const ResourceResponse&)
++{
++    notImplemented();
++}
++
++void EflDownloader::didReceiveData(ResourceHandle*, const char*, int, int)
++{
++    notImplemented();
++}
++
++void EflDownloader::didFinishLoading(ResourceHandle*, double)
++{
++    notImplemented();
++}
++
++void EflDownloader::didFail(ResourceHandle*, const ResourceError&)
++{
++    notImplemented();
++}
++
++bool EflDownloader::shouldUseCredentialStorage(ResourceHandle*)
++{
++    return false;
++}
++
++void EflDownloader::didReceiveAuthenticationChallenge(ResourceHandle*, const AuthenticationChallenge&)
++{
++    notImplemented();
++}
++
++void EflDownloader::didCancelAuthenticationChallenge(ResourceHandle*, const AuthenticationChallenge&)
++{
++    notImplemented();
++}
++
++void EflDownloader::receivedCancellation(ResourceHandle*, const AuthenticationChallenge&)
++{
++    notImplemented();
++}
++
++} // namespace WebKit
+diff --git a/Source/WebKit2/WebProcess/Downloads/efl/EflDownloader.h b/Source/WebKit2/WebProcess/Downloads/efl/EflDownloader.h
+index e69de29..bd3421e 100755
+--- a/Source/WebKit2/WebProcess/Downloads/efl/EflDownloader.h
++++ b/Source/WebKit2/WebProcess/Downloads/efl/EflDownloader.h
+@@ -0,0 +1,69 @@
++/*
++ * Copyright (C) 2012 Samsung Electronics
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Library General Public
++ * License as published by the Free Software Foundation; either
++ * version 2 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Library General Public License for more details.
++ *
++ * You should have received a copy of the GNU Library General Public
++ * License along with this library; if not, write to the
++ * Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
++ * Boston, MA  02110-1301, USA.
++ */
++
++#ifndef EflDownloader_h
++#define EflDownloader_h
++
++#include <WebCore/ResourceError.h>
++#include <WebCore/ResourceHandle.h>
++#include <WebCore/ResourceHandleClient.h>
++#include <WebCore/ResourceRequest.h>
++#include <WebCore/ResourceResponse.h>
++#include <wtf/PassOwnPtr.h>
++
++namespace WebCore {
++class AuthenticationChallenge;
++class ResourceError;
++class ResourceHandle;
++class ResourceHandleClient;
++class ResourceRequest;
++class ResourceResponse;
++}
++
++namespace WebKit {
++
++class Download;
++class WebPage;
++
++class EflDownloader : public WebCore::ResourceHandleClient {
++public:
++    static PassOwnPtr<EflDownloader> create(Download*);
++    ~EflDownloader();
++
++    void start(WebPage*, WebCore::ResourceRequest&);
++
++    //  callbacks for ResourceHandleClient, which are called by ResourceHandle
++    virtual void didReceiveResponse(WebCore::ResourceHandle*, const WebCore::ResourceResponse&);
++    virtual void didReceiveData(WebCore::ResourceHandle*, const char*, int, int /*encodedDataLength*/);
++    virtual void didFinishLoading(WebCore::ResourceHandle*, double /*finishTime*/);
++    virtual void didFail(WebCore::ResourceHandle*, const WebCore::ResourceError&);
++    virtual bool shouldUseCredentialStorage(WebCore::ResourceHandle*);
++    virtual void didReceiveAuthenticationChallenge(WebCore::ResourceHandle*, const WebCore::AuthenticationChallenge&);
++    virtual void didCancelAuthenticationChallenge(WebCore::ResourceHandle*, const WebCore::AuthenticationChallenge&);
++    virtual void receivedCancellation(WebCore::ResourceHandle*, const WebCore::AuthenticationChallenge&);
++
++private:
++    EflDownloader(Download*);
++
++    Download* m_download;
++};
++
++} // namespace WebKit
++
++#endif // EflDownloader_h

@@ -1,0 +1,6 @@
+kcontrol "HF Left Playback" = "1"
+kcontrol "HF Right Playback" = "1"
+kcontrol "Earphone Driver Switch" = "1"
+kcontrol "DL2 Mixer Multimedia" = "1"
+kcontrol "DL2 Mixer Tones" = "1"
+kcontrol "DL2 Mixer Voice" = "1"

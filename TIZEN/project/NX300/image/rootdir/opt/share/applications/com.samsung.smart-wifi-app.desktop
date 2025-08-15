@@ -1,0 +1,13 @@
+Name=smart-wifi-app
+Name[en_US] = smart-wifi-app
+Name[ko_KR] = 와이파이
+Exec=/usr/bin/smart-wifi-app
+Icon=com.samsung.smart-wifi-app.png
+Type=Application
+Version=0.0.1
+MimeType=
+nodisplay=False
+x-tizen-taskmanage=True
+x-tizen-multiple=False
+x-tizen-svc= http://tizen.org/appsvc/operation/pick|NULL|image/*;http://tizen.org/appsvc/operation/pick|NULL|video/*;http://tizen.org/appsvc/operation/pick|NULL|NULL;http://tizen.org/appsvc/operation/view|NULL|NULL
+x-tizen-removable=false

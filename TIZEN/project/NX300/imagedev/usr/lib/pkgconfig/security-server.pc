@@ -1,0 +1,11 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: security-server 
+Description: Security Server Package
+Version: 1.0.1
+#Requires: openssl
+Libs: -L${libdir} -lsecurity-server-client
+Cflags: -I${includedir}/security-server 

@@ -1,0 +1,6 @@
+kcontrol "AIF1ADC1L Mixer ADC/DMIC Switch" = "0"
+kcontrol "AIF1ADC1R Mixer ADC/DMIC Switch" = "0"
+kcontrol "AIF1ADC1 Volume" = "119"
+kcontrol "IN1L Volume" = "31"
+kcontrol "IN1R Volume" = "31"
+kcontrol "AIF1ADC1 HPF Switch" = "1"

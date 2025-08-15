@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/arcsofthdr.pc
+/usr/include
+/usr/include/alg
+/usr/include/alg/arcsofthdr.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/arcsofthdr-dev
+/usr/share/doc/arcsofthdr-dev/changelog

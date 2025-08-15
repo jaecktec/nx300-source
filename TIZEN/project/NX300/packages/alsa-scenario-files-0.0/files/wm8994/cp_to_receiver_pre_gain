@@ -1,0 +1,7 @@
+kcontrol "AIF2DAC Volume" = "96"
+kcontrol "AIF2 Boost Volume" = "3"
+kcontrol "DAC1 Volume" = "96"
+kcontrol "Left Output Mixer DAC Volume" = "7"
+kcontrol "Right Output Mixer DAC Volume" = "7"
+kcontrol "Output Volume" = "63"
+kcontrol "Earpiece Volume" = "1"

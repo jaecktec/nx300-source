@@ -1,0 +1,17 @@
+d63cec97e2b5a8b5f62c23a92621ea40  usr/bin/dbus-binding-tool
+e20ba3a0349717e21aa5f676ad6c271c  usr/include/dbus-1.0/dbus/dbus-glib-bindings.h
+e8fcf417698c69b46afd8ef14120fc9f  usr/include/dbus-1.0/dbus/dbus-glib-error-enum.h
+9bcb0a29707c4dc3c560208ca36932a5  usr/include/dbus-1.0/dbus/dbus-glib-lowlevel.h
+3616f3045eaa9d9da9930ca771179418  usr/include/dbus-1.0/dbus/dbus-glib.h
+f446f3b485af882022f10615235b2f9e  usr/include/dbus-1.0/dbus/dbus-gtype-specialized.h
+672b7bb0d52cfa82263c7674d767dd88  usr/lib/libdbus-glib-1.a
+ea98f74d13d1683c5f3cbb2bc5973aaf  usr/lib/libdbus-glib-1.la
+81db9f600610fcf3e327567d0227703d  usr/lib/pkgconfig/dbus-glib-1.pc
+5036ee291e5a2a6f0b77959c46c80b90  usr/share/doc/libdbus-glib-1-dev/AUTHORS
+8b62a086d39fa508ef77f3df32781058  usr/share/doc/libdbus-glib-1-dev/NEWS.gz
+4a6d7bd79cdd7cfbca1f8cf9fd57965d  usr/share/doc/libdbus-glib-1-dev/README
+c1ad85e944ff9f9be142e59ba12e4deb  usr/share/doc/libdbus-glib-1-dev/README.Debian
+c51a6dd5e17c6442c73aea73f93fabe7  usr/share/doc/libdbus-glib-1-dev/buildinfo.gz
+41614214864e7a60fb9985bc7996b7cc  usr/share/doc/libdbus-glib-1-dev/changelog.Debian.gz
+209716de1628c30e725aedd2aa93ef4e  usr/share/doc/libdbus-glib-1-dev/changelog.gz
+8c0266d986fb5c1cf143ffacb14e1fa9  usr/share/doc/libdbus-glib-1-dev/copyright

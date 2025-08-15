@@ -1,0 +1,5 @@
+kcontrol "Mic Capture Switch" = "1"
+kcontrol "BTHeadset Switch" = "1"
+kcontrol "Earpiece Playback Switch" = "1"
+kcontrol "Headset Playback Switch" = "1"
+kcontrol "Speaker Playback Switch" = "1"

@@ -1,0 +1,4 @@
+9340c577ea5d27b71fc9eead75d83252  usr/bin/libsqlfs_mount
+c95e9d1d8163ab1dc6650aff9fca4e20  usr/bin/sqlfs_txn_cmd
+72bd2f0606e7b108752057cdf16827b6  usr/share/doc/sqlfs-bin/changelog.Debian.gz
+2ca54498efc49c9f8060f0d18a06d8cf  usr/share/doc/sqlfs-bin/copyright

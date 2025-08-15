@@ -1,0 +1,16 @@
+ab261d54c21817d261892e055ce2a153  lib/udev/rules.d/64-xorg-xkb.rules
+5d20a37a8cb3b5b869473b66f5488d44  usr/bin/Xorg
+cb82d56d8fe82a0be7a2f99c4a40ef82  usr/lib/xorg/modules/extensions/libdri2.so
+7c033cb4cfa2c5cb0a91236f20b2e182  usr/lib/xorg/modules/extensions/libextmod.so
+5620d4e570dda90f89d701091bed1c26  usr/lib/xorg/modules/extensions/librecord.so
+105ce50834ca9131c31113bee17f3b9d  usr/lib/xorg/modules/libexa.so
+5617089a29cfc2f58a43fec4c8ebe065  usr/lib/xorg/modules/libfb.so
+dbc8762b59ff5692336a4b2bbacf923c  usr/lib/xorg/modules/libfbdevhw.so
+666d5fd8e3381e35b36b7b8ee24e5395  usr/lib/xorg/modules/libint10.so
+5dee9398cb1e4124ab68e34639ef877a  usr/lib/xorg/modules/libshadow.so
+e31a0841a23de312d6d3142eea41c8ee  usr/lib/xorg/modules/libshadowfb.so
+f6645297628e40a31936cbaa278cd624  usr/share/bug/xserver-xorg-core/script
+fd205fa508b08b439f74653b4a8e6d0b  usr/share/doc/xserver-xorg-core/NEWS.Debian.gz
+af5070ad4d7cf5193b7498737df2f5f8  usr/share/doc/xserver-xorg-core/changelog.Debian.gz
+700dcea85b69f39b645d905f422f5c92  usr/share/doc/xserver-xorg-core/changelog.gz
+e140f1b78c1c936cc103f28da4fc4f0d  usr/share/doc/xserver-xorg-core/copyright

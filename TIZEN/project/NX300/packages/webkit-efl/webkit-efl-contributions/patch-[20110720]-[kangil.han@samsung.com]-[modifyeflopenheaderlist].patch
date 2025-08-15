@@ -1,0 +1,56 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index ff1b62b..7974ee0 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,16 @@
++2011-07-19  Kangil Han  <kangil.han@samsung.com>
++
++        [EFL] Removes 'WebKit/efl/ewk/ewk_util.h' from open header list
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        A method of defining open header list has been changed to an explicit manner.
++        In addition, 'ewk/ewk_util.h' was deleted because API in this file has been determined
++        to internal purpose.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * CMakeListsEfl.txt:
++
+ 2011-07-19  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Add ewk_network.cpp|h files.
+diff --git a/Source/WebKit/efl/CMakeListsEfl.txt b/Source/WebKit/efl/CMakeListsEfl.txt
+index 2ce5239..da84a0c 100644
+--- a/Source/WebKit/efl/CMakeListsEfl.txt
++++ b/Source/WebKit/efl/CMakeListsEfl.txt
+@@ -215,15 +215,21 @@ INSTALL(FILES ${CMAKE_BINARY_DIR}/WebKit/efl/ewebkit.pc
+ 
+ UNSET(LIBS_PRIVATE)
+ 
+-FILE(GLOB EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/*.h")
+-LIST(REMOVE_ITEM EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_private.h")
+-LIST(REMOVE_ITEM EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_tiled_private.h")
+-LIST(REMOVE_ITEM EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_tiled_backing_store.h")
+-LIST(REMOVE_ITEM EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_tiled_matrix.h")
+-LIST(REMOVE_ITEM EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_tiled_model.h")
+-
+-IF (NOT WTF_USE_SOUP)
+-    LIST(REMOVE_ITEM EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_auth_soup.h")
++LIST(APPEND EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/EWebKit.h")
++LIST(APPEND EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_auth.h")
++LIST(APPEND EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_contextmenu.h")
++LIST(APPEND EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_cookies.h")
++LIST(APPEND EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_frame.h")
++LIST(APPEND EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_history.h")
++LIST(APPEND EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_logging.h")
++LIST(APPEND EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_main.h")
++LIST(APPEND EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_network.h")
++LIST(APPEND EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_settings.h")
++LIST(APPEND EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_view.h")
++LIST(APPEND EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_window_features.h")
++
++IF (WTF_USE_SOUP)
++    LIST(APPEND EWebKit_HEADERS "${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_auth_soup.h")
+ ENDIF ()
+ 
+ INSTALL(FILES ${EWebKit_HEADERS}

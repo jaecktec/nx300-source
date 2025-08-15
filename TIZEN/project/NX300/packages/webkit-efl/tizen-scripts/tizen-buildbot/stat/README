@@ -1,0 +1,13 @@
+JavaScript setup
+
+~$ sudo apt-get install libjs-flot
+~$ cd /var/www
+/var/www$ ln -s /usr/share/javascript/jquery/jquery.js
+/var/www$ ln -s /usr/share/javascript/flot/jquery.flot.js
+
+How to run
+
+This must be run inside virtualenv.
+
+stat$ python stat_builds.py ~/buildbot/master/gerrit > builds
+stat$ python html_builds.py builds > /var/www/builds.html

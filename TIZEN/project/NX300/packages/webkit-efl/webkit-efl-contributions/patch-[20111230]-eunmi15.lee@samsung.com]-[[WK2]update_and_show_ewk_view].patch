@@ -1,0 +1,159 @@
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index 7e7b5f2..b8b6573 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,5 +1,26 @@
+ 2011-12-29  Eunmi Lee  <eunmi15.lee@samsung.com>
+ 
++        [EFL][WK2] Update and show ewk_view with updated webpage.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Update ewk_view with BackingStore image which is updated with
++        shareableBitmap from WebProcess, and show updated image's area
++        when PageClientImpl::setViewNeedsDisplay() is called.
++
++        * UIProcess/API/efl/PageClientImpl.cpp:
++        (WebKit::PageClientImpl::setViewNeedsDisplay):
++        * UIProcess/API/efl/ewk_private.h: Added.
++        * UIProcess/API/efl/ewk_view.cpp:
++        (ewk_view_add):
++        (ewk_view_display):
++        (ewk_view_image_data_set):
++        * UIProcess/cairo/BackingStoreCairo.cpp:
++        (WebKit::BackingStore::incorporateUpdate):
++
++2011-12-29  Eunmi Lee  <eunmi15.lee@samsung.com>
++
+         [EFL][WK2] Remove codes to move and resize the clip.
+         https://bugs.webkit.org/show_bug.cgi?id=XXXXX
+ 
+diff --git a/Source/WebKit2/UIProcess/API/efl/PageClientImpl.cpp b/Source/WebKit2/UIProcess/API/efl/PageClientImpl.cpp
+index aaee956..b7cfae4 100644
+--- a/Source/WebKit2/UIProcess/API/efl/PageClientImpl.cpp
++++ b/Source/WebKit2/UIProcess/API/efl/PageClientImpl.cpp
+@@ -32,6 +32,7 @@
+ #include "WebContext.h"
+ #include "WebContextMenuProxy.h"
+ #include "WebPageProxy.h"
++#include "ewk_private.h"
+ 
+ using namespace WebCore;
+ 
+@@ -56,7 +57,7 @@ PassOwnPtr<DrawingAreaProxy> PageClientImpl::createDrawingAreaProxy()
+ 
+ void PageClientImpl::setViewNeedsDisplay(const WebCore::IntRect& rect)
+ {
+-    evas_object_image_data_update_add(m_viewObject, rect.x(), rect.y(), rect.width(), rect.height());
++    ewk_view_display(m_viewObject, rect);
+ }
+ 
+ void PageClientImpl::displayView()
+diff --git a/Source/WebKit2/UIProcess/API/efl/ewk_private.h b/Source/WebKit2/UIProcess/API/efl/ewk_private.h
+new file mode 100644
+index 0000000..9d1aca1
+--- /dev/null
++++ b/Source/WebKit2/UIProcess/API/efl/ewk_private.h
+@@ -0,0 +1,33 @@
++/*
++   Copyright (C) 2011 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++*/
++
++#ifndef ewk_private_h
++#define ewk_private_h
++
++#include <Evas.h>
++
++namespace WebCore {
++class IntRect;
++class IntSize;
++}
++
++Eina_Bool ewk_view_display(Evas_Object* ewkView, const WebCore::IntRect& rect);
++Eina_Bool ewk_view_image_data_set(Evas_Object* ewkView, void* imageData, const WebCore::IntSize& size);
++
++#endif // ewk_private_h
+diff --git a/Source/WebKit2/UIProcess/API/efl/ewk_view.cpp b/Source/WebKit2/UIProcess/API/efl/ewk_view.cpp
+index 9ea01b3..bb5d78d 100644
+--- a/Source/WebKit2/UIProcess/API/efl/ewk_view.cpp
++++ b/Source/WebKit2/UIProcess/API/efl/ewk_view.cpp
+@@ -451,7 +451,7 @@ Evas_Object* ewk_view_add(Evas* canvas, WKContextRef contextRef, WKPageGroupRef
+         return 0;
+     }
+ 
+-    priv->pageClient = PageClientImpl::create(toImpl(contextRef), toImpl(pageGroupRef), smartData->image);
++    priv->pageClient = PageClientImpl::create(toImpl(contextRef), toImpl(pageGroupRef), ewkView);
+ 
+     return ewkView;
+ }
+@@ -463,3 +463,27 @@ WKPageRef ewk_view_page_get(Evas_Object* ewkView)
+ 
+     return toAPI(priv->pageClient->page());
+ }
++
++Eina_Bool ewk_view_display(Evas_Object* ewkView, const IntRect& rect)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData, false);
++    if (!smartData->image)
++        return false;
++
++    evas_object_image_data_update_add(smartData->image, rect.x(), rect.y(), rect.width(), rect.height());
++
++    return true;
++}
++
++Eina_Bool ewk_view_image_data_set(Evas_Object* ewkView, void* imageData, const IntSize& size)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData, false);
++    if (!imageData || !smartData->image)
++        return false;
++
++    evas_object_resize(smartData->image, size.width(), size.height());
++    evas_object_image_size_set(smartData->image, size.width(), size.height());
++    evas_object_image_data_copy_set(smartData->image, imageData);
++
++    return true;
++}
+diff --git a/Source/WebKit2/UIProcess/cairo/BackingStoreCairo.cpp b/Source/WebKit2/UIProcess/cairo/BackingStoreCairo.cpp
+index 51608a5..fec82b7 100644
+--- a/Source/WebKit2/UIProcess/cairo/BackingStoreCairo.cpp
++++ b/Source/WebKit2/UIProcess/cairo/BackingStoreCairo.cpp
+@@ -33,6 +33,10 @@
+ #include <WebCore/GraphicsContext.h>
+ #include <cairo/cairo.h>
+ 
++#if PLATFORM(EFL)
++#include "ewk_private.h"
++#endif
++
+ using namespace WebCore;
+ 
+ namespace WebKit {
+@@ -64,6 +68,11 @@ void BackingStore::incorporateUpdate(ShareableBitmap* bitmap, const UpdateInfo&
+         srcRect.move(-updateRectLocation.x(), -updateRectLocation.y());
+         bitmap->paint(graphicsContext, updateRect.location(), srcRect);
+     }
++
++#if PLATFORM(EFL)
++    // Update ewk_view with new backingStore image.
++    ewk_view_image_data_set(m_webPageProxy->viewWidget(), cairo_image_surface_get_data(m_backingStore->cairoSurface()), m_size);
++#endif
+ }
+ 
+ void BackingStore::scroll(const IntRect& scrollRect, const IntSize& scrollOffset)

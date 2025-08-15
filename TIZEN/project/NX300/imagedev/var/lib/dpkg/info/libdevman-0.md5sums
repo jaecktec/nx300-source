@@ -1,0 +1,4 @@
+f55f942d3f8ea1d5e747bbd5651662f1  usr/bin/display_wd
+9a283015f59ec6f2b71f01001d8b00a5  usr/lib/libdevman.so.0.1
+da52974558ef68ed1709abbf05a30b4a  usr/share/devman/udev-rules/91-devman.rules
+2ea2fd6bd28b14d77116e92958b8e739  usr/share/doc/libdevman-0/changelog.Debian.gz

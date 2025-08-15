@@ -1,0 +1,118 @@
+#! /bin/sh
+#
+# rcS
+#
+# Call all S??* scripts in /etc/rcS.d/ in numerical/alphabetical order
+#
+
+#exec /etc/init.d/rc S
+mount -a
+mount -t sysfs sysfs /sys
+mdev -s
+
+# prepare ubifs for rw partition.
+ubiattach -p /dev/mtd6 -d 1
+mdev -s
+
+# 1-mtd/2-vol
+#datapath=/mnt/ubi1
+#mkdir -p /pref
+#mount -t ubifs /dev/ubi1_0 /pref
+#mkdir -p /mnt/ubi1
+#mount -t ubifs /dev/ubi1_1 /mnt/ubi1/
+
+# 1-mtd/1-vol
+datapath=/mnt/ubi1/data
+mkdir -p /mnt/ubi1
+mount -t ubifs /dev/ubi1_0 /mnt/ubi1/
+mkdir -p /mnt/ubi1/pref
+if [ "`readlink /pref`" != "/mnt/ubi1/pref" ]; then
+	ln -s /mnt/ubi1/pref /pref
+fi
+
+#
+# move some directory to rw partition.
+# 
+rwvar="/var/lib"
+#rwvar="/var/lib /opt/home"
+for i in $rwvar; do	
+	if [ "`readlink $i`" != "$datapath/$i" ]; then
+		mkdir -p $datapath/$i
+		cp -a $i `dirname $datapath/$i`
+		rm -rf $i
+		ln -s $datapath/$i $i
+	fi
+done
+
+src_dir="/opt/home_org"
+sym_dir="/opt/home"
+tar_dir="/var/tmp/home"
+cp -a $src_dir $tar_dir
+if [ "`readlink $sym_dir`" != "$tar_dir" ]; then
+	rm -rf $sym_dir
+	ln -s $tar_dir $sym_dir
+fi
+
+
+
+# create sym link for fontcache.
+if [ "`readlink /var/cache/fontconfig`" != "$datapath/var/cache/fontconfig" ]; then
+       rm -rf /var/cache/fontconfig
+       mkdir -p $datapath/var/cache/fontconfig
+       ln -s $datapath/var/cache/fontconfig /var/cache/fontconfig
+fi
+
+# create sym link for home directory
+
+# init setting
+#/usr/bin/init.sh
+
+# efl
+if [ -e /root/.e/e/config/profile.1.cfg ]; then
+	mv /root/.e/e/config/profile.1.cfg /root/.e/e/config/profile.cfg
+fi
+
+# audio
+#/etc/rc.d/init.d/audiosessionmanager
+#mdm-server
+#/etc/init.d/pulseaudio
+NX300_sound_initializer -i
+#sound_server --start &
+
+#rtc
+/usr/bin/rtc_s
+
+# system
+/etc/init.d/vconf-init
+/etc/init.d/sendsigs start
+/etc/init.d/system_server.sh
+#/etc/init.d/udev start
+
+
+# application
+/etc/rc.d/rc3.d/S04dbus-daemon_run
+#if ! [ -e /tmp/alaunch ]; then
+#	/etc/rc.d/init.d/launchpad_run
+#fi
+
+# power manager
+/usr/bin/pmctrl start
+
+
+#sensor framework
+/etc/init.d/sfsvc
+
+# inhouse
+chmod -R 777 /dev/*
+chown -R root:app /sys/devices/*
+chmod -R 777 /sys/devices/*
+chmod -R 777 /sys/*
+chmod 777 /sys/class/gpio/unexport
+
+chmod -R 777 /opt/home/app
+
+# init setting
+#/usr/bin/init.sh
+
+# init pref manager
+/usr/bin/prefman.sh

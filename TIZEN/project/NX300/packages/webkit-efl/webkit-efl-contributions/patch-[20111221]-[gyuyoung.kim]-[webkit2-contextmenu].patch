@@ -1,0 +1,248 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index a324c9b..6966c8f 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,42 @@
++2011-12-20  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL][WK2] Implement context menu for EFL port.
++        https://bugs.webkit.org/show_bug.cgi?id=7xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        Implement missing ContextMenuEfl class in order to support WK2's context menu.
++        Because WK2's context menu still needs WebCore's context menu implementation.
++        And of course, this patch also can be used for WK1 without CROSS_PLATFORM_CONTEXT_MENU
++        option.
++
++        * platform/ContextMenu.h:
++        * platform/ContextMenuItem.h:
++        * platform/PlatformMenuDescription.h:
++        * platform/efl/ContextMenuEfl.cpp:
++        (WebCore::ContextMenu::~ContextMenu):
++        (WebCore::ContextMenu::appendItem):
++        (WebCore::ContextMenu::insertItem):
++        (WebCore::ContextMenu::itemCount):
++        (WebCore::ContextMenu::setPlatformDescription):
++        (WebCore::ContextMenu::platformDescription):
++        (WebCore::ContextMenu::releasePlatformDescription):
++        (WebCore::platformMenuDescription):
++        (WebCore::contextMenuItemVector):
++        * platform/efl/ContextMenuItemEfl.cpp:
++        (WebCore::ContextMenuItem::ContextMenuItem):
++        (WebCore::ContextMenuItem::~ContextMenuItem):
++        (WebCore::ContextMenuItem::setType):
++        (WebCore::ContextMenuItem::type):
++        (WebCore::ContextMenuItem::setAction):
++        (WebCore::ContextMenuItem::action):
++        (WebCore::ContextMenuItem::setTitle):
++        (WebCore::ContextMenuItem::title):
++        (WebCore::ContextMenuItem::setChecked):
++        (WebCore::ContextMenuItem::checked):
++        (WebCore::ContextMenuItem::setEnabled):
++        (WebCore::ContextMenuItem::enabled):
++
+ 2011-12-15  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         Unreviewed. Fix build break when data-transfer-items is enabled.
+diff --git a/Source/WebCore/platform/ContextMenu.h b/Source/WebCore/platform/ContextMenu.h
+index cbdf53a..2c50a92 100644
+--- a/Source/WebCore/platform/ContextMenu.h
++++ b/Source/WebCore/platform/ContextMenu.h
+@@ -101,7 +101,7 @@ namespace WebCore {
+         RetainPtr<NSMutableArray> m_platformDescription;
+ #elif PLATFORM(QT)
+         QList<ContextMenuItem> m_items;
+-#elif PLATFORM(CHROMIUM)
++#elif PLATFORM(CHROMIUM) || PLATFORM(EFL)
+         Vector<ContextMenuItem> m_items;
+ #else
+         PlatformMenuDescription m_platformDescription;
+diff --git a/Source/WebCore/platform/ContextMenuItem.h b/Source/WebCore/platform/ContextMenuItem.h
+index e369348..d2dd330 100644
+--- a/Source/WebCore/platform/ContextMenuItem.h
++++ b/Source/WebCore/platform/ContextMenuItem.h
+@@ -206,7 +206,7 @@ namespace WebCore {
+         bool checked;
+         bool enabled;
+     };
+-#elif PLATFORM(CHROMIUM)
++#elif PLATFORM(CHROMIUM) || PLATFORM(EFL)
+     struct PlatformMenuItemDescription {
+         PlatformMenuItemDescription()
+             : type(ActionType)
+diff --git a/Source/WebCore/platform/PlatformMenuDescription.h b/Source/WebCore/platform/PlatformMenuDescription.h
+index 1850726..08845cb 100644
+--- a/Source/WebCore/platform/PlatformMenuDescription.h
++++ b/Source/WebCore/platform/PlatformMenuDescription.h
+@@ -38,6 +38,8 @@ class NSMutableArray;
+ typedef struct _GtkMenu GtkMenu;
+ #elif PLATFORM(WX)
+ class wxMenu;
++#elif PLATFORM(EFL)
++#include <wtf/Vector.h>
+ #endif
+ 
+ namespace WebCore {
+@@ -52,6 +54,9 @@ namespace WebCore {
+     typedef GtkMenu* PlatformMenuDescription;
+ #elif PLATFORM(WX)
+     typedef wxMenu* PlatformMenuDescription;
++#elif PLATFORM(EFL)
++    class ContextMenuItem;
++    typedef Vector<ContextMenuItem>* PlatformMenuDescription;
+ #else
+     typedef void* PlatformMenuDescription;
+ #endif
+diff --git a/Source/WebCore/platform/efl/ContextMenuEfl.cpp b/Source/WebCore/platform/efl/ContextMenuEfl.cpp
+index 46a20dc..da00306 100644
+--- a/Source/WebCore/platform/efl/ContextMenuEfl.cpp
++++ b/Source/WebCore/platform/efl/ContextMenuEfl.cpp
+@@ -54,11 +54,50 @@ ContextMenu::ContextMenu()
+     notImplemented();
+ }
+ 
++ContextMenu::~ContextMenu()
++{
++}
++
++void ContextMenu::appendItem(ContextMenuItem& item)
++{
++    m_items.append(item);
++}
++
++void ContextMenu::insertItem(unsigned position, ContextMenuItem& item)
++{
++    m_items.insert(position, item);
++}
++
++unsigned ContextMenu::itemCount() const
++{
++    return m_items.count();
++}
++
++void ContextMenu::setPlatformDescription(PlatformMenuDescription)
++{
++    notImplemented();
++}
++
+ PlatformMenuDescription ContextMenu::platformDescription() const
+ {
++    return &m_items;
++}
++
++PlatformMenuDescription ContextMenu::releasePlatformDescription()
++{
++    return PlatformMenuDescription();
++}
++
++PlatformMenuDescription platformMenuDescription(Vector<ContextMenuItem>& menuItemVector)
++{
+     notImplemented();
+     return 0;
+ }
++
++Vector<ContextMenuItem> contextMenuItemVector(const Vector<ContextMenuItem>* items)
++{
++    return *items;
++}
+ #endif
+ 
+ }
+diff --git a/Source/WebCore/platform/efl/ContextMenuItemEfl.cpp b/Source/WebCore/platform/efl/ContextMenuItemEfl.cpp
+index 425c6a6..2f23391 100644
+--- a/Source/WebCore/platform/efl/ContextMenuItemEfl.cpp
++++ b/Source/WebCore/platform/efl/ContextMenuItemEfl.cpp
+@@ -43,51 +43,79 @@ void* ContextMenuItem::nativeMenuItem() const
+ #else
+ ContextMenuItem::ContextMenuItem(ContextMenuItemType, ContextMenuAction, const String&, ContextMenu*)
+ {
+-    notImplemented();
++    m_platformDescription.type = type;
++    m_platformDescription.action = action;
++    m_platformDescription.title = title;
++}
++
++ContextMenuItem::ContextMenuItem(ContextMenuAction, const String&, bool enabled, bool checked, Vector<ContextMenuItem>& submenuItems)
++{
++}
++
++ContextMenuItem::ContextMenuItem(ContextMenu*)
++{
++}
++
++ContextMenuItem::ContextMenuItem(PlatformMenuItemDescription)
++{
++}
++
++ContextMenuItem::ContextMenuItem(WebCore::ContextMenuItemType, WebCore::ContextMenuAction, WTF::String const&, bool, bool)
++{
+ }
+ 
+ ContextMenuItem::~ContextMenuItem()
+ {
+-    notImplemented();
++}
++
++void ContextMenuItem::setType(ContextMenuItemType type)
++{
++    m_platformDescription.type = type;
+ }
+ 
+ ContextMenuItemType ContextMenuItem::type() const
+ {
+-    notImplemented();
+-    return ActionType;
++    return m_platformDescription.type;
+ }
+ 
+ void ContextMenuItem::setAction(ContextMenuAction)
+ {
+-    notImplemented();
++    m_platformDescription.action = action;
+ }
+ 
+ ContextMenuAction ContextMenuItem::action() const
+ {
+-    notImplemented();
+-    return ContextMenuItemTagNoAction;
++    return m_platformDescription.type;
++}
++
++void ContextMenuItem::setTitle(const String& title)
++{
++    m_platformDescription.title = title;
++}
++
++String ContextMenuItem::title() const
++{
++    return m_platformDescription.title;
+ }
+ 
+ void ContextMenuItem::setChecked(bool)
+ {
+-    notImplemented();
++    m_platformDescription.checked = checked;
+ }
+ 
+ bool ContextMenuItem::checked() const
+ {
+-    notImplemented();
+-    return 0;
++    return m_platformDescription.checked;
+ }
+ 
+ void ContextMenuItem::setEnabled(bool)
+ {
+-    notImplemented();
++    m_platformDescription.enabled = enabled;
+ }
+ 
+ bool ContextMenuItem::enabled() const
+ {
+-    notImplemented();
+-    return false;
++    return m_platformDescription.enabled;
+ }
+ 
+ void ContextMenuItem::setSubMenu(ContextMenu*)

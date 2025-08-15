@@ -1,0 +1,85 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 43afcb7..8066c0e 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,17 @@
++2011-11-14  Jongseok Yang  <js45.yang@samsung.com>
++
++        [SOUP][WK2] Implement the functions to manager cookies in CookieJar for WebKit2
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        r79722 inserted the functions to manange cookies from web process.
++        (getHostnamesWithCookies,deleteCookiesForHostname,deleteAllCookies)
++        Implement the functions for soup network backend.
++
++        * platform/network/soup/CookieJarSoup.cpp:
++        (WebCore::getHostnamesWithCookies):
++        (WebCore::deleteCookiesForHostname):
++        (WebCore::deleteAllCookies):
++
+ 2011-11-14  Jaehoon Jeong  <jh4u.jeong@samsung.com>
+ 
+         [CMAKE] Add the UseV8.cmake to WebCore.
+diff --git a/Source/WebCore/platform/network/soup/CookieJarSoup.cpp b/Source/WebCore/platform/network/soup/CookieJarSoup.cpp
+index f73a616..273fc94 100644
+--- a/Source/WebCore/platform/network/soup/CookieJarSoup.cpp
++++ b/Source/WebCore/platform/network/soup/CookieJarSoup.cpp
+@@ -124,17 +124,55 @@ void deleteCookie(const Document*, const KURL&, const String&)
+ 
+ void getHostnamesWithCookies(HashSet<String>& hostnames)
+ {
+-    // FIXME: Not yet implemented
++    GSList* cookies;
++    GSList* item;
++    SoupCookie* soupCookie;
++    char* domain;
++
++    SoupCookieJar* cookieJar = WebCore::defaultCookieJar();
++
++    cookies = soup_cookie_jar_all_cookies(cookieJar);
++    for (item = cookies; item; item = item->next) {
++        soupCookie = static_cast<SoupCookie*>(item->data);
++        domain = const_cast<char*>(soup_cookie_get_domain(soupCookie));
++        if (domain)
++            hostnames.add(domain);
++    }
++
++    soup_cookies_free(cookies);
+ }
+ 
+ void deleteCookiesForHostname(const String& hostname)
+ {
+-    // FIXME: Not yet implemented
++    GSList* cookies;
++    GSList* item;
++    SoupCookie* soupCookie;
++    char* domain;
++
++    SoupCookieJar* cookieJar = WebCore::defaultCookieJar();
++
++    cookies = soup_cookie_jar_all_cookies(cookieJar);
++    for (item = cookies; item; item = item->next) {
++        soupCookie = static_cast<SoupCookie*>(item->data);
++        domain = const_cast<char*>(soup_cookie_get_domain(soupCookie));
++        if (domain && domain == hostname)
++            soup_cookie_jar_delete_cookie(cookieJar, soupCookie);
++    }
++
++    soup_cookies_free(cookies);
+ }
+ 
+ void deleteAllCookies()
+ {
+-    // FIXME: Not yet implemented
++    GSList* cookies;
++    GSList* item;
++    SoupCookieJar* cookieJar = WebCore::defaultCookieJar();
++
++    cookies = soup_cookie_jar_all_cookies(cookieJar);
++    for (item = cookies; item; item = item->next)
++        soup_cookie_jar_delete_cookie(cookieJar, static_cast<SoupCookie*>(item->data));
++
++    soup_cookies_free(cookies);
+ }
+ 
+ }

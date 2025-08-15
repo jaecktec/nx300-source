@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "نقص صفحہ"
+
+msgid "Web page temporarily not available"
+msgstr "ویب صفحہ عارضی طور پر دستیاب نہیں"
+
+msgid "Web page not available"
+msgstr "ویب صفحہ دستیاب نہیں ہے"
+
+msgid "Failed to load frames"
+msgstr "فریم لوڈ کرنے سے قاصر"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "%s ویب صفحہ بازگیر کرنے کے دوران درج ذیل نقص واقع ہوا"
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "ویب صفحہ بازگیر کرنے سے قاصر۔ (ویب صفحہ عارضی طور پر ڈاؤن یا نئے URL پر منتقل ہو گیا ہوگا)"
+
+msgid "The most likely cause is given below"
+msgstr "سب سے امکانی وجہ ذیل میں دی گئی ہے"
+
+msgid "Network connection not established normally"
+msgstr "نیٹ ورک کنکشن معمول کے مطابق قائم نہیں"
+
+msgid "Check Web page URL"
+msgstr "اپنے ویب صفحے کی URL چیک کریں"
+
+msgid "Reload Web page later"
+msgstr "ویب صفحہ بعد میں دوبارہ لوڈ کریں"
+

@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/include
+/usr/include/libmm-displayer
+/usr/include/libmm-displayer/TestSetup.h
+/usr/include/libmm-displayer/DisplayerFactory.h
+/usr/include/libmm-displayer/IGrpDisplay.h
+/usr/include/libmm-displayer/C3DState.h
+/usr/include/libmm-displayer/IDisplay.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libmm-displayer.pc
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-displayer-dev
+/usr/share/doc/libmm-displayer-dev/changelog.gz

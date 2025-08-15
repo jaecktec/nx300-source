@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/include
+/usr/include/iq-fw-slpcam
+/usr/include/iq-fw-slpcam/IQDataRepeater.h
+/usr/include/iq-fw-slpcam/IPC_Type.h
+/usr/include/iq-fw-slpcam/IQInterface.h
+/usr/include/iq-fw-slpcam/CIQParamInfo.h
+/usr/include/iq-fw-slpcam/IQSrwInfo.h
+/usr/include/iq-fw-slpcam/eAEMsgType.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libiq-fw-slpcam.pc

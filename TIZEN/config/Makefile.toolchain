@@ -1,0 +1,42 @@
+##
+## SLP/config/Makefile.toolchain
+##
+## History:
+##    2012/05/15 - [Seungchul Jeon] created file
+##
+## Descroption:
+##    Definitions about tool chain
+##    This file can be copyed by sync_toolchain.sh
+##
+	
+
+__CC_OBJ    = $(CC)  $(CFLAGS) $(INCLUDE_DIR) $(LIBS) $(LDFLAGS) -fPIC -o $@ -c $<
+__CPP_OBJ   = $(CPP) $(CFLAGS) $(INCLUDE_DIR) $(LIBS) $(LDFLAGS) -fPIC -o $@ -c $<
+__ASM_OBJ   = $(AS)  $(ASFLAGS) $(DEFS) -c $< -o $@
+__LD_ELF    = $(LD)  $^ $(LDFLAGS) -o $@
+__OCP_BIN   = $(OC)  $(OBJCOPYFLAGS) $^ $@
+__MAKESOLIB = $(CPP) -shared -o $@ $^ $(LIBS)
+__MAKEEXE   = $(CPP) -o $@ $^ $(LIBS)
+
+#MAKE_VERBOSE = yes
+
+ifeq ($(MAKE_VERBOSE),yes)
+CC_OBJ  = $(__CC_OBJ)
+CPP_OBJ = $(__CPP_OBJ)
+ASM_OBJ = $(__ASM_OBJ)
+LD_ELF  = $(__LD_ELF) 
+OCP_BIN = $(__OCP_BIN)
+MAKESOLIB = $(__MAKESOLIB)
+MAKEEXE   = $(__MAKEEXE)
+else
+CC_OBJ    = @echo -e "\e[00;32m  CC        $@\e[00m" ; $(__CC_OBJ)
+CPP_OBJ   = @echo -e "\e[00;32m  CPP       $@\e[00m" ; $(__CPP_OBJ)
+ASM_OBJ   = @echo -e "\e[00;32m  AS        $@\e[00m" ; $(__ASM_OBJ)
+LD_ELF    = @echo -e "\e[00;32m  LD        $@\e[00m" ; $(__LD_ELF) 
+OCP_BIN   = @echo -e "\e[00;32m  OBJCOPY   $@\e[00m" ; $(__OCP_BIN)
+MAKESOLIB = @echo -e "\e[00;32m  MAKESOLIB $@\e[00m" ; $(__MAKESOLIB)
+MAKEEXE   = @echo -e "\e[00;32m  EXE       $@\e[00m" ; $(__MAKEEXE)
+endif
+
+
+

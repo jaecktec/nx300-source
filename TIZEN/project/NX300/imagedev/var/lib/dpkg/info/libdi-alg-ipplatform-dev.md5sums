@@ -1,0 +1,8 @@
+38e6d551f01144e65ffe3fda2b955853  usr/include/alg/ADE_IPC_Wrapper.h
+2989390723e4583c89346f5cfed659db  usr/include/alg/ADE_IP_Platform.h
+33aeff0cfc1e845bd20352575ddc9653  usr/include/alg/ADE_Image.h
+548d7e2e6aac72a515426fe2ddcc5285  usr/include/alg/ADE_MetaData.h
+e7b8af1f6b0c78ef69a299e2a2e9b53f  usr/include/alg/ADE_MnF_Wrapper.h
+0f722685572034ee2f9e3aaa20f679e1  usr/include/alg/ADE_TypeDefs.h
+7b4e8e99fb521f60bd37daf919354cd0  usr/include/alg/ADE_def.h
+3f9e708f96a9b775647a0038e78c45b9  usr/lib/pkgconfig/di-alg-ipplatform.pc

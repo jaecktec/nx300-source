@@ -1,0 +1,471 @@
+<?xml version="1.0"?>
+<layout direction="landscape" width="800" height="288" name="LANDSCAPE_MOA_KOREAN" magnifier="true">
+  <image_path>
+    <button_normal>textinput_panel_land_bg.png</button_normal>
+  </image_path>
+  <row x="1" y="3" key_width="110" key_height="45">
+    <key button_type="normal" key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="1" y="3" popup_offset_y="40" multitouch_type="exclusive" label_name="label_name_6">
+      <label>
+        <rec>*</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>*</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="110" y="3" width="116" popup_offset_x="-22" popup_offset_y="40" long_key_value="^" long_key_event="^" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_01.png</rec>
+        <rec button="pressed">moa_kor_land_01_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x9026</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="226" y="3" width="116" popup_offset_x="-22" popup_offset_y="40" popup_image_x="160" long_key_value="*" long_key_event="*" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_02.png</rec>
+        <rec button="pressed">moa_kor_land_02_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x902b</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="342" y="3" width="116" popup_offset_x="-22" popup_offset_y="40" popup_image_x="330" long_key_value=";" long_key_event=";" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_03.png</rec>
+        <rec button="pressed">moa_kor_land_03_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x9022</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="458" y="3" width="116" popup_offset_x="-22" popup_offset_y="40" popup_image_x="500" long_key_value="&#x1173;" long_key_event="0x0" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_04.png</rec>
+        <rec button="pressed">moa_kor_land_04_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x901f</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="574" y="3" width="116" popup_offset_x="-31" popup_offset_y="40" popup_image_x="670" long_key_value="&#x1172;" long_key_event="0x0" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_05.png</rec>
+        <rec button="pressed">moa_kor_land_05_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x9028</rec>
+      </key_event>
+    </key>
+    <key button_type="normal" key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="690" y="3" popup_offset_x="-31" popup_offset_y="40" popup_image_x="670" multitouch_type="exclusive" label_name="label_name_6">
+      <label>
+        <rec>!</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>!</rec>
+      </key_value>
+    </key>
+    <key button_type="normal" key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="0" y="48" height="60" popup_offset_y="-19" multitouch_type="exclusive" label_name="label_name_6">
+      <label>
+        <rec>^</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>^</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="110" y="48" width="116" height="60" popup_offset_x="-22" popup_offset_y="-19" long_key_value="1" long_key_event="1" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_06.png</rec>
+        <rec button="pressed">moa_kor_land_06_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x9025</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="226" y="48" width="116" height="60" popup_offset_x="-22" popup_offset_y="-19" popup_image_x="160" long_key_value="2" long_key_event="2" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_07.png</rec>
+        <rec button="pressed">moa_kor_land_07_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x902a</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="342" y="48" width="116" height="60" popup_offset_x="-22" popup_offset_y="-19" popup_image_x="330" long_key_value="3" long_key_event="3" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_08.png</rec>
+        <rec button="pressed">moa_kor_land_08_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x9021</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="458" y="48" width="116" height="60" popup_offset_x="-22" popup_offset_y="-19" popup_image_x="500" long_key_value="4" long_key_event="4" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_09.png</rec>
+        <rec button="pressed">moa_kor_land_09_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x901e</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="574" y="48" width="116" height="60" popup_offset_x="-31" popup_offset_y="-19" popup_image_x="670" long_key_value="5" long_key_event="5" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_10.png</rec>
+        <rec button="pressed">moa_kor_land_10_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x9027</rec>
+      </key_event>
+    </key>
+    <key button_type="normal" key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="690" y="48" height="60" popup_offset_x="-31" popup_offset_y="-19" popup_image_x="670" multitouch_type="exclusive" label_name="label_name_6">
+      <label>
+        <rec>?</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>?</rec>
+      </key_value>
+    </key>
+    <key button_type="normal" key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="0" y="108" height="60" popup_offset_y="-23" popup_image_y="110" multitouch_type="exclusive" label_name="label_name_6">
+      <label>
+        <rec>-</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>-</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="110" y="108" width="116" height="60" popup_offset_x="-33" popup_offset_y="-37" popup_image_y="110" long_key_value="6" long_key_event="6" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_11.png</rec>
+        <rec button="pressed">moa_kor_land_11_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x9024</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="226" y="108" width="116" height="60" popup_offset_x="-33" popup_offset_y="-37" popup_image_x="160" popup_image_y="110" long_key_value="7" long_key_event="7" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_12.png</rec>
+        <rec button="pressed">moa_kor_land_12_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x9020</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="342" y="108" width="116" height="60" popup_offset_x="-33" popup_offset_y="-37" popup_image_x="330" popup_image_y="110" long_key_value="8" long_key_event="8" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_13.png</rec>
+        <rec button="pressed">moa_kor_land_13_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x9029</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="458" y="108" width="116" height="60" popup_offset_x="-33" popup_offset_y="-37" popup_image_x="500" popup_image_y="110" long_key_value="9" long_key_event="9" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_14.png</rec>
+        <rec button="pressed">moa_kor_land_14_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x9023</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="574" y="108" width="116" height="60" popup_offset_x="-31" popup_offset_y="-23" popup_image_x="670" popup_image_y="110" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_15.png</rec>
+        <rec button="pressed">moa_kor_land_15_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x9030</rec>
+      </key_event>
+    </key>
+    <key button_type="normal" key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="690" y="108" height="60" popup_offset_x="-31" popup_offset_y="-23" popup_image_x="670" popup_image_y="110" multitouch_type="exclusive" label_name="label_name_6">
+      <label>
+        <rec>.</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+    </key>
+    <key button_type="normal" key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="0" y="168" height="60" popup_offset_y="-23" popup_image_y="220" multitouch_type="exclusive" label_name="label_name_6">
+      <label>
+        <rec>,</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>,</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" is_side_button="true" x="110" y="168" width="116" height="60" popup_offset_x="-33" popup_offset_y="-37" popup_image_y="220" long_key_value="." long_key_event="." extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_16.png</rec>
+        <rec button="pressed">moa_kor_land_16_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x902d</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="226" y="168" width="116" height="60" popup_offset_x="-33" popup_offset_y="-37" popup_image_x="160" popup_image_y="220" long_key_value="," long_key_event="," extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_17.png</rec>
+        <rec button="pressed">moa_kor_land_17_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x902e</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="342" y="168" width="116" height="60" popup_offset_x="-33" popup_offset_y="-37" popup_image_x="330" popup_image_y="220" long_key_value="?" long_key_event="?" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_18.png</rec>
+        <rec button="pressed">moa_kor_land_18_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x902c</rec>
+      </key_event>
+    </key>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" x="458" y="168" width="116" height="60" popup_offset_x="-33" popup_offset_y="-37" popup_image_x="500" popup_image_y="220" long_key_value="!" long_key_event="!" extra_option="8-directions-return" multitouch_type="exclusive" label_name="label_name_4" modifier_decoration_id="modifier_decoration_name_1">
+      <image_label>
+        <rec button="normal">moa_kor_land_19.png</rec>
+        <rec button="pressed">moa_kor_land_19_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x902f</rec>
+      </key_event>
+    </key>
+    <key button_type="normal" key_type="control" use_magnifier="true" longkey_magnifier="true" vibe_style="8" sound_style="8" is_side_button="true" x="574" y="168" width="226" height="60" popup_offset_x="-31" popup_offset_y="-23" popup_image_x="670" popup_image_y="220" use_repeate_key="true" multitouch_type="exclusive" label_name="label_name_0">
+      <image_label>
+        <rec button="normal">textinput_moa_icon_clear.png</rec>
+        <rec button="pressed">textinput_moa_icon_clear.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_function.png</rec>
+      </background_image>
+      <key_value>
+        <rec>BackSpace</rec>
+      </key_value>
+      <auto_popup_keys>
+        <event shift="off" autopopup="0">0x1</event>
+      </auto_popup_keys>
+    </key>
+    <key button_type="normal" key_type="modechange" vibe_style="8" sound_style="8" x="0" y="228" width="150" height="60" long_key_type="user" long_key_value="OPTION" multitouch_type="exclusive" label_name="label_name_18">
+      <image_label>
+        <rec button="normal">moa_icon_k_eng_k.png</rec>
+        <rec button="pressed">moa_icon_k_eng_k.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_function.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x900a</rec>
+      </key_event>
+    </key>
+    <key button_type="normal" key_type="modechange" vibe_style="8" sound_style="8" x="150" y="228" width="100" height="60" multitouch_type="exclusive" label_name="label_name_7">
+      <image_label>
+        <rec button="normal">qwerty_icon_symbol.png</rec>
+        <rec button="pressed">qwerty_icon_symbol.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_function.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0x900c</rec>
+      </key_event>
+    </key>
+    <key button_type="direction" key_type="control" vibe_style="8" sound_style="8" x="250" y="228" width="300" height="60" long_key_value="DRAGONLY" long_key_event="0x901c" multitouch_type="exclusive" label_name="label_name_20" modifier_decoration_id="modifier_decoration_name_3">
+      <image_label>
+        <rec button="normal">textinput_icon_space_noarrow.png</rec>
+        <rec button="pressed">textinput_icon_space_press.png</rec>
+        <rec button="disabled">textinput_icon_space_noarrow.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">sip_button_space_popup_off.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">sip_button_space_popup_off.png</rec>
+      </background_image>
+      <key_value>
+        <rec>Space</rec>
+      </key_value>
+    </key>
+    <key button_type="normal" key_type="control" popup_type="release_popup_once" vibe_style="8" sound_style="8" x="250" y="228" width="50" height="60" popup_offset_x="-90" popup_offset_y="-137" multitouch_type="exclusive" label_name="label_name_7">
+      <image_label>
+        <rec>camera_qwerty_kor-moa_port.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_function.png</rec>
+      </background_image>
+    </key>
+    <key button_type="direction" key_type="control" vibe_style="8" sound_style="8" x="300" y="228" width="250" height="60" long_key_value="DRAGONLY" long_key_event="0x901c" multitouch_type="exclusive" label_name="label_name_20" modifier_decoration_id="modifier_decoration_name_3">
+      <image_label>
+        <rec button="normal">textinput_icon_space_noarrow.png</rec>
+        <rec button="pressed">textinput_icon_space_press.png</rec>
+        <rec button="disabled">textinput_icon_space_noarrow.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">sip_button_space_popup_off.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">sip_button_space_popup_off.png</rec>
+      </background_image>
+      <key_value>
+        <rec>Space</rec>
+      </key_value>
+    </key>
+    <key button_type="normal" key_type="control" popup_type="btn_press_popup_drag" vibe_style="8" sound_style="8" x="550" y="228" width="100" height="60" popup_offset_x="-40" popup_offset_y="-70" multitouch_type="exclusive" label_name="label_name_7">
+      <image_label>
+        <rec>moum_key.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_function.png</rec>
+      </background_image>
+    </key>
+    <key button_type="normal" key_type="control" vibe_style="8" sound_style="8" x="650" y="228" width="150" height="60" use_repeate_key="true" multitouch_type="exclusive" label_name="label_name_7">
+      <image_label>
+        <rec button="normal">textinput_qwerty_icon_enter.png</rec>
+        <rec button="pressed">textinput_qwerty_icon_enter.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_function.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0xff0d</rec>
+      </key_event>
+    </key>
+  </row>
+</layout>

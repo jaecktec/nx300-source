@@ -1,0 +1,36 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index d92bf78..2ce3b47 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,19 @@
++2011-06-30  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        Reviewed by NOBODY (OOPS!).
++
++        [EFL] Add hasOwnDisabledStateHandlingFor() to RenderThemeEfl
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        As MediaControlRootElement decides whether it will display timeline
++        according to the return value of RenderTheme's hasOwnDisabledStateHandlingFor(),
++        RenderThemeEfl has to implement this function.
++
++        Existing tests cover the visibility of the controls.
++
++        * platform/efl/RenderThemeEfl.h:
++        (WebCore::RenderThemeEfl::hasOwnDisabledStateHandlingFor):
++
+ 2011-06-27  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         Unreviewed. Fix style error related to wrong include order.
+diff --git a/Source/WebCore/platform/efl/RenderThemeEfl.h b/Source/WebCore/platform/efl/RenderThemeEfl.h
+index 40a38d9..da1c514 100644
+--- a/Source/WebCore/platform/efl/RenderThemeEfl.h
++++ b/Source/WebCore/platform/efl/RenderThemeEfl.h
+@@ -173,6 +173,7 @@ public:
+ #if ENABLE(VIDEO)
+     virtual String extraMediaControlsStyleSheet();
+     virtual String formatMediaControlsCurrentTime(float currentTime, float duration) const;
++    virtual bool hasOwnDisabledStateHandlingFor(ControlPart) const { return true; }
+ 
+     virtual bool paintMediaFullscreenButton(RenderObject*, const PaintInfo&, const IntRect&);
+     virtual bool paintMediaPlayButton(RenderObject*, const PaintInfo&, const IntRect&);

@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/bin
+/usr/bin/mkfs.exfat
+/usr/bin/mkimg.exfat
+/usr/bin/fsck.exfat
+/usr/share
+/usr/share/doc
+/usr/share/doc/filesystem
+/usr/share/doc/filesystem/changelog
+/usr/lib
+/usr/lib/exfat_core.ko
+/usr/lib/exfat_fs.ko

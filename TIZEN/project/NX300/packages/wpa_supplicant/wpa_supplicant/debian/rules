@@ -1,0 +1,95 @@
+#!/usr/bin/make -f
+# -*- makefile -*-
+# Sample debian/rules that uses debhelper.
+# This file was originally written by Joey Hess and Craig Small.
+# As a special exception, when this file is copied by dh-make into a
+# dh-make output file, you may use that output file without restriction.
+# This special exception was added by Craig Small in version 0.37 of dh-make.
+
+# Uncomment this to turn on verbose mode.
+#export DH_VERBOSE=1
+
+configure:
+	dh_testdir
+
+	# Add here commands to configure the package.    
+
+build: 
+	dh_testdir
+	
+	# Add here commands to compile the package.
+	echo compile hostapd 
+	cp -f hostapd/defconfig hostapd/.config 
+#	cd hostapd ; $(MAKE) clean
+#	cd hostapd ; $(MAKE) V=1
+	
+	echo compile wpa_supplicant
+	cp -f wpa_supplicant/defconfig wpa_supplicant/.config	
+#	cd wpa_supplicant ; $(MAKE) clean
+	cd wpa_supplicant ; $(MAKE) V=1
+	
+clean:
+	dh_testdir
+#	dh_testroot
+	
+	# Add here commands to clean up after the build process.
+	cd hostapd ; $(MAKE) clean
+	cd wpa_supplicant ; $(MAKE) clean
+	rm -rf debian/wpa-suplicant-qualcomm
+	rm -rf debian/tmp
+	rm -rf wpa_supplicant/debian/tmp
+	rm -rf wpa_supplicant/.config
+	rm -rf hostapd/debian/tmp
+	rm -rf hostapd/.config
+	# delete .substvars .debhelper
+#	rm -rf debian/*.substvars debian/*.debhelper
+	rm -rf *.changes *.deb
+	dh_clean
+
+install:
+	dh_testdir
+#	dh_testroot
+#	dh_clean -k 
+	dh_installdirs
+	
+	# Add here commands to install the package into debian/tmp.
+#	cd hostapd ; $(MAKE) DEBIAN_DESTDIR=$(CURDIR)/debian/tmp debian_install
+	cd wpa_supplicant ; $(MAKE) DEBIAN_DESTDIR=$(CURDIR)/debian/tmp debian_install
+	
+# Build architecture-independent files here.
+binary-indep:
+# We have nothing to do by default.
+
+# Build architecture-dependent files here.
+binary-arch: install
+	dh_testdir
+#	dh_testroot
+	dh_installchangelogs 
+#	dh_installdocs
+#	dh_installexamples
+	dh_install --sourcedir=debian/tmp
+#	dh_installmenu
+#	dh_installdebconf	
+#	dh_installlogrotate
+#	dh_installemacsen
+#	dh_installpam
+#	dh_installmime
+#	dh_python
+#	dh_installinit
+#	dh_installcron
+#	dh_installinfo
+#	dh_installman
+	dh_link
+	dh_strip
+	dh_compress
+	dh_fixperms
+#	dh_perl
+	dh_makeshlibs
+	dh_installdeb
+	dh_shlibdeps --dpkg-shlibdeps-params=--ignore-missing-info
+	dh_gencontrol
+	dh_md5sums
+	dh_builddeb
+
+binary: binary-indep binary-arch
+.PHONY: build clean binary-indep binary-arch binary install configure

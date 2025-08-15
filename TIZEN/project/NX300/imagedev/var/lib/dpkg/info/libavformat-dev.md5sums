@@ -1,0 +1,6 @@
+51e5b3a6d1d9e725d757edfab13192f4  usr/include/libavformat/avformat.h
+54c3cb0143fb16066e0e9a9ea557b89c  usr/include/libavformat/avio.h
+9a767565ff3de4bd74ab18215bd79cfe  usr/include/libavformat/version.h
+675aeac0105556fe5c739436a90c4325  usr/lib/pkgconfig/libavformat.pc
+e4fbc73fe0a5d36a2afc901abe408544  usr/share/doc/libavformat-dev/changelog.Debian.gz
+bdefcf876e7d46fdb6d97c77cfb58ed9  usr/share/doc/libavformat-dev/copyright

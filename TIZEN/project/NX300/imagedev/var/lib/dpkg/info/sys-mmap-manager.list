@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/sys-mmap-manager
+/usr/share/doc/sys-mmap-manager/changelog.gz
+/usr/lib
+/usr/lib/libsys-mmap-manager.so
+/usr/lib/sys-mmap-script
+/usr/lib/sys-mmap-script/sysmmap-script-NX2000
+/usr/lib/sys-mmap-script/sysmmap-script-GALAXYU
+/usr/lib/sys-mmap-script/sysmmap-script-NX300
+/usr/lib/sys-mmap-script/sysmmap-script-default

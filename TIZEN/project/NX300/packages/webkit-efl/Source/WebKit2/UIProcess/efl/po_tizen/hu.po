@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Hibaoldal"
+
+msgid "Web page temporarily not available"
+msgstr "A weboldal átmenetileg nem elérhető"
+
+msgid "Web page not available"
+msgstr "A weboldal nem elérhető"
+
+msgid "Failed to load frames"
+msgstr "Nem sikerült betölteni a kereteket"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "A következő hiba történt a(z) %s weboldal beolvasása során."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Nem lehet beolvasni a weboldalt. (Lehet, hogy a weboldal átmenetileg nem működik, vagy új URL-címre költözött)"
+
+msgid "The most likely cause is given below"
+msgstr "A legvalószínűbb ok alább látható"
+
+msgid "Network connection not established normally"
+msgstr "Nem jött létre a normál hálózati kapcsolat"
+
+msgid "Check Web page URL"
+msgstr "Ellenőrizze a weboldal URL-jét"
+
+msgid "Reload Web page later"
+msgstr "Töltse újra az oldalt később"
+

@@ -1,0 +1,5 @@
+2f4750c4ab43240f526582cd262ac4b5  usr/include/tizen.h
+3f1debebef50cffdc2002c30e4836a3e  usr/include/tizen_error.h
+0cb1727e7038401cd8328eb22fa4b91f  usr/include/tizen_type.h
+183d791a4fdb2fb4dfd3a9c5491f8e5d  usr/lib/pkgconfig/capi-base-common.pc
+2df79a5e7654e754fb470447f21ce377  usr/share/doc/capi-base-common-dev/changelog.Debian

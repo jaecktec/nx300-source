@@ -1,0 +1,21 @@
+##
+## Makefile.slp
+##
+## History:
+##    2012/05/31 - [Hyeog Man Kwon] created file
+##
+##
+
+ifneq ($(wildcard $(GLOBAL_DOT_CONFIG)),)
+include $(GLOBAL_DOT_CONFIG)
+endif
+
+include $(PRODUCT_TOP)/config/Makefile.slp.camera
+
+ifeq ($(CONFIG_INSTALL_COMM),y)
+include $(PRODUCT_TOP)/config/Makefile.slp.comm
+endif
+
+ifeq ($(CONFIG_INSTALL_WEB),y)
+include $(PRODUCT_TOP)/config/Makefile.slp.wifi
+endif

@@ -1,0 +1,76 @@
+diff --git a/Source/JavaScriptCore/ChangeLog b/Source/JavaScriptCore/ChangeLog
+index cd7f477..272296e 100644
+--- a/Source/JavaScriptCore/ChangeLog
++++ b/Source/JavaScriptCore/ChangeLog
+@@ -1,3 +1,20 @@
++2011-07-10  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [EFL] Refactor scheduleDispatchFunctionsOnMainThread.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Move ecore_timer_add from scheduleDispatchFunctionsOnMainThread to monitorDispatchFunctions
++        which is newly added to monitor whether scheduleDispatchFunctionsOnMainThread
++        is called.
++        This is needed because ecore_timer should not be called in a child thread,
++        but in a main thread.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * wtf/efl/MainThreadEfl.cpp:
++        (WTF::initializeMainThreadPlatform):
++        (WTF::stopIdler):
++        (WTF::scheduleDispatchFunctionsOnMainThread):
++        (WTF::monitorDispatchFunctions):
++
+ 2011-07-09  Thouraya Andolsi  <thouraya.andolsi@st.com>
+ 
+         Fix unaligned userspace access for SH4 platforms. 
+diff --git a/Source/JavaScriptCore/wtf/efl/MainThreadEfl.cpp b/Source/JavaScriptCore/wtf/efl/MainThreadEfl.cpp
+index 8774d20..075d8b8 100644
+--- a/Source/JavaScriptCore/wtf/efl/MainThreadEfl.cpp
++++ b/Source/JavaScriptCore/wtf/efl/MainThreadEfl.cpp
+@@ -38,8 +38,24 @@
+ 
+ namespace WTF {
+ 
++static Eina_Bool scheduleDispatchFunctions = EINA_FALSE;
++static Ecore_Idler* idler = 0;
++
++static Eina_Bool monitorDispatchFunctions(void*);
++static void stopIdler();
++
+ void initializeMainThreadPlatform()
+ {
++    idler = ecore_idler_add(monitorDispatchFunctions, 0);
++    atexit(stopIdler);
++}
++
++void stopIdler()
++{
++    if (idler) {
++        ecore_idler_del(idler);
++        idler = 0;
++    }
+ }
+ 
+ static Eina_Bool timeoutFired(void*)
+@@ -50,8 +66,18 @@ static Eina_Bool timeoutFired(void*)
+ 
+ void scheduleDispatchFunctionsOnMainThread()
+ {
+-    ecore_timer_add(0, timeoutFired, 0);
++    // No synchronization is required because caller covers it.
++    scheduleDispatchFunctions = EINA_TRUE;
+ }
+ 
++Eina_Bool monitorDispatchFunctions(void*)
++{
++    if (!scheduleDispatchFunctions)
++        return ECORE_CALLBACK_RENEW;
++
++    ecore_timer_add(0, timeoutFired, 0);
++    scheduleDispatchFunctions = EINA_FALSE;
++    return ECORE_CALLBACK_RENEW;
++}
+ 
+ }

@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/bin
+/usr/lib/debug/usr/bin/prefman
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libprefman.so
+/usr/share
+/usr/share/doc
+/usr/share/doc/prefman-dbg
+/usr/share/doc/prefman-dbg/changelog

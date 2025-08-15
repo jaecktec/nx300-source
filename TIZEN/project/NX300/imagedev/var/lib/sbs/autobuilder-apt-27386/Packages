@@ -1,0 +1,12 @@
+Package: sbs-dummy-dep
+Version: 1.0
+Architecture: all
+Maintainer: Karol Lewandowski <k.lewandowsk@samsung.com>
+Depends: iptables-dev
+Filename: ./dummy-dep.deb
+Size: 612
+MD5sum: fac0d3e5a3d304c949f5c3b623341f6e
+SHA1: d4abca002e59258c2072626c26ac056e3fa4a47b
+SHA256: a5cb416da4d3fce0ec202deb1b7f999058692573fdfd28503ebad3220d1df277
+Description: Dummy package created to satisfy build dependencies
+

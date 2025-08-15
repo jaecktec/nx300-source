@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libecore-file
+/usr/share/doc/libecore-file/README
+/usr/share/doc/libecore-file/buildinfo.gz
+/usr/share/doc/libecore-file/NEWS.gz
+/usr/share/doc/libecore-file/copyright
+/usr/share/doc/libecore-file/AUTHORS
+/usr/share/doc/libecore-file/changelog.gz
+/usr/lib
+/usr/lib/libecore_file.so.1.2.0
+/usr/lib/libecore_file.so.1

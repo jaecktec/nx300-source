@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/include
+/usr/include/alg
+/usr/include/alg/ADSmart_ArtCommon.h
+/usr/include/alg/ADSmart_Art.h
+/usr/include/alg/ADSmart_Common.h
+/usr/include/alg/ADSmart_ArtRepeater.h
+/usr/include/alg/ADSmart_Interface.h
+/usr/include/alg/ADSmart_ProjectDefine.h
+/usr/include/alg/ADE_MetaImpl_SmartArt.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/di-alg-smartart.pc

@@ -1,0 +1,5 @@
+67e271d60a33e6105e14da54fa3c7433  usr/include/devman/devman_haptic.h
+042aea4c004b53045fb858b22aceb2b9  usr/include/devman/devman_haptic_ext.h
+744f09db952923492b5bec5c473eee37  usr/include/devman/devman_haptic_ext_core.h
+e38c0cff0d31adb67c0ba32287b9ec7e  usr/lib/pkgconfig/devman_haptic.pc
+2ea2fd6bd28b14d77116e92958b8e739  usr/share/doc/libdevman-haptic-dev/changelog.Debian.gz

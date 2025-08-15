@@ -1,0 +1,81 @@
+
+ifneq ($(wildcard $(PRODUCT_TOP)/config/Makefile.archbsp),)
+include $(PRODUCT_TOP)/config/Makefile.archbsp
+endif
+include $(SOURCE_TOP)/Makefile.config
+
+TARGET	:= $(BUILD_TOP)/D4_IPL.bin
+ELFS	:= $(BUILD_TOP)/D4_IPL.elf
+LINKER	:= $(SOURCE_TOP)/D4_IPL.ld
+MAP	:= $(BUILD_TOP)/D4_IPL.map
+
+#ASFLAGS := --keep-locals -g -mthumb-interwork -mcpu=cortex-a9 -I$(SOURCE_TOP)/bsp
+ASFLAGS := -g -mthumb-interwork -mcpu=cortex-a9 -I$(SOURCE_TOP)/bsp
+CCFLAGS := -Os -g -mno-thumb-interwork -mcpu=cortex-a9 -Wall 
+CCFLAGS += -ffreestanding -nostdlib -fno-builtin -static
+DEFS	:= -DCONFIG_IPL
+DEFS	+= -DARM_400Mhz
+
+ifeq ($(prj),nx300)
+DEFS    += -DCONFIG_PROJECT_NX300
+else ifeq ($(prj), nx2000)
+DEFS    += -DCONFIG_PROJECT_NX2000
+else ifeq ($(prj), galaxynx)
+DEFS    += -DCONFIG_PROJECT_GALAXYNX
+else
+DEFS    += -DCONFIG_PROJECT_NX300
+endif
+
+ifneq ($(DOT_CONFIG),)
+DEFS	+= -D_PDOT_CONFIG_
+endif
+
+LDFLAGS := -static -nostdlib -Map=$(MAP) -N -T $(LINKER)
+OBJCOPYFLAGS := -x -S --output-target binary 
+
+INCS	:= -I$(SOURCE_TOP)/bsp \
+	-I$(SOURCE_TOP) \
+	-I$(SOURCE_TOP)/drv/nand \
+	-I$(SOURCE_TOP)/drv/nand/inc \
+	-I$(SOURCE_TOP)/drv/sdmmc \
+	-I$(SOURCE_TOP)/drv/sdmmc/synopmobstor \
+	-I$(SOURCE_TOP)/FatFs \
+	-I$(SOURCE_TOP)/usr
+
+ifneq ($(DOT_CONFIG),)
+INCS	+= -I$(PRODUCT_TOP)/build
+endif
+	
+ifneq ($(BSP_DIR),)
+INCS	+= -I$(BSP_DIR)
+endif
+
+OBJS	:= bsp/board_primitive_api.o \
+	bsp/startup.o \
+        drv/nand/nfc.o \
+        drv/nand/PNL.o \
+	usr/Main.o \
+	usr/version_information.o
+		
+OBJS := $(patsubst %.o, $(BUILD_TOP)/%.o, $(OBJS))
+
+.PHONY: all clean rebuild
+
+all: $(TARGET)
+
+rebuild: clean all
+
+clean:
+	@rm -f $(OBJS) $(TARGET) $(ELFS) $(MAP)
+
+$(TARGET): $(ELFS)
+	$(OCP_BIN)
+
+$(ELFS): $(OBJS)
+	$(LD_ELF)
+
+$(BUILD_TOP)/%.o: $(SOURCE_TOP)/%.c
+	$(GCC_OBJ)
+	
+$(BUILD_TOP)/%.o: $(SOURCE_TOP)/%.S
+	$(ASM_OBJ)

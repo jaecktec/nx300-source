@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libarcsofthdr.so
+/usr/share
+/usr/share/doc
+/usr/share/doc/arcsofthdr-dbg
+/usr/share/doc/arcsofthdr-dbg/changelog

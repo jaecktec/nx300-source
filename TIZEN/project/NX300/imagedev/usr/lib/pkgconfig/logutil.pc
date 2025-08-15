@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${prefix}/lib
+includedir=${prefix}/include/logutil
+
+Name: logutil
+Description: log utility
+Version: $VERSION
+Libs: -L${libdir} -llogutil -lrt
+Libs.private: 
+Cflags: -I${includedir}
+

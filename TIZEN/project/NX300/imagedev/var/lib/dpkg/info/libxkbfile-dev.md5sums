@@ -1,0 +1,9 @@
+f7c1aaf7ec2d3efd694d1312c9940fd8  usr/include/X11/extensions/XKBbells.h
+5c4679a05fdf99217d5a153f8a7cc210  usr/include/X11/extensions/XKBconfig.h
+69bf0fe236c5313e0bfb0070e8022f4c  usr/include/X11/extensions/XKBfile.h
+9f864b38fd82e7f5e1bbb82a2e51bf95  usr/include/X11/extensions/XKBrules.h
+e591678081277c0a2ca98a5a911b4e18  usr/include/X11/extensions/XKM.h
+6553025cc7c9592fa63123650e6c452b  usr/include/X11/extensions/XKMformat.h
+ca65bc1ad94587fc6638e974d3bd4fc3  usr/lib/libxkbfile.a
+9459bf48a8c0913ec655ded1e3533d7b  usr/lib/libxkbfile.la
+d0a26bb6d71e00174c4c9cd86adf27b1  usr/lib/pkgconfig/xkbfile.pc

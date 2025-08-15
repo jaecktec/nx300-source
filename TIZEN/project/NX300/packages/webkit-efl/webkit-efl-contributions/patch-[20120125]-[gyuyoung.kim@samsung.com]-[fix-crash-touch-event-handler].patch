@@ -1,0 +1,38 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 6c0b150..db472b8 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,19 @@
++2012-01-24  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        Check if inner node is null in order to avoid crash.
++        https://bugs.webkit.org/show_bug.cgi?id=xxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        It is missing to check if inner node is null in touch event handler of event handler. It may cause
++        crash when page is loading. Especially, inner node can be null on slow wireless network.
++        In addition, we should check if inner node is null by default when we get an inner node from HitTestResult.
++
++        No new tests. Speculative fix for crash.
++
++        * page/EventHandler.cpp:
++        (WebCore::EventHandler::handleTouchEvent):
++
+ 2012-01-24  Ken Buchanan  <kenrb@chromium.org>
+ 
+         Crash in updateFirstLetter() from unnecessary anonymous block
+diff --git a/Source/WebCore/page/EventHandler.cpp b/Source/WebCore/page/EventHandler.cpp
+index 507a914..a25fbbe 100644
+--- a/Source/WebCore/page/EventHandler.cpp
++++ b/Source/WebCore/page/EventHandler.cpp
+@@ -3261,6 +3261,9 @@ bool EventHandler::handleTouchEvent(const PlatformTouchEvent& event)
+             Node* node = result.innerNode();
+             ASSERT(node);
+ 
++            if (!node)
++                continue;
++
+             // Touch events should not go to text nodes
+             if (node->isTextNode())
+                 node = node->parentNode();

@@ -1,0 +1,11 @@
+Please compile by the cmd below:
+./run.sh make
+
+And clean by the cmd below:
+./run.sh clean
+
+It will generate wpa-supplicant-qualcomm*.deb in folder below:
+./hostapd
+./wpa_supplicant
+
+And each debian package will contain binaries for hostapd and wpa_supplicant respectively

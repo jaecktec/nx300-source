@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Pàgina d'error"
+
+msgid "Web page temporarily not available"
+msgstr "Pàgina web no disponible temporalment"
+
+msgid "Web page not available"
+msgstr "Pàgina web no disponible"
+
+msgid "Failed to load frames"
+msgstr "Error en carregar marcs"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "S'ha produït l'error següent en recuperar la pàgina web %s."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "No es pot recuperar la pàgina web. (La pàgina web pot estar caiguda temporalment o haver canviat a una altra URL)"
+
+msgid "The most likely cause is given below"
+msgstr "A continuació es mostra la causa més probable"
+
+msgid "Network connection not established normally"
+msgstr "Connexió de xarxa no establerta amb normalitat"
+
+msgid "Check Web page URL"
+msgstr "Comprovar URL de pàgina web"
+
+msgid "Reload Web page later"
+msgstr "Tornar a carregar la pàgina web més tard"
+

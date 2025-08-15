@@ -1,0 +1,10 @@
+/.
+/usr
+/usr/include
+/usr/include/X11
+/usr/include/X11/extensions
+/usr/include/X11/extensions/damageproto.h
+/usr/include/X11/extensions/damagewire.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/damageproto.pc

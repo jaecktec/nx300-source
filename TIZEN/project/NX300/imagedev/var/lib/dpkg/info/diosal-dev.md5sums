@@ -1,0 +1,17 @@
+113ec6fb482e384316c4c4e4bc224f27  usr/include/diosal/EventFlag.h
+55bce674c3cb4826c7662997ce6059cf  usr/include/diosal/FMbox.h
+0a632e4564c8ae7d7628a991c68fc178  usr/include/diosal/FThread.h
+627e92ff6b14f36a9123b1f9b0c21350  usr/include/diosal/PlatDataTypes.h
+907d935bc08391d9aea8b8dd478b6919  usr/include/diosal/fx_backtrace.h
+c0b0e19d3d671c05ccbdd5867c5e5592  usr/include/diosal/fx_build.h
+2278fa72ea8a5f1db44160c134cb9783  usr/include/diosal/fx_common.h
+1b8f33843090f62ac08c803bdb66a28e  usr/include/diosal/fx_eventflag.h
+0730e77c9748d4b575a9814ac834e76b  usr/include/diosal/fx_memory.h
+1b4a7c78211f6a14daf39d9a033101a1  usr/include/diosal/fx_msgqueue.h
+3a48337132098ba07033321a9c0cb992  usr/include/diosal/fx_mutex.h
+85539f7eee296684da4e450b2a81ec63  usr/include/diosal/fx_semaphore.h
+55532eaa52961fb5b56f18c28251071d  usr/include/diosal/fx_thread.h
+e3cf11c88e7d80f28682adadc435bed7  usr/include/diosal/fx_timetick.h
+b8dfbe17f9e87ab58f555196daaebde7  usr/include/diosal/fx_types.h
+2e7c37ee0eadf9d6968b5e3b2cc38186  usr/lib/pkgconfig/diosal.pc
+158d22ada029757b8dc2264be9a909d4  usr/share/doc/diosal-dev/changelog

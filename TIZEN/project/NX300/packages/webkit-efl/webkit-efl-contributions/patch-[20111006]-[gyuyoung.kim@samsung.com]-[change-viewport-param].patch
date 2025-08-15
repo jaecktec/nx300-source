@@ -1,0 +1,103 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 9970f60..8223d1e 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,17 @@
++2011-10-05  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Change data type of parameter in ewk_view_viewport_attributes_get().
++        https://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        ewk_view_viewport_attributes_get() has used implicit casting for width and height of viewport.
++        However, it is better to use *int* data type as parameter data type instead of *float* casting.
++
++        * ewk/ewk_view.cpp:
++        (ewk_view_viewport_attributes_get):
++        * ewk/ewk_view.h:
++
+ 2011-10-04  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Only set when the custom encoding is different from existing value
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index acc75a4a..de8d8d3 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -3456,7 +3456,7 @@ void ewk_view_viewport_attributes_set(Evas_Object* o, const WebCore::ViewportArg
+     evas_object_smart_callback_call(o, "viewport,changed", 0);
+ }
+ 
+-void ewk_view_viewport_attributes_get(const Evas_Object* o, float* w, float* h, float* init_scale, float* max_scale, float* min_scale, float* device_pixel_ratio, Eina_Bool* user_scalable)
++void ewk_view_viewport_attributes_get(const Evas_Object* o, int* w, int* h, float* init_scale, float* max_scale, float* min_scale, float* device_pixel_ratio, Eina_Bool* user_scalable)
+ {
+     WebCore::ViewportAttributes attributes = _ewk_view_viewport_attributes_compute(o);
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_view.h b/Source/WebKit/efl/ewk/ewk_view.h
+index 27d6a6b..ac55dc6 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.h
++++ b/Source/WebKit/efl/ewk/ewk_view.h
+@@ -2062,7 +2062,7 @@ EAPI Eina_Bool ewk_view_paint_contents(Ewk_View_Private_Data *priv, cairo_t *cr,
+  * @param device_pixel_ratio the pointer to store the device pixel ratio value
+  * @param user_scalable the pointer to store if user can scale viewport
+  */
+-EAPI void ewk_view_viewport_attributes_get(const Evas_Object *o, float *w, float *h, float *init_scale, float *max_scale, float *min_scale, float *device_pixel_ratio , Eina_Bool *user_scalable);
++EAPI void ewk_view_viewport_attributes_get(const Evas_Object *o, int *w, int *h, float *init_scale, float *max_scale, float *min_scale, float *device_pixel_ratio , Eina_Bool *user_scalable);
+ 
+ /**
+  * Sets the zoom range.
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index f7e4a8e..7dcee12 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,13 @@
++2011-10-05  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Change data type of parameter in ewk_view_viewport_attributes_get().
++        https://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        * EWebLauncher/main.c: Use *int* variables for width and height of viewport meta tag.
++        (on_viewport_changed):
++
+ 2011-10-05  Erik Arvidsson  <arv@chromium.org>
+ 
+         window.location.href and others needlessly decodes URI-encoded characters
+diff --git a/Tools/EWebLauncher/main.c b/Tools/EWebLauncher/main.c
+index 6ae9f3d..413f146 100644
+--- a/Tools/EWebLauncher/main.c
++++ b/Tools/EWebLauncher/main.c
+@@ -440,7 +440,8 @@ on_viewport_changed(void* user_data, Evas_Object* webview, void* event_info)
+ {
+     ELauncher *app = (ELauncher *)user_data;
+ 
+-    float w, h, initScale, minScale, maxScale, devicePixelRatio;
++    int w, h;
++    float initScale, minScale, maxScale, devicePixelRatio;
+     Eina_Bool userScalable;
+ 
+     ewk_view_viewport_attributes_get(webview, &w, &h, &initScale, &maxScale, &minScale, &devicePixelRatio, &userScalable);
+@@ -448,9 +449,9 @@ on_viewport_changed(void* user_data, Evas_Object* webview, void* event_info)
+     /**
+      * If there is no argument in viewport tag, argument's value is -1.
+      */
+-    if ((int)w == -1)
++    if (w == -1)
+         w = DEFAULT_WIDTH;
+-    if ((int)h == -1)
++    if (h == -1)
+         h = DEFAULT_HEIGHT;
+     if ((int)initScale == -1)
+         initScale = DEFAULT_ZOOM_INIT; // There's no scale separated from zooming in webkit-efl.
+@@ -463,8 +464,8 @@ on_viewport_changed(void* user_data, Evas_Object* webview, void* event_info)
+     if ((int)userScalable == -1)
+         userScalable = EINA_TRUE;
+ 
+-    app->viewport.w = (int)w;
+-    app->viewport.h = (int)h;
++    app->viewport.w = w;
++    app->viewport.h = h;
+     app->viewport.initScale = initScale;
+     app->viewport.minScale = minScale;
+     app->viewport.maxScale = maxScale;

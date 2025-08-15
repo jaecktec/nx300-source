@@ -1,0 +1,369 @@
+diff --git a/LayoutTests/ChangeLog b/LayoutTests/ChangeLog
+index 2b694e2..40b6fa2 100644
+--- a/LayoutTests/ChangeLog
++++ b/LayoutTests/ChangeLog
+@@ -1,3 +1,16 @@
++2012-03-01  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL][DRT] Implement LayoutTestController's methods related with editing.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Enables tests connected with setSelectTrailingWhitespaceEnabled, setSmartInsertDeleteEnabled.
++        Tests related with spelling can not be enabled in this patch because WebKit-Efl doesn't
++        support spell checking (missing TextCheckerClient implementation).
++
++        * platform/efl/Skipped:
++
+ 2012-02-26  Csaba Osztrogonác  <ossy@webkit.org>
+ 
+         [Qt] Unreviewed gardening, skip new failing and crashing tests to paint the bots green.
+diff --git a/LayoutTests/platform/efl/Skipped b/LayoutTests/platform/efl/Skipped
+index 56606c6..37f281c 100644
+--- a/LayoutTests/platform/efl/Skipped
++++ b/LayoutTests/platform/efl/Skipped
+@@ -61,9 +61,10 @@ svg/W3C-SVG-1.1-SE
+ svg/zoom/page/relative-sized-document-scrollbars.svg
+ svg/zoom/page/zoom-zoom-coords.xhtml
+ 
+-# EFL's EventSender needs to emit double clicks
++# EFL's EventSender needs to emit double clicks (e.g. to select text)
+ fast/events/dblclick-addEventListener.html
+ fast/forms/password-doubleclick-selection.html
++editing/selection/doubleclick-inline-first-last-contenteditable.html
+ 
+ # EFL's EventSender does not implement beginDragWithFiles yet
+ fast/dom/Window/window-postmessage-clone-frames.html
+@@ -515,13 +516,6 @@ fast/events/blur-focus-window-should-blur-focus-element.html
+ fast/events/show-modal-dialog-onblur-onfocus.html
+ plugins/netscape-plugin-setwindow-size-2.html
+ 
+-# EFL's LayoutTestController does not implement setSmartInsertDeleteEnabled
+-editing/deleting/smart-editing-disabled.html
+-editing/selection/doubleclick-beside-cr-span.html
+-editing/selection/doubleclick-whitespace-crash.html
+-editing/selection/doubleclick-whitespace-img-crash.html
+-editing/selection/doubleclick-whitespace.html
+-
+ # EFL's LayoutTestController does not implement setJavaScriptCanAccessClipboard
+ editing/execCommand/clipboard-access.html
+ 
+@@ -547,13 +541,6 @@ http/tests/misc/favicon-loads-with-images-disabled.html
+ # EFL's LayoutTestController does not implement setJavaScriptProfilingEnabled
+ fast/profiler
+ 
+-# EFL's LayoutTestController does not implement setSelectTrailingWhitespaceEnabled
+-editing/selection/doubleclick-beside-cr-span.html
+-editing/selection/doubleclick-inline-first-last-contenteditable.html
+-editing/selection/doubleclick-whitespace-crash.html
+-editing/selection/doubleclick-whitespace-img-crash.html
+-editing/selection/doubleclick-whitespace.html
+-
+ # EFL's LayoutTestController does not implement setPopupBlockingEnabled
+ fast/events/open-window-from-another-frame.html
+ fast/events/popup-allowed-from-gesture-initiated-event.html
+@@ -834,7 +821,7 @@ fast/events/backspace-navigates-back.html
+ fast/events/show-modal-dialog-onblur-onfocus.html
+ fast/harness/show-modal-dialog.html
+ 
+-# EFL's LayoutTestController does not implement hasSpellingMarker
++# Missing TextCheckerClient implementation (Efl's port does not support spell checking, Gtk port uses Enchant library https://bugs.webkit.org/show_bug.cgi?id=61787)
+ editing/spelling/design-mode-spellcheck-off.html
+ editing/spelling/spellcheck-attribute.html
+ editing/spelling/spellcheck-paste.html
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 3d5f914..218f218 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,29 @@
++2012-03-01  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL][DRT] Implement LayoutTestController's methods related with editing.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Implements DumpRenderTreeSupportEfl's methods related with editing.
++
++        * WebCoreSupport/DumpRenderTreeSupportEfl.cpp:
++        (DumpRenderTreeSupportEfl::setDumpRenderTreeModeEnabled): New function to enable DRT mode.
++        (DumpRenderTreeSupportEfl::dumpRenderTreeModeEnabled): New funcion to get DRT mode.
++        (DumpRenderTreeSupportEfl::setSelectTrailingWhitespaceEnabled): New funcion.
++        (DumpRenderTreeSupportEfl::selectTrailingWhitespaceEnabled): New funcion.
++        (DumpRenderTreeSupportEfl::selectionHasSpellingMarker): New funcion.
++        (DumpRenderTreeSupportEfl::setSmartInsertDeleteEnabled): New funcion.
++        * WebCoreSupport/DumpRenderTreeSupportEfl.h:
++        * WebCoreSupport/EditorClientEfl.cpp:
++        (WebCore::EditorClientEfl::setSmartInsertDeleteEnabled): New funcion.
++        (WebCore):
++        (WebCore::EditorClientEfl::smartInsertDeleteEnabled): Add implementation.
++        (WebCore::EditorClientEfl::isSelectTrailingWhitespaceEnabled): Add implementation related with DRT.
++        (WebCore::EditorClientEfl::EditorClientEfl): Add initializaion of newly added EditorClientEfl's member.
++        * WebCoreSupport/EditorClientEfl.h:
++        (EditorClientEfl):
++
+ 2012-02-26  Hajime Morrita  <morrita@chromium.org>
+ 
+         Move ChromeClient::showContextMenu() to ContextMenuClient
+diff --git a/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp b/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp
+index fd3d6b5..96ab20e 100644
+--- a/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp
+@@ -26,6 +26,7 @@
+ 
+ #include <AnimationController.h>
+ #include <DocumentLoader.h>
++#include <EditorClientEfl.h>
+ #include <Eina.h>
+ #include <Evas.h>
+ #include <FindOptions.h>
+@@ -43,6 +44,29 @@
+ #include <wtf/OwnArrayPtr.h>
+ #include <wtf/text/AtomicString.h>
+ 
++bool DumpRenderTreeSupportEfl::s_drtMode = false;
++bool DumpRenderTreeSupportEfl::s_selectTrailingWhitespaceEnabled = false;
++
++void DumpRenderTreeSupportEfl::setDumpRenderTreeModeEnabled(bool enabled)
++{
++    s_drtMode = enabled;
++}
++
++bool DumpRenderTreeSupportEfl::dumpRenderTreeModeEnabled()
++{
++    return s_drtMode;
++}
++
++void DumpRenderTreeSupportEfl::setSelectTrailingWhitespaceEnabled(bool enabled)
++{
++    s_selectTrailingWhitespaceEnabled = enabled;
++}
++
++bool DumpRenderTreeSupportEfl::selectTrailingWhitespaceEnabled()
++{
++    return s_selectTrailingWhitespaceEnabled;
++}
++
+ unsigned DumpRenderTreeSupportEfl::activeAnimationsCount(const Evas_Object* ewkFrame)
+ {
+     WebCore::Frame* frame = EWKPrivate::coreFrame(ewkFrame);
+@@ -247,6 +271,15 @@ WebCore::IntRect DumpRenderTreeSupportEfl::selectionRectangle(const Evas_Object*
+     return enclosingIntRect(frame->selection()->bounds());
+ }
+ 
++bool DumpRenderTreeSupportEfl::selectionHasSpellingMarker(const Evas_Object* ewkFrame, int from, int length)
++{
++    WebCore::Frame* frame = EWKPrivate::coreFrame(ewkFrame);
++    if (!frame)
++        return false;
++
++    return frame->editor()->selectionStartHasMarkerFor(WebCore::DocumentMarker::Spelling, from, length);
++}
++
+ // Compare with "WebKit/Tools/DumpRenderTree/mac/FrameLoadDelegate.mm
+ String DumpRenderTreeSupportEfl::suitableDRTFrameName(const Evas_Object* ewkFrame)
+ {
+@@ -311,6 +344,19 @@ void DumpRenderTreeSupportEfl::setAutofilled(JSContextRef context, JSValueRef no
+     inputElement->setAutofilled(autofilled);
+ }
+ 
++void DumpRenderTreeSupportEfl::setSmartInsertDeleteEnabled(Evas_Object* ewkView, bool enabled)
++{
++    WebCore::Page* page = EWKPrivate::corePage(ewkView);
++    if (!page)
++        return;
++
++    WebCore::EditorClientEfl* editorClient = static_cast<WebCore::EditorClientEfl*>(page->editorClient());
++    if (!editorClient)
++        return;
++
++    editorClient->setSmartInsertDeleteEnabled(enabled);
++}
++
+ bool DumpRenderTreeSupportEfl::findString(const Evas_Object* ewkView, const char* text, WebCore::FindOptions options)
+ {
+     WebCore::Page* page = EWKPrivate::corePage(ewkView);
+diff --git a/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.h b/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.h
+index 950a78d..cf3cb0d 100644
+--- a/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.h
++++ b/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.h
+@@ -44,6 +44,12 @@ public:
+ 
+     ~DumpRenderTreeSupportEfl() { }
+ 
++    static void setDumpRenderTreeModeEnabled(bool);
++    static bool dumpRenderTreeModeEnabled();
++
++    static void setSelectTrailingWhitespaceEnabled(bool);
++    static bool selectTrailingWhitespaceEnabled();
++
+     static unsigned activeAnimationsCount(const Evas_Object* ewkFrame);
+     static void clearFrameName(Evas_Object* ewkFrame);
+     static void clearOpener(Evas_Object* ewkFrame);
+@@ -60,8 +66,10 @@ public:
+     static String responseMimeType(const Evas_Object* ewkFrame);
+     static void resumeAnimations(Evas_Object* ewkFrame);
+     static WebCore::IntRect selectionRectangle(const Evas_Object* ewkFrame);
++    static bool selectionHasSpellingMarker(const Evas_Object* ewkFrame, int from, int length);
+     static String suitableDRTFrameName(const Evas_Object* ewkFrame);
+     static void suspendAnimations(Evas_Object* ewkFrame);
++    static void setSmartInsertDeleteEnabled(Evas_Object* ewkView, bool enabled);
+     static void setValueForUser(JSContextRef, JSValueRef nodeObject, JSStringRef value);
+     static void setAutofilled(JSContextRef, JSValueRef nodeObject, bool autofilled);
+ 
+@@ -79,6 +87,10 @@ public:
+     static void setMockScrollbarsEnabled(bool);
+ 
+     static void dumpConfigurationForViewport(Evas_Object* ewkView, int deviceDPI, const WebCore::IntSize& deviceSize, const WebCore::IntSize& availableSize);
++
++private:
++    static bool s_drtMode;
++    static bool s_selectTrailingWhitespaceEnabled;
+ };
+ 
+ #endif // DumpRenderTreeSupportEfl_h
+diff --git a/Source/WebKit/efl/WebCoreSupport/EditorClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/EditorClientEfl.cpp
+index 8224155..48b9491 100644
+--- a/Source/WebKit/efl/WebCoreSupport/EditorClientEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/EditorClientEfl.cpp
+@@ -23,6 +23,7 @@
+ #include "config.h"
+ #include "EditorClientEfl.h"
+ 
++#include "DumpRenderTreeSupportEfl.h"
+ #include "Editor.h"
+ #include "EventNames.h"
+ #include "FocusController.h"
+@@ -229,15 +230,20 @@ void EditorClientEfl::pageDestroyed()
+     delete this;
+ }
+ 
++void EditorClientEfl::setSmartInsertDeleteEnabled(bool enabled)
++{
++    m_smartInsertDeleteEnabled = enabled;
++}
++
+ bool EditorClientEfl::smartInsertDeleteEnabled()
+ {
+-    notImplemented();
+-    return false;
++    return m_smartInsertDeleteEnabled;
+ }
+ 
+ bool EditorClientEfl::isSelectTrailingWhitespaceEnabled()
+ {
+-    notImplemented();
++    if (DumpRenderTreeSupportEfl::dumpRenderTreeModeEnabled())
++        return DumpRenderTreeSupportEfl::selectTrailingWhitespaceEnabled();
+     return false;
+ }
+ 
+@@ -437,6 +443,7 @@ void EditorClientEfl::handleInputMethodKeydown(KeyboardEvent* event)
+ EditorClientEfl::EditorClientEfl(Evas_Object* view)
+     : m_isInRedo(false)
+     , m_view(view)
++    , m_smartInsertDeleteEnabled(false)
+ {
+     notImplemented();
+ }
+diff --git a/Source/WebKit/efl/WebCoreSupport/EditorClientEfl.h b/Source/WebKit/efl/WebCoreSupport/EditorClientEfl.h
+index 2b52e9d..38cd1e6 100644
+--- a/Source/WebKit/efl/WebCoreSupport/EditorClientEfl.h
++++ b/Source/WebKit/efl/WebCoreSupport/EditorClientEfl.h
+@@ -60,6 +60,7 @@ public:
+     virtual bool shouldDeleteRange(Range*);
+     virtual bool shouldShowDeleteInterface(HTMLElement*);
+     virtual bool smartInsertDeleteEnabled();
++    void setSmartInsertDeleteEnabled(bool);
+     virtual bool isSelectTrailingWhitespaceEnabled();
+     virtual bool isContinuousSpellCheckingEnabled();
+     virtual void toggleContinuousSpellChecking();
+@@ -125,6 +126,7 @@ public:
+ 
+ private:
+     Evas_Object *m_view;
++    bool m_smartInsertDeleteEnabled;
+ };
+ }
+ 
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index 9307c33..2f1f819 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,22 @@
++2012-03-01  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL][DRT] Implement LayoutTestController's methods related with editing.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Implements EFL's LayoutTestController methods e.i. setSmartInsertDeleteEnabled,
++        setSelectTrailingWhitespaceEnabled, hasSpellingMarker. Those implementations
++        are based on WebKit-Gtk's implemnetation.
++        Turns 'dumpRenderTreeMode' in initialization of DRT.
++
++        * DumpRenderTree/efl/DumpRenderTreeChrome.cpp:
++        (DumpRenderTreeChrome::initialize):
++        * DumpRenderTree/efl/LayoutTestControllerEfl.cpp:
++        (LayoutTestController::setSmartInsertDeleteEnabled):
++        (LayoutTestController::setSelectTrailingWhitespaceEnabled):
++        (LayoutTestController::hasSpellingMarker):
++
+ 2012-02-25  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         Change Build bot with BuildAndTest bot for EFL port.
+diff --git a/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp b/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp
+index ce7a00d..c6c6bf6 100644
+--- a/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp
++++ b/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp
+@@ -110,6 +110,7 @@ void DumpRenderTreeChrome::removeWindow(Evas_Object* view)
+ bool DumpRenderTreeChrome::initialize()
+ {
+     DumpRenderTreeSupportEfl::setMockScrollbarsEnabled(true);
++    DumpRenderTreeSupportEfl::setDumpRenderTreeModeEnabled(true);
+ 
+     m_mainView = createView();
+     if (!m_mainView)
+diff --git a/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp b/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp
+index da0c7ca..9d6b170 100644
+--- a/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp
++++ b/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp
+@@ -271,9 +271,9 @@ void LayoutTestController::setWindowIsKey(bool)
+     notImplemented();
+ }
+ 
+-void LayoutTestController::setSmartInsertDeleteEnabled(bool)
++void LayoutTestController::setSmartInsertDeleteEnabled(bool flag)
+ {
+-    notImplemented();
++    DumpRenderTreeSupportEfl::setSmartInsertDeleteEnabled(browser->mainView(), flag);
+ }
+ 
+ static Eina_Bool waitToDumpWatchdogFired(void*)
+@@ -431,9 +431,9 @@ void LayoutTestController::setJavaScriptProfilingEnabled(bool)
+     notImplemented();
+ }
+ 
+-void LayoutTestController::setSelectTrailingWhitespaceEnabled(bool)
++void LayoutTestController::setSelectTrailingWhitespaceEnabled(bool flag)
+ {
+-    notImplemented();
++    DumpRenderTreeSupportEfl::setSelectTrailingWhitespaceEnabled(flag);
+ }
+ 
+ void LayoutTestController::setPopupBlockingEnabled(bool)
+@@ -724,10 +724,9 @@ void LayoutTestController::abortModal()
+     notImplemented();
+ }
+ 
+-bool LayoutTestController::hasSpellingMarker(int, int)
++bool LayoutTestController::hasSpellingMarker(int from, int length)
+ {
+-    notImplemented();
+-    return false;
++    return DumpRenderTreeSupportEfl::selectionHasSpellingMarker(browser->mainFrame(), from, length);
+ }
+ 
+ bool LayoutTestController::hasGrammarMarker(int, int)

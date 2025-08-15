@@ -1,0 +1,10 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-sound-tool
+/usr/share/doc/libmm-sound-tool/changelog.Debian.gz
+/usr/share/doc/libmm-sound-tool/copyright
+/usr/share/doc/libmm-sound-tool/buildinfo.gz
+/usr/bin
+/usr/bin/mm_sound_testsuite

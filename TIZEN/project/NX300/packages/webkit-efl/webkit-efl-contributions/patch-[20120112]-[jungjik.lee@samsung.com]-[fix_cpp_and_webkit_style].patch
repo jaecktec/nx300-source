@@ -1,0 +1,1073 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 99b6102..86931ea 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,69 @@
++2012-01-12  JungJik Lee  <jungjik.lee@samsung.com>
++
++        [EFL] Adapt C++ style and Modify to webkit-style.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Modify the code to webkit-style and adapt to C++ style naming.
++        Logic is not changed.
++
++        * ewk/ewk_tiled_backing_store.cpp:
++        (_ewk_tiled_backing_store_tile_associate):
++        (_ewk_tiled_backing_store_tile_dissociate):
++        (_ewk_tiled_backing_store_pre_render_request_process_single):
++        (_ewk_tiled_backing_store_item_fill):
++        (_ewk_tiled_backing_store_item_add):
++        (_ewk_tiled_backing_store_item_smooth_scale_set):
++        (_ewk_tiled_backing_store_view_cols_end_add):
++        (_ewk_tiled_backing_store_view_rows_all_del):
++        (_ewk_tiled_backing_store_mem_dbg):
++        (_ewk_tiled_backing_store_sig_usr):
++        (_ewk_tiled_backing_store_smart_add):
++        (_ewk_tiled_backing_store_recalc_renderers):
++        (_ewk_tiled_backing_store_view_dbg):
++        (_ewk_tiled_backing_store_view_wrap_left):
++        (_ewk_tiled_backing_store_view_refill):
++        (_ewk_tiled_backing_store_view_pos_apply):
++        (_ewk_tiled_backing_store_smart_calculate_offset_force):
++        (_ewk_tiled_backing_store_smart_calculate_offset):
++        (_ewk_tiled_backing_store_smart_calculate_pos):
++        (_ewk_tiled_backing_store_smart_calculate):
++        (_ewk_tiled_backing_store_scroll_full_offset_set_internal):
++        (ewk_tiled_backing_store_scroll_full_offset_set):
++        (ewk_tiled_backing_store_scroll_full_offset_add):
++        (_ewk_tiled_backing_store_zoom_set_internal):
++        (ewk_tiled_backing_store_zoom_weak_set):
++        (ewk_tiled_backing_store_fix_offsets):
++        (ewk_tiled_backing_store_flush):
++        (ewk_tiled_backing_store_pre_render_relative_radius):
++        * ewk/ewk_tiled_matrix.cpp:
++        (_ewk_tile_matrix_cell_free):
++        (ewk_tile_matrix_new):
++        (ewk_tile_matrix_free):
++        (ewk_tile_matrix_unused_cache_get):
++        (ewk_tile_matrix_tile_exact_get):
++        (ewk_tile_matrix_tile_put):
++        (ewk_tile_matrix_dbg):
++        (ewk_tile_matrix_freeze):
++        (ewk_tile_matrix_thaw):
++        * ewk/ewk_tiled_model.cpp:
++        * ewk/ewk_view.cpp:
++        (_ewk_view_smart_focus_in):
++        (ewk_view_pre_render_region):
++        (ewk_view_imh_get):
++        (ewk_view_input_method_state_set):
++        (ewk_view_toolbars_visible_get):
++        (ewk_view_statusbar_visible_get):
++        (ewk_view_scrollbars_visible_get):
++        (ewk_view_menubar_visible_get):
++        (ewk_view_zoom_range_set):
++        * ewk/ewk_view_single.cpp:
++        (_ewk_view_single_smart_repaints_process):
++        * ewk/ewk_view_tiled.cpp:
++        (ewk_view_tiled_unused_cache_get):
++        (ewk_view_tiled_unused_cache_set):
++
+ 2012-01-11  JungJik Lee  <jungjik.lee@samsung.com>
+ 
+         [EFL] Refactor single backing store scroll code.
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
+index 094767a..e15f2b6 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
+@@ -45,7 +45,7 @@ struct _Ewk_Tiled_Backing_Store_Item {
+     struct {
+         Evas_Coord x, y, width, height;
+     } geometry;
+-    bool smooth_scale;
++    bool smoothScale;
+ };
+ 
+ struct _Ewk_Tiled_Backing_Store_Pre_Render_Request {
+@@ -61,7 +61,7 @@ struct _Ewk_Tiled_Backing_Store_Data {
+     struct {
+         Eina_Inlist** items;
+         Evas_Coord x, y, width, height;
+-        long cols, rows;
++        long columns, rows;
+         struct {
+             Evas_Coord width, height;
+             float zoom;
+@@ -71,7 +71,7 @@ struct _Ewk_Tiled_Backing_Store_Data {
+         struct {
+             struct {
+                 Evas_Coord x, y;
+-            } cur, old, base, zoomCenter;
++            } current, old, base, zoomCenter;
+         } offset;
+     } view;
+     Evas_Colorspace colorSpace;
+@@ -107,7 +107,7 @@ struct _Ewk_Tiled_Backing_Store_Data {
+         bool offset : 1;
+     } changed;
+ #ifdef DEBUG_MEM_LEAKS
+-    Ecore_Event_Handler* sig_usr;
++    Ecore_Event_Handler* signalUser;
+ #endif
+ };
+ 
+@@ -202,13 +202,13 @@ static void _ewk_tiled_backing_store_item_resize(Ewk_Tiled_Backing_Store_Item* i
+ static void _ewk_tiled_backing_store_tile_associate(Ewk_Tiled_Backing_Store_Data* priv, Ewk_Tile* tile, Ewk_Tiled_Backing_Store_Item* item)
+ {
+     if (item->tile)
+-        CRITICAL("it->tile=%p, but it should be 0!", item->tile);
++        CRITICAL("item->tile=%p, but item should be 0!", item->tile);
+     item->tile = tile;
+     evas_object_move(item->tile->image, item->geometry.x, item->geometry.y);
+     evas_object_resize(item->tile->image, item->geometry.width, item->geometry.height);
+     evas_object_image_fill_set
+         (item->tile->image, 0, 0, item->geometry.width, item->geometry.height);
+-    evas_object_image_smooth_scale_set(item->tile->image, item->smooth_scale);
++    evas_object_image_smooth_scale_set(item->tile->image, item->smoothScale);
+     evas_object_image_alpha_set(item->tile->image, priv->view.tile.hasAlpha);
+ 
+     if (!ewk_tile_visible_get(tile))
+@@ -219,13 +219,13 @@ static void _ewk_tiled_backing_store_tile_associate(Ewk_Tiled_Backing_Store_Data
+ 
+ static void _ewk_tiled_backing_store_tile_dissociate(Ewk_Tiled_Backing_Store_Data* priv, Ewk_Tiled_Backing_Store_Item* item, double lastUsed)
+ {
+-    Ewk_Tile_Unused_Cache* tiledUnusedCache;
++    Ewk_Tile_Unused_Cache* tileUnusedCache;
+     ewk_tile_hide(item->tile);
+     if (!ewk_tile_visible_get(item->tile))
+         evas_object_smart_member_del(item->tile->image);
+     ewk_tile_matrix_tile_put(priv->model.matrix, item->tile, lastUsed);
+-    tiledUnusedCache = ewk_tile_matrix_unused_cache_get(priv->model.matrix);
+-    ewk_tile_unused_cache_auto_flush(tiledUnusedCache);
++    tileUnusedCache = ewk_tile_matrix_unused_cache_get(priv->model.matrix);
++    ewk_tile_unused_cache_auto_flush(tileUnusedCache);
+ 
+     item->tile = 0;
+ }
+@@ -303,14 +303,14 @@ static void _ewk_tiled_backing_store_pre_render_request_clear(Ewk_Tiled_Backing_
+     }
+ }
+ 
+-/* assumes priv->process.pre_cb was called if required! */
++/* assumes priv->process.preCallback was called if required! */
+ static void _ewk_tiled_backing_store_pre_render_request_process_single(Ewk_Tiled_Backing_Store_Data* priv)
+ {
+     Ewk_Tiled_Backing_Store_Pre_Render_Request* request;
+     Eina_Rectangle area;
+     Ewk_Tile_Matrix* tileMatrix = priv->model.matrix;
+     Ewk_Tile* tile;
+-    Ewk_Tile_Unused_Cache* tiledUnusedCache;
++    Ewk_Tile_Unused_Cache* tileUnusedCache;
+     unsigned long column, row;
+     float zoom;
+     double last_used = ecore_loop_time_get();
+@@ -347,8 +347,8 @@ static void _ewk_tiled_backing_store_pre_render_request_process_single(Ewk_Tiled
+ 
+ end:
+     _ewk_tiled_backing_store_pre_render_request_del(priv, request);
+-    tiledUnusedCache = ewk_tile_matrix_unused_cache_get(priv->model.matrix);
+-    ewk_tile_unused_cache_auto_flush(tiledUnusedCache);
++    tileUnusedCache = ewk_tile_matrix_unused_cache_get(priv->model.matrix);
++    ewk_tile_unused_cache_auto_flush(tileUnusedCache);
+ }
+ 
+ static Eina_Bool _ewk_tiled_backing_store_item_process_idler_cb(void* data)
+@@ -438,9 +438,9 @@ static inline Eina_Bool _ewk_tiled_backing_store_item_fill(Ewk_Tiled_Backing_Sto
+         tile = ewk_tile_matrix_tile_exact_get(priv->model.matrix, currentColumn, currentRow, zoom);
+ 
+         if (!tile) {
+-            /* NOTE: it never returns 0 if it->tile was set! */
++            /* NOTE: item never returns 0 if item->tile was set! */
+             if (item->tile) {
+-                CRITICAL("it->tile=%p, but it should be 0!", item->tile);
++                CRITICAL("item->tile=%p, but item should be 0!", item->tile);
+                 _ewk_tiled_backing_store_tile_dissociate(priv, item,
+                                                          lastUsed);
+             }
+@@ -485,7 +485,7 @@ static Ewk_Tiled_Backing_Store_Item* _ewk_tiled_backing_store_item_add(Ewk_Tiled
+ 
+     item->tile = 0;
+ 
+-    item->smooth_scale = priv->view.tile.zoomWeakSmoothScale;
++    item->smoothScale = priv->view.tile.zoomWeakSmoothScale;
+     _ewk_tiled_backing_store_item_move(item, x, y);
+     _ewk_tiled_backing_store_item_resize(item, tileWidth, tileHeight);
+     if (!_ewk_tiled_backing_store_item_fill(priv, item, column, row)) {
+@@ -508,7 +508,7 @@ static void _ewk_tiled_backing_store_item_del(Ewk_Tiled_Backing_Store_Data* priv
+ 
+ static void _ewk_tiled_backing_store_item_smooth_scale_set(Ewk_Tiled_Backing_Store_Item* item, Eina_Bool smoothScale)
+ {
+-    if (item->smooth_scale == smoothScale)
++    if (item->smoothScale == smoothScale)
+         return;
+ 
+     if (item->tile)
+@@ -547,16 +547,16 @@ static Eina_Bool _ewk_tiled_backing_store_view_cols_end_add(Ewk_Tiled_Backing_St
+     unsigned int i, row = rowList - priv->view.items;
+ 
+     for (i = 0; i < count; i++, baseColumn++) {
+-        Ewk_Tiled_Backing_Store_Item* it;
++        Ewk_Tiled_Backing_Store_Item* item;
+ 
+-        it = _ewk_tiled_backing_store_item_add(priv, baseColumn, row);
+-        if (!it) {
++        item = _ewk_tiled_backing_store_item_add(priv, baseColumn, row);
++        if (!item) {
+             CRITICAL("failed to add column %u of %u in row %u.", i, count, row);
+             _ewk_tiled_backing_store_view_cols_end_del(priv, rowList, i);
+             return false;
+         }
+ 
+-        *rowList = eina_inlist_append(*rowList, EINA_INLIST_GET(it));
++        *rowList = eina_inlist_append(*rowList, EINA_INLIST_GET(item));
+     }
+     return true;
+ }
+@@ -590,7 +590,7 @@ static void _ewk_tiled_backing_store_view_rows_all_del(Ewk_Tiled_Backing_Store_D
+ 
+     free(priv->view.items);
+     priv->view.items = 0;
+-    priv->view.cols = 0;
++    priv->view.columns = 0;
+     priv->view.rows = 0;
+ }
+ 
+@@ -656,7 +656,7 @@ static void _ewk_tiled_backing_store_mem_dbg(Ewk_Tiled_Backing_Store_Data* priv)
+     run++;
+ 
+     printf("\n--- BEGIN DEBUG TILED BACKING STORE MEMORY [%d] --\n"
+-           "t=%0.2f, obj=%p, priv=%p, view.items=%p, matrix=%p\n",
++           "tile=%0.2f, obj=%p, priv=%p, view.items=%p, matrix=%p\n",
+            run, ecore_loop_time_get(),
+            priv->self, priv, priv->view.items, priv->model.matrix);
+ 
+@@ -672,9 +672,9 @@ static Eina_Bool _ewk_tiled_backing_store_sig_usr(void* data, int type, void* ev
+     Ewk_Tiled_Backing_Store_Data* priv = (Ewk_Tiled_Backing_Store_Data*)data;
+ 
+     if (sig->number == 2) {
+-        Ewk_Tile_Unused_Cache* tilieUnusedCache;
+-        tilieUnusedCache = ewk_tile_matrix_unused_cache_get(priv->model.matrix);
+-        ewk_tile_unused_cache_auto_flush(tilieUnusedCache);
++        Ewk_Tile_Unused_Cache* tileUnusedCache;
++        tileUnusedCache = ewk_tile_matrix_unused_cache_get(priv->model.matrix);
++        ewk_tile_unused_cache_auto_flush(tileUnusedCache);
+     }
+ 
+     _ewk_tiled_backing_store_view_dbg(priv);
+@@ -697,8 +697,8 @@ static void _ewk_tiled_backing_store_smart_add(Evas_Object* ewkBackingStore)
+     priv->view.tile.zoom = 1.0;
+     priv->view.tile.width = DEFAULT_TILE_W;
+     priv->view.tile.height = DEFAULT_TILE_H;
+-    priv->view.offset.cur.x = 0;
+-    priv->view.offset.cur.y = 0;
++    priv->view.offset.current.x = 0;
++    priv->view.offset.current.y = 0;
+     priv->view.offset.old.x = 0;
+     priv->view.offset.old.y = 0;
+     priv->view.offset.base.x = 0;
+@@ -733,7 +733,7 @@ static void _ewk_tiled_backing_store_smart_add(Evas_Object* ewkBackingStore)
+     evas_object_clip_set(priv->contentsClipper, priv->base.clipper);
+ 
+ #ifdef DEBUG_MEM_LEAKS
+-    priv->sig_usr = ecore_event_handler_add
++    priv->signalUser = ecore_event_handler_add
+                         (ECORE_EVENT_SIGNAL_USER, _ewk_tiled_backing_store_sig_usr, priv);
+ #endif
+ }
+@@ -823,13 +823,13 @@ static void _ewk_tiled_backing_store_recalc_renderers(Ewk_Tiled_Backing_Store_Da
+     columns = 1 + static_cast<int>(ceil(width / static_cast<float>(tileWidth)));
+     rows = 1 + static_cast<int>(ceil(height / static_cast<float>(tileHeight)));
+ 
+-    INF("ewkBackingStore%p new grid size cols: %ld, rows: %ld, was %ld, %ld",
+-        priv->self, columns, rows, priv->view.cols, priv->view.rows);
++    INF("ewkBackingStore%p new grid size columns: %ld, rows: %ld, was %ld, %ld",
++        priv->self, columns, rows, priv->view.columns, priv->view.rows);
+ 
+-    if (priv->view.cols == columns && priv->view.rows == rows)
++    if (priv->view.columns == columns && priv->view.rows == rows)
+         return;
+ 
+-    oldCols = priv->view.cols;
++    oldCols = priv->view.columns;
+     oldRows = priv->view.rows;
+ 
+     if (rows < oldRows) {
+@@ -845,14 +845,14 @@ static void _ewk_tiled_backing_store_recalc_renderers(Ewk_Tiled_Backing_Store_Da
+ 
+     priv->view.items = static_cast<Eina_Inlist**>(newItems);
+     priv->view.rows = rows;
+-    priv->view.cols = columns;
++    priv->view.columns = columns;
+     if (rows > oldRows) {
+         Eina_Inlist** start = priv->view.items + oldRows;
+         Eina_Inlist** end = priv->view.items + rows;
+         for (; start < end; start++) {
+             *start = 0;
+-            Eina_Bool r = _ewk_tiled_backing_store_view_cols_end_add(priv, start, 0, columns);
+-            if (!r) {
++            Eina_Bool request = _ewk_tiled_backing_store_view_cols_end_add(priv, start, 0, columns);
++            if (!request) {
+                 CRITICAL("failed to allocate %ld columns", columns);
+                 _ewk_tiled_backing_store_view_rows_range_del(priv, priv->view.items + oldRows, start);
+                 priv->view.rows = oldRows;
+@@ -908,11 +908,11 @@ static inline void _ewk_tiled_backing_store_view_dbg(const Ewk_Tiled_Backing_Sto
+ {
+     Eina_Inlist** start, **end;
+     printf("tiles=%2ld,%2ld  model=%2ld,%2ld [%dx%d] base=%+3ld,%+4ld offset=%+4d,%+4d old=%+4d,%+4d base=%+3d,%+3d\n",
+-           priv->view.cols, priv->view.rows,
++           priv->view.columns, priv->view.rows,
+            priv->model.current.columns, priv->model.current.rows,
+            priv->model.width, priv->model.height,
+            priv->model.base.column, priv->model.base.row,
+-           priv->view.offset.cur.x, priv->view.offset.cur.y,
++           priv->view.offset.current.x, priv->view.offset.current.y,
+            priv->view.offset.old.x, priv->view.offset.old.y,
+            priv->view.offset.base.x, priv->view.offset.base.y);
+ 
+@@ -1035,22 +1035,22 @@ static void _ewk_tiled_backing_store_view_wrap_down(Ewk_Tiled_Backing_Store_Data
+  * @internal
+  * Move left-most (first) column right as last (right-most).
+  *
+- * The final result is visually the same, but logically the first col that
++ * The final result is visually the same, but logically the first column that
+  * went out of screen is now at last and filled with new model items.
+  *
+  * This is worth just when @a count is smaller than @c
+- * priv->view.cols, after that one is refilling the whole matrix so it
++ * priv->view.columns, after that one is refilling the whole matrix so it
+  * is better to trigger full refill.
+  *
+  * @param count the number of times to repeat the process.
+  */
+ static void _ewk_tiled_backing_store_view_wrap_left(Ewk_Tiled_Backing_Store_Data* priv, Evas_Coord x, Evas_Coord y, unsigned int count)
+ {
+-    unsigned int row, lastColumn = priv->view.cols - 1;
++    unsigned int row, lastColumn = priv->view.columns - 1;
+     Evas_Coord tileWidth = priv->view.tile.width;
+     Evas_Coord tileHeight = priv->view.tile.height;
+     Evas_Coord offsetX = priv->view.offset.base.x + count * tileWidth;
+-    Evas_Coord oy = y + priv->view.offset.base.y;
++    Evas_Coord offsetY = y + priv->view.offset.base.y;
+     Eina_Inlist** iterator;
+     Eina_Inlist** iteratorEnd;
+     unsigned int baseColumn = lastColumn - count + 1;
+@@ -1071,10 +1071,10 @@ static void _ewk_tiled_backing_store_view_wrap_left(Ewk_Tiled_Backing_Store_Data
+             it = EINA_INLIST_CONTAINER_GET(*iterator, Ewk_Tiled_Backing_Store_Item);
+             *iterator = eina_inlist_demote(*iterator, *iterator);
+ 
+-            _ewk_tiled_backing_store_item_move(it, tilePositionX, oy);
++            _ewk_tiled_backing_store_item_move(it, tilePositionX, offsetY);
+             _ewk_tiled_backing_store_item_fill(priv, it, column, row);
+         }
+-        oy += tileHeight;
++        offsetY += tileHeight;
+     }
+ 
+     priv->view.offset.base.x = offsetX;
+@@ -1084,11 +1084,11 @@ static void _ewk_tiled_backing_store_view_wrap_left(Ewk_Tiled_Backing_Store_Data
+  * @internal
+  * Move right-most (last) column left as first (left-most).
+  *
+- * The final result is visually the same, but logically the last col that
++ * The final result is visually the same, but logically the last column that
+  * went out of screen is now at first and filled with new model items.
+  *
+  * This is worth just when @a count is smaller than @c
+- * priv->view.cols, after that one is refilling the whole matrix so it
++ * priv->view.columns, after that one is refilling the whole matrix so it
+  * is better to trigger full refill.
+  *
+  * @param count the number of times to repeat the process.
+@@ -1132,7 +1132,7 @@ static void _ewk_tiled_backing_store_view_refill(Ewk_Tiled_Backing_Store_Data* p
+ {
+     Eina_Inlist** iterator, **iteratorEnd;
+     Evas_Coord baseTilePositionX, tilePositionY, tileWidth, tileHeight;
+-    unsigned int r;
++    unsigned int request;
+ 
+     evas_object_move(priv->base.clipper, x, y);
+ 
+@@ -1144,17 +1144,17 @@ static void _ewk_tiled_backing_store_view_refill(Ewk_Tiled_Backing_Store_Data* p
+ 
+     iterator = priv->view.items;
+     iteratorEnd = iterator + priv->view.rows;
+-    r = 0;
++    request = 0;
+ 
+     priv->model.base.column -= stepX;
+     priv->model.base.row -= stepY;
+ 
+-    for (; iterator < iteratorEnd; iterator++, r++) {
++    for (; iterator < iteratorEnd; iterator++, request++) {
+         Ewk_Tiled_Backing_Store_Item* item;
+         Evas_Coord newTilePositionX = baseTilePositionX;
+         unsigned int count = 0;
+         EINA_INLIST_FOREACH(*iterator, item) {
+-            _ewk_tiled_backing_store_item_fill(priv, item, count, r);
++            _ewk_tiled_backing_store_item_fill(priv, item, count, request);
+             _ewk_tiled_backing_store_item_move(item, newTilePositionX, tilePositionY);
+             count++;
+             newTilePositionX += tileWidth;
+@@ -1179,10 +1179,10 @@ static void _ewk_tiled_backing_store_view_pos_apply(Ewk_Tiled_Backing_Store_Data
+     iterator = priv->view.items;
+     iteratorEnd = iterator + priv->view.rows;
+     for (; iterator < iteratorEnd; iterator++) {
+-        Ewk_Tiled_Backing_Store_Item* it;
++        Ewk_Tiled_Backing_Store_Item* item;
+         Evas_Coord ox = baseTilePositionX;
+-        EINA_INLIST_FOREACH(*iterator, it) {
+-            _ewk_tiled_backing_store_item_move(it, ox, baseTilePositionY);
++        EINA_INLIST_FOREACH(*iterator, item) {
++            _ewk_tiled_backing_store_item_move(item, ox, baseTilePositionY);
+             ox += tileWidth;
+         }
+         baseTilePositionY += tileHeight;
+@@ -1191,28 +1191,28 @@ static void _ewk_tiled_backing_store_view_pos_apply(Ewk_Tiled_Backing_Store_Data
+ 
+ static void _ewk_tiled_backing_store_smart_calculate_offset_force(Ewk_Tiled_Backing_Store_Data* priv)
+ {
+-    Evas_Coord deltaX = priv->view.offset.cur.x - priv->view.offset.old.x;
+-    Evas_Coord deltaY = priv->view.offset.cur.y - priv->view.offset.old.y;
++    Evas_Coord deltaX = priv->view.offset.current.x - priv->view.offset.old.x;
++    Evas_Coord deltaY = priv->view.offset.current.y - priv->view.offset.old.y;
+     Evas_Coord tileWidth, tileHeight;
+     int stepY, stepX;
+ 
+     INF("ewkBackingStore%p, offset: %+4d, %+4d (%+4d, %+4d)",
+-        priv->self, deltaX, deltaY, priv->view.offset.cur.x, priv->view.offset.cur.y);
++        priv->self, deltaX, deltaY, priv->view.offset.current.x, priv->view.offset.current.y);
+ 
+     tileWidth = priv->view.tile.width;
+     tileHeight = priv->view.tile.height;
+ 
+-    long newColumn = -priv->view.offset.cur.x / tileWidth;
++    long newColumn = -priv->view.offset.current.x / tileWidth;
+     stepX = priv->model.base.column - newColumn;
+-    long newRow = -priv->view.offset.cur.y / tileHeight;
++    long newRow = -priv->view.offset.current.y / tileHeight;
+     stepY = priv->model.base.row - newRow;
+ 
+-    priv->view.offset.old.x = priv->view.offset.cur.x;
+-    priv->view.offset.old.y = priv->view.offset.cur.y;
++    priv->view.offset.old.x = priv->view.offset.current.x;
++    priv->view.offset.old.y = priv->view.offset.current.y;
+     evas_object_move(
+         priv->contentsClipper,
+-        priv->view.offset.cur.x + priv->view.x,
+-        priv->view.offset.cur.y + priv->view.y);
++        priv->view.offset.current.x + priv->view.x,
++        priv->view.offset.current.y + priv->view.y);
+ 
+     priv->view.offset.base.x += deltaX - stepX * tileWidth;
+     priv->view.offset.base.y += deltaY - stepY * tileHeight;
+@@ -1223,13 +1223,13 @@ static void _ewk_tiled_backing_store_smart_calculate_offset_force(Ewk_Tiled_Back
+ 
+ static void _ewk_tiled_backing_store_smart_calculate_offset(Ewk_Tiled_Backing_Store_Data* priv, Evas_Coord x, Evas_Coord y)
+ {
+-    Evas_Coord deltaX = priv->view.offset.cur.x - priv->view.offset.old.x;
+-    Evas_Coord deltaY = priv->view.offset.cur.y - priv->view.offset.old.y;
++    Evas_Coord deltaX = priv->view.offset.current.x - priv->view.offset.old.x;
++    Evas_Coord deltaY = priv->view.offset.current.y - priv->view.offset.old.y;
+     Evas_Coord tileWidth, tileHeight;
+     int stepY, stepX;
+ 
+     INF("ewkBackingStore%p, offset: %+4d, %+4d (%+4d, %+4d)",
+-        priv->self, deltaX, deltaY, priv->view.offset.cur.x, priv->view.offset.cur.y);
++        priv->self, deltaX, deltaY, priv->view.offset.current.x, priv->view.offset.current.y);
+ 
+     if (!deltaX && !deltaY)
+         return;
+@@ -1237,20 +1237,20 @@ static void _ewk_tiled_backing_store_smart_calculate_offset(Ewk_Tiled_Backing_St
+     tileWidth = priv->view.tile.width;
+     tileHeight = priv->view.tile.height;
+ 
+-    long newCol = -priv->view.offset.cur.x / tileWidth;
++    long newCol = -priv->view.offset.current.x / tileWidth;
+     stepX = priv->model.base.column - newCol;
+-    long newRow = -priv->view.offset.cur.y / tileHeight;
++    long newRow = -priv->view.offset.current.y / tileHeight;
+     stepY = priv->model.base.row - newRow;
+ 
+-    priv->view.offset.old.x = priv->view.offset.cur.x;
+-    priv->view.offset.old.y = priv->view.offset.cur.y;
++    priv->view.offset.old.x = priv->view.offset.current.x;
++    priv->view.offset.old.y = priv->view.offset.current.y;
+     evas_object_move(
+         priv->contentsClipper,
+-        priv->view.offset.cur.x + priv->view.x,
+-        priv->view.offset.cur.y + priv->view.y);
++        priv->view.offset.current.x + priv->view.x,
++        priv->view.offset.current.y + priv->view.y);
+ 
+-    if ((stepX < 0 && stepX <= -priv->view.cols)
+-        || (stepX > 0 && stepX >= priv->view.cols)
++    if ((stepX < 0 && stepX <= -priv->view.columns)
++        || (stepX > 0 && stepX >= priv->view.columns)
+         || (stepY < 0 && stepY <= -priv->view.rows)
+         || (stepY > 0 && stepY >= priv->view.rows)) {
+ 
+@@ -1285,8 +1285,8 @@ static void _ewk_tiled_backing_store_smart_calculate_pos(Ewk_Tiled_Backing_Store
+     priv->view.y = y;
+     evas_object_move(
+         priv->contentsClipper,
+-        priv->view.offset.cur.x + priv->view.x,
+-        priv->view.offset.cur.y + priv->view.y);
++        priv->view.offset.current.x + priv->view.x,
++        priv->view.offset.current.y + priv->view.y);
+ }
+ 
+ static void _ewk_tiled_backing_store_fill_renderers(Ewk_Tiled_Backing_Store_Data* priv)
+@@ -1375,10 +1375,10 @@ static void _ewk_tiled_backing_store_smart_calculate(Evas_Object* ewkBackingStor
+         || priv->view.offset.base.x <= - priv->view.tile.width
+         || priv->view.offset.base.y > 0
+         || priv->view.offset.base.y <= - priv->view.tile.height)
+-        ERR("incorrect base offset %+4d,%+4d, tile=%dx%d, cur=%+4d,%+4d\n",
++        ERR("incorrect base offset %+4d,%+4d, tile=%dx%d, current=%+4d,%+4d\n",
+             priv->view.offset.base.x, priv->view.offset.base.y,
+             priv->view.tile.width, priv->view.tile.height,
+-            priv->view.offset.cur.x, priv->view.offset.cur.y);
++            priv->view.offset.current.x, priv->view.offset.current.y);
+ 
+ }
+ 
+@@ -1442,8 +1442,8 @@ static Eina_Bool _ewk_tiled_backing_store_scroll_full_offset_set_internal(Ewk_Ti
+     if (priv->render.disabled)
+         return false;
+ 
+-    priv->view.offset.cur.x = x;
+-    priv->view.offset.cur.y = y;
++    priv->view.offset.current.x = x;
++    priv->view.offset.current.y = y;
+ 
+     priv->changed.offset = true;
+     _ewk_tiled_backing_store_changed(priv);
+@@ -1456,7 +1456,7 @@ Eina_Bool ewk_tiled_backing_store_scroll_full_offset_set(Evas_Object* ewkBacking
+     DBG("ewkBackingStore%p, x=%d, y=%d", ewkBackingStore, x, y);
+ 
+     PRIV_DATA_GET_OR_RETURN(ewkBackingStore, priv, false);
+-    if (x == priv->view.offset.cur.x && y == priv->view.offset.cur.y)
++    if (x == priv->view.offset.current.x && y == priv->view.offset.current.y)
+         return true;
+ 
+     return _ewk_tiled_backing_store_scroll_full_offset_set_internal(priv, x, y);
+@@ -1471,13 +1471,13 @@ Eina_Bool ewk_tiled_backing_store_scroll_full_offset_add(Evas_Object* ewkBacking
+         return true;
+ 
+     return _ewk_tiled_backing_store_scroll_full_offset_set_internal
+-               (priv, priv->view.offset.cur.x + deltaX, priv->view.offset.cur.y + deltaY);
++               (priv, priv->view.offset.current.x + deltaX, priv->view.offset.current.y + deltaY);
+ }
+ 
+ static Eina_Bool _ewk_tiled_backing_store_zoom_set_internal(Ewk_Tiled_Backing_Store_Data* priv, float* zoom, Evas_Coord currentX, Evas_Coord currentY, Evas_Coord* offsetX, Evas_Coord* offsetY)
+ {
+-    *offsetX = priv->view.offset.cur.x;
+-    *offsetY = priv->view.offset.cur.y;
++    *offsetX = priv->view.offset.current.x;
++    *offsetY = priv->view.offset.current.y;
+ 
+     if (fabsf(priv->view.tile.zoom - *zoom) < ZOOM_STEP_MIN) {
+         DBG("ignored as zoom difference is < %f: %f",
+@@ -1508,10 +1508,10 @@ static Eina_Bool _ewk_tiled_backing_store_zoom_set_internal(Ewk_Tiled_Backing_St
+         return true;
+     }
+     Eina_Inlist** iterator, **iteratorEnd;
+-    Ewk_Tiled_Backing_Store_Item* it;
++    Ewk_Tiled_Backing_Store_Item* item;
+ 
+-    Evas_Coord newX = currentX + (priv->view.offset.cur.x - currentX) * scale;
+-    Evas_Coord newY = currentY + (priv->view.offset.cur.y - currentY) * scale;
++    Evas_Coord newX = currentX + (priv->view.offset.current.x - currentX) * scale;
++    Evas_Coord newY = currentY + (priv->view.offset.current.y - currentY) * scale;
+ 
+     Evas_Coord modelWidth = priv->model.width * scale;
+     Evas_Coord modelHeight = priv->model.height * scale;
+@@ -1535,15 +1535,15 @@ static Eina_Bool _ewk_tiled_backing_store_zoom_set_internal(Ewk_Tiled_Backing_St
+     priv->changed.model = true;
+     _ewk_tiled_backing_store_changed(priv);
+ 
+-    priv->view.offset.cur.x = newX;
+-    priv->view.offset.cur.y = newY;
++    priv->view.offset.current.x = newX;
++    priv->view.offset.current.y = newY;
+     priv->view.offset.base.x = baseX;
+     priv->view.offset.base.y = baseY;
+ 
+-    priv->view.offset.old.x = priv->view.offset.cur.x;
+-    priv->view.offset.old.y = priv->view.offset.cur.y;
+-    *offsetX = priv->view.offset.cur.x;
+-    *offsetY = priv->view.offset.cur.y;
++    priv->view.offset.old.x = priv->view.offset.current.x;
++    priv->view.offset.old.y = priv->view.offset.current.y;
++    *offsetX = priv->view.offset.current.x;
++    *offsetY = priv->view.offset.current.y;
+ 
+     evas_object_move(
+         priv->contentsClipper,
+@@ -1562,9 +1562,9 @@ static Eina_Bool _ewk_tiled_backing_store_zoom_set_internal(Ewk_Tiled_Backing_St
+         Evas_Coord tilePositionX = baseTilePositionX;
+         Eina_Inlist* lst = *iterator;
+ 
+-        EINA_INLIST_FOREACH(lst, it) {
+-            _ewk_tiled_backing_store_item_move(it, tilePositionX, tilePositionY);
+-            _ewk_tiled_backing_store_item_resize(it, tileWidth, tileHeight);
++        EINA_INLIST_FOREACH(lst, item) {
++            _ewk_tiled_backing_store_item_move(item, tilePositionX, tilePositionY);
++            _ewk_tiled_backing_store_item_resize(item, tileWidth, tileHeight);
+             tilePositionX += tileWidth;
+         }
+         tilePositionY += tileHeight;
+@@ -1607,8 +1607,8 @@ Eina_Bool ewk_tiled_backing_store_zoom_weak_set(Evas_Object* ewkBackingStore, fl
+ 
+     int vrows = static_cast<int>(ceil(priv->view.height /static_cast<float>(tileHeight)) + 1);
+     int vcols = static_cast<int>(ceil(priv->view.width / static_cast<float>(tileWidth)) + 1);
+-    Evas_Coord newX = currentX + (priv->view.offset.cur.x - currentX) * scale;
+-    Evas_Coord newY = currentY + (priv->view.offset.cur.y - currentY) * scale;
++    Evas_Coord newX = currentX + (priv->view.offset.current.x - currentX) * scale;
++    Evas_Coord newY = currentY + (priv->view.offset.current.y - currentY) * scale;
+     Evas_Coord baseX = newX % tileWidth;
+     Evas_Coord baseY = newY % tileHeight;
+     unsigned long baseRow = -newY / tileHeight;
+@@ -1620,7 +1620,7 @@ Eina_Bool ewk_tiled_backing_store_zoom_weak_set(Evas_Object* ewkBackingStore, fl
+         reCalculate = true;
+     }
+ 
+-    if (vrows > priv->view.rows || vcols > priv->view.cols)
++    if (vrows > priv->view.rows || vcols > priv->view.columns)
+         reCalculate = true;
+ 
+     if (reCalculate) {
+@@ -1661,8 +1661,8 @@ void ewk_tiled_backing_store_fix_offsets(Evas_Object* ewkBackingStore, Evas_Coor
+     PRIV_DATA_GET_OR_RETURN(ewkBackingStore, priv);
+     Eina_Inlist** iterator, **iteratorEnd;
+     Ewk_Tiled_Backing_Store_Item* item;
+-    Evas_Coord newX = priv->view.offset.cur.x;
+-    Evas_Coord newY = priv->view.offset.cur.y;
++    Evas_Coord newX = priv->view.offset.current.x;
++    Evas_Coord newY = priv->view.offset.current.y;
+     Evas_Coord baseX = priv->view.offset.base.x;
+     Evas_Coord baseY = priv->view.offset.base.y;
+     Evas_Coord tileWidth = priv->view.tile.width;
+@@ -1690,8 +1690,8 @@ void ewk_tiled_backing_store_fix_offsets(Evas_Object* ewkBackingStore, Evas_Coor
+         priv->model.base.row = -newY / tileHeight;
+     }
+ 
+-    priv->view.offset.cur.x = newX;
+-    priv->view.offset.cur.y = newY;
++    priv->view.offset.current.x = newX;
++    priv->view.offset.current.y = newY;
+     priv->view.offset.old.x = newX;
+     priv->view.offset.old.y = newY;
+     priv->view.offset.base.x = baseX;
+@@ -1809,8 +1809,8 @@ void ewk_tiled_backing_store_flush(Evas_Object* ewkBackingStore)
+     PRIV_DATA_GET_OR_RETURN(ewkBackingStore, priv);
+     Ewk_Tile_Unused_Cache* tileUnusedCache = 0;
+ 
+-    priv->view.offset.cur.x = 0;
+-    priv->view.offset.cur.y = 0;
++    priv->view.offset.current.x = 0;
++    priv->view.offset.current.y = 0;
+     priv->view.offset.old.x = 0;
+     priv->view.offset.old.y = 0;
+     priv->view.offset.base.x = 0;
+@@ -1991,7 +1991,7 @@ Eina_Bool ewk_tiled_backing_store_pre_render_relative_radius(Evas_Object* ewkBac
+     endRow = std::min(priv->model.current.rows - 1,
+                        priv->model.base.row + priv->view.rows + n - 1);
+     endCol = std::min(priv->model.current.columns - 1,
+-                       priv->model.base.column + priv->view.cols + n - 1);
++                       priv->model.base.column + priv->view.columns + n - 1);
+ 
+     INF("startRow=%lu, endRow=%lu, startCol=%lu, endCol=%lu",
+         startRow, endRow, startCol, endCol);
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+index 95e2319..a81cd59 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+@@ -44,7 +44,7 @@ typedef struct _Ewk_Tile_Matrix_Entry Ewk_Tile_Matrix_Entry;
+ struct _Ewk_Tile_Matrix {
+     Eina_Matrixsparse* matrix;
+     Eina_Inlist* matrices;
+-    Ewk_Tile_Unused_Cache* tilieUnusedCache;
++    Ewk_Tile_Unused_Cache* tileUnusedCache;
+     Evas_Colorspace cspace;
+     struct {
+         void (*callback)(void* data, Ewk_Tile* tile, const Eina_Rectangle* update);
+@@ -94,7 +94,7 @@ static void _ewk_tile_matrix_cell_free(void* userData, void* cellData)
+     if (!tile)
+         return;
+ 
+-    ewk_tile_unused_cache_freeze(tileMatrix->tilieUnusedCache);
++    ewk_tile_unused_cache_freeze(tileMatrix->tileUnusedCache);
+ 
+     if (tile->updates || tile->stats.full_update)
+         tileMatrix->updates = eina_list_remove(tileMatrix->updates, tile);
+@@ -102,8 +102,8 @@ static void _ewk_tile_matrix_cell_free(void* userData, void* cellData)
+     if (tile->visible)
+         ERR("freeing cell that is visible, leaking tile %p", tile);
+     else {
+-        if (!ewk_tile_unused_cache_tile_get(tileMatrix->tilieUnusedCache, tile))
+-            ERR("tile %p was not in cache %p? leaking...", tile, tileMatrix->tilieUnusedCache);
++        if (!ewk_tile_unused_cache_tile_get(tileMatrix->tileUnusedCache, tile))
++            ERR("tile %p was not in cache %p? leaking...", tile, tileMatrix->tileUnusedCache);
+         else {
+             Ewk_Tile_Matrix_Entry* entry;
+             DBG("tile cell does not exist anymore, free it %p", tile);
+@@ -121,7 +121,7 @@ static void _ewk_tile_matrix_cell_free(void* userData, void* cellData)
+         }
+     }
+ 
+-    ewk_tile_unused_cache_thaw(tileMatrix->tilieUnusedCache);
++    ewk_tile_unused_cache_thaw(tileMatrix->tileUnusedCache);
+ }
+ 
+ /* called when cache of unused tile is flushed */
+@@ -211,10 +211,10 @@ Ewk_Tile_Matrix* ewk_tile_matrix_new(Ewk_Tile_Unused_Cache* tileUnusedCache, uns
+     ewk_tile_matrix_zoom_level_set(tileMatrix, zoomLevel);
+ 
+     if (tileUnusedCache)
+-        tileMatrix->tilieUnusedCache = ewk_tile_unused_cache_ref(tileUnusedCache);
++        tileMatrix->tileUnusedCache = ewk_tile_unused_cache_ref(tileUnusedCache);
+     else {
+-        tileMatrix->tilieUnusedCache = ewk_tile_unused_cache_new(DEFAULT_CACHE_SIZE);
+-        if (!tileMatrix->tilieUnusedCache) {
++        tileMatrix->tileUnusedCache = ewk_tile_unused_cache_new(DEFAULT_CACHE_SIZE);
++        if (!tileMatrix->tileUnusedCache) {
+             ERR("no cache of unused tile!");
+             eina_matrixsparse_free(tileMatrix->matrix);
+             free(tileMatrix);
+@@ -298,7 +298,7 @@ void ewk_tile_matrix_free(Ewk_Tile_Matrix* tileMatrix)
+ 
+     EINA_SAFETY_ON_NULL_RETURN(tileMatrix);
+ 
+-    ewk_tile_unused_cache_freeze(tileMatrix->tilieUnusedCache);
++    ewk_tile_unused_cache_freeze(tileMatrix->tileUnusedCache);
+     ewk_tile_matrix_invalidate(tileMatrix);
+     entry = EINA_INLIST_CONTAINER_GET(tileMatrix->matrices, Ewk_Tile_Matrix_Entry);
+     eina_matrixsparse_free(entry->matrix);
+@@ -306,8 +306,8 @@ void ewk_tile_matrix_free(Ewk_Tile_Matrix* tileMatrix)
+     free(entry);
+     tileMatrix->matrices = 0;
+ 
+-    ewk_tile_unused_cache_thaw(tileMatrix->tilieUnusedCache);
+-    ewk_tile_unused_cache_unref(tileMatrix->tilieUnusedCache);
++    ewk_tile_unused_cache_thaw(tileMatrix->tileUnusedCache);
++    ewk_tile_unused_cache_unref(tileMatrix->tileUnusedCache);
+ 
+ #ifdef DEBUG_MEM_LEAKS
+     tiles = tileMatrix->stats.tiles.allocated - tileMatrix->stats.tiles.freed;
+@@ -355,7 +355,7 @@ void ewk_tile_matrix_resize(Ewk_Tile_Matrix* tileMatrix, unsigned long cols, uns
+ Ewk_Tile_Unused_Cache* ewk_tile_matrix_unused_cache_get(const Ewk_Tile_Matrix* tileMatrix)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(tileMatrix, 0);
+-    return tileMatrix->tilieUnusedCache;
++    return tileMatrix->tileUnusedCache;
+ }
+ 
+ /**
+@@ -390,7 +390,7 @@ Ewk_Tile* ewk_tile_matrix_tile_exact_get(Ewk_Tile_Matrix* tileMatrix, unsigned l
+ 
+ end:
+     if (!tile->visible) {
+-        if (!ewk_tile_unused_cache_tile_get(tileMatrix->tilieUnusedCache, tile))
++        if (!ewk_tile_unused_cache_tile_get(tileMatrix->tileUnusedCache, tile))
+             WRN("Ewk_Tile was unused but not in cache? bug!");
+     }
+ 
+@@ -486,7 +486,7 @@ Ewk_Tile* ewk_tile_matrix_tile_new(Ewk_Tile_Matrix* tileMatrix, Evas* canvas, un
+  * unused cache.
+  *
+  * @param tileMatrix the tile matrix to return tile to.
+- * @param t the tile instance to return, must @b not be @c 0.
++ * @param tile the tile instance to return, must @b not be @c 0.
+  * @param last_used time in which tile.widthas last used.
+  *
+  * @return #true on success or #false on failure.
+@@ -500,7 +500,7 @@ Eina_Bool ewk_tile_matrix_tile_put(Ewk_Tile_Matrix* tileMatrix, Ewk_Tile* tile,
+         return true;
+ 
+     tile->stats.last_used = lastUsed;
+-    return ewk_tile_unused_cache_tile_put(tileMatrix->tilieUnusedCache, tile, _ewk_tile_matrix_tile_free, tileMatrix);
++    return ewk_tile_unused_cache_tile_put(tileMatrix->tileUnusedCache, tile, _ewk_tile_matrix_tile_free, tileMatrix);
+ }
+ 
+ Eina_Bool ewk_tile_matrix_tile_update(Ewk_Tile_Matrix* tileMatrix, unsigned long col, unsigned long row, const Eina_Rectangle* update)
+@@ -714,7 +714,7 @@ void ewk_tile_matrix_dbg(const Ewk_Tile_Matrix* tileMatrix)
+         printf("\n");
+     eina_iterator_free(iterator);
+ 
+-    ewk_tile_unused_cache_dbg(tileMatrix->tilieUnusedCache);
++    ewk_tile_unused_cache_dbg(tileMatrix->tileUnusedCache);
+ }
+ 
+ /**
+@@ -730,7 +730,7 @@ void ewk_tile_matrix_freeze(Ewk_Tile_Matrix* tileMatrix)
+ {
+     EINA_SAFETY_ON_NULL_RETURN(tileMatrix);
+     if (!tileMatrix->frozen)
+-        ewk_tile_unused_cache_freeze(tileMatrix->tilieUnusedCache);
++        ewk_tile_unused_cache_freeze(tileMatrix->tileUnusedCache);
+     tileMatrix->frozen++;
+ }
+ 
+@@ -750,5 +750,5 @@ void ewk_tile_matrix_thaw(Ewk_Tile_Matrix* tileMatrix)
+ 
+     tileMatrix->frozen--;
+     if (!tileMatrix->frozen)
+-        ewk_tile_unused_cache_thaw(tileMatrix->tilieUnusedCache);
++        ewk_tile_unused_cache_thaw(tileMatrix->tileUnusedCache);
+ }
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_model.cpp b/Source/WebKit/efl/ewk/ewk_tiled_model.cpp
+index 0ef28b3..603a883 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_model.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_model.cpp
+@@ -587,7 +587,7 @@ void ewk_tile_unused_cache_clear(Ewk_Tile_Unused_Cache* tileUnusedCache)
+ }
+ 
+ /**
+- * heightold reference to cache.
++ * Hold reference to cache.
+  *
+  * @return same pointer as taken.
+  *
+@@ -697,7 +697,7 @@ void ewk_tile_unused_cache_auto_flush(Ewk_Tile_Unused_Cache* tileUnusedCache)
+  * Freeze cache to not do maintenance tasks.
+  *
+  * Maintenance tasks optimize cache usage, but maybe we know we should
+- * heightold on them until we do the last operation, in this case we freeze
++ * hold on them until we do the last operation, in this case we freeze
+  * while operating and then thaw when we're done.
+  *
+  * @see ewk_tile_unused_cache_thaw()
+@@ -774,7 +774,7 @@ Eina_Bool ewk_tile_unused_cache_tile_get(Ewk_Tile_Unused_Cache* tileUnusedCache,
+  * because usually we want a lazy operation for better performance.
+  *
+  * @param tileUnusedCache cache of unused tiles
+- * @param t tile to be added to cache.
++ * @param tile tile to be added to cache.
+  * @param tile_free_cb function used to free tiles.
+  * @param data context to give back to @a tile_free_cb as first argument.
+  *
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 8e089e1..500064a 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -145,7 +145,7 @@ struct _Ewk_View_Private_Data {
+         size_t count;
+         size_t allocated;
+     } scrolls;
+-    unsigned int imh; /**< input method hints */
++    unsigned int inputMethodHint; /**< input method hints */
+     struct {
+         bool viewCleared : 1;
+         bool needTouchEvents : 1;
+@@ -255,7 +255,7 @@ struct _Ewk_View_Private_Data {
+     }
+ 
+ #define EWK_VIEW_PRIV_GET(smartData, ptr)              \
+-    Ewk_View_Private_Data *ptr = smartData->_priv
++    Ewk_View_Private_Data* ptr = smartData->_priv
+ 
+ #define EWK_VIEW_PRIV_GET_OR_RETURN(smartData, ptr, ...)               \
+     EWK_VIEW_PRIV_GET(smartData, ptr);                                 \
+@@ -409,12 +409,12 @@ static void _ewk_view_scrolls_flush(Ewk_View_Private_Data* priv)
+ static Eina_Bool _ewk_view_smart_focus_in(Ewk_View_Smart_Data* smartData)
+ {
+     EWK_VIEW_PRIV_GET(smartData, priv);
+-    WebCore::FocusController* fc = priv->page->focusController();
+-    DBG("ewkView=%p, fc=%p", smartData->self, fc);
+-    EINA_SAFETY_ON_NULL_RETURN_VAL(fc, false);
++    WebCore::FocusController* focusController = priv->page->focusController();
++    DBG("ewkView=%p, fc=%p", smartData->self, focusController);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(focusController, false);
+ 
+-    fc->setActive(true);
+-    fc->setFocused(true);
++    focusController->setActive(true);
++    focusController->setFocused(true);
+     return true;
+ }
+ 
+@@ -1789,7 +1789,7 @@ Eina_Bool ewk_view_pre_render_region(Evas_Object* ewkView, Evas_Coord x, Evas_Co
+     EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData, false);
+     EWK_VIEW_PRIV_GET_OR_RETURN(smartData, priv, false);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(smartData->api->pre_render_region, false);
+-    float cur_zoom;
++    float currentZoom;
+     Evas_Coord contentsWidth, contentsHeight;
+ 
+     /* When doing animated zoom it's not possible to call pre-render since it
+@@ -1798,15 +1798,15 @@ Eina_Bool ewk_view_pre_render_region(Evas_Object* ewkView, Evas_Coord x, Evas_Co
+     if (priv->animatedZoom.animator)
+         return false;
+ 
+-    cur_zoom = ewk_frame_page_zoom_get(smartData->main_frame);
++    currentZoom = ewk_frame_page_zoom_get(smartData->main_frame);
+ 
+-    if (cur_zoom < 0.00001)
++    if (currentZoom < 0.00001)
+         return false;
+     if (!ewk_frame_contents_size_get(smartData->main_frame, &contentsWidth, &contentsHeight))
+         return false;
+ 
+-    contentsWidth *= zoom / cur_zoom;
+-    contentsHeight *= zoom / cur_zoom;
++    contentsWidth *= zoom / currentZoom;
++    contentsHeight *= zoom / currentZoom;
+     DBG("region %d,%d+%dx%d @ %f contents=%dx%d", x, y, width, height, zoom, contentsWidth, contentsHeight);
+ 
+     if (x + width > contentsWidth)
+@@ -1853,7 +1853,7 @@ unsigned int ewk_view_imh_get(const Evas_Object* ewkView)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData, 0);
+     EWK_VIEW_PRIV_GET_OR_RETURN(smartData, priv, 0);
+-    return priv->imh;
++    return priv->inputMethodHint;
+ }
+ 
+ void ewk_view_pre_render_cancel(Evas_Object* ewkView)
+@@ -2728,7 +2728,7 @@ void ewk_view_input_method_state_set(Evas_Object* ewkView, bool active)
+     EWK_VIEW_PRIV_GET(smartData, priv);
+     WebCore::Frame* focusedFrame = priv->page->focusController()->focusedOrMainFrame();
+ 
+-    priv->imh = 0;
++    priv->inputMethodHint = 0;
+     if (focusedFrame
+         && focusedFrame->document()
+         && focusedFrame->document()->focusedNode()
+@@ -2740,13 +2740,13 @@ void ewk_view_input_method_state_set(Evas_Object* ewkView, bool active)
+             // for password fields, active == false
+             if (!active) {
+                 active = inputElement->isPasswordField();
+-                priv->imh = inputElement->isPasswordField() * EWK_IMH_PASSWORD;
++                priv->inputMethodHint = inputElement->isPasswordField() * EWK_IMH_PASSWORD;
+             } else {
+                 // Set input method hints for "number", "tel", "email", and "url" input elements.
+-                priv->imh |= inputElement->isTelephoneField() * EWK_IMH_TELEPHONE;
+-                priv->imh |= inputElement->isNumberField() * EWK_IMH_NUMBER;
+-                priv->imh |= inputElement->isEmailField() * EWK_IMH_EMAIL;
+-                priv->imh |= inputElement->isURLField() * EWK_IMH_URL;
++                priv->inputMethodHint |= inputElement->isTelephoneField() * EWK_IMH_TELEPHONE;
++                priv->inputMethodHint |= inputElement->isNumberField() * EWK_IMH_NUMBER;
++                priv->inputMethodHint |= inputElement->isEmailField() * EWK_IMH_EMAIL;
++                priv->inputMethodHint |= inputElement->isURLField() * EWK_IMH_URL;
+             }
+         }
+     }
+@@ -2957,7 +2957,7 @@ void ewk_view_restore_state(Evas_Object* ewkView, Evas_Object* frame)
+  * @param ewkView Current view.
+  * @param javascript @c true if the new window is originated from javascript,
+  * @c false otherwise
+- * @param widthindow_features Features of the new window being created. If it's @c
++ * @param window_features Features of the new window being created. If it's @c
+  * NULL, it will be created a window with default features.
+  *
+  * @return New view, in case smart class implements the creation of new windows;
+@@ -3050,7 +3050,7 @@ void ewk_view_toolbars_visible_set(Evas_Object* ewkView, bool visible)
+  */
+ void ewk_view_toolbars_visible_get(Evas_Object* ewkView, bool* visible)
+ {
+-    DBG("%s, o=%p", __func__, ewkView);
++    DBG("%s, ewkView=%p", __func__, ewkView);
+     *visible = false;
+     evas_object_smart_callback_call(ewkView, "toolbars,visible,get", visible);
+ }
+@@ -3083,7 +3083,7 @@ void ewk_view_statusbar_visible_set(Evas_Object* ewkView, bool  visible)
+  */
+ void ewk_view_statusbar_visible_get(Evas_Object* ewkView, bool* visible)
+ {
+-    DBG("%s, o=%p", __func__, ewkView);
++    DBG("%s, ewkView=%p", __func__, ewkView);
+     *visible = false;
+     evas_object_smart_callback_call(ewkView, "statusbar,visible,get", visible);
+ }
+@@ -3132,7 +3132,7 @@ void ewk_view_scrollbars_visible_set(Evas_Object* ewkView, bool visible)
+  */
+ void ewk_view_scrollbars_visible_get(Evas_Object* ewkView, bool* visible)
+ {
+-    DBG("%s, o=%p", __func__, ewkView);
++    DBG("%s, ewkView=%p", __func__, ewkView);
+     *visible = false;
+     evas_object_smart_callback_call(ewkView, "scrollbars,visible,get", visible);
+ }
+@@ -3165,7 +3165,7 @@ void ewk_view_menubar_visible_set(Evas_Object* ewkView, bool visible)
+  */
+ void ewk_view_menubar_visible_get(Evas_Object* ewkView, bool* visible)
+ {
+-    DBG("%s, o=%p", __func__, ewkView);
++    DBG("%s, ewkView=%p", __func__, ewkView);
+     *visible = false;
+     evas_object_smart_callback_call(ewkView, "menubar,visible,get", visible);
+ }
+@@ -3591,7 +3591,7 @@ Eina_Bool ewk_view_zoom_range_set(Evas_Object* ewkView, float minScale, float ma
+     EWK_VIEW_PRIV_GET_OR_RETURN(smartData, priv, false);
+ 
+     if (maxScale < minScale) {
+-        WRN("min_scale is larger than max_scale");
++        WRN("minScale is larger than maxScale");
+         return false;
+     }
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_view_single.cpp b/Source/WebKit/efl/ewk/ewk_view_single.cpp
+index ed72633..8f74997 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_single.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_single.cpp
+@@ -9,7 +9,7 @@
+ 
+     This library is distributed in the hope that it will be useful,
+     but WITHOUT ANY WARRANTY; without even the implied warranty of
+-    MERchANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+     Library General Public License for more details.
+ 
+     You should have received a copy of the GNU Library General Public License
+@@ -209,8 +209,8 @@ static Eina_Bool _ewk_view_single_smart_repaints_process(Ewk_View_Smart_Data* sm
+     Evas_Coord ow, oh;
+     void* pixels;
+     Eina_Rectangle* rect;
+-    const Eina_Rectangle* pr;
+-    const Eina_Rectangle* pr_end;
++    const Eina_Rectangle* paintRequest;
++    const Eina_Rectangle* paintRequestEnd;
+     Eina_Tiler* tiler;
+     Eina_Iterator* iterator;
+     cairo_status_t status;
+@@ -277,10 +277,10 @@ static Eina_Bool _ewk_view_single_smart_repaints_process(Ewk_View_Smart_Data* sm
+ 
+     ewk_view_layout_if_needed_recursive(smartData->_priv);
+ 
+-    pr = ewk_view_repaints_pop(smartData->_priv, &count);
+-    pr_end = pr + count;
+-    for (; pr < pr_end; pr++)
+-        eina_tiler_rect_add(tiler, pr);
++    paintRequest = ewk_view_repaints_pop(smartData->_priv, &count);
++    paintRequestEnd = paintRequest + count;
++    for (; paintRequest < paintRequestEnd; paintRequest++)
++        eina_tiler_rect_add(tiler, paintRequest);
+ 
+     iterator = eina_tiler_iterator_new(tiler);
+     if (!iterator) {
+diff --git a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+index 3101c12..0af9059 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+@@ -392,14 +392,14 @@ Evas_Object* ewk_view_tiled_add(Evas* canvas)
+ 
+ Ewk_Tile_Unused_Cache* ewk_view_tiled_unused_cache_get(const Evas_Object* ewkView)
+ {
+-    Ewk_View_Smart_Data* sd = ewk_view_smart_data_get(ewkView);
+-    EINA_SAFETY_ON_NULL_RETURN_VAL(sd, 0);
+-    return ewk_tiled_backing_store_tile_unused_cache_get(sd->backing_store);
++    Ewk_View_Smart_Data* smartData = ewk_view_smart_data_get(ewkView);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(smartData, 0);
++    return ewk_tiled_backing_store_tile_unused_cache_get(smartData->backing_store);
+ }
+ 
+ void ewk_view_tiled_unused_cache_set(Evas_Object* ewkView, Ewk_Tile_Unused_Cache* cache)
+ {
+-    Ewk_View_Smart_Data* sd = ewk_view_smart_data_get(ewkView);
+-    EINA_SAFETY_ON_NULL_RETURN(sd);
+-    ewk_tiled_backing_store_tile_unused_cache_set(sd->backing_store, cache);
++    Ewk_View_Smart_Data* smartData = ewk_view_smart_data_get(ewkView);
++    EINA_SAFETY_ON_NULL_RETURN(smartData);
++    ewk_tiled_backing_store_tile_unused_cache_set(smartData->backing_store, cache);
+ }

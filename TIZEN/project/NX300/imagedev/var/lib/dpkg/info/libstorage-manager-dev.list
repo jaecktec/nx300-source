@@ -1,0 +1,10 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libstorage.pc
+/usr/include
+/usr/include/libstorage
+/usr/include/libstorage/CStorageDevice.h
+/usr/include/libstorage/CStorageConfig.h
+/usr/include/libstorage/CStorageInterface.h

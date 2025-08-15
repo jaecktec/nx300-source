@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${prefix}/lib
+includedir=${prefix}/include/slp-shell-command
+
+Name: slp-shell-command
+Description: SLP Shell Command Package
+Version: $VERSION
+Libs: -L${libdir} -lslp-shell-command
+Libs.private: 
+Cflags: -I${includedir}
+

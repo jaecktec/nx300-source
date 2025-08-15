@@ -1,0 +1,10 @@
+abbc7c81dac4a8e14b7ef5816600ceb3  usr/include/network/network-cm-error.h
+93311ccfc29fc1e0b2a5bc3a6ae73bd4  usr/include/network/network-cm-intf.h
+669d871b8e73db1aafb92b6274b62ff3  usr/include/network/network-pm-config.h
+6a21aca1c250a3ef5c644938cd1e5e43  usr/include/network/network-pm-intf.h
+bb7e8ef7e90da967f4d500f3cb76a180  usr/include/network/network-pm-wlan.h
+ce27025bdd7974020c665ac70f9e16e0  usr/include/network/network-wifi-intf.h
+48fce76f123146116713cd22821701aa  usr/lib/libnetwork.a
+2f4edd48ebf0a6aedd2586758d926ac1  usr/lib/libnetwork.la
+c4e36384230367bcd20d0f129d36e5a1  usr/lib/pkgconfig/network.pc
+253004f70d49d60b9c93768b9a963731  usr/share/doc/libnetwork-dev/changelog.Debian.gz

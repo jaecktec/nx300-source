@@ -1,0 +1,22 @@
+##
+## SLP/config/Makefile.archbsp
+##
+## History:
+##    2012/05/15 - [Seungchul Jeon] created file
+##
+##
+
+ifeq ($(wildcard $(PRODUCT_TOP)/build/.config), $(PRODUCT_TOP)/build/.config)
+
+#
+# BSP
+#
+BSP := $(shell grep CONFIG_BSP $(PRODUCT_TOP)/build/.config | \
+	grep -v '^\# CONFIG_BSP' | sed -e s/^CONFIG_BSP_// | sed -e s/=y//)
+DOT_CONFIG := $(PRODUCT_TOP)/build/.config
+else
+BSP := unknown
+endif
+
+BSP_DIR := $(PRODUCT_TOP)/bsp/$(shell echo $(BSP) | tr [:upper:] [:lower:])
+

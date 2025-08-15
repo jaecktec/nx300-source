@@ -1,0 +1,155 @@
+diff --git a/Source/WebKit/efl/CMakeListsEfl.txt b/Source/WebKit/efl/CMakeListsEfl.txt
+index d5ae3fe..fa7ad66 100644
+--- a/Source/WebKit/efl/CMakeListsEfl.txt
++++ b/Source/WebKit/efl/CMakeListsEfl.txt
+@@ -62,6 +62,7 @@ LIST(APPEND WebKit_SOURCES
+     efl/WebCoreSupport/EditorClientEfl.cpp
+     efl/WebCoreSupport/FrameLoaderClientEfl.cpp
+     efl/WebCoreSupport/FullscreenVideoControllerEfl.cpp
++    efl/WebCoreSupport/IconDatabaseClientEfl.cpp
+     efl/WebCoreSupport/InspectorClientEfl.cpp
+     efl/WebCoreSupport/NotificationPresenterClientEfl.cpp
+ 
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 519b79e..23dd225 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,23 @@
++2011-08-01  Jaehun Lim  <ljaehun.lim@samsung.com>
++
++        [EFL] Add dummy IconDatabaseClientEfl.
++        http://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Implements a dummy IconDatabaseClientEfl class.
++        Adds two files, IconDatabaseClientEfl.h | .cpp.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * CMakeListsEfl.txt:
++        * WebCoreSupport/IconDatabaseClientEfl.cpp: Added.
++        (WebCore::IconDatabaseClientEfl::performImport):
++        (WebCore::IconDatabaseClientEfl::didRemoveAllIcons):
++        (WebCore::IconDatabaseClientEfl::didImportIconURLForPageURL):
++        (WebCore::IconDatabaseClientEfl::didImportIconDataForPageURL):
++        (WebCore::IconDatabaseClientEfl::didChangeIconForPageURL):
++        (WebCore::IconDatabaseClientEfl::didFinishURLImport):
++        * WebCoreSupport/IconDatabaseClientEfl.h: Added.
++
+ 2011-07-29  Michal Pakula vel Rutka  <m.pakula@samsung.com>
+ 
+         [EFL] Implement EditorClientEfl::respondToChangedContents
+diff --git a/Source/WebKit/efl/WebCoreSupport/IconDatabaseClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/IconDatabaseClientEfl.cpp
+new file mode 100644
+index 0000000..c3dee40
+--- /dev/null
++++ b/Source/WebKit/efl/WebCoreSupport/IconDatabaseClientEfl.cpp
+@@ -0,0 +1,61 @@
++/*
++ *  Copyright (C) 2011 Samsung Electronics
++ *
++ *  This library is free software; you can redistribute it and/or
++ *  modify it under the terms of the GNU Library General Public
++ *  License as published by the Free Software Foundation; either
++ *  version 2 of the License, or (at your option) any later version.
++ *
++ *  This library is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ *  Library General Public License for more details.
++ *
++ *  You should have received a copy of the GNU Library General Public License
++ *  along with this library; see the file COPYING.LIB.  If not, write to
++ *  the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++ *  Boston, MA 02110-1301, USA.
++ */
++
++#include "config.h"
++#include "IconDatabaseClientEfl.h"
++
++#if ENABLE(ICONDATABASE)
++#include "NotImplemented.h"
++
++namespace WebCore {
++
++bool IconDatabaseClientEfl::performImport()
++{
++    notImplemented();
++    return true;
++}
++
++void IconDatabaseClientEfl::didRemoveAllIcons()
++{
++    notImplemented();
++}
++
++void IconDatabaseClientEfl::didImportIconURLForPageURL(const String& url)
++{
++    notImplemented();
++}
++
++void IconDatabaseClientEfl::didImportIconDataForPageURL(const String& url)
++{
++    notImplemented();
++}
++
++void IconDatabaseClientEfl::didChangeIconForPageURL(const String& url)
++{
++    notImplemented();
++}
++
++void IconDatabaseClientEfl::didFinishURLImport()
++{
++    notImplemented();
++}
++
++}
++
++#endif
+diff --git a/Source/WebKit/efl/WebCoreSupport/IconDatabaseClientEfl.h b/Source/WebKit/efl/WebCoreSupport/IconDatabaseClientEfl.h
+new file mode 100644
+index 0000000..5157614
+--- /dev/null
++++ b/Source/WebKit/efl/WebCoreSupport/IconDatabaseClientEfl.h
+@@ -0,0 +1,42 @@
++/*
++ *  Copyright (C) 2011 Samsung Electronics
++ *
++ *  This library is free software; you can redistribute it and/or
++ *  modify it under the terms of the GNU Library General Public
++ *  License as published by the Free Software Foundation; either
++ *  version 2 of the License, or (at your option) any later version.
++ *
++ *  This library is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ *  Library General Public License for more details.
++ *
++ *  You should have received a copy of the GNU Library General Public License
++ *  along with this library; see the file COPYING.LIB.  If not, write to
++ *  the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++ *  Boston, MA 02110-1301, USA.
++ */
++
++#ifndef IconDatabaseClientEfl_h
++#define IconDatabaseClientEfl_h
++
++#if ENABLE(ICONDATABASE)
++
++#include "IconDatabaseClient.h"
++
++namespace WebCore {
++
++class IconDatabaseClientEfl : public IconDatabaseClient {
++public:
++    virtual bool performImport();
++    virtual void didRemoveAllIcons();
++    virtual void didImportIconURLForPageURL(const String&);
++    virtual void didImportIconDataForPageURL(const String&);
++    virtual void didChangeIconForPageURL(const String&);
++    virtual void didFinishURLImport();
++};
++
++}
++
++#endif
++#endif // IconDatabaseClientEfl_h

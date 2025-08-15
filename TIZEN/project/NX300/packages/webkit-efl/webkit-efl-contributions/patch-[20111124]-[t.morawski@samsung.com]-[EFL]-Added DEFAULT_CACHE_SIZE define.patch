@@ -1,0 +1,44 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index b49e338..c2bc6bd 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,16 @@
++2011-11-24  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Added DEFAULT_CACHE_SIZE define
++        https://bugs.webkit.org/show_bug.cgi?id=??????
++
++        Reviewed by NOBODY (OOPS!).
++
++        Remove form code 40960000 value used in code directly and replaced it by DEFAULT_CACHE_SIZE define. The code
++        looks more cleaner now.
++
++        * ewk/ewk_tiled_matrix.cpp:
++        (ewk_tile_matrix_new):
++
+ 2011-11-16  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Use standard booleand data type in struct.
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+index 2d55544..b7a9f3f 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+@@ -54,6 +54,9 @@ struct _Ewk_Tile_Matrix {
+ #endif
+ };
+ 
++/* Default size of newly created cache */
++#define DEFAULT_CACHE_SIZE 40960000
++
+ #ifdef DEBUG_MEM_LEAKS
+ static uint64_t tiles_leaked = 0;
+ static uint64_t bytes_leaked = 0;
+@@ -162,7 +165,7 @@ Ewk_Tile_Matrix* ewk_tile_matrix_new(Ewk_Tile_Unused_Cache* tileUnusedCache, uns
+     if (tileUnusedCache)
+         tileMatrix->tilieUnusedCache = ewk_tile_unused_cache_ref(tileUnusedCache);
+     else {
+-        tileMatrix->tilieUnusedCache = ewk_tile_unused_cache_new(40960000);
++        tileMatrix->tilieUnusedCache = ewk_tile_unused_cache_new(DEFAULT_CACHE_SIZE);
+         if (!tileMatrix->tilieUnusedCache) {
+             ERR("no cache of unused tile!");
+             eina_matrixsparse_free(tileMatrix->matrix);

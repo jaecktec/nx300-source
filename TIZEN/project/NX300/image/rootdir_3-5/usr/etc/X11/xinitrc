@@ -1,0 +1,48 @@
+#!/bin/sh
+
+#/usr/bin/scim -d&
+
+#if [ ! -e /etc/.hib_capturing ]; then
+#/usr/bin/system_server &
+#fi
+
+#/usr/bin/isf-panel-efl &
+
+# Copy .e
+#cp /usr/share/.e ${HOME}/ -rf
+# Copy .efreet (desktop cache)
+#cp /usr/share/.efreet ${HOME}/ -rf
+
+# Link .e
+if [ ! -d ${HOME}/.e ]; then
+	ln -s /opt/home/root/.e ${HOME}/.e
+fi
+
+# Link .efreet
+#if [ ! -d ${HOME}/.efreet ]; then
+#	ln -s /usr/share/.efreet ${HOME}/.efreet
+#fi
+
+udevadm trigger --subsystem-match=input
+
+#multitouch command line for 3 fingers
+if [ -x /usr/bin/multitouchctl ]; then
+	/usr/bin/multitouchctl 3
+fi
+
+# Remapping the keycodes to our key-symbols
+if [ -x /usr/bin/xmodmap ]; then
+	if [ -e ~/.Xmodmap ]; then
+		xmodmap ~/.Xmodmap
+	else
+		xmodmap /opt/etc/X11/Xmodmap
+	fi
+fi
+
+xset r off &
+
+if ! [ -e /tmp/alaunch ]; then
+	/etc/rc.d/init.d/launchpad_run
+fi
+
+/usr/bin/enlightenment_start -profile samsung -i-really-know-what-i-am-doing-and-accept-full-responsibility-for-it > /dev/null

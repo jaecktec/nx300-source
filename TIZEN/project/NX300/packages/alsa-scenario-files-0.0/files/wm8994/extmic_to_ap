@@ -1,0 +1,15 @@
+'IN1L Switch':1:0
+'IN1R Switch':1:0
+'MIXINL IN1L Switch':1:0
+'MIXINR IN1R Switch':1:0
+'AIF2DAC Mux':1:1
+'AIF1ADC1L Mixer ADC/DMIC Switch':1:0
+'AIF1ADC1L Mixer AIF2 Switch':1:1
+'AIF1ADC1R Mixer ADC/DMIC Switch':1:0
+'AIF1ADC1R Mixer AIF2 Switch':1:1
+'AIF2ADC2L Mixer Left Switch':1:0
+'AIF2DAC2L Mixer Left Sidetone Switch':1:1
+'AIF2DAC2R Mixer Right Sidetone Switch':1:1
+'DAC2 Switch':2:1,1
+'AIF1ADC1L DRC Switch':1:0
+'AIF1ADC1R DRC Switch':1:0

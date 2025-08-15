@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Klaidos puslapis"
+
+msgid "Web page temporarily not available"
+msgstr "Tinklalapis laikinai nepasiekiamas"
+
+msgid "Web page not available"
+msgstr "Tinklalapis nepasiekiamas"
+
+msgid "Failed to load frames"
+msgstr "Nepavyko įkelti rėmelių"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Priimant tinklalapį %s, įvyko ši klaida."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Neįmanoma gauti tinklalapio. (Tinklalapis gali laikinai neveikti arba būti perkeltas į naują URL)"
+
+msgid "The most likely cause is given below"
+msgstr "Labiausiai tikėtina priežastis nurodyta toliau"
+
+msgid "Network connection not established normally"
+msgstr "Tinklo ryšys neužmegztas kaip įprastai"
+
+msgid "Check Web page URL"
+msgstr "Tikrinti tinklalapio URL"
+
+msgid "Reload Web page later"
+msgstr "Dar kartą įkelti tinklalapį vėliau"
+

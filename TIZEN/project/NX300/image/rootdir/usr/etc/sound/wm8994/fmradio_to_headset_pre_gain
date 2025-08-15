@@ -1,0 +1,8 @@
+kcontrol "Left Output Mixer IN2LN Volume" = "7"
+kcontrol "Right Output Mixer IN2RN Volume" = "7"
+kcontrol "Headphone Volume" = "63"
+kcontrol "IN2L Volume" = "1"
+kcontrol "IN2R Volume" = "1"
+kcontrol "MIXINL IN2L Volume" = "1"
+kcontrol "MIXINR IN2R Volume" = "1"
+kcontrol "AIF1ADC1 Volume" = "1"

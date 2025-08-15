@@ -1,0 +1,10 @@
+'DAC1L Mixer AIF1.1 Switch':1:1
+'DAC1R Mixer AIF1.1 Switch':1:1
+'DAC1 Switch':2:1,1
+'SPKL DAC1 Switch':1:1
+'SPKR DAC1 Switch':1:1
+'SPKL Boost SPKL Switch':1:1
+'SPKL Boost SPKR Switch':1:0
+'SPKR Boost SPKL Switch':1:0
+'SPKR Boost SPKR Switch':1:1
+'Speaker Switch':2:1,1

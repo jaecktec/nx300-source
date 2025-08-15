@@ -1,0 +1,4 @@
+58b40a4b87338be466a750269ce495c5  usr/include/sensor/csensor_module.h
+b6c9ed5b616f4c65b6b1b777243d10a9  usr/include/sensor/sensor_api.h
+9f34e34ce4b20281bb5a730ccb681a2f  usr/lib/pkgconfig/di-sensor.pc
+8c6bfc7d2e54fafa7533016772fe20d7  usr/share/doc/di-sensor-dev/changelog

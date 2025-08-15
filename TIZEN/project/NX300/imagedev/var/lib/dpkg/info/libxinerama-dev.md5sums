@@ -1,0 +1,10 @@
+738bb718183c1a9017aab08864b29b86  usr/include/X11/extensions/Xinerama.h
+65d103585d4e588e9c920537c8cc3821  usr/include/X11/extensions/panoramiXext.h
+688e64185474f29cc18a03aad9ecb9ab  usr/lib/libXinerama.a
+fb234d827cba96573a8c1824eea2a3af  usr/lib/libXinerama.la
+8287f1f069391ed61a1ad200ae9d4efe  usr/lib/pkgconfig/xinerama.pc
+5277c72a604b857fa570e2902ea29ee3  usr/share/man/man3/Xinerama.3.gz
+e8e06a10fd6c943725972a7b7bf8c9c6  usr/share/man/man3/XineramaIsActive.3.gz
+e8e06a10fd6c943725972a7b7bf8c9c6  usr/share/man/man3/XineramaQueryExtension.3.gz
+e8e06a10fd6c943725972a7b7bf8c9c6  usr/share/man/man3/XineramaQueryScreens.3.gz
+e8e06a10fd6c943725972a7b7bf8c9c6  usr/share/man/man3/XineramaQueryVersion.3.gz

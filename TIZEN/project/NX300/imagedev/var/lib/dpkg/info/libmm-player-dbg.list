@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/bin
+/usr/lib/debug/usr/bin/mm_player_testsuite
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libmmfplayer_m3u8.so.0.0.0
+/usr/lib/debug/usr/lib/libmmfplayer.so.0.0.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-player-dbg
+/usr/share/doc/libmm-player-dbg/changelog.Debian.gz

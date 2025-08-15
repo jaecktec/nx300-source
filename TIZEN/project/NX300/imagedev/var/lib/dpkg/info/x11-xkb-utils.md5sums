@@ -1,0 +1,16 @@
+da47e106c18f02b2d5668515ea5c8987  usr/bin/setxkbmap
+e19517ae524810f27de8152ee61aa2a3  usr/bin/xkbbell
+51500b23cadee5890235f9bfdea78f98  usr/bin/xkbcomp
+1d59cb4b10bd79e92739452b05ea0e64  usr/bin/xkbevd
+92ab1439c402819b344a010dc36aee6a  usr/bin/xkbprint
+8fb3d61a6dcde479042ae7b114393aca  usr/bin/xkbvleds
+f98660574685580453d586de38c28722  usr/bin/xkbwatch
+4f3317a3d61bd2b12e888e2057289284  usr/share/doc/x11-xkb-utils/changelog.Debian.gz
+aa4cada6570a5600a59623551f2d1881  usr/share/doc/x11-xkb-utils/copyright
+c02d0c90d0fbe4eb3bdcff7c381888a1  usr/share/man/man1/setxkbmap.1.gz
+0a7da7349e4bd219973bae46d4fd731c  usr/share/man/man1/xkbbell.1.gz
+0d66de8c8c325d24264d4ff521e0eb41  usr/share/man/man1/xkbcomp.1.gz
+914c56db56af34172def3e94fbaca37d  usr/share/man/man1/xkbevd.1.gz
+f1745a56a3c108fbd9c89fd0e63dc05f  usr/share/man/man1/xkbprint.1.gz
+a843142f5e406088bd1a37c338c301d1  usr/share/man/man1/xkbvleds.1.gz
+00e924eee25f10f35caa444e68fa90b5  usr/share/man/man1/xkbwatch.1.gz

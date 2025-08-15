@@ -1,0 +1,58 @@
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index d12f4be..be3b13d 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,17 @@
++2011-11-17  Eunmi Lee  <eunmi15.lee@samsung.com>
++
++        [WK2] Modify EFL port's WebEventFactory to use EflKeyboardUtilities's
++        keyIdentifierForEvasKeyName() and windowsKeyCodeForEvasKeyName().
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        The EflKeyboardUtilities has been added, so we can use keyIdentifierForEvasKeyName() and
++        windowsKeyCodeForEvasKeyName() for EFL port's WebEventFactory.
++
++        * Shared/efl/WebEventFactory.cpp:
++        (WebKit::WebEventFactory::createWebKeyboardEvent):
++
+ 2011-11-17  Martin Robinson  <mrobinson@igalia.com>
+ 
+         [GTK] The process freezes when you right click on windowless Flash
+diff --git a/Source/WebKit2/Shared/efl/WebEventFactory.cpp b/Source/WebKit2/Shared/efl/WebEventFactory.cpp
+index eecda74..ffe2cb5 100644
+--- a/Source/WebKit2/Shared/efl/WebEventFactory.cpp
++++ b/Source/WebKit2/Shared/efl/WebEventFactory.cpp
+@@ -26,8 +26,7 @@
+ #include "config.h"
+ #include "WebEventFactory.h"
+ 
+-#include <WebCore/NotImplemented.h>
+-#include <WebCore/PlatformKeyboardEvent.h>
++#include "EflKeyboardUtilities.h"
+ #include <WebCore/Scrollbar.h>
+ 
+ using namespace WebCore;
+@@ -163,8 +162,8 @@ WebKeyboardEvent WebEventFactory::createWebKeyboardEvent(const Evas_Event_Key_Do
+     return WebKeyboardEvent(WebEvent::KeyDown,
+                             String::fromUTF8(event->string),
+                             String::fromUTF8(event->string),
+-                            PlatformKeyboardEvent::keyIdentifierForEvasKeyName(keyName),
+-                            PlatformKeyboardEvent::windowsKeyCodeForEvasKeyName(keyName),
++                            keyIdentifierForEvasKeyName(keyName),
++                            windowsKeyCodeForEvasKeyName(keyName),
+                             0 /* FIXME: nativeVirtualKeyCode */,
+                             0 /* macCharCode */,
+                             false /* FIXME: isAutoRepeat */,
+@@ -180,8 +179,8 @@ WebKeyboardEvent WebEventFactory::createWebKeyboardEvent(const Evas_Event_Key_Up
+     return WebKeyboardEvent(WebEvent::KeyUp,
+                             String::fromUTF8(event->string),
+                             String::fromUTF8(event->string),
+-                            PlatformKeyboardEvent::keyIdentifierForEvasKeyName(keyName),
+-                            PlatformKeyboardEvent::windowsKeyCodeForEvasKeyName(keyName),
++                            keyIdentifierForEvasKeyName(keyName),
++                            windowsKeyCodeForEvasKeyName(keyName),
+                             0 /* FIXME: nativeVirtualKeyCode */,
+                             0 /* macCharCode */,
+                             false /* FIXME: isAutoRepeat */,

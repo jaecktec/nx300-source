@@ -1,0 +1,186 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index d56980c..8099201 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,26 @@
++2011-12-20  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [EFL] Last parameter of ewk_view_scroll is always true.
++        https://bugs.webkit.org/show_bug.cgi?id=00001
++
++        Reviewed by NOBODY (OOPS!).
++
++        Remove unnecessary parameter in ewk_view_scroll and related code, because
++        it's always true and ewk_view_tile can scroll when it is only true.
++
++        In addition, move Ewk_Scroll_Request to private header because it's only
++        for internal functions.
++
++        * WebCoreSupport/ChromeClientEfl.cpp:
++        (WebCore::ChromeClientEfl::scroll):
++        * ewk/ewk_private.h:
++        * ewk/ewk_view.cpp:
++        (_ewk_view_scroll_add):
++        (ewk_view_scroll):
++        * ewk/ewk_view.h:
++        * ewk/ewk_view_tiled.cpp:
++        (_ewk_view_tiled_smart_scrolls_process):
++
+ 2011-12-19  Ryuan Choi  <ryuan.choi@samsung.com>
+ 
+         [EFL] Change the behavior of ewk_view_scale_set.
+diff --git a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
+index f6ef40b..a25f9d0 100644
+--- a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
+@@ -511,7 +511,7 @@ void ChromeClientEfl::invalidateContentsForSlowScroll(const IntRect& updateRect,
+ 
+ void ChromeClientEfl::scroll(const IntSize& scrollDelta, const IntRect& rectToScroll, const IntRect& clipRect)
+ {
+-    ewk_view_scroll(m_view, scrollDelta.width(), scrollDelta.height(), rectToScroll.x(), rectToScroll.y(), rectToScroll.width(), rectToScroll.height(), clipRect.x(), clipRect.y(), clipRect.width(), clipRect.height(), EINA_TRUE);
++    ewk_view_scroll(m_view, scrollDelta.width(), scrollDelta.height(), rectToScroll.x(), rectToScroll.y(), rectToScroll.width(), rectToScroll.height(), clipRect.x(), clipRect.y(), clipRect.width(), clipRect.height());
+ }
+ 
+ void ChromeClientEfl::cancelGeolocationPermissionRequestForFrame(Frame*)
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index 06d1ac1..be90591 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -61,6 +61,14 @@ struct _Ewk_JS_Object {
+ };
+ #endif // ENABLE(NETSCAPE_PLUGIN_API)
+ 
++/// Creates a type name for @a _Ewk_Scroll_Request.
++typedef struct _Ewk_Scroll_Request Ewk_Scroll_Request;
++/// Contains the scroll request that should be processed by subclass implementations.
++struct _Ewk_Scroll_Request {
++    Evas_Coord deltaX, deltaY;
++    Evas_Coord x, y, width, height, x2, y2;
++};
++
+ // forward declarations
+ namespace WebCore {
+ struct PopupMenuClient;
+@@ -131,7 +139,7 @@ uint64_t ewk_view_exceeded_database_quota(Evas_Object* ewkView, Evas_Object* fra
+ bool ewk_view_run_open_panel(Evas_Object* ewkView, Evas_Object* frame, bool allowsMultipleFiles, const Vector<String>& acceptMIMETypes, Eina_List** selectedFilenames);
+ 
+ void ewk_view_repaint(Evas_Object* ewkView, Evas_Coord x, Evas_Coord y, Evas_Coord width, Evas_Coord height);
+-void ewk_view_scroll(Evas_Object* ewkView, Evas_Coord deltaX, Evas_Coord deltaY, Evas_Coord scrollX, Evas_Coord scrollY, Evas_Coord scrollWidth, Evas_Coord scrollHeight, Evas_Coord centerX, Evas_Coord centerY, Evas_Coord centerW, Evas_Coord centerHeight, bool mainFrame);
++void ewk_view_scroll(Evas_Object* ewkView, Evas_Coord deltaX, Evas_Coord deltaY, Evas_Coord scrollX, Evas_Coord scrollY, Evas_Coord scrollWidth, Evas_Coord scrollHeight, Evas_Coord centerX, Evas_Coord centerY, Evas_Coord centerW, Evas_Coord centerHeight);
+ WebCore::Page* ewk_view_core_page_get(const Evas_Object* ewkView);
+ 
+ WTF::PassRefPtr<WebCore::Frame> ewk_view_frame_create(Evas_Object* ewkView, Evas_Object* frame, const WTF::String& name, WebCore::HTMLFrameOwnerElement* ownerElement, const WebCore::KURL& url, const WTF::String& referrer);
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 91eeea1..035cf39 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -330,7 +330,7 @@ static Eina_Bool _ewk_view_scrolls_resize(Ewk_View_Private_Data* priv, size_t si
+     return true;
+ }
+ 
+-static void _ewk_view_scroll_add(Ewk_View_Private_Data* priv, Evas_Coord deltaX, Evas_Coord deltaY, Evas_Coord x, Evas_Coord y, Evas_Coord width, Evas_Coord height, Eina_Bool mainScroll)
++static void _ewk_view_scroll_add(Ewk_View_Private_Data* priv, Evas_Coord deltaX, Evas_Coord deltaY, Evas_Coord x, Evas_Coord y, Evas_Coord width, Evas_Coord height)
+ {
+     Ewk_Scroll_Request* rect;
+     Ewk_Scroll_Request* rect_end;
+@@ -377,7 +377,6 @@ static void _ewk_view_scroll_add(Ewk_View_Private_Data* priv, Evas_Coord deltaX,
+     rect->y2 = y2;
+     rect->dx = deltaX;
+     rect->dy = deltaY;
+-    rect->main_scroll = mainScroll;
+     DBG("add scroll in region: %d, %d+%dx%d %+03d, %+03d", x, y, width, height, deltaX, deltaY);
+ 
+     Eina_Rectangle* pr;
+@@ -3330,7 +3329,7 @@ void ewk_view_repaint(Evas_Object* ewkView, Evas_Coord x, Evas_Coord y, Evas_Coo
+     _ewk_view_smart_changed(smartData);
+ }
+ 
+-void ewk_view_scroll(Evas_Object* ewkView, Evas_Coord deltaX, Evas_Coord deltaY, Evas_Coord scrollX, Evas_Coord scrollY, Evas_Coord scrollWidth, Evas_Coord scrollHeight, Evas_Coord centerX, Evas_Coord centerY, Evas_Coord centerWidth, Evas_Coord centerHeight, bool mainFrame)
++void ewk_view_scroll(Evas_Object* ewkView, Evas_Coord deltaX, Evas_Coord deltaY, Evas_Coord scrollX, Evas_Coord scrollY, Evas_Coord scrollWidth, Evas_Coord scrollHeight, Evas_Coord centerX, Evas_Coord centerY, Evas_Coord centerWidth, Evas_Coord centerHeight)
+ {
+     DBG("ewkView=%p, delta: %d,%d, scroll: %d,%d+%dx%d, clip: %d,%d+%dx%d",
+         ewkView, deltaX, deltaY, scrollX, scrollY, scrollWidth, scrollHeight, centerX, centerY, centerWidth, centerHeight);
+@@ -3343,7 +3342,7 @@ void ewk_view_scroll(Evas_Object* ewkView, Evas_Coord deltaX, Evas_Coord deltaY,
+     EWK_VIEW_PRIV_GET_OR_RETURN(smartData, priv);
+     EINA_SAFETY_ON_TRUE_RETURN(!deltaX && !deltaY);
+ 
+-    _ewk_view_scroll_add(priv, deltaX, deltaY, scrollX, scrollY, scrollWidth, scrollHeight, mainFrame);
++    _ewk_view_scroll_add(priv, deltaX, deltaY, scrollX, scrollY, scrollWidth, scrollHeight);
+ 
+     _ewk_view_smart_changed(smartData);
+ }
+diff --git a/Source/WebKit/efl/ewk/ewk_view.h b/Source/WebKit/efl/ewk/ewk_view.h
+index ec5665c..7668016 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.h
++++ b/Source/WebKit/efl/ewk/ewk_view.h
+@@ -272,15 +272,6 @@ struct _Ewk_Download {
+     /* to be extended */
+ };
+ 
+-/// Creates a type name for @a _Ewk_Scroll_Request.
+-typedef struct _Ewk_Scroll_Request Ewk_Scroll_Request;
+-/// Contains the scroll request that should be processed by subclass implementations.
+-struct _Ewk_Scroll_Request {
+-    Evas_Coord dx, dy;
+-    Evas_Coord x, y, w, h, x2, y2;
+-    Eina_Bool main_scroll;
+-};
+-
+ /**
+  * @brief Contains an internal View data.
+  *
+diff --git a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+index daf979f..faa1b11 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+@@ -92,47 +92,9 @@ static Eina_Bool _ewk_view_tiled_smart_scrolls_process(Ewk_View_Smart_Data* smar
+ 
+     scrollRequest = ewk_view_scroll_requests_get(smartData->_priv, &count);
+     endOfScrollRequest = scrollRequest + count;
+-    for (; scrollRequest < endOfScrollRequest; scrollRequest++) {
+-        if (scrollRequest->main_scroll)
+-            ewk_tiled_backing_store_scroll_full_offset_add
+-                (smartData->backing_store, scrollRequest->dx, scrollRequest->dy);
+-        else {
+-            Evas_Coord scrollX, scrollY, scrollWidth, scrollHeight;
+-
+-            scrollX = scrollRequest->x;
+-            scrollY = scrollRequest->y;
+-            scrollWidth = scrollRequest->w;
+-            scrollHeight = scrollRequest->h;
+-
+-            if (abs(scrollRequest->dx) >= scrollWidth || abs(scrollRequest->dy) >= scrollHeight) {
+-                /* doubt webkit would be so     stupid... */
+-                DBG("full page scroll %+03d,%+03d. convert to repaint %d,%d + %dx%d",
+-                    scrollRequest->dx, scrollRequest->dy, scrollX, scrollY, scrollWidth, scrollHeight);
+-                ewk_view_repaint_add(smartData->_priv, scrollX, scrollY, scrollWidth, scrollHeight);
+-                continue;
+-            }
+-
+-            if (scrollX + scrollWidth > contentsWidth)
+-                scrollWidth = contentsWidth - scrollX;
+-            if (scrollY + scrollHeight > contentsHeight)
+-                scrollHeight = contentsHeight - scrollY;
+-
+-            if (scrollWidth < 0)
+-                scrollWidth = 0;
+-            if (scrollHeight < 0)
+-                scrollHeight = 0;
+-
+-            if (!scrollWidth || !scrollHeight)
+-                continue;
+-
+-            scrollX -= abs(scrollRequest->dx);
+-            scrollY -= abs(scrollRequest->dy);
+-            scrollWidth += abs(scrollRequest->dx);
+-            scrollHeight += abs(scrollRequest->dy);
+-            ewk_view_repaint_add(smartData->_priv, scrollX, scrollY, scrollWidth, scrollHeight);
+-            INF("using repaint for inner frame scolling!");
+-        }
+-    }
++    for (; scrollRequest < endOfScrollRequest; scrollRequest++)
++        ewk_tiled_backing_store_scroll_full_offset_add
++            (smartData->backing_store, scrollRequest->dx, scrollRequest->dy);
+ 
+     return true;
+ }

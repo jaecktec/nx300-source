@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Errore orria"
+
+msgid "Web page temporarily not available"
+msgstr "Web orria ez dago erabilgarri aldi baterako"
+
+msgid "Web page not available"
+msgstr "Web orria ez dago erabilgarri"
+
+msgid "Failed to load frames"
+msgstr "Ezin izan dira markoak kargatu"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "%s web orria berreskuratu bitartean, ondoko errore hau gertatu da."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Ezin da Web orria berreskuratu. (Baliteke web orria erorita egotea aldi batez edo beste URL bat izatea)"
+
+msgid "The most likely cause is given below"
+msgstr "Kausa gertagarriena behean ematen da"
+
+msgid "Network connection not established normally"
+msgstr "Sareko konexioa ez dago ohiko bezala ezarrita"
+
+msgid "Check Web page URL"
+msgstr "Egiaztatu web orriaren URLa"
+
+msgid "Reload Web page later"
+msgstr "Birkargatu web orria geroago"
+

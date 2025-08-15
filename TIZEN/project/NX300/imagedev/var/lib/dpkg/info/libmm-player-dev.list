@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/mm-player.pc
+/usr/lib/libmmfplayer.a
+/usr/lib/libmmfplayer_m3u8.a
+/usr/lib/libmmfplayer.la
+/usr/lib/libmmfplayer_m3u8.la
+/usr/include
+/usr/include/mmf
+/usr/include/mmf/mm_player.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-player-dev
+/usr/share/doc/libmm-player-dev/changelog.Debian.gz

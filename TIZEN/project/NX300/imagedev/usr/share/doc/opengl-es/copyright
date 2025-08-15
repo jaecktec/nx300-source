@@ -1,0 +1,18 @@
+This is opengl-es, written and maintained by Gwanglim Lee <gl77.lee@samsung.com>
+on Fri, 08 Jan 2010 21:59:23 +0900.
+
+Copyright Holder:  unknown
+
+License:
+
+    (c) 2009 Samsung Electronics, Inc.
+    All rights reserved.
+
+    This software is the confidential and proprietary information
+    of Samsung Electronics, Inc. ("Confidential Information").  You
+    shall not disclose such Confidential Information and shall use
+    it only in accordance with the terms of the license agreement
+    you entered into with Samsung Electronics.
+
+On Debian systems, the complete text of the GNU General
+Public License can be found in `/usr/share/common-licenses/GPL'.

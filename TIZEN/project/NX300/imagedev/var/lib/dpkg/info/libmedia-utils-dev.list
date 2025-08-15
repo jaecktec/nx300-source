@@ -1,0 +1,15 @@
+/.
+/usr
+/usr/include
+/usr/include/media-utils
+/usr/include/media-utils/media-util-err.h
+/usr/include/media-utils/media-util-register.h
+/usr/include/media-utils/media-util-noti.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmedia-utils-dev
+/usr/share/doc/libmedia-utils-dev/changelog.gz
+/usr/share/doc/libmedia-utils-dev/copyright
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libmedia-utils.pc

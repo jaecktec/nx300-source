@@ -1,0 +1,3 @@
+#!/bin/sh -e
+
+apt-key add /usr/share/keyrings/sbs-archive-keyring.gpg

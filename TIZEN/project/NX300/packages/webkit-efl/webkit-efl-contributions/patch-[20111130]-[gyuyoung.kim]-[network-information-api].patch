@@ -1,0 +1,640 @@
+diff --git a/LayoutTests/ChangeLog b/LayoutTests/ChangeLog
+index f5f50c2..196089e 100644
+--- a/LayoutTests/ChangeLog
++++ b/LayoutTests/ChangeLog
+@@ -1,3 +1,15 @@
++2011-11-30  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        Implement Network Information API
++        https://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        Add new test case for Network Information API spec.
++
++        * fast/dom/navigator-networkInfo-expected.txt: Added.
++        * fast/dom/navigator-networkInfo.html: Added.
++
+ 2011-11-24  Arko Saha  <arko@motorola.com>
+ 
+         Microdata: Support for properties attribute.
+diff --git a/LayoutTests/fast/dom/navigator-networkInfo-expected.txt b/LayoutTests/fast/dom/navigator-networkInfo-expected.txt
+new file mode 100644
+index 0000000..0552b8c6
+--- /dev/null
++++ b/LayoutTests/fast/dom/navigator-networkInfo-expected.txt
+@@ -0,0 +1 @@
++Current underlying Network information : Ethernet
+diff --git a/LayoutTests/fast/dom/navigator-networkInfo.html b/LayoutTests/fast/dom/navigator-networkInfo.html
+new file mode 100644
+index 0000000..c42d79f
+--- /dev/null
++++ b/LayoutTests/fast/dom/navigator-networkInfo.html
+@@ -0,0 +1,12 @@
++<html>
++<body>
++<script>
++    if (window.layoutTestController)
++        layoutTestController.dumpAsText();
++
++    var networkInfo = navigator.networkInfo;
++
++    document.write("Current underlying network information : " + networkInfo.connection.type + "<br>");
++</script>
++</body>
++</html>
+diff --git a/Source/WebCore/CMakeLists.txt b/Source/WebCore/CMakeLists.txt
+index 8924987..9e24ad6 100644
+--- a/Source/WebCore/CMakeLists.txt
++++ b/Source/WebCore/CMakeLists.txt
+@@ -316,6 +316,7 @@ SET(WebCore_IDL_FILES
+ 
+     page/BarInfo.idl
+     page/Console.idl
++    page/Connection.idl
+     page/Coordinates.idl
+     page/Crypto.idl
+     page/DOMSelection.idl
+@@ -327,6 +328,7 @@ SET(WebCore_IDL_FILES
+     page/Location.idl
+     page/MemoryInfo.idl
+     page/Navigator.idl
++    page/NetworkInfo.idl
+     page/Performance.idl
+     page/PerformanceNavigation.idl
+     page/PerformanceTiming.idl
+@@ -981,6 +983,7 @@ SET(WebCore_SOURCES
+ 
+     page/BarInfo.cpp
+     page/Chrome.cpp
++    page/Connection.cpp
+     page/Console.cpp
+     page/ContentSecurityPolicy.cpp
+     page/ContextMenuController.cpp
+@@ -1005,6 +1008,7 @@ SET(WebCore_SOURCES
+     page/MouseEventWithHitTestResults.cpp
+     page/Navigator.cpp
+     page/NavigatorBase.cpp
++    page/NetworkInfo.cpp
+     page/OriginAccessEntry.cpp
+     page/Page.cpp
+     page/PageGroup.cpp
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 797b1bf..3f9a729 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,44 @@
++2011-11-30  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        Implement Network Information API
++        https://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        Network Information APIs is to provide an interface for Web Applications to access
++        the underlying network information of device. In Web Application case, they need to know
++        what current network interface it uses. Because, it is important to know current network
++        backbone(wifi, 3g, 4G and so on) in mobile domain. Thus, Web Application can let user know
++        whether current network bearer is 3G or wifi via this new functinality.
++        http://www.w3.org/TR/netinfo-api/
++
++        Test: fast/dom/navigator-networkInfo.html
++
++        * CMakeLists.txt:
++        * page/Connection.cpp: Added.
++        (WebCore::Connection::Connection):
++        (WebCore::Connection::~Connection):
++        (WebCore::Connection::type):
++        * page/Connection.h: Added.
++        (WebCore::Connection::create):
++        * page/Connection.idl: Added.
++        * page/Navigator.cpp:
++        (WebCore::Navigator::userAgent):
++        (WebCore::Navigator::connection):
++        (WebCore::Navigator::networkInfo):
++        * page/Navigator.h:
++        * page/Navigator.idl:
++        * page/NetworkInfo.cpp: Added.
++        (WebCore::NetworkInfo::NetworkInfo):
++        (WebCore::NetworkInfo::~NetworkInfo):
++        (WebCore::NetworkInfo::connection):
++        * page/NetworkInfo.h: Added.
++        (WebCore::NetworkInfo::create):
++        * page/NetworkInfo.idl: Added.
++        * platform/network/NetworkStateNotifier.cpp:
++        (WebCore::NetworkStateNotifier::networkInformation):
++        * platform/network/NetworkStateNotifier.h:
++
+ 2011-11-24  Patrick Gansterer  <paroga@webkit.org>
+ 
+         [CMake] Build fix for NOT ENABLE_WEB_SOCKETS.
+diff --git a/Source/WebCore/page/Connection.cpp b/Source/WebCore/page/Connection.cpp
+new file mode 100644
+index 0000000..8e32135
+--- /dev/null
++++ b/Source/WebCore/page/Connection.cpp
+@@ -0,0 +1,55 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics Inc.
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ *
++ * 1.  Redistributions of source code must retain the above copyright
++ *     notice, this list of conditions and the following disclaimer.
++ * 2.  Redistributions in binary form must reproduce the above copyright
++ *     notice, this list of conditions and the following disclaimer in the
++ *     documentation and/or other materials provided with the distribution.
++ * 3.  Neither the name of Apple Computer, Inc. ("Apple") nor the names of
++ *     its contributors may be used to endorse or promote products derived
++ *     from this software without specific prior written permission.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE AND ITS CONTRIBUTORS "AS IS" AND ANY
++ * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++ * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++ * DISCLAIMED. IN NO EVENT SHALL APPLE OR ITS CONTRIBUTORS BE LIABLE FOR ANY
++ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
++ * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
++ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#include "config.h"
++#include "Connection.h"
++
++#include "Frame.h"
++#include "FrameLoader.h"
++#include "NetworkStateNotifier.h"
++
++namespace WebCore {
++
++Connection::Connection(Frame* frame)
++{
++    m_frame = frame;
++}
++
++Connection::~Connection()
++{
++}
++
++String Connection::type() const
++{
++    if (!m_frame)
++        return String();
++
++    return WebCore::networkStateNotifier().networkInformation();
++}
++
++} // namespace WebCore
+diff --git a/Source/WebCore/page/Connection.h b/Source/WebCore/page/Connection.h
+new file mode 100644
+index 0000000..5c8ba68
+--- /dev/null
++++ b/Source/WebCore/page/Connection.h
+@@ -0,0 +1,56 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics Inc.
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ *
++ * 1.  Redistributions of source code must retain the above copyright
++ *     notice, this list of conditions and the following disclaimer.
++ * 2.  Redistributions in binary form must reproduce the above copyright
++ *     notice, this list of conditions and the following disclaimer in the
++ *     documentation and/or other materials provided with the distribution.
++ * 3.  Neither the name of Apple Computer, Inc. ("Apple") nor the names of
++ *     its contributors may be used to endorse or promote products derived
++ *     from this software without specific prior written permission.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE AND ITS CONTRIBUTORS "AS IS" AND ANY
++ * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++ * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++ * DISCLAIMED. IN NO EVENT SHALL APPLE OR ITS CONTRIBUTORS BE LIABLE FOR ANY
++ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
++ * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
++ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#ifndef Connection_h
++#define Connection_h
++
++#include "PlatformString.h"
++
++#include <wtf/PassRefPtr.h>
++#include <wtf/RefCounted.h>
++
++namespace WebCore {
++
++    class Frame;
++
++    class Connection : public RefCounted<Connection> {
++    public:
++        static PassRefPtr<Connection> create(Frame* frame) { return adoptRef(new Connection(frame)); }
++
++        ~Connection();
++
++        String type() const;
++    private:
++        Connection(Frame*);
++
++        Frame* m_frame;
++    };
++
++} // namespace WebCore
++
++#endif // Connection_h
+diff --git a/Source/WebCore/page/Connection.idl b/Source/WebCore/page/Connection.idl
+new file mode 100644
+index 0000000..db53ac9
+--- /dev/null
++++ b/Source/WebCore/page/Connection.idl
+@@ -0,0 +1,30 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics Inc.
++ *
++ * All rights reserved.
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Library General Public
++ * License as published by the Free Software Foundation; either
++ * version 2 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Library General Public License for more details.
++ *
++ * You should have received a copy of the GNU Library General Public License
++ * along with this library; see the file COPYING.LIB.  If not, write to
++ * the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++ * Boston, MA 02110-1301, USA.
++ */
++
++module core {
++
++    // http://www.w3.org/TR/netinfo-api/#the_networkInfo_interface
++    interface [
++        OmitConstructor
++    ] Connection {
++        readonly attribute DOMString type;
++    };
++}
+diff --git a/Source/WebCore/page/Navigator.cpp b/Source/WebCore/page/Navigator.cpp
+index bc1e053..b39307f 100644
+--- a/Source/WebCore/page/Navigator.cpp
++++ b/Source/WebCore/page/Navigator.cpp
+@@ -24,6 +24,7 @@
+ #include "Navigator.h"
+ 
+ #include "Chrome.h"
++#include "Connection.h"
+ #include "CookieJar.h"
+ #include "DOMMimeTypeArray.h"
+ #include "DOMPluginArray.h"
+@@ -33,13 +34,14 @@
+ #include "FrameLoader.h"
+ #include "FrameLoaderClient.h"
+ #include "Geolocation.h"
+-#include "PointerLock.h"
+ #include "KURL.h"
+ #include "Language.h"
++#include "NetworkInfo.h"
+ #include "Page.h"
+ #include "PageGroup.h"
+ #include "PlatformString.h"
+ #include "PluginData.h"
++#include "PointerLock.h"
+ #include "Settings.h"
+ #include "StorageNamespace.h"
+ #include <wtf/HashSet.h>
+@@ -127,12 +129,12 @@ String Navigator::userAgent() const
+ {
+     if (!m_frame)
+         return String();
+-        
++
+     // If the frame is already detached, FrameLoader::userAgent may malfunction, because it calls a client method
+     // that uses frame's WebView (at least, in Mac WebKit).
+     if (!m_frame->page())
+         return String();
+-        
++
+     return m_frame->loader()->userAgent(m_frame->document()->url());
+ }
+ 
+@@ -176,6 +178,20 @@ Geolocation* Navigator::geolocation() const
+     return m_geolocation.get();
+ }
+ 
++Connection* Navigator::connection() const
++{
++    if (!m_connection)
++        m_connection = Connection::create(m_frame);
++    return m_connection.get();
++}
++
++NetworkInfo* Navigator::networkInfo() const
++{
++    if (!m_networkInfo)
++        m_networkInfo = NetworkInfo::create(m_frame);
++    return m_networkInfo.get();
++}
++
+ #if ENABLE(POINTER_LOCK)
+ PointerLock* Navigator::webkitPointer() const
+ {
+diff --git a/Source/WebCore/page/Navigator.h b/Source/WebCore/page/Navigator.h
+index 6321b31..a6ad7a2 100644
+--- a/Source/WebCore/page/Navigator.h
++++ b/Source/WebCore/page/Navigator.h
+@@ -28,6 +28,7 @@
+ 
+ namespace WebCore {
+ 
++class Connection;
+ class DOMMimeTypeArray;
+ class DOMPluginArray;
+ class Frame;
+@@ -36,6 +37,7 @@ class Geolocation;
+ class PointerLock;
+ class NavigatorUserMediaErrorCallback;
+ class NavigatorUserMediaSuccessCallback;
++class NetworkInfo;
+ class PluginData;
+ 
+ typedef int ExceptionCode;
+@@ -75,6 +77,9 @@ public:
+     virtual void webkitGetUserMedia(const String& options, PassRefPtr<NavigatorUserMediaSuccessCallback>, PassRefPtr<NavigatorUserMediaErrorCallback>, ExceptionCode&);
+ #endif
+ 
++    NetworkInfo* networkInfo() const;
++    Connection* connection() const;
++
+ #if ENABLE(GAMEPAD)
+     GamepadList* webkitGamepads();
+ #endif
+@@ -85,6 +90,8 @@ private:
+     mutable RefPtr<DOMPluginArray> m_plugins;
+     mutable RefPtr<DOMMimeTypeArray> m_mimeTypes;
+     mutable RefPtr<Geolocation> m_geolocation;
++    mutable RefPtr<NetworkInfo> m_networkInfo;
++    mutable RefPtr<Connection> m_connection;
+ #if ENABLE(GAMEPAD)
+     mutable RefPtr<GamepadList> m_gamepads;
+ #endif
+diff --git a/Source/WebCore/page/Navigator.idl b/Source/WebCore/page/Navigator.idl
+index 2b61c5a..c2c89d1 100644
+--- a/Source/WebCore/page/Navigator.idl
++++ b/Source/WebCore/page/Navigator.idl
+@@ -40,6 +40,9 @@ module window {
+ 
+         readonly attribute boolean onLine;
+ 
++        readonly attribute [EnabledAtRuntime] NetworkInfo networkInfo;
++        readonly attribute [EnabledAtRuntime] Connection connection;
++
+ #if defined(ENABLE_GEOLOCATION) && ENABLE_GEOLOCATION
+         readonly attribute [EnabledAtRuntime] Geolocation geolocation;
+ #endif
+diff --git a/Source/WebCore/page/NetworkInfo.cpp b/Source/WebCore/page/NetworkInfo.cpp
+new file mode 100644
+index 0000000..7d07fd4
+--- /dev/null
++++ b/Source/WebCore/page/NetworkInfo.cpp
+@@ -0,0 +1,50 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics Inc.
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ *
++ * 1.  Redistributions of source code must retain the above copyright
++ *     notice, this list of conditions and the following disclaimer.
++ * 2.  Redistributions in binary form must reproduce the above copyright
++ *     notice, this list of conditions and the following disclaimer in the
++ *     documentation and/or other materials provided with the distribution.
++ * 3.  Neither the name of Apple Computer, Inc. ("Apple") nor the names of
++ *     its contributors may be used to endorse or promote products derived
++ *     from this software without specific prior written permission.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE AND ITS CONTRIBUTORS "AS IS" AND ANY
++ * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++ * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++ * DISCLAIMED. IN NO EVENT SHALL APPLE OR ITS CONTRIBUTORS BE LIABLE FOR ANY
++ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
++ * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
++ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#include "config.h"
++#include "NetworkInfo.h"
++
++namespace WebCore {
++
++NetworkInfo::NetworkInfo(Frame* frame)
++{
++    m_frame = frame;
++}
++
++NetworkInfo::~NetworkInfo()
++{
++}
++
++Connection* NetworkInfo::connection() const
++{
++    if (!m_connection)
++        m_connection = Connection::create(m_frame);
++    return m_connection.get();
++}
++
++} // namespace WebCore
+diff --git a/Source/WebCore/page/NetworkInfo.h b/Source/WebCore/page/NetworkInfo.h
+new file mode 100644
+index 0000000..9ada4fb
+--- /dev/null
++++ b/Source/WebCore/page/NetworkInfo.h
+@@ -0,0 +1,57 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics Inc.
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ *
++ * 1.  Redistributions of source code must retain the above copyright
++ *     notice, this list of conditions and the following disclaimer.
++ * 2.  Redistributions in binary form must reproduce the above copyright
++ *     notice, this list of conditions and the following disclaimer in the
++ *     documentation and/or other materials provided with the distribution.
++ * 3.  Neither the name of Apple Computer, Inc. ("Apple") nor the names of
++ *     its contributors may be used to endorse or promote products derived
++ *     from this software without specific prior written permission.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE AND ITS CONTRIBUTORS "AS IS" AND ANY
++ * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++ * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++ * DISCLAIMED. IN NO EVENT SHALL APPLE OR ITS CONTRIBUTORS BE LIABLE FOR ANY
++ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
++ * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
++ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#ifndef NetworkInfo_h
++#define NetworkInfo_h
++
++#include "Connection.h"
++
++#include <wtf/PassRefPtr.h>
++#include <wtf/RefCounted.h>
++
++namespace WebCore {
++
++    class Frame;
++
++    class NetworkInfo : public RefCounted<NetworkInfo> {
++    public:
++        static PassRefPtr<NetworkInfo> create(Frame* frame) { return adoptRef(new NetworkInfo(frame)); }
++
++        ~NetworkInfo();
++
++        Connection* connection() const;
++    private:
++        NetworkInfo(Frame*);
++
++        mutable RefPtr<Connection> m_connection;
++        Frame* m_frame;
++    };
++
++} // namespace WebCore
++
++#endif // NetworkInfo_h
+diff --git a/Source/WebCore/page/NetworkInfo.idl b/Source/WebCore/page/NetworkInfo.idl
+new file mode 100644
+index 0000000..97514d4
+--- /dev/null
++++ b/Source/WebCore/page/NetworkInfo.idl
+@@ -0,0 +1,30 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics Inc.
++ *
++ * All rights reserved.
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Library General Public
++ * License as published by the Free Software Foundation; either
++ * version 2 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Library General Public License for more details.
++ *
++ * You should have received a copy of the GNU Library General Public License
++ * along with this library; see the file COPYING.LIB.  If not, write to
++ * the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++ * Boston, MA 02110-1301, USA.
++ */
++
++module core {
++
++    // http://www.w3.org/TR/netinfo-api/#the_networkInfo_interface
++    interface [
++        OmitConstructor
++    ] NetworkInfo {
++        readonly attribute Connection connection;
++    };
++}
+diff --git a/Source/WebCore/platform/network/NetworkStateNotifier.cpp b/Source/WebCore/platform/network/NetworkStateNotifier.cpp
+index 19c8f98..c0c929d 100644
+--- a/Source/WebCore/platform/network/NetworkStateNotifier.cpp
++++ b/Source/WebCore/platform/network/NetworkStateNotifier.cpp
+@@ -29,6 +29,15 @@
+ #include <wtf/Assertions.h>
+ #include <wtf/StdLibExtras.h>
+ #include <wtf/Threading.h>
++#include <wtf/text/WTFString.h>
++
++#if OS(UNIX)
++#include <net/if.h>
++#include <sys/utsname.h>
++#include <sys/ioctl.h>
++#include <sys/types.h>
++#include <sys/socket.h>
++#endif
+ 
+ namespace WebCore {
+ 
+@@ -59,4 +68,37 @@ void NetworkStateNotifier::setOnLine(bool onLine)
+ }
+ #endif // PLATFORM(CHROMIUM) || PLATFORM(EFL)
+ 
++String NetworkStateNotifier::networkInformation() const
++{
++#if OS(UNIX)
++    struct ifreq* ifStart, *ifEnd;
++    struct ifreq ifRequest;
++    struct ifconf ifConfiguration;
++    struct ifreq ifRequests[10];
++
++    int sockFD = socket(AF_INET, SOCK_DGRAM, 0);
++
++    ifConfiguration.ifc_len = sizeof(ifRequests);
++    ifConfiguration.ifc_req = ifRequests;
++    if (ioctl(sockFD, SIOCGIFCONF, &ifConfiguration) < 0)
++        return String();
++
++    String deviceInterface;
++    ifEnd = ifRequests + (ifConfiguration.ifc_len / sizeof(struct ifreq));
++    for (ifStart = ifConfiguration.ifc_req; ifStart < ifEnd; ifStart++) {
++        if (ifStart->ifr_addr.sa_family == AF_INET) {
++            strncpy(ifRequest.ifr_name, ifStart->ifr_name, sizeof(ifRequest.ifr_name));
++            deviceInterface = static_cast<String>(ifRequest.ifr_name);
++            if (deviceInterface.startsWith("eth"))
++                return String("Ethernet");
++            else if (deviceInterface.startsWith("pdp"))
++                return String("3G");
++       }
++    }
++    return "Unknown";
++#else
++    return "Unknown";
++#endif
++}
++
+ }
+diff --git a/Source/WebCore/platform/network/NetworkStateNotifier.h b/Source/WebCore/platform/network/NetworkStateNotifier.h
+index 811eb8e..d5976bf 100644
+--- a/Source/WebCore/platform/network/NetworkStateNotifier.h
++++ b/Source/WebCore/platform/network/NetworkStateNotifier.h
+@@ -28,6 +28,7 @@
+ 
+ #include <wtf/FastAllocBase.h>
+ #include <wtf/Noncopyable.h>
++#include <wtf/text/WTFString.h>
+ 
+ #if PLATFORM(MAC)
+ 
+@@ -67,6 +68,8 @@ public:
+     void setOnLine(bool);
+ #endif
+ 
++    String networkInformation() const;
++
+ private:
+     bool m_isOnLine;
+     void (*m_networkStateChangedFunction)();

@@ -1,0 +1,143 @@
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index 62ddb7e..a4cd614 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,33 @@
++2011-08-15  Eunmi Lee  <eunmi15.lee@samsung.com>
++
++        [WK2] Synchronize UIProcess's fixedLayout variables with WebProcess's ones.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        When we change the fixedLayout UIProcess's variables are set firstly,
++        and then requests to apply changed fixedLayout are sended to the WebProcess.
++        In that case, UIProcess keeps changed values even though WebProcess fails to set fixedLayout.
++        So I changed codes to set UIProcess's fixedLayout variables
++        when didChange message is received from WebProcess instead of setting directly.
++
++        The fixedLayout variables are reset whenever creating new FrameView.
++        It breaks consistency of UIProcess's fixedLayout variables and WebProcess's ones.
++        So I modified codes to maintain old FrameView's fixedLayout variables.
++
++        * UIProcess/WebPageProxy.cpp:
++        (WebKit::WebPageProxy::setUseFixedLayout):
++        (WebKit::WebPageProxy::setFixedLayoutSize):
++        (WebKit::WebPageProxy::useFixedLayoutDidChange):
++        (WebKit::WebPageProxy::fixedLayoutSizeDidChange):
++        * UIProcess/WebPageProxy.h:
++        * UIProcess/WebPageProxy.messages.in:
++        * WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp:
++        (WebKit::WebFrameLoaderClient::transitionToCommittedForNewPage):
++        * WebProcess/WebPage/WebPage.cpp:
++        (WebKit::WebPage::setUseFixedLayout):
++        (WebKit::WebPage::setFixedLayoutSize):
++
+ 2011-08-15  Dmitry Titov  <dimich@chromium.org>
+ 
+         FrameLoaderClient::transferLoadingResourceFromPage does not have enough parameters
+diff --git a/Source/WebKit2/UIProcess/WebPageProxy.cpp b/Source/WebKit2/UIProcess/WebPageProxy.cpp
+index e29635e..ca0acde 100644
+--- a/Source/WebKit2/UIProcess/WebPageProxy.cpp
++++ b/Source/WebKit2/UIProcess/WebPageProxy.cpp
+@@ -1230,9 +1230,6 @@ void WebPageProxy::setUseFixedLayout(bool fixed)
+     if (fixed == m_useFixedLayout)
+         return;
+ 
+-    m_useFixedLayout = fixed;
+-    if (!fixed)
+-        m_fixedLayoutSize = IntSize();
+     process()->send(Messages::WebPage::SetUseFixedLayout(fixed), m_pageID);
+ }
+ 
+@@ -1244,7 +1241,6 @@ void WebPageProxy::setFixedLayoutSize(const IntSize& size)
+     if (size == m_fixedLayoutSize)
+         return;
+ 
+-    m_fixedLayoutSize = size;
+     process()->send(Messages::WebPage::SetFixedLayoutSize(size), m_pageID);
+ }
+ 
+@@ -1253,6 +1249,18 @@ void WebPageProxy::pageScaleFactorDidChange(double scaleFactor)
+     m_pageScaleFactor = scaleFactor;
+ }
+ 
++void WebPageProxy::useFixedLayoutDidChange(bool fixed)
++{
++    m_useFixedLayout = fixed;
++    if (!fixed)
++        m_fixedLayoutSize = IntSize();
++}
++
++void WebPageProxy::fixedLayoutSizeDidChange(const IntSize& size)
++{
++    m_fixedLayoutSize = size;
++}
++
+ void WebPageProxy::setMemoryCacheClientCallsEnabled(bool memoryCacheClientCallsEnabled)
+ {
+     if (!isValid())
+diff --git a/Source/WebKit2/UIProcess/WebPageProxy.h b/Source/WebKit2/UIProcess/WebPageProxy.h
+index d21f186..a0d5a12 100644
+--- a/Source/WebKit2/UIProcess/WebPageProxy.h
++++ b/Source/WebKit2/UIProcess/WebPageProxy.h
+@@ -411,6 +411,8 @@ public:
+ #endif
+ 
+     void pageScaleFactorDidChange(double);
++    void useFixedLayoutDidChange(bool);
++    void fixedLayoutSizeDidChange(const WebCore::IntSize&);
+ 
+     void setMemoryCacheClientCallsEnabled(bool);
+ 
+diff --git a/Source/WebKit2/UIProcess/WebPageProxy.messages.in b/Source/WebKit2/UIProcess/WebPageProxy.messages.in
+index 06d0e2a..594705f 100644
+--- a/Source/WebKit2/UIProcess/WebPageProxy.messages.in
++++ b/Source/WebKit2/UIProcess/WebPageProxy.messages.in
+@@ -136,6 +136,8 @@ messages -> WebPageProxy {
+     ValidateCommandCallback(WTF::String command, bool isEnabled, int32_t state, uint64_t callbackID)
+ 
+     PageScaleFactorDidChange(double scaleFactor)
++    UseFixedLayoutDidChange(bool fixed)
++    FixedLayoutSizeDidChange(WebCore::IntSize size)
+ 
+ #if PLATFORM(GTK)
+     # Support for GTK+ platform keybindings
+diff --git a/Source/WebKit2/WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp b/Source/WebKit2/WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp
+index 0249e96..2db7818 100644
+--- a/Source/WebKit2/WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp
++++ b/Source/WebKit2/WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp
+@@ -1150,7 +1150,10 @@ void WebFrameLoaderClient::transitionToCommittedForNewPage()
+     const ResourceResponse& response = m_frame->coreFrame()->loader()->documentLoader()->response();
+     m_frameHasCustomRepresentation = isMainFrame && WebProcess::shared().shouldUseCustomRepresentationForResponse(response);
+ 
+-    m_frame->coreFrame()->createView(webPage->size(), backgroundColor, false, IntSize(), false);
++    if (m_frame->coreFrame()->view())
++        m_frame->coreFrame()->createView(webPage->size(), backgroundColor, false, m_frame->coreFrame()->view()->fixedLayoutSize(), m_frame->coreFrame()->view()->useFixedLayout());
++    else
++        m_frame->coreFrame()->createView(webPage->size(), backgroundColor, false, IntSize(), false);
+ #endif
+ 
+     m_frame->coreFrame()->view()->setTransparent(!webPage->drawsBackground());
+diff --git a/Source/WebKit2/WebProcess/WebPage/WebPage.cpp b/Source/WebKit2/WebProcess/WebPage/WebPage.cpp
+index 57bf8f8..7d89fa1 100644
+--- a/Source/WebKit2/WebProcess/WebPage/WebPage.cpp
++++ b/Source/WebKit2/WebProcess/WebPage/WebPage.cpp
+@@ -809,6 +809,8 @@ void WebPage::setUseFixedLayout(bool fixed)
+     view->setUseFixedLayout(fixed);
+     if (!fixed)
+         view->setFixedLayoutSize(IntSize());
++
++    send(Messages::WebPageProxy::UseFixedLayoutDidChange(fixed));
+ }
+ 
+ void WebPage::setFixedLayoutSize(const IntSize& size)
+@@ -823,6 +825,8 @@ void WebPage::setFixedLayoutSize(const IntSize& size)
+ 
+     view->setFixedLayoutSize(size);
+     view->forceLayout();
++
++    send(Messages::WebPageProxy::FixedLayoutSizeDidChange(size));
+ }
+ 
+ void WebPage::installPageOverlay(PassRefPtr<PageOverlay> pageOverlay)

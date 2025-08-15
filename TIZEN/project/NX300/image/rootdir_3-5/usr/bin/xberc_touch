@@ -1,0 +1,8 @@
+#!/bin/sh
+
+xberc evlog 0
+xberc evlog_rule remove all
+xberc evlog_rule add deny all
+xberc evlog_rule add allow "minor=ButtonPress or minor=ButtonRelease or minor=MotionNotify"
+xberc evlog_rule add allow "minor=GenericEvent"
+xberc evlog 1

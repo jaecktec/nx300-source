@@ -1,0 +1,6 @@
+#!/bin/sh
+mkdir -p /etc/udev/rules.d
+if ! [ -L /etc/udev/rules.d/91-devman.rules ]; then
+	ln -s /usr/share/devman/udev-rules/91-devman.rules /etc/udev/rules.d/91-devman.rules
+fi
+

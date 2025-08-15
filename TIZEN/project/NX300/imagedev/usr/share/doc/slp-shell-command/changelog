@@ -1,0 +1,276 @@
+slp-shell-command (0.0.46) unstable; urgency=low
+
+  * add lcd flip control and dp window flip control cmd 
+
+ -- Lee Jaehyun <jay85.lee@samsung.com>  Tue, 23 Jul 2013 11:00:26 +0900
+
+slp-shell-command (0.0.45) unstable; urgency=low
+
+  * add lcd control cmd
+
+ -- yonghoon jo <yh0302.jo@samsung.com>  Mon, 18 Feb 2013 20:57:27 +0900
+
+slp-shell-command (0.0.44) unstable; urgency=low
+
+  * fix static ananlysis 
+
+ -- TAEKYUNG KIM <tksss.kim@samsung.com>  Mon, 21 Jan 2013 16:02:45 +0900
+
+slp-shell-command (0.0.43) unstable; urgency=low
+
+  * static analysis
+
+ -- TAEKYUNG KIM <tksss.kim@samsung.com>  Wed, 16 Jan 2013 22:05:30 +0900
+
+slp-shell-command (0.0.42) unstable; urgency=low
+
+  * fixed sys mmap cmd 
+
+ -- Kim Sungjun <sj.sj.kim@samsung.com>  Tue, 15 Jan 2013 20:46:13 +0900
+
+slp-shell-command (0.0.41) unstable; urgency=low
+
+  * added memory leak check function
+
+ -- Jiwoon Kim <jiwoon.kim@samsung.com>  Thu, 20 Dec 2012 15:17:25 +0900
+
+slp-shell-command (0.0.40) unstable; urgency=low
+
+  * fix compile error
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Tue, 18 Dec 2012 13:39:25 +0900
+
+slp-shell-command (0.0.39) unstable; urgency=low
+
+  * modify thread func.
+
+ -- Kwon Hyeog-Man <hman.kwon@samsung.com>  Mon, 03 Dec 2012 22:17:24 +0900
+
+slp-shell-command (0.0.38) unstable; urgency=low
+
+  * modify help funciton and add reset key.
+
+ -- Kwon Hyeog-Man <hman.kwon@samsung.com>  Mon, 03 Dec 2012 13:14:28 +0900
+
+slp-shell-command (0.0.37) unstable; urgency=low
+
+  * add test scripts. 
+
+ -- Kwon Hyeog-Man <hman.kwon@samsung.com>  Fri, 30 Nov 2012 21:39:10 +0900
+
+slp-shell-command (0.0.36) unstable; urgency=low
+
+  * fix firmware command to use firmware-upgrade-dev package.
+
+ -- Kwon Hyeog-Man <hman.kwon@samsung.com>  Thu, 22 Nov 2012 17:05:52 +0900
+
+slp-shell-command (0.0.35) unstable; urgency=low
+
+  * add log command
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Thu, 08 Nov 2012 16:01:12 +0900
+
+slp-shell-command (0.0.34) unstable; urgency=low
+
+  * add touch cmd 
+
+ -- yonghoon jo <yh0302.jo@samsung.com>  Fri, 02 Nov 2012 10:15:39 +0900
+
+slp-shell-command (0.0.33) unstable; urgency=low
+
+  * remove delay on shell_key 
+
+ -- yonghoon jo <yh0302.jo@samsung.com>  Fri, 19 Oct 2012 17:38:15 +0900
+
+slp-shell-command (0.0.32) unstable; urgency=low
+
+  * fix bug 
+
+ -- yonghoon jo <yh0302.jo@samsung.com>  Wed, 17 Oct 2012 21:38:44 +0900
+
+slp-shell-command (0.0.31) unstable; urgency=low
+
+  * build again
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Sat, 13 Oct 2012 18:53:34 +0900
+
+slp-shell-command (0.0.30) unstable; urgency=low
+
+  * add testing firmware version 
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Sat, 13 Oct 2012 18:47:50 +0900
+
+slp-shell-command (0.0.29) unstable; urgency=low
+
+  * add key - mode dial 
+
+ -- yonghoon jo <yh0302.jo@samsung.com>  Fri, 12 Oct 2012 15:07:01 +0900
+
+slp-shell-command (0.0.28) unstable; urgency=low
+
+  * add key cmd
+
+ -- yonghoon jo <yh0302.jo@samsung.com>  Fri, 12 Oct 2012 14:38:17 +0900
+
+slp-shell-command (0.0.27) unstable; urgency=low
+
+  * modify dependency
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Thu, 11 Oct 2012 16:35:12 +0900
+
+slp-shell-command (0.0.26) unstable; urgency=low
+
+  * modify dependency 
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Mon, 08 Oct 2012 12:58:03 +0900
+
+slp-shell-command (0.0.25) unstable; urgency=low
+
+  * revert control file 
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Sat, 06 Oct 2012 15:15:58 +0900
+
+slp-shell-command (0.0.24) unstable; urgency=low
+
+  * change control file 
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Sat, 06 Oct 2012 14:41:55 +0900
+
+slp-shell-command (0.0.23) unstable; urgency=low
+
+  * change control file 
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Sat, 06 Oct 2012 14:35:09 +0900
+
+slp-shell-command (0.0.22) unstable; urgency=low
+
+  * change control file 
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Sat, 06 Oct 2012 14:34:18 +0900
+
+slp-shell-command (0.0.21) unstable; urgency=low
+
+  * change pmu show kernel 
+
+ -- TAEKYUNG KIM <tksss.kim@samsung.com>  Thu, 27 Sep 2012 15:59:50 +0900
+
+slp-shell-command (0.0.20) unstable; urgency=low
+
+  * add opener cmd 
+
+ -- TAEKYUNG KIM <tksss.kim@samsung.com>  Thu, 20 Sep 2012 19:33:32 +0900
+
+slp-shell-command (0.0.19) unstable; urgency=low
+
+  * remove print 
+
+ -- sanghyuk.cha <sanghyuk.cha@samsung.com>  Tue, 18 Sep 2012 20:01:40 +0900
+
+slp-shell-command (0.0.18) unstable; urgency=low
+
+  * fix pmu error working 
+
+ -- TAEKYUNG KIM <tksss.kim@samsung.com>  Sat, 15 Sep 2012 18:12:16 +0900
+
+slp-shell-command (0.0.17) unstable; urgency=low
+
+  * add st gpio pindump command
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Sat, 25 Aug 2012 15:43:47 +0900
+
+slp-shell-command (0.0.16) unstable; urgency=low
+
+  * board info 
+
+ -- sanghyuk.cha <sanghyuk.cha@samsung.com>  Thu, 16 Aug 2012 16:02:25 +0900
+
+slp-shell-command (0.0.15) unstable; urgency=low
+
+  * For package uploading testing...
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Thu, 09 Aug 2012 10:06:46 +0900
+
+slp-shell-command (0.0.14) unstable; urgency=low
+
+  * update version
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Wed, 08 Aug 2012 21:35:49 +0900
+
+slp-shell-command (0.0.13) unstable; urgency=low
+
+  * pakage error 
+
+ -- sanghyuk.cha <sanghyuk.cha@samsung.com>  Wed, 08 Aug 2012 15:04:42 +0900
+
+slp-shell-command (0.0.12) unstable; urgency=low
+
+  * add log 
+
+ -- sanghyuk.cha <sanghyuk.cha@samsung.com>  Wed, 08 Aug 2012 14:40:35 +0900
+
+slp-shell-command (0.0.11) unstable; urgency=low
+
+  * Add rtc_s.exe 
+
+ -- tkssskim <tkssskim@samsung.com>  Sat, 28 Jul 2012 00:20:37 +0900
+
+slp-shell-command (0.0.10) unstable; urgency=low
+
+  * Add PMU Set, CLK Show/ Set
+
+ -- tkssskim <tkssskim@samsung.com>  Thu, 12 Jul 2012 11:43:27 +0900
+
+slp-shell-command (0.0.9) unstable; urgency=low
+
+  * add capture console 
+
+ -- sanghyuk.cha <sanghyuk.cha@samsung.com>  Mon, 09 Jul 2012 19:27:37 +0900
+
+slp-shell-command (0.0.8) unstable; urgency=low
+
+  * add pmu register show cmd.
+    the register set : ISOEN, SCPRE, SCALL
+
+ -- tkssskim <tkssskim@samsung.com>  Fri, 06 Jul 2012 13:19:07 +0900
+
+slp-shell-command (0.0.7) unstable; urgency=low
+
+  *add lib 
+
+ -- sanghyuk.cha <sanghyuk.cha@samsung.com>  Thu, 05 Jul 2012 14:37:47 +0900
+
+slp-shell-command (0.0.6) unstable; urgency=low
+
+  * Interface  
+
+ -- sanghyuk.cha <sanghyuk.cha@samsung.com>  Tue, 03 Jul 2012 13:41:42 +0900
+
+slp-shell-command (0.0.5) unstable; urgency=low
+
+  * fix package dependency error
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Mon, 25 Jun 2012 16:15:15 +0900
+
+slp-shell-command (0.0.4) unstable; urgency=low
+
+  * implemnet gpio and hdmi commnads
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Mon, 25 Jun 2012 15:33:01 +0900
+
+slp-shell-command (0.0.3) unstable; urgency=low
+
+  * implement readl, dump commands
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Fri, 22 Jun 2012 20:49:38 +0900
+
+slp-shell-command (0.0.2) unstable; urgency=low
+
+  * fix dependency error
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Fri, 22 Jun 2012 11:39:50 +0900
+
+slp-shell-command (0.0.1) unstable; urgency=low
+
+  * Init
+
+ -- Seunchul Jeon <sc.jun@samsung.com>  Fri, 22 June 2012 10:50:00 +0900

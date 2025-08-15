@@ -1,0 +1,11 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: UI Gadget
+Description: UI Gadget Library
+Version: 0.1.0
+Requires: bundle x11
+Libs: -L${libdir} -lui-gadget
+Cflags: -I${includedir}

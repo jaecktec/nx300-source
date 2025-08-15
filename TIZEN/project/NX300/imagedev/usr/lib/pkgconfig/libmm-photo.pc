@@ -1,0 +1,13 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include/libmm-photo
+
+Name: libmm-photo
+Description: Photo capture and playback package
+Version: 1.0.1
+Libs: -L${libdir} -lmm-photo
+
+Cflags: -I${includedir}

@@ -1,0 +1,88 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 90b8300..36fe345 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,21 @@
++2011-09-05  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Add missing void parameter
++        https://bugs.webkit.org/show_bug.cgi?id=66542
++
++        Reviewed by NOBODY (OOPS!).
++
++        The APIs which don't have parameter need to have *void* parameter because
++        EFL APIs tends to be C-coding style.
++
++        * ewk/ewk_private.h:
++        * ewk/ewk_settings.cpp:
++        (ewk_settings_cache_directory_path_get):
++        * ewk/ewk_util.cpp:
++        (ewk_util_javascript_gc_collect):
++        (ewk_util_javascript_gc_object_count_get):
++        (ewk_util_worker_thread_count):
++
+ 2011-09-04  Ryuan Choi  <ryuan.choi@samsung.com>
+ 
+         [EFL] Rename ewk_view_(single|tiled).c to ewk_view_(single|tiled).cpp
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index 9cb5a85..a59827a 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -143,10 +143,10 @@ void ewk_view_js_window_object_clear(Evas_Object *o, Evas_Object *frame);
+ #endif
+ 
+ int ewk_util_dpi_get(void);
+-void ewk_util_javascript_gc_collect();
++void ewk_util_javascript_gc_collect(void);
+ void ewk_util_javascript_gc_alternate_thread_collect(Eina_Bool waitUntilDone);
+-unsigned ewk_util_javascript_gc_object_count_get();
+-unsigned ewk_util_worker_thread_count();
++unsigned ewk_util_javascript_gc_object_count_get(void);
++unsigned ewk_util_worker_thread_count(void);
+ 
+ #if ENABLE(TOUCH_EVENTS)
+ void ewk_view_need_touch_events_set(Evas_Object*, bool needed);
+diff --git a/Source/WebKit/efl/ewk/ewk_settings.cpp b/Source/WebKit/efl/ewk/ewk_settings.cpp
+index c190af7..c8ca6f4 100644
+--- a/Source/WebKit/efl/ewk/ewk_settings.cpp
++++ b/Source/WebKit/efl/ewk/ewk_settings.cpp
+@@ -270,7 +270,7 @@ Eina_Bool ewk_settings_cache_directory_path_set(const char *path)
+ #endif
+ }
+ 
+-const char *ewk_settings_cache_directory_path_get()
++const char *ewk_settings_cache_directory_path_get(void)
+ {
+ #if ENABLE(OFFLINE_WEB_APPLICATIONS)
+     return _ewk_cache_directory_path;
+diff --git a/Source/WebKit/efl/ewk/ewk_util.cpp b/Source/WebKit/efl/ewk/ewk_util.cpp
+index 08b3c03..d867851 100644
+--- a/Source/WebKit/efl/ewk/ewk_util.cpp
++++ b/Source/WebKit/efl/ewk/ewk_util.cpp
+@@ -116,7 +116,7 @@ Evas_Object *ewk_util_image_from_cairo_surface_add(Evas *canvas, cairo_surface_t
+  *
+  * Performs garbage collection of JavaScript objects.
+  */
+-void ewk_util_javascript_gc_collect()
++void ewk_util_javascript_gc_collect(void)
+ {
+     WebCore::gcController().garbageCollectNow();
+ }
+@@ -139,7 +139,7 @@ void ewk_util_javascript_gc_alternate_thread_collect(Eina_Bool waitUntilDone)
+  *
+  * Returns the number of current JavaScript objects.
+  */
+-unsigned ewk_util_javascript_gc_object_count_get()
++unsigned ewk_util_javascript_gc_object_count_get(void)
+ {
+     return WebCore::JSDOMWindow::commonJSGlobalData()->heap.objectCount();
+ }
+@@ -149,7 +149,7 @@ unsigned ewk_util_javascript_gc_object_count_get()
+  *
+  * Returns the number of current worked threads.
+  */
+-unsigned ewk_util_worker_thread_count()
++unsigned ewk_util_worker_thread_count(void)
+ {
+ #if ENABLE(WORKERS)
+     return WebCore::WorkerThread::workerThreadCount();

@@ -1,0 +1,83 @@
+<?xml version="1.0"?>
+<layout label_type="QTY_DEFAULT" width="290" height="252" key_width="140" key_height="56" name="POPUP_URL" style="popup" display_type="portrait" vibe_style="DEFAULT" sound_style="DEFAULT" magnifier="false">
+  <background_image>
+    <rec button="normal">textinput_moa_button2_nml.png</rec>
+    <rec button="pressed">textinput_moa_button2_press.png</rec>
+    <rec button="disabled">textinput_moa_button2_nml.png</rec>
+  </background_image>
+  <image_path>
+    <button_normal>textinput_popup_bg3.png</button_normal>
+  </image_path>
+  <row y="5">
+    <key x="5" key_type="unicode">
+      <label>
+        <rec>.co.kr</rec>
+      </label>
+      <key_value>
+        <rec>.co.kr</rec>
+      </key_value>
+    </key>
+    <key x="145" key_type="unicode">
+      <label>
+        <rec>.or.kr</rec>
+      </label>
+      <key_value>
+        <rec>.or.kr</rec>
+      </key_value>
+    </key>
+  </row>
+  <row y="61">
+    <key x="5" key_type="unicode">
+      <label>
+        <rec>.ac.kr</rec>
+      </label>
+      <key_value>
+        <rec>.ac.kr</rec>
+      </key_value>
+    </key>
+    <key x="145" key_type="unicode">
+      <label>
+        <rec>.go.kr</rec>
+      </label>
+      <key_value>
+        <rec>.go.kr</rec>
+      </key_value>
+    </key>
+  </row>
+  <row y="117">
+    <key x="5" key_type="unicode">
+      <label>
+        <rec>.net</rec>
+      </label>
+      <key_value>
+        <rec>.net</rec>
+      </key_value>
+    </key>
+    <key x="145" key_type="unicode">
+      <label>
+        <rec>.org</rec>
+      </label>
+      <key_value>
+        <rec>.org</rec>
+      </key_value>
+    </key>
+  </row>
+  <row y="173">
+    <key x="5" key_type="unicode">
+      <label>
+        <rec>.edu</rec>
+      </label>
+      <key_value>
+        <rec>.edu</rec>
+      </key_value>
+    </key>
+    <key x="145" key_type="unicode">
+      <label>
+        <rec>.gov</rec>
+      </label>
+      <key_value>
+        <rec>.gov</rec>
+      </key_value>
+    </key>
+  </row>
+</layout>

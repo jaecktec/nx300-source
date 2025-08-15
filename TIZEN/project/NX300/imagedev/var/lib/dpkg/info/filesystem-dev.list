@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/include
+/usr/include/filesystem
+/usr/include/filesystem/exfat_ioctl.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/filesystem-dev
+/usr/share/doc/filesystem-dev/changelog
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/.pc

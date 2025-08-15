@@ -1,0 +1,7 @@
+'DAC1L Mixer AIF2 Switch':1:1
+'DAC1R Mixer AIF2 Switch':1:0
+'DAC1 Switch':2:1,1
+'Left Output Mixer DAC Switch':1:1
+'Right Output Mixer DAC Switch':1:1
+'Headphone Switch':2:1,1
+'Enable on Suspend':1:1

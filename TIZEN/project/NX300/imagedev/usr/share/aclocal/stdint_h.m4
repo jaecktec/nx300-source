@@ -1,0 +1,1 @@
+/home/songha.choi/sbs/tools/usr/share/aclocal/stdint_h.m4

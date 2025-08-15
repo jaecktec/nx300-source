@@ -1,0 +1,358 @@
+diff --git a/ChangeLog b/ChangeLog
+index ac6e82b..5af86ca 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,14 @@
++2011-12-05  Michał Pakuła vel Rutka  <m.pakula@samsung.com>
++
++        [EFL] Add context menus for EWebLauncher
++        https://bugs.webkit.org/show_bug.cgi?id=?????
++
++        Adds context menus for EWebLauncher.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * Source/cmake/FindEFL.cmake: Add elementary to search list.
++
+ 2011-12-02  Michał Pakuła vel Rutka  <m.pakula@samsung.com>
+ 
+         [EFL] Context menu restore.
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 77e897c..9623b77 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,20 @@
++2011-12-05  Michał Pakuła vel Rutka  <m.pakula@samsung.com>
++
++        [EFL] Add context menus for EWebLauncher
++        https://bugs.webkit.org/show_bug.cgi?id=?????
++
++        Adds context menus for EWebLauncher.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_contextmenu.cpp: Added parent menu object to Ewk_Context_Menu_Item.
++        (ewk_context_menu_item_new): Added parent menu.
++        (ewk_context_menu_item_parent_get): Added and implemented.
++        (ewk_context_menu_new): Added setting parent menu for Ewk_Context_Menu_Core items.
++        (ewk_context_menu_item_append): Adjusted to match new ewk_context_menu_new implementation.
++        (ewk_context_menu_core_items_parent_set): Added and implemented.
++        * ewk/ewk_contextmenu.h: Changes in functions declarations.
++
+ 2011-12-02  Michał Pakuła vel Rutka  <m.pakula@samsung.com>
+ 
+         Need a short description and bug URL (OOPS!)
+diff --git a/Source/WebKit/efl/ewk/ewk_contextmenu.cpp b/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
+index 3398636..03f2e7d 100644
+--- a/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
++++ b/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
+@@ -58,6 +58,7 @@ struct _Ewk_Context_Menu_Item {
+ 
+     const char* title; /**< contains the title of the item */
+     Ewk_Context_Menu* submenu; /**< contains the pointer to the submenu of the item */
++    Ewk_Context_Menu* parentmenu;
+ 
+     bool checked : 1;
+     bool enabled : 1;
+@@ -105,6 +106,7 @@ const Eina_List* ewk_context_menu_item_list_get(const Ewk_Context_Menu* menu)
+ 
+ Ewk_Context_Menu_Item* ewk_context_menu_item_new(Ewk_Context_Menu_Item_Type type,
+                                                  Ewk_Context_Menu_Action action, Ewk_Context_Menu* submenu,
++                                                 Ewk_Context_Menu* parentmenu,
+                                                  const char* title, Eina_Bool checked, Eina_Bool enabled)
+ {
+     Ewk_Context_Menu_Item* item = static_cast<Ewk_Context_Menu_Item*>(malloc(sizeof(*item)));
+@@ -115,6 +117,7 @@ Ewk_Context_Menu_Item* ewk_context_menu_item_new(Ewk_Context_Menu_Item_Type type
+     item->action = action;
+     item->title = eina_stringshare_add(title);
+     item->submenu = submenu;
++    item->parentmenu = parentmenu;
+     item->checked = checked;
+     item->enabled = enabled;
+ 
+@@ -211,6 +214,12 @@ Eina_Bool ewk_context_menu_item_enabled_set(Ewk_Context_Menu_Item* item, Eina_Bo
+     return true;
+ }
+ 
++Ewk_Context_Menu* ewk_context_menu_item_parent_get(Ewk_Context_Menu_Item* o)
++{
++    EINA_SAFETY_ON_NULL_RETURN_VAL(o, 0);
++    return o->parentmenu;
++}
++
+ 
+ /* internal methods ****************************************************/
+ 
+@@ -243,6 +252,7 @@ Ewk_Context_Menu* ewk_context_menu_new(Evas_Object* view, Ewk_Context_Menu_Core*
+     menu->view = view;
+     menu->controller = controller;
+     menu->coreMenu = coreMenu;
++    ewk_context_menu_core_items_parent_set(menu);
+ 
+     evas_object_smart_callback_call(menu->view, "contextmenu,new", menu);
+ 
+@@ -287,7 +297,7 @@ void ewk_context_menu_item_append(Ewk_Context_Menu_Core* coreMenu, const WebCore
+     Ewk_Context_Menu_Action action = static_cast<Ewk_Context_Menu_Action>(core.action());
+ 
+     Ewk_Context_Menu_Item* menu_item = ewk_context_menu_item_new
+-                                           (type, action, 0, core.title().utf8().data(), core.checked(),
++                                           (type, action, 0, 0, core.title().utf8().data(), core.checked(),
+                                            core.enabled());
+     EINA_SAFETY_ON_NULL_RETURN(menu_item);
+ 
+@@ -344,4 +354,22 @@ Ewk_Context_Menu_Core* ewk_context_menu_core_new()
+     coreMenu->items = 0;
+     return coreMenu;
+ }
++
++/**
++ * @internal
++ *
++ * Sets parent menu for items in coreMenu
++ *
++ * @param menu the context menu object
++ */
++void ewk_context_menu_core_items_parent_set(Ewk_Context_Menu* menu)
++{
++    EINA_SAFETY_ON_NULL_RETURN(menu);
++    EINA_SAFETY_ON_NULL_RETURN(menu->coreMenu);
++
++    Eina_List* l;
++    void* item;
++    EINA_LIST_FOREACH(menu->coreMenu->items, l, item)
++        static_cast<Ewk_Context_Menu_Item*>(item)->parentmenu = menu;
++}
+ #endif
+diff --git a/Source/WebKit/efl/ewk/ewk_contextmenu.h b/Source/WebKit/efl/ewk/ewk_contextmenu.h
+index 9fbc48b..6995ac0 100644
+--- a/Source/WebKit/efl/ewk/ewk_contextmenu.h
++++ b/Source/WebKit/efl/ewk/ewk_contextmenu.h
+@@ -197,7 +197,7 @@ EAPI const Eina_List            *ewk_context_menu_item_list_get(const Ewk_Contex
+  *
+  * @note The return value @b should @b be freed after use.
+  */
+-EAPI Ewk_Context_Menu_Item      *ewk_context_menu_item_new(Ewk_Context_Menu_Item_Type type, Ewk_Context_Menu_Action action, Ewk_Context_Menu *submenu, const char *title, Eina_Bool checked, Eina_Bool enabled);
++EAPI Ewk_Context_Menu_Item      *ewk_context_menu_item_new(Ewk_Context_Menu_Item_Type type, Ewk_Context_Menu_Action action, Ewk_Context_Menu *submenu, Ewk_Context_Menu* parentmenu, const char *title, Eina_Bool checked, Eina_Bool enabled);
+ 
+ /**
+  * Destroys the item of the context menu object.
+@@ -319,6 +319,9 @@ EAPI Eina_Bool                   ewk_context_menu_item_enabled_get(const Ewk_Con
+  */
+ EAPI Eina_Bool                   ewk_context_menu_item_enabled_set(Ewk_Context_Menu_Item *o, Eina_Bool enabled);
+ 
++EAPI Ewk_Context_Menu*           ewk_context_menu_item_parent_get(Ewk_Context_Menu_Item* o);
++
++void                             ewk_context_menu_core_items_parent_set(Ewk_Context_Menu* menu);
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/Source/cmake/FindEFL.cmake b/Source/cmake/FindEFL.cmake
+index 8b12065..3b396b2 100644
+--- a/Source/cmake/FindEFL.cmake
++++ b/Source/cmake/FindEFL.cmake
+@@ -9,7 +9,8 @@ PKG_CHECK_MODULES (EFLDEPS REQUIRED
+   ecore>=1.0.999.59763
+   ecore-file>=1.0.0
+   ecore-evas>=1.0.999.59763
+-  edje>=1.0.0)
++  edje>=1.0.0
++  elementary>=0.7.0)
+ PKG_CHECK_MODULES (EINA REQUIRED eina>=1.0.0)
+ PKG_CHECK_MODULES (ECORE_X ecore-x>=1.0.0)
+ PKG_CHECK_MODULES (EVAS REQUIRED evas>=1.0.0)
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index 5fa0ebd..04c79cf 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,22 @@
++2011-12-05  Michał Pakuła vel Rutka  <m.pakula@samsung.com>
++
++        [EFL] Add context menus for EWebLauncher
++        https://bugs.webkit.org/show_bug.cgi?id=?????
++
++        Adds context menus for EWebLauncher.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * EWebLauncher/CMakeLists.txt: Added elementary.
++        * EWebLauncher/main.c: Added popup object and contextMenuPoint to _ELauncher structure.
++        (on_mouse_down): Added calling context menu on right-mouse click.
++        (on_contextmenu_selected): Added and implemented.
++        (on_context_menu_del): Added and implemented.
++        (on_contextmenu_show): Added and implemented.
++        (on_contextmenu_free): Added and implemented.
++        (browserCreate): Added callbacks "contextmenu,show" and "contextmenu,free".
++        (main): Added elementary initialization.
++
+ 2011-12-02  Hajime Morrita  <morrita@chromium.org>
+ 
+         Unreviewed, rolling out r101751 and r101775.
+diff --git a/Tools/EWebLauncher/CMakeLists.txt b/Tools/EWebLauncher/CMakeLists.txt
+index 69ac7bf..7d80451 100644
+--- a/Tools/EWebLauncher/CMakeLists.txt
++++ b/Tools/EWebLauncher/CMakeLists.txt
+@@ -9,6 +9,7 @@ SET(EWebLauncher_LIBRARIES
+     ${Cairo_LIBRARIES}
+     ${ECORE_X_LIBRARIES}
+     ${EDJE_LIBRARIES}
++    ${ELEMENTARY_LIBRARIES}
+     ${EFLDEPS_LIBRARIES}
+     ${EVAS_LIBRARIES}
+     ${LIBXML2_LIBRARIES}
+@@ -20,6 +21,7 @@ SET(EWebLauncher_INCLUDE_DIRECTORIES
+     "${WEBKIT_DIR}/efl/ewk"
+     ${Cairo_INCLUDE_DIRS}
+     ${EDJE_INCLUDE_DIRS}
++    ${ELEMENTARY_INCLUDE_DIRS}
+     ${EFLDEPS_INCLUDE_DIRS}
+     ${EVAS_INCLUDE_DIRS}
+ )
+@@ -27,6 +29,7 @@ SET(EWebLauncher_INCLUDE_DIRECTORIES
+ SET(EWebLauncher_LINK_FLAGS
+     ${ECORE_X_LDFLAGS}
+     ${EDJE_LDFLAGS}
++    ${ELEMENTARY_LDFLAGS}
+     ${EFLDEPS_LDFLAGS}
+     ${EVAS_LDFLAGS}
+ )
+diff --git a/Tools/EWebLauncher/main.c b/Tools/EWebLauncher/main.c
+index 1118183..70f54d9 100644
+--- a/Tools/EWebLauncher/main.c
++++ b/Tools/EWebLauncher/main.c
+@@ -36,6 +36,7 @@
+ #include <Ecore_Getopt.h>
+ #include <Ecore_X.h>
+ #include <Edje.h>
++#include <Elementary.h>
+ #include <Evas.h>
+ #include <limits.h>
+ #include <stdio.h>
+@@ -144,6 +145,8 @@ typedef struct _ELauncher {
+     const char *userAgent;
+     const char *backingStore;
+     unsigned char isFlattening;
++    Evas_Object *popup;
++    Evas_Coord_Point contextMenuPoint;
+ } ELauncher;
+ 
+ static void browserDestroy(Ecore_Evas *ee);
+@@ -404,6 +407,12 @@ on_mouse_down(void* data, Evas* e, Evas_Object* webview, void* event_info)
+     Evas_Event_Mouse_Down *ev = (Evas_Event_Mouse_Down*) event_info;
+     if (ev->button == 2)
+         evas_object_focus_set(webview, !evas_object_focus_get(webview));
++    else if (ev->button == 3) {
++        ELauncher *app = (ELauncher *) data;
++
++        app->contextMenuPoint = ev->canvas;
++        ewk_view_context_menu_forward_event(webview, ev);
++    }
+ }
+ 
+ static void
+@@ -552,6 +561,65 @@ on_key_down(void *data, Evas *e, Evas_Object *obj, void *event_info)
+ }
+ 
+ static void
++on_contextmenu_selected(void *user_data, Evas_Object *obj, void *event_info)
++{
++    Ewk_Context_Menu_Item* webkit_item = (Ewk_Context_Menu_Item *) user_data;
++    ewk_context_menu_item_select(ewk_context_menu_item_parent_get(webkit_item), webkit_item);
++    evas_object_hide(obj);
++}
++
++static void
++on_context_menu_del(void *user_data, Evas_Object *obj, void *event_info)
++{
++    ELauncher *app = (ELauncher *) user_data;
++    if (!app->popup)
++        return;
++
++    evas_object_del(app->popup);
++    app->popup = NULL;
++}
++
++static void
++on_contextmenu_show(void *user_data, Evas_Object *obj, void *event_info)
++{
++    ELauncher *app = (ELauncher *) user_data;
++    Ewk_Context_Menu* menu = (Ewk_Context_Menu *) event_info;
++
++    const Eina_List* menuList;
++    const Eina_List* l;
++    Ewk_Context_Menu_Item* ewkMenuItem;
++
++    if (app->popup) {
++        evas_object_del(app->popup);
++        app->popup = NULL;
++    }
++    app->popup = elm_ctxpopup_add(app->browser);
++
++    menuList = ewk_context_menu_item_list_get(menu);
++
++    EINA_LIST_FOREACH(menuList, l, ewkMenuItem) {
++        if (ewk_context_menu_item_type_get(ewkMenuItem) == EWK_ACTION_TYPE) {
++            Elm_Object_Item *elmMenuItem = elm_ctxpopup_item_append(app->popup, ewk_context_menu_item_title_get(ewkMenuItem), NULL, on_contextmenu_selected, ewkMenuItem);
++            elm_object_item_disabled_set(elmMenuItem, !ewk_context_menu_item_enabled_get(ewkMenuItem));
++        }
++    }
++    evas_object_smart_callback_add(app->popup, "dismissed", on_context_menu_del, app);
++    evas_object_move(app->popup, app->contextMenuPoint.x, app->contextMenuPoint.y);
++    evas_object_show(app->popup);
++}
++
++static void
++on_contextmenu_free(void *user_data, Evas_Object *obj, void *event_info)
++{
++    ELauncher *app = (ELauncher *) user_data;
++
++    if (app->popup) {
++        evas_object_del(app->popup);
++        app->popup = NULL;
++    }
++}
++
++static void
+ on_browser_del(void *data, Evas *evas, Evas_Object *browser, void *event)
+ {
+     ELauncher *app = (ELauncher*) data;
+@@ -569,6 +637,7 @@ quit(Eina_Bool success, const char *msg)
+     edje_shutdown();
+     ecore_evas_shutdown();
+     ecore_file_shutdown();
++    elm_shutdown();
+ 
+     if (msg)
+         fputs(msg, (success) ? stdout : stderr);
+@@ -626,6 +695,8 @@ browserCreate(const char *url, const char *theme, const char *userAgent, Eina_Re
+     evas_object_layer_set(app->bg, EVAS_LAYER_MIN);
+     evas_object_show(app->bg);
+ 
++    app->popup = NULL;
++
+     if (backingStore && !strcasecmp(backingStore, "tiled")) {
+         app->browser = ewk_view_tiled_add(app->evas);
+         info("backing store: tiled\n");
+@@ -666,6 +737,9 @@ browserCreate(const char *url, const char *theme, const char *userAgent, Eina_Re
+     evas_object_event_callback_add(app->browser, EVAS_CALLBACK_FOCUS_OUT, on_focus_out, app);
+     evas_object_event_callback_add(app->browser, EVAS_CALLBACK_DEL, on_browser_del, app);
+ 
++    evas_object_smart_callback_add(app->browser, "contextmenu,show", on_contextmenu_show, app);
++    evas_object_smart_callback_add(app->browser, "contextmenu,free", on_contextmenu_free, app);
++
+     evas_object_move(app->browser, 10, 10);
+     evas_object_resize(app->browser, geometry.w - 20, geometry.h - 20);
+ 
+@@ -790,6 +864,13 @@ main(int argc, char *argv[])
+         return EXIT_FAILURE;
+     }
+ 
++    if (!elm_init(argc, argv)) {
++        edje_shutdown();
++        ecore_evas_shutdown();
++        ecore_file_shutdown();
++        return EXIT_FAILURE;
++    }
++
+     ecore_app_args_set(argc, (const char**) argv);
+     args = ecore_getopt_parse(&options, values, argc, argv);
+ 

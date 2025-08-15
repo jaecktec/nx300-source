@@ -1,0 +1,10 @@
+/.
+/usr
+/usr/include
+/usr/include/mmf
+/usr/include/mmf/mm_player_sndeffect.h
+/usr/include/mmf/mm_player_internal.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-player-internal-dev
+/usr/share/doc/libmm-player-internal-dev/changelog.Debian.gz

@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Villusíða"
+
+msgid "Web page temporarily not available"
+msgstr "Vefsíðan er ekki tiltæk eins og er"
+
+msgid "Web page not available"
+msgstr "Vefsíðan er ekki tiltæk"
+
+msgid "Failed to load frames"
+msgstr "Mistókst að hlaða ramma"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Eftirfarandi villa kom upp þegar vefsíðan %s var sótt."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Tókst ekki að sækja vefsíðu. (Vefsíðan liggur hugsanlega niðri tímabundið eða hefur flust á aðra slóð)"
+
+msgid "The most likely cause is given below"
+msgstr "Líklegasta orsökin kemur fram að neðan"
+
+msgid "Network connection not established normally"
+msgstr "Eðlilegri nettengingu var ekki komið á"
+
+msgid "Check Web page URL"
+msgstr "Athugaðu slóð vefsíðunnar"
+
+msgid "Reload Web page later"
+msgstr "Endurnýjaðu vefsíðuna síðar"
+

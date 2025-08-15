@@ -1,0 +1,11 @@
+441cc6e871d9bfb76ff4afa13e69d903  usr/lib/libethumb.so.1.0.0
+7a3a47b208735a0880b48fbfcfdcd7f3  usr/lib/libethumb_client.so.1.0.0
+418271403f834ee0a124ce9d3c0ee019  usr/share/dbus-1/services/org.enlightenment.Ethumb.service
+e483354eace38d717e2662c84d33b8d2  usr/share/doc/libethumb/AUTHORS
+d952aa103a82880d7d20103f28a4ac0f  usr/share/doc/libethumb/BUGS
+97f0e26744972e4dbb56daab7b13d69f  usr/share/doc/libethumb/README
+4297ab6f0edb1e7254ebda79934bdd35  usr/share/doc/libethumb/TODO
+a0e58f235dd55ac29e6fa6996e1bb1fd  usr/share/doc/libethumb/buildinfo.gz
+1ead4c5f65ed43c4704ec03d7b1d1b59  usr/share/doc/libethumb/changelog.gz
+5c0eea93cd2eb2ea949f9eb3ea5075a1  usr/share/doc/libethumb/copyright
+87c40da6460d849279a5a010750af08d  usr/share/ethumb/data/frames/default.edj

@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/slp-shell-command-dbg
+/usr/share/doc/slp-shell-command-dbg/changelog
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/bin
+/usr/lib/debug/usr/bin/rtc_s
+/usr/lib/debug/usr/bin/st
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libslp-shell-command.so

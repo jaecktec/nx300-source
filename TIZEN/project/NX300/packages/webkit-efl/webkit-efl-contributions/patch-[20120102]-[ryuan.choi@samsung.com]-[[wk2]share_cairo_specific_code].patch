@@ -1,0 +1,78 @@
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index 3019de3..94c35b6 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,16 @@
++2012-01-02  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [WK2] Share cairo specific codes with EFL port.
++        https://bugs.webkit.org/show_bug.cgi?id=75404
++
++        Reviewed by NOBODY (OOPS!).
++
++        Change PLATFORM(GTK) to USE(CAIRO) in WebGraphicsContext{h,cpp} to share with EFL port.
++
++        * Shared/WebGraphicsContext.cpp:
++        (WebKit::WebGraphicsContext::WebGraphicsContext):
++        * Shared/WebGraphicsContext.h:
++
+ 2012-01-01  Dan Bernstein  <mitz@apple.com>
+ 
+         EnvironmentUtilities::stripValuesEndingWithString enters an infinite loop if the search value
+diff --git a/Source/WebKit2/Shared/WebGraphicsContext.cpp b/Source/WebKit2/Shared/WebGraphicsContext.cpp
+index 72220b3..01dfcfd 100644
+--- a/Source/WebKit2/Shared/WebGraphicsContext.cpp
++++ b/Source/WebKit2/Shared/WebGraphicsContext.cpp
+@@ -26,9 +26,9 @@
+ #include "config.h"
+ #include "WebGraphicsContext.h"
+ 
+-#if PLATFORM(GTK) 
+-#include <WebCore/PlatformContextCairo.h> 
+-#endif 
++#if USE(CAIRO)
++#include <WebCore/PlatformContextCairo.h>
++#endif
+ 
+ using namespace WebCore;
+ 
+@@ -37,7 +37,7 @@ namespace WebKit {
+ WebGraphicsContext::WebGraphicsContext(GraphicsContext* graphicsContext)
+ #if USE(CG)
+     : m_platformContext(graphicsContext->platformContext())
+-#elif PLATFORM(GTK)
++#elif USE(CAIRO)
+     : m_platformContext(graphicsContext->platformContext()->cr())
+ #endif
+ {
+diff --git a/Source/WebKit2/Shared/WebGraphicsContext.h b/Source/WebKit2/Shared/WebGraphicsContext.h
+index 5f72aae..e048ab4 100644
+--- a/Source/WebKit2/Shared/WebGraphicsContext.h
++++ b/Source/WebKit2/Shared/WebGraphicsContext.h
+@@ -32,7 +32,7 @@
+ 
+ #if USE(CG)
+ #include <wtf/RetainPtr.h>
+-#elif PLATFORM(GTK)
++#elif USE(CAIRO)
+ #include "RefPtrCairo.h"
+ #endif
+ 
+@@ -49,7 +49,7 @@ public:
+ 
+ #if USE(CG)
+     CGContextRef platformContext() { return m_platformContext.get(); }
+-#elif PLATFORM(GTK)
++#elif USE(CAIRO)
+     cairo_t* platformContext() { return m_platformContext.get(); }
+ #endif
+ 
+@@ -61,7 +61,7 @@ private:
+ 
+ #if USE(CG)
+     RetainPtr<CGContextRef> m_platformContext;
+-#elif PLATFORM(GTK)
++#elif USE(CAIRO)
+     RefPtr<cairo_t> m_platformContext;
+ #endif
+ };

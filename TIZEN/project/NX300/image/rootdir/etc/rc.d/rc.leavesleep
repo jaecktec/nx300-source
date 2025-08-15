@@ -1,0 +1,5 @@
+export DISPLAY=:0
+
+echo "Stoppping Boot animation..."
+vconftool set -t string memory/boot-animation/restart start:restart
+

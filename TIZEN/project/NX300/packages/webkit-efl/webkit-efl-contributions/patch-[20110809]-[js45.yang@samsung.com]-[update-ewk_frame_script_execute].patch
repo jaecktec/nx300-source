@@ -1,0 +1,73 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index e865405..35fd41a 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,17 @@
++2011-08-08  Jongseok Yang  <js45.yang@samsung.com>
++
++        [EFL] Update ewk_frame_script_execute to return the result for JavaScript
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        It executes the javascript and converts the result to a string using toString.
++        And it returns the memory-allocated pointer for the value.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_frame.cpp:
++        (ewk_frame_script_execute):
++        * ewk/ewk_frame.h:
++
+ 2011-08-05  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
+ 
+         [EFL] Move API documentation of ewk files to the headers
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.cpp b/Source/WebKit/efl/ewk/ewk_frame.cpp
+index c8475a6..3ff51bf 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.cpp
++++ b/Source/WebKit/efl/ewk/ewk_frame.cpp
+@@ -423,13 +423,24 @@ Eina_Bool ewk_frame_contents_alternate_set(Evas_Object *o, const char *contents,
+          unreachable_uri);
+ }
+ 
+-Eina_Bool ewk_frame_script_execute(Evas_Object *o, const char *script)
++char *ewk_frame_script_execute(Evas_Object* o, const char* script)
+ {
+-    EWK_FRAME_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+-    EINA_SAFETY_ON_FALSE_RETURN_VAL(sd->frame, EINA_FALSE);
+-    EINA_SAFETY_ON_NULL_RETURN_VAL(script, EINA_FALSE);
+-    sd->frame->script()->executeScript(WTF::String::fromUTF8(script), true);
+-    return EINA_TRUE;
++    EWK_FRAME_SD_GET_OR_RETURN(o, sd, 0);
++    EINA_SAFETY_ON_FALSE_RETURN_VAL(sd->frame, 0);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(script, 0);
++
++    WTF::String resultString;
++    JSC::JSValue result = sd->frame->script()->executeScript(WTF::String::fromUTF8(script), true).jsValue();
++
++    if (!sd->frame) // In case the script removed our frame from the page.
++        return 0;
++
++    if (!result || (!result.isBoolean() && !result.isString() && !result.isNumber()))
++        return 0;
++
++    JSC::JSLock lock(JSC::SilenceAssertionsOnly);
++    resultString = WebCore::ustringToString(result.toString(sd->frame->script()->globalObject(WebCore::mainThreadNormalWorld())->globalExec()));
++    return strdup(resultString.utf8().data());
+ }
+ 
+ Eina_Bool ewk_frame_editable_get(const Evas_Object *o)
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.h b/Source/WebKit/efl/ewk/ewk_frame.h
+index 5ac6dac..f484b1e 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.h
++++ b/Source/WebKit/efl/ewk/ewk_frame.h
+@@ -322,9 +322,9 @@ EAPI Eina_Bool    ewk_frame_contents_alternate_set(Evas_Object *o, const char *c
+  * @param o frame object to execute script
+  * @param script Java Script to execute
+  *
+- * @return @c EINA_TRUE if request was done, @c EINA_FALSE on errors
++ * @return newly allocated string for result or @c NULL if the result cannot be converted to string or failure
+  */
+-EAPI Eina_Bool    ewk_frame_script_execute(Evas_Object *o, const char *script);
++EAPI char        *ewk_frame_script_execute(Evas_Object *o, const char *script);
+ 
+ /**
+  * Queries if the frame is editable.

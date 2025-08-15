@@ -1,0 +1,11 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+ 
+Name: libwifi-wolf-client
+Description: wifi-wolf-client library
+Requires: libnl-2.0 dbus-1 dbus-glib-1 gobject-2.0 glib-2.0 gthread-2.0 vconf logutil
+Version: 1.0 
+Libs: -L${libdir} -lwifi-wolf-partner -lwifi-wolf-samsung
+Cflags: -I${includedir} -I${includedir}/wolf

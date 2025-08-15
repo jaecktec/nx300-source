@@ -1,0 +1,240 @@
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index 064d7ff..39e394b 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,26 @@
++2012-01-11  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [EFL][WK2] Added missing files to build webkit2
++
++        Reviewed by NOBODY (OOPS!).
++
++        Add missing files needed to build webkit2.
++
++        * Shared/efl/PlatformCertificateInfo.h: Added.
++        (WebKit::PlatformCertificateInfo::PlatformCertificateInfo):
++        (WebKit::PlatformCertificateInfo::encode):
++        (WebKit::PlatformCertificateInfo::decode):
++        * UIProcess/Launcher/efl/ThreadLauncherEfl.cpp: Added.
++        (WebKit::ThreadLauncher::createWebThread):
++        * UIProcess/Plugins/efl/PluginInfoStoreEfl.cpp: Added.
++        (WebKit::PluginInfoStore::pluginsDirectories):
++        (WebKit::PluginInfoStore::pluginPathsInDirectory):
++        (WebKit::PluginInfoStore::individualPluginPaths):
++        (WebKit::PluginInfoStore::getPluginInfo):
++        (WebKit::PluginInfoStore::shouldUsePlugin):
++        * UIProcess/Plugins/efl/PluginProcessProxyEfl.cpp: Added.
++        (WebKit::PluginProcessProxy::platformInitializePluginProcess):
++
+ 2012-01-10  Mark Rowe  <mrowe@apple.com>
+ 
+         REGRESSION (r104377): All pages print blank on Snow Leopard
+diff --git a/Source/WebKit2/Shared/efl/PlatformCertificateInfo.h b/Source/WebKit2/Shared/efl/PlatformCertificateInfo.h
+new file mode 100644
+index 0000000..34771b7
+--- /dev/null
++++ b/Source/WebKit2/Shared/efl/PlatformCertificateInfo.h
+@@ -0,0 +1,51 @@
++/*
++   Copyright (C) 2012 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++*/
++
++#ifndef PlatformCertificateInfo_h
++#define PlatformCertificateInfo_h
++
++#include "ArgumentDecoder.h"
++#include "ArgumentEncoder.h"
++#include <WebCore/ResourceResponse.h>
++
++namespace WebKit {
++
++class PlatformCertificateInfo {
++public:
++    PlatformCertificateInfo()
++    {
++    }
++
++    explicit PlatformCertificateInfo(const WebCore::ResourceResponse&)
++    {
++    }
++
++    void encode(CoreIPC::ArgumentEncoder*) const
++    {
++    }
++
++    static bool decode(CoreIPC::ArgumentDecoder*, PlatformCertificateInfo&)
++    {
++        return true;
++    }
++};
++
++} // namespace WebKit
++
++#endif // PlatformCertificateInfo_h
+diff --git a/Source/WebKit2/UIProcess/Launcher/efl/ThreadLauncherEfl.cpp b/Source/WebKit2/UIProcess/Launcher/efl/ThreadLauncherEfl.cpp
+new file mode 100644
+index 0000000..47e1fd6
+--- /dev/null
++++ b/Source/WebKit2/UIProcess/Launcher/efl/ThreadLauncherEfl.cpp
+@@ -0,0 +1,33 @@
++/*
++   Copyright (C) 2012 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++*/
++
++#include "config.h"
++#include "ThreadLauncher.h"
++
++#include <WebCore/NotImplemented.h>
++
++namespace WebKit {
++
++CoreIPC::Connection::Identifier ThreadLauncher::createWebThread()
++{
++    notImplemented();
++    return -1;
++}
++
++} // namespace WebKit
+diff --git a/Source/WebKit2/UIProcess/Plugins/efl/PluginInfoStoreEfl.cpp b/Source/WebKit2/UIProcess/Plugins/efl/PluginInfoStoreEfl.cpp
+new file mode 100644
+index 0000000..2aed77b
+--- /dev/null
++++ b/Source/WebKit2/UIProcess/Plugins/efl/PluginInfoStoreEfl.cpp
+@@ -0,0 +1,65 @@
++/*
++   Copyright (C) 2012 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++*/
++
++#include "config.h"
++#include "PluginInfoStore.h"
++
++#include "NetscapePluginModule.h"
++#include "PluginDatabase.h"
++#include <WebCore/NotImplemented.h>
++
++using namespace WebCore;
++
++namespace WebKit {
++
++Vector<String> PluginInfoStore::pluginsDirectories()
++{
++    return PluginDatabase::defaultPluginDirectories();
++}
++
++Vector<String> PluginInfoStore::pluginPathsInDirectory(const String& directory)
++{
++    Vector<String> result;
++    Vector<String> pluginPaths = listDirectory(directory, String("*.so"));
++    Vector<String>::const_iterator end = pluginPaths.end();
++    for (Vector<String>::const_iterator it = pluginPaths.begin(); it != end; ++it) {
++        if (fileExists(*it))
++            result.append(*it);
++    }
++
++    return result;
++}
++
++Vector<String> PluginInfoStore::individualPluginPaths()
++{
++    notImplemented();
++    return Vector<String>();
++}
++
++bool PluginInfoStore::getPluginInfo(const String& pluginPath, PluginModuleInfo& plugin)
++{
++    return NetscapePluginModule::getPluginInfo(pluginPath, plugin);
++}
++
++bool PluginInfoStore::shouldUsePlugin(Vector<PluginModuleInfo>&, const PluginModuleInfo&)
++{
++    return true;
++}
++
++} // namespace WebKit
+diff --git a/Source/WebKit2/UIProcess/Plugins/efl/PluginProcessProxyEfl.cpp b/Source/WebKit2/UIProcess/Plugins/efl/PluginProcessProxyEfl.cpp
+new file mode 100644
+index 0000000..6554bdd
+--- /dev/null
++++ b/Source/WebKit2/UIProcess/Plugins/efl/PluginProcessProxyEfl.cpp
+@@ -0,0 +1,36 @@
++/*
++   Copyright (C) 2012 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++*/
++
++#include "config.h"
++#include "PluginProcessProxy.h"
++
++#if ENABLE(PLUGIN_PROCESS)
++#include "PluginProcessCreationParameters.h"
++#include <WebCore/NotImplemented.h>
++
++namespace WebKit {
++
++void PluginProcessProxy::platformInitializePluginProcess(PluginProcessCreationParameters&)
++{
++    notImplemented();
++}
++
++} // namespace WebKit
++
++#endif // ENABLE(PLUGIN_PROCESS)

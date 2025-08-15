@@ -1,0 +1,8 @@
+7329763c6a3a27a5625e6316204c8076  usr/bin/startx
+0d9480077f02cda13ef326437dddaae7  usr/etc/X11/Xmodmap
+97179fd1e4a04a3c5b7e09711ffccde6  usr/etc/X11/Xresources
+4905d59430d919f779c89115f8cd682a  usr/etc/X11/xinitrc
+ed92d6e997e9fa97df600ee607288808  usr/etc/X11/xorg.conf
+ccd8b7dca4be05a4688762c83d90abbb  usr/etc/X11/xorg.conf.d/display.conf
+af721ab72d9a8d2e6527c17515240f2e  usr/etc/X11/xorg.conf.d/input.conf
+0e324fa5332ddb51bf6a566dfa808e2f  usr/share/doc/xserver-xorg-misc-d4drm/changelog.Debian.gz

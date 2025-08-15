@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "දෝෂ පිටුව"
+
+msgid "Web page temporarily not available"
+msgstr "වෙබ් පිටුව තාවකාලිකව නොමැත"
+
+msgid "Web page not available"
+msgstr "වෙබ් පිටුව නොමැත"
+
+msgid "Failed to load frames"
+msgstr "රාමු පැටවීම අසාර්ථකයි"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "%s වෙබ් පිටු නැවත ලබා ගැනෙන අතරතුර, පහත දෝෂය ඇති විය."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "වෙබ් පිටුව නැවත ලබා ගත නොහැක. (වෙබ් පිටුව තාවකාලිකව අක්‍රිය හෝ නව URL වෙත ගෙන ගොස් තිබිය හැකිය)"
+
+msgid "The most likely cause is given below"
+msgstr "වඩාත්ම ආසන්න හේතුව පහතින් දක්වා තිබේ"
+
+msgid "Network connection not established normally"
+msgstr "ජාල සම්බන්ධතාව සාමාන්‍ය ලෙස ස්ථාපිත වී නොමැත"
+
+msgid "Check Web page URL"
+msgstr "වෙබ් පිටු URL පරීක්ෂා කරන්න"
+
+msgid "Reload Web page later"
+msgstr "වෙබ් පිටුව පසුව නැවත පටවන්න"
+

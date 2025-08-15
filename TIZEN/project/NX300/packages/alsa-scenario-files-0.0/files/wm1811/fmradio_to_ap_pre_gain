@@ -1,0 +1,3 @@
+kcontrol "IN2R Volume" = "1"
+kcontrol "MIXINR IN2R Volume" = "1"
+kcontrol "MIXINR Direct Voice Volume" = "1"

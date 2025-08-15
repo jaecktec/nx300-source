@@ -1,0 +1,10 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/capi-appfw-application
+/usr/share/doc/capi-appfw-application/changelog.Debian
+/usr/lib
+/usr/lib/libcapi-appfw-application.so.0.1.0
+/usr/lib/libcapi-appfw-application.so.0
+/usr/lib/libcapi-appfw-application.so

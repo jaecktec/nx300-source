@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/include
+/usr/include/appcore
+/usr/include/appcore/appcore-efl.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libappcore-efl-dev
+/usr/share/doc/libappcore-efl-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/appcore-efl.pc

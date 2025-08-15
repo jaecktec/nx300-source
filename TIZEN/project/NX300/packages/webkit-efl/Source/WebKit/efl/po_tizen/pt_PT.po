@@ -1,0 +1,3 @@
+msgid "ERROR_OCCURRED_WHILE_LOADING"
+msgstr "Ocorreu um erro enquanto a página web carregava. Tente novamente mais tarde ou certifique-se que a conexão está corretamente configurada."
+

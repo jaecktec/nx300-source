@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Lapas kļūda"
+
+msgid "Web page temporarily not available"
+msgstr "Tīmekļa lapa īslaicīgi nav pieejama"
+
+msgid "Web page not available"
+msgstr "Tīmekļa lapa nav pieejama"
+
+msgid "Failed to load frames"
+msgstr "Neizdevās ielādēt rāmjus"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Tīmekļa lapas %s izguves laikā rādās šāda kļūda."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Nevar izgūt tīmekļa lapu (tīmekļa lapa, iespējams, īslaicīgi nedarbojas vai ir pārvietota uz citu vietrādi URL)"
+
+msgid "The most likely cause is given below"
+msgstr "Visticamākais iemesls ir norādīts tālāk"
+
+msgid "Network connection not established normally"
+msgstr "Nepareizi izveidots tīkla savienojums"
+
+msgid "Check Web page URL"
+msgstr "Pārbaudiet tīmekļa lapas vietrādi URL"
+
+msgid "Reload Web page later"
+msgstr "Ielādējiet tīmekļa lapu vēlāk no jauna"
+

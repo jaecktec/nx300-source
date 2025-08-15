@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/sbin
+/usr/bin
+/usr/include
+/usr/include/mmf
+/usr/include/mmf/mm_camcorder.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-camcorder-dev
+/usr/share/doc/libmm-camcorder-dev/changelog.Debian.gz
+/usr/share/doc/libmm-camcorder-dev/copyright
+/usr/lib
+/usr/lib/libmmfcamcorder.la
+/usr/lib/libmmfcamcorder.a
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/mm-camcorder.pc

@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Xəta səhifəsi"
+
+msgid "Web page temporarily not available"
+msgstr "Veb-səhifə müvəqqəti mümkün deyil"
+
+msgid "Web page not available"
+msgstr "Veb-səhifə mümkün deyil"
+
+msgid "Failed to load frames"
+msgstr "Çərçivələri yükləmək alınmadı"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Veb-səhifəni yükləyərkən %s, aşağıdakı səhv baş verdi."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Veb-səhifəni yükləmək mümkün deyil. (Veb-səhifə müvəqqəti olaraq çöküb və ya yeni URL-ə köçüb)"
+
+msgid "The most likely cause is given below"
+msgstr "Ən oxşar səbəb aşağıda verilib"
+
+msgid "Network connection not established normally"
+msgstr "Şəbəkə bağlantısı normal qurulmadı"
+
+msgid "Check Web page URL"
+msgstr "Veb-səhifənin URL-ni yoxlayın"
+
+msgid "Reload Web page later"
+msgstr "Veb-səhifəni daha sonra yükləyin"
+

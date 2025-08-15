@@ -1,0 +1,35 @@
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index 69c2c3a..ce6d0da 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,16 @@
++2011-07-20  Lukasz Slachciak  <l.slachciak@samsung.com>
++
++        [GTK] Use GRefPtr for SOUP_TYPE_CONTENT_DECODER in WebKit2.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Use GRefPtr for decoder (SOUP_TYPE_CONTENT_DECODER) reference tracking, the same way as other
++        SoupSessionFeature's.
++
++        * WebProcess/gtk/WebProcessMainGtk.cpp:
++        (WebKit::WebProcessMainGtk): Use adoptGRef introduced in r75009 for GRefPtr creation.
++
+ 2011-07-20  James Robinson  <jamesr@chromium.org>
+ 
+         Revert worker and WebKit2 runloops to use currentTime() for scheduling instead of the monotonic clock
+diff --git a/Source/WebKit2/WebProcess/gtk/WebProcessMainGtk.cpp b/Source/WebKit2/WebProcess/gtk/WebProcessMainGtk.cpp
+index 1671e1a..4399293 100644
+--- a/Source/WebKit2/WebProcess/gtk/WebProcessMainGtk.cpp
++++ b/Source/WebKit2/WebProcess/gtk/WebProcessMainGtk.cpp
+@@ -61,7 +61,8 @@ WK_EXPORT int WebProcessMainGtk(int argc, char* argv[])
+     GRefPtr<SoupSessionFeature> sniffer = adoptGRef(static_cast<SoupSessionFeature*>(g_object_new(SOUP_TYPE_CONTENT_SNIFFER, NULL)));
+     soup_session_add_feature(session, sniffer.get());
+ 
+-    soup_session_add_feature_by_type(session, SOUP_TYPE_CONTENT_DECODER);
++    GRefPtr<SoupSessionFeature> decoder = adoptGRef(static_cast<SoupSessionFeature*>(g_object_new(SOUP_TYPE_CONTENT_DECODER, NULL)));
++    soup_session_add_feature(session, decoder.get());
+ 
+     GRefPtr<SoupSessionFeature> authDialog = adoptGRef(static_cast<SoupSessionFeature*>(g_object_new(WEB_TYPE_AUTH_DIALOG, NULL)));
+     soup_session_add_feature(session, authDialog.get());

@@ -1,0 +1,124 @@
+;=================================
+;이곳은 icd와 target을 붙이는 작업
+;=================================
+RESet
+ReInit:
+local &FirstMem &MemOrg
+&MemOrg=0xDEADBEEF
+
+;WINCLEAR
+
+SYSTEM.DOWN
+SYSTEM.RESET
+SYSTEM.OPTION.RESBREAK	OFF
+SYSTEM.OPTION.ENRESET	ON
+SYStem.CPU CORTEXA9
+SYStem.JC 20mhz
+
+system.MULTICORE MEMORYACCESSPORT 0
+system.MULTICORE DEBUGACCESSPORT 1
+system.MULTICORE COREBASE 0x80018000
+;system.MULTICORE JTAGACCESSPORT 2
+
+sys.up
+;wait 0.5s
+
+
+;=================================
+; Initialize DDR2
+;=================================
+;gpio ckein high gpio 10ch, 5bit 0 -> 1 
+;d.s 0x30100214 %LONG 0x0fffffff
+;d.s 0x3005a400 %LONG 0x000000ff
+;d.s 0x3005a3fc %LONG 0x000000ff
+
+;do D4_drex_1GB_ES_533M_DI_SEC_0831.cmm
+;do D4_drex_1GB_ES_400M_SLP.cmm
+;do D4_DI_ES_DDR3_512MB_266_533M_V080.cmm
+;do D4_ES_LPDDR2_512MB_266_533M_V090.cmm
+;do D4_ES_LPDDR2_512MB_200_400M_V090.cmm
+;wait 0.2s
+
+d.load "..\D4_PNLBL.elf"
+wait 0.1s
+
+y.spath.reset
+y.spath.setrecursedir ../
+;do source.cmm
+
+;R.S pc 0x70200000
+;R.s pc 0xC4800000
+
+;b.s ResetHandler
+;b.s Main
+;b.s Main\53
+;b.s ahb:0xc0008000 /p /onchip
+;b.s ahb:0xC0008274 /p /onchip
+;b.s 0xc00080c0 /p
+
+
+data.list
+;go
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Felsida"
+
+msgid "Web page temporarily not available"
+msgstr "Webbsidan är för tillfället ej tillgänglig"
+
+msgid "Web page not available"
+msgstr "Webbsidan är ej tillgänglig"
+
+msgid "Failed to load frames"
+msgstr "Det gick inte att läsa in ramar"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "När webbsidan %s hämtades inträffade följande fel."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Det går inte att hämta webbsidan. (Det går kanske inte att nå webbsidan för tillfället eller så har URL:en ändrats)"
+
+msgid "The most likely cause is given below"
+msgstr "Se nedan för den troligaste orsaken"
+
+msgid "Network connection not established normally"
+msgstr "Nätverksanslutningen upprättades inte korrekt"
+
+msgid "Check Web page URL"
+msgstr "Kontrollera URL:en för webbsidan"
+
+msgid "Reload Web page later"
+msgstr "Läs in webbsidan senare"
+

@@ -1,0 +1,17 @@
+8a99ee690b416280efb3c6d62c1f7255  usr/lib/debug/usr/bin/elementary_config
+cfaa3a88e593dd19911a8ec876c8a518  usr/lib/debug/usr/bin/elementary_test
+84b4fa263cd141972f6a907504ddcaba  usr/lib/debug/usr/lib/edje/modules/elm/linux-gnueabi-arm-1.0.0/module.so
+abfa00a21f5f7b88838806a2c68f058a  usr/lib/debug/usr/lib/elementary/modules/access_output/linux-gnueabi-arm-1.0.99/module.so
+acec1b4c469212b163a325e63659597c  usr/lib/debug/usr/lib/elementary/modules/ctxpopup_copypasteUI/linux-gnueabi-arm-1.0.99/module.so
+47007c15727b9e14e8556d76e3a0e40c  usr/lib/debug/usr/lib/elementary/modules/datetime_input_ctxpopup/linux-gnueabi-arm-1.0.99/module.so
+03e5ded49f6a9a5c26963a19fc67a6b8  usr/lib/debug/usr/lib/elementary/modules/test_entry/linux-gnueabi-arm-1.0.99/module.so
+843d910f77522bbebe3bd050338b2f94  usr/lib/debug/usr/lib/elementary/modules/test_map/linux-gnueabi-arm-1.0.99/module.so
+1816827ed02e99c952ad8427fe5c55a0  usr/lib/debug/usr/lib/elementary_testql.so
+e716aec3fe8d1caebce16cde12111a8e  usr/lib/debug/usr/lib/libelementary.so.1.0.99
+f7351b1ec4f370ff5af4d3a49ddbcbd6  usr/share/doc/libelm-dbg/AUTHORS
+d298fae9a0931cea56a9e10fde80a703  usr/share/doc/libelm-dbg/NEWS.gz
+e0624b300339fa9ce27adfcb1e121922  usr/share/doc/libelm-dbg/README
+c7a3cfd3d84b2425d6de76209ad2fdce  usr/share/doc/libelm-dbg/TODO
+c356b30c3682a0ca698fc71c3feed9a4  usr/share/doc/libelm-dbg/buildinfo.gz
+042611b7c5efdc4503a9840faef9e5d8  usr/share/doc/libelm-dbg/changelog.gz
+bde499ea7659680a723e2ff29cdc8b68  usr/share/doc/libelm-dbg/copyright

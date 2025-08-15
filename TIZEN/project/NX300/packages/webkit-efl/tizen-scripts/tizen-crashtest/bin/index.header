@@ -1,0 +1,24 @@
+<!DOCTYPE html PUBLIC "-//W3C//DTD XHTML 1.0 Strict//EN" "http://www.w3.org/TR/xhtml1/DTD/xhtml1-strict.dtd">
+<html xmlns="http://www.w3.org/1999/xhtml">
+<head>
+	<title>@@@TEST_TITLE@@@</title>
+	<link rel="stylesheet" type="text/css" href="../test.css" />
+</head>
+<body>
+<h1>@@@TEST_TITLE@@@</h1>
+
+<p>
+<h2>Test infomation</h2>
+<ul>
+<li>Release version : @@@RELEASE_VERSION@@@</li>
+<li>Last commit ID : @@@LAST_COMMIT_ID@@@</li>
+<li>Last commit Message : @@@LAST_COMMIT_MSG@@@</li>
+<li>Git log : <a href='test_config.txt'>Git log</a></li>
+<li>Binary package : <a href='@@@BINPKGLINK@@@'>@@@BINPKGNAME@@@</a></li>
+<li>Debug package : <a href='@@@DBGPKGLINK@@@'>@@@DBGPKGNAME@@@</a></li>
+</ul>
+</p>
+
+
+
+

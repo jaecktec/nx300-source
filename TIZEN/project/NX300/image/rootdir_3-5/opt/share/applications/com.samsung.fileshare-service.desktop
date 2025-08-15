@@ -1,0 +1,8 @@
+Name=fileshare-service
+Type=Application
+Exec=/opt/apps/com.samsung.fileshare-service/bin/fileshare-serviced
+Icon=NULL
+Comment=WiFi File Transfer Application(UPnP)
+nodisplay=TRUE
+X-TIZEN-TaskManage=False
+X-TIZEN-SVC= http://tizen.org/appsvc/operation/send|NULL|*/*

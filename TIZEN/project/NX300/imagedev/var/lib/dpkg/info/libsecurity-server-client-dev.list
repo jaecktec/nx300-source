@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/security-server.pc
+/usr/share
+/usr/share/doc
+/usr/share/doc/libsecurity-server-client-dev
+/usr/share/doc/libsecurity-server-client-dev/changelog.Debian.gz
+/usr/include
+/usr/include/security-server
+/usr/include/security-server/security-server.h

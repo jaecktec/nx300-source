@@ -1,0 +1,21 @@
+
+ * merge IPL and PNLBL
+ * compiler change from RVDS to gcc 
+ * edited by SungKyung Sohn, 2012-02-03
+
+//==============================================================================
+// Main Routine for IPL (Initial Program Load)
+//
+//	0.5   2011.12.xx   apply lpddr2 dram inital code
+//	0.6   2012.01.03   add test code for warm boot ( under working )
+//==============================================================================
+//==============================================================================
+// DRIMe4 PNLBL Ver0.4
+//    Nand Bootloader ( Second Stage Loader )
+//    For SLP Booting
+//    
+//
+//  
+//	20120120  remove wait key input dummy code - request from 김원정책임 
+//	20120127  add bus tunning for movie recode - request from 김진동선임
+//==============================================================================

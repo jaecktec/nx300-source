@@ -1,0 +1,4 @@
+767ea8488ba2c38f6c0f1cb7814e152c  usr/include/X11/extensions/gesture.h
+dd7ffd44ee022b027e25325042ff0f82  usr/lib/libXgesture.a
+745ecb7eb44df5c76a4f150b7bdc2dcd  usr/lib/libXgesture.la
+6fa853f41b7bad58028357083d8a555e  usr/lib/pkgconfig/xgesture.pc

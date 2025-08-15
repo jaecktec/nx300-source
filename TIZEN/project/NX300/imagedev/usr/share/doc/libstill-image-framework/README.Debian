@@ -1,0 +1,18 @@
+Package: Still Image Framework
+
+Designed and implemented by Nandan Chaturbhuj <n.chaturbhuj@samsung.com>
+
+SIF is highly versatile and flexible framework for single image encoding and decoding. 
+The architecture is very well designed to suit any possible scenario. The implementation
+is very modular.
+
+The framework supports:-
+(1) JPEG encoding & decoding.
+(2) Samsung Raw Image encoding & decoding.
+(3) 3D image (MPF) encoding & decoding.
+(4) JFIF encoding & decoding.
+
+Current implementation includes support to VxWorks and Linux.
+For hardware, SIF uses Drime3 or Drime4. It can easily adapt to any other hardware or a software encoder-decoder.
+
+

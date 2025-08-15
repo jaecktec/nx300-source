@@ -1,0 +1,23 @@
+Source: webkit-engine
+Section: net
+Priority: extra
+Maintainer: Gyuyoung Kim <gyuyoung.kim@samsung.com>, Jaehun Lim <ljaehun.lim@samsung.com>, Sangseok Lim <sangseok.lim@samsung.com>, Kwanghyuk Kim <hyuki.kim@samsung.com>, Ryuan Choi <ryuan.choi@samsung.com>, Kihong Kwon <kihong.kwon@samsung.com>, Jongseok Yang <js45.yang@samsung.com>, Kangil Han <kangil.han@samsung.com>, JungJik Lee <jungjik.lee@samsung.com>, Hyeonji Kim <hyeonji.kim@samsung.com>, Junghwan Kang<junghwan.kang@samsung.com>, Eunjoong Jeon <ez.jeon@samsung.com>, Inbum Chang<ibchang@samsung.com>, Wongi Lee<wongi11.lee@samsung.com>, Hojong Han<hojong.han@samsung.com>, Younghwan Cho<yhwan.cho@samsung.com>, Sungman Kim<ssungmai.kim@samsung.com>, Taesik Cho<taesik.cho@samsung.com>, Byungwoo Lee<bw80.lee@samsung.com>
+Build-Depends: debhelper (>= 5), libicu-dev, gperf, libjpeg8-dev, libpng12-dev, libeina-dev (>= 0.0.1), libevas-dev (>= 0.1), libecore-dev (>= 0.9), libedje-dev (>= 0.9), libcairo2-dev (>= 1.6), libfontconfig1-dev (>= 2.4), libfreetype6-dev, libsoup2.4-dev, libsqlite3-dev, libxslt1-dev (>= 1.1.7), libxml2-dev, libpango1.0-dev, libslp-location-dev, libxt-dev, libaul-1-dev, libbundle-dev, dlog-dev, libmedia-utils-dev, libmm-player-dev, libmm-player-internal-dev, libslp-utilx-dev, libelm-dev, libslp-sensor-dev, libmm-camcorder-dev, libmm-utility-dev, libgstreamer0.10-dev, libgstreamer-plugins-base0.10-dev, gstreamer0.10-plugins-base, gstreamer0.10-alsa, libleveldb, capi-appfw-application-dev
+Standards-Version: 3.7.2
+
+Package: libwebkit-engine
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, libslp-location, libdlog-0, libmedia-utils, libslp-sensor-0, libmm-camcorder, libmm-utility
+Description: Browser Engine based on Webkit (Shared Library)
+
+Package: libwebkit-engine-dev
+Section: devel
+Architecture: any
+Depends: libwebkit-engine (= ${Source-Version}), libicu-dev, libjpeg8-dev, libpng12-dev, libeina-dev (>= 0.0.1), libevas-dev (>= 0.1), libecore-dev (>= 0.9), libedje-dev (>= 0.9), libcairo2-dev (>= 1.6), libfontconfig1-dev (>= 2.4), libfreetype6-dev, libsoup2.4-dev, libsqlite3-dev, libxslt1-dev (>= 1.1.7), libxml2-dev, libpango1.0-dev, libslp-location-dev, libxt-dev, libaul-1-dev, libbundle-dev, dlog-dev, libmedia-utils-dev, libmm-player-dev, libmm-player-internal-dev, libslp-utilx-dev, libelm-dev, libslp-sensor-dev, libgstreamer0.10-dev, libgstreamer-plugins-base0.10-dev, gstreamer0.10-plugins-base, gstreamer0.10-alsa, libleveldb, capi-appfw-application-dev
+Description: Browser Engine Developement Library (Development)
+
+Package: libwebkit-engine-dbg
+Section: debug
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, libwebkit-engine (= ${Source-Version})
+Description: Browser Engine based on Webkit (Shared Library) (unstripped)

@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/include
+/usr/include/SLP_bundle_PG.h
+/usr/include/bundle.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libbundle-dev
+/usr/share/doc/libbundle-dev/changelog.gz
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/bundle.pc

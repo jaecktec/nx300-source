@@ -1,0 +1,7 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libredeye.pc
+/usr/include
+/usr/include/redeye.h

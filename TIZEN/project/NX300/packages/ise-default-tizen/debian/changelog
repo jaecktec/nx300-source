@@ -1,0 +1,135 @@
+ise-default-tizen (1.1.0-21) unstable; urgency=low
+
+  * change layout of french keyboard 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Tue, 02 Apr 2013 13:05:17 +0900
+
+ise-default-tizen (1.1.0-20) unstable; urgency=low
+
+  * if do not duplication input, enable magnifier by timer. 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Fri, 29 Mar 2013 10:18:17 +0900
+
+ise-default-tizen (1.1.0-19) unstable; urgency=low
+
+  * Change Text(RESET -> Reset) 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Fri, 22 Feb 2013 21:35:10 +0900
+
+ise-default-tizen (1.1.0-18) unstable; urgency=low
+
+  * add font style of medium 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Tue, 19 Feb 2013 19:03:55 +0900
+
+ise-default-tizen (1.1.0-17) unstable; urgency=low
+
+  * fix font HelveticaNeue. 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Tue, 19 Feb 2013 14:56:41 +0900
+
+ise-default-tizen (1.1.0-16) unstable; urgency=low
+
+  * modify layout and style for UX.(font size and retouch image) 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Mon, 18 Feb 2013 22:21:35 +0900
+
+ise-default-tizen (1.1.0-15) unstable; urgency=low
+
+  * Add exception(when apply Autocap.., chian keyboard not shift on
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Fri, 15 Feb 2013 20:28:34 +0900
+
+ise-default-tizen (1.1.0-14) unstable; urgency=low
+
+  * Change name of Sublayout(GLOBAL->LOCAL), modify code for exception of fast touch. 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Mon, 04 Feb 2013 17:11:08 +0900
+
+ise-default-tizen (1.1.0-13) unstable; urgency=low
+
+  * change layout of number and only number 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Sat, 02 Feb 2013 14:45:28 +0900
+
+ise-default-tizen (1.1.0-12) unstable; urgency=low
+
+  * Recommit at nx300. 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Sat, 02 Feb 2013 00:47:11 +0900
+
+ise-default-tizen (1.1.0-11) unstable; urgency=low
+
+  * Add Reset Button 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Thu, 31 Jan 2013 22:17:45 +0900
+
+ise-default-tizen (1.1.0-10) unstable; urgency=low
+
+  * Modified source code to sublayout change
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Sat, 26 Jan 2013 20:13:58 +0900
+
+ise-default-tizen (1.1.0-9) unstable; urgency=low
+
+  * fix compile error 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Fri, 25 Jan 2013 11:18:14 +0900
+
+ise-default-tizen (1.1.0-8) unstable; urgency=low
+
+  * when language changed, predic window hide.
+  * when symbol input window enter, predic window hide and text commit.
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Fri, 25 Jan 2013 10:38:17 +0900
+
+ise-default-tizen (1.1.0-7) unstable; urgency=low
+
+  * alwaws load vconf. 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Wed, 23 Jan 2013 19:58:20 +0900
+
+ise-default-tizen (1.1.0-6) unstable; urgency=low
+
+  * disable vibration, change text(_language_ ==> chiness) 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Fri, 18 Jan 2013 22:05:26 +0900
+
+ise-default-tizen (1.1.0-5) unstable; urgency=low
+
+  * change time of longpress
+  * chnage key button type 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Wed, 16 Jan 2013 21:08:25 +0900
+
+ise-default-tizen (1.1.0-4) unstable; urgency=low
+
+  * change layout NUNOnly 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Fri, 11 Jan 2013 09:47:29 +0900
+
+ise-default-tizen (1.1.0-3) unstable; urgency=low
+
+  * Add Sound style 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Thu, 10 Jan 2013 21:09:33 +0900
+
+ise-default-tizen (1.1.0-2) unstable; urgency=low
+
+  * Customize code for CSC NX300
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Thu, 10 Jan 2013 09:45:26 +0900
+
+ise-default-tizen (1.1.0-1) unstable; urgency=low
+
+  * Modified source code to adapt new SCL library
+  * Git: slp/pkgs/i/ise-default-tizen
+  * Tag: ise-default-tizen_1.1.0-1
+
+ -- Ji-hoon Lee <dalton.lee@samsung.com>  Wed, 25 Apr 2012 16:48:09 +0900
+
+ise-default-tizen (1.0.0-1) unstable; urgency=low
+
+  * Initial Release.
+
+ -- Ji-hoon Lee <dalton.lee@samsung.com>  Tue, 21 Feb 2012 11:15:39 +0900

@@ -1,0 +1,11 @@
+Name=Alert 3G system popup
+Type=Application
+Exec=/usr/bin/alert-3g-syspopup
+Hidden=True
+Icon=NULL
+Comment=3G alert system popup
+X-SLP-BaseLayoutWidth=720
+X-SLP-BaseLayoutHeight=1280
+X-SLP-TaskManage=False
+X-SLP-Removable=False
+Version=0.1.0

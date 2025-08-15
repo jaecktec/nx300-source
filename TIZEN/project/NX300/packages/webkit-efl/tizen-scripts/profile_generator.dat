@@ -1,0 +1,9 @@
+# to profile graphicsContext
+WebCore/platform/graphics/GraphicsContext.cpp:drawImage, drawImageBuffer, textDrawingMode, save, restore, clip, state, fillRectWithColor, addConvexPolygonToContext, drawPathShadow, shadowAndFillCurrentCairoPath, shadowAndStrokeCurrentCairoPath, platformContext
+WebCore/platform/graphics/cairo/GraphicsContextCairo.cpp:drawImage, drawImageBuffer, textDrawingMode, save, restore, clip, state, fillRectWithColor, addConvexPolygonToContext, drawPathShadow, shadowAndFillCurrentCairoPath, shadowAndStrokeCurrentCairoPath, platformContext
+WebCore/platform/graphics/skia/GraphicsContextSkia.cpp:drawImage, drawImageBuffer, textDrawingMode, save, restore, clip, state, fillRectWithColor, addConvexPolygonToContext, drawPathShadow, shadowAndFillCurrentCairoPath, shadowAndStrokeCurrentCairoPath, platformContext
+
+# to profile bubblemark
+#WebCore/page/DOMTimer.cpp:fired
+#WebCore/platform/efl/SharedTimerEfl.cpp:timerEvent
+#WebKit/efl/ewk/ewk_view.cpp:_ewk_view_smart_calculate

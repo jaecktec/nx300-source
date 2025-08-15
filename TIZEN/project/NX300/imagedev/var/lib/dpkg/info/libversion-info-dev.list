@@ -1,0 +1,10 @@
+/.
+/usr
+/usr/include
+/usr/include/version
+/usr/include/version/board
+/usr/include/version/board/board_version.h
+/usr/include/version/board/VersionInformation.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libversion-info.pc

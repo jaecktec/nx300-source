@@ -1,0 +1,11 @@
+prefix=//usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: Fontconfig
+Description: Font configuration and customization library
+Version: 2.6.0
+Libs: -L${libdir} -lfontconfig
+Libs.private: -L/usr/lib -lexpat -lfreetype
+Cflags: -I${includedir}

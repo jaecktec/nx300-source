@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/include
+/usr/include/libdcm
+/usr/include/libdcm/dcm.h
+/usr/include/libdcm/CFLFileListDB.h
+/usr/include/libdcm/SLPDCM.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libDCM.pc
+/usr/share
+/usr/share/doc
+/usr/share/doc/libdcm-dev
+/usr/share/doc/libdcm-dev/changelog.Debian.gz

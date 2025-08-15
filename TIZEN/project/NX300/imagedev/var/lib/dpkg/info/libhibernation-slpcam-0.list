@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/bin
+/usr/bin/hib_tool
+/usr/bin/init.sh
+/usr/bin/hib_exjob
+/usr/bin/hib2.sh
+/usr/bin/mount_ubifs.sh
+/usr/bin/erase_snapshot.sh
+/usr/bin/restore_rw.sh
+/usr/bin/hib.sh
+/usr/bin/init_ubifs.sh
+/usr/lib
+/usr/lib/libhibernation-slpcam-0.so

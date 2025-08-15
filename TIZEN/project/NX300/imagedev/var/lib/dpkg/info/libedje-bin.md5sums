@@ -1,0 +1,14 @@
+d63e1787dcfab0a6d8bf51bcc07f81b2  usr/bin/edje_cc
+27eb3cc78d267e9abb75aa522b49b353  usr/bin/edje_decc
+496c41dc113dda69d2af96c244765a52  usr/bin/edje_recc
+19c4979d340fd060acdfd0b1f228cfb7  usr/lib/edje/utils/epp
+5d38c74600df833353386d5d90a7c0f0  usr/share/doc/libedje-bin/AUTHORS
+43b628c14b3dced22f6fb8c5fdce6734  usr/share/doc/libedje-bin/NEWS.gz
+1d50dcd76260d35df33b508fc856fa87  usr/share/doc/libedje-bin/README
+3a721d078e9fcdff858287ebfe0a12d4  usr/share/doc/libedje-bin/buildinfo.gz
+f8e692a4a016c4094d3ec8cfd63712b8  usr/share/doc/libedje-bin/changelog.gz
+0f9011f05d29f5b6049c1b01c22c7226  usr/share/doc/libedje-bin/copyright
+0ba373995fa600937837ddde9c9219b4  usr/share/edje/include/edje.inc
+d383a82b697fd007a6158c3ac961a68c  usr/share/man/man1/edje_cc.1.gz
+783290dbf70998d534cde8b7aaaaa45e  usr/share/man/man1/edje_decc.1.gz
+28dd572314f37e3957e9755056354dfd  usr/share/man/man1/edje_recc.1.gz

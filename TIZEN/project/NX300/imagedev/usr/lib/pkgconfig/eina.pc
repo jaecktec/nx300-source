@@ -1,0 +1,12 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: Eina
+Description: A Library that implements fast data types and miscellaneous tools
+Requires.private: 
+Version: 1.2.0-beta
+Libs: -L${libdir} -leina -pthread
+Libs.private:  -lrt -pthread  -ldl -ldl   -lm
+Cflags: -I${includedir}/eina-1 -I${includedir}/eina-1/eina

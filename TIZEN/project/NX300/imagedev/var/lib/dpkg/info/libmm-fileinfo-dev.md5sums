@@ -1,0 +1,12 @@
+85c86261d24ee3b360bfde498ab833b4  usr/include/mmf/mm_file.h
+42e61ca590118f8a107f0356bc4776dd  usr/lib/libmmffile.a
+597209a83469375c3299d5f1ce01088b  usr/lib/libmmffile.la
+09cd2a04d78c068ec0ecae861a7e2b31  usr/lib/libmmfile_codecs.a
+da61ce9b236bd960c3d75b68c70070c6  usr/lib/libmmfile_codecs.la
+229b1c8ac765c77498956bf2d35b080b  usr/lib/libmmfile_formats.a
+ba4ff93ffb97519f117ffae2db7b83a1  usr/lib/libmmfile_formats.la
+011673cd42a37f95450466b1de3fbd0a  usr/lib/libmmfile_utils.a
+de22a0cab85b812aa38d804033f021cd  usr/lib/libmmfile_utils.la
+b4c5b3f1399b0cebeb18d994bfc112e8  usr/lib/pkgconfig/mm-fileinfo.pc
+0eda5d0f0193ff5d64b81be29130a90f  usr/share/doc/libmm-fileinfo-dev/changelog.Debian.gz
+1ff4d50f738d90856652567252a376be  usr/share/doc/libmm-fileinfo-dev/copyright

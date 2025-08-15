@@ -1,0 +1,127 @@
+<?xml version="1.0"?>
+<layout direction="portrait" width="358" height="188" name="POPUP_KOREAN_PUNCTUATION" style="popup">
+  <image_path>
+    <button_normal>textinput_popup_bg2.png</button_normal>
+  </image_path>
+  <row x="5" y="5" key_width="87" key_height="80">
+    <key button_type="normal" key_type="string" use_magnifier="true" longkey_magnifier="true" x="5" y="5" multitouch_type="exclusive" label_name="label_name_19">
+      <label>
+        <rec>.</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+    </key>
+    <key button_type="normal" key_type="string" use_magnifier="true" longkey_magnifier="true" x="92" y="5" multitouch_type="exclusive" label_name="label_name_19">
+      <label>
+        <rec>,</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>,</rec>
+      </key_value>
+    </key>
+    <key button_type="normal" key_type="string" use_magnifier="true" longkey_magnifier="true" x="179" y="5" multitouch_type="exclusive" label_name="label_name_19">
+      <label>
+        <rec>?</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>?</rec>
+      </key_value>
+    </key>
+    <key button_type="normal" key_type="string" use_magnifier="true" longkey_magnifier="true" x="266" y="5" multitouch_type="exclusive" label_name="label_name_19">
+      <label>
+        <rec>!</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>!</rec>
+      </key_value>
+    </key>
+    <key button_type="normal" use_magnifier="true" longkey_magnifier="true" x="5" y="85" use_repeat_key="true" multitouch_type="exclusive" label_name="label_name_19">
+      <image_label>
+        <rec button="normal">textinput_icon_arrow_left.png</rec>
+        <rec button="pressed">textinput_icon_arrow_left.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0xff51</rec>
+      </key_event>
+      <auto_popup_keys>
+        <event shift="off" autopopup="0">0x1</event>
+      </auto_popup_keys>
+    </key>
+    <key button_type="normal" use_magnifier="true" longkey_magnifier="true" x="92" y="85" use_repeat_key="true" multitouch_type="exclusive" label_name="label_name_19">
+      <image_label>
+        <rec button="normal">textinput_icon_arrow_right.png</rec>
+        <rec button="pressed">textinput_icon_arrow_right.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0xff53</rec>
+      </key_event>
+      <auto_popup_keys>
+        <event shift="off" autopopup="0">0x1</event>
+      </auto_popup_keys>
+    </key>
+    <key button_type="normal" use_magnifier="true" longkey_magnifier="true" x="179" y="85" use_repeat_key="true" multitouch_type="exclusive" label_name="label_name_19">
+      <image_label>
+        <rec button="normal">textinput_icon_arrow_up.png</rec>
+        <rec button="pressed">textinput_icon_arrow_up.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0xff52</rec>
+      </key_event>
+      <auto_popup_keys>
+        <event shift="off" autopopup="0">0x1</event>
+      </auto_popup_keys>
+    </key>
+    <key button_type="normal" use_magnifier="true" longkey_magnifier="true" x="266" y="85" use_repeat_key="true" multitouch_type="exclusive" label_name="label_name_19">
+      <image_label>
+        <rec button="normal">textinput_icon_arrow_down.png</rec>
+        <rec button="pressed">textinput_icon_arrow_down.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">textinput_qwerty_button_press.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0xff54</rec>
+      </key_event>
+      <auto_popup_keys>
+        <event shift="off" autopopup="0">0x1</event>
+      </auto_popup_keys>
+    </key>
+    <key button_type="normal" key_type="string" use_magnifier="true" longkey_magnifier="true" x="0" y="0" width="0" height="0" multitouch_type="exclusive" label_name="label_name_6">
+      <image_label>
+        <rec button="normal">moakey_extension_popup_x.png</rec>
+        <rec button="pressed">moakey_extension_popup_x_invert.png</rec>
+      </image_label>
+    </key>
+  </row>
+</layout>

@@ -1,0 +1,4 @@
+78d4abfee912847da8227c6341999c27  usr/include/sys-mmap-manager/sys_mmap_api.h
+c90e018d43e6ec29ee2842a47abca14c  usr/include/sys-mmap-manager/sys_mmap_define.h
+65906b3fa724c81adb0c19509c92ec54  usr/lib/pkgconfig/sys-mmap-manager.pc
+6a41cac16ade6e92a035721d609df258  usr/share/doc/sys-mmap-manager-dev/changelog.gz

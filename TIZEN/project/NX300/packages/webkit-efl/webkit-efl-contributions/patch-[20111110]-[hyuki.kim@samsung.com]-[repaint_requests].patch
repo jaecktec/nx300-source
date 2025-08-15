@@ -1,0 +1,134 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 9321669..0380a44 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,26 @@
++2011-11-10  KwangHyuk Kim  <hyuki.kim@samsung.com>
++
++        [EFL] Invalidate request for ewk_view can be discarded without rendering.
++        https://bugs.webkit.org/show_bug.cgi?id=71564
++
++        Reviewed by NOBODY (OOPS!).
++
++        As ewk_view_layout_if_needed_recursive API can cause invalidation request,
++        queue for repaint requests should not be discarded after the scroll process.
++        So, (internal api) ewk_view_repaints_get is replaced with ewk_view_repaints_pop and
++        _ewk_view_repaint_add is modified in order to let ewk_view_layout_if_needed_recursive
++        be called at anywhere and to let newly generated invalidation request be alive.
++
++        * ewk/ewk_private.h:
++        * ewk/ewk_view.cpp:
++        (_ewk_view_repaint_add):
++        (_ewk_view_smart_calculate):
++        (ewk_view_repaints_pop):
++        * ewk/ewk_view_single.cpp:
++        (_ewk_view_single_smart_repaints_process):
++        * ewk/ewk_view_tiled.cpp:
++        (_ewk_view_tiled_smart_repaints_process):
++
+ 2011-11-09  Raphael Kubo da Costa  <kubo@profusion.mobi>
+ 
+         [EFL] Remove unnecessary casts when creating the WebCoreSupport objects in ewk_view.
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index f128255..bbdedf8 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -175,7 +175,7 @@ Ewk_Context_Menu* ewk_context_menu_customize(Ewk_Context_Menu* o);
+ void ewk_context_menu_show(Ewk_Context_Menu* o);
+ #endif
+ 
+-const Eina_Rectangle* ewk_view_repaints_get(const Ewk_View_Private_Data* priv, size_t* count);
++const Eina_Rectangle* ewk_view_repaints_pop(Ewk_View_Private_Data* priv, size_t* count);
+ const Ewk_Scroll_Request* ewk_view_scroll_requests_get(const Ewk_View_Private_Data* priv, size_t* count);
+ 
+ void ewk_view_repaint_add(Ewk_View_Private_Data* priv, Evas_Coord x, Evas_Coord y, Evas_Coord w, Evas_Coord h);
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 5b80b21..8ee050c 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -290,15 +290,15 @@ static Eina_Bool _ewk_view_repaints_resize(Ewk_View_Private_Data* priv, size_t s
+ static void _ewk_view_repaint_add(Ewk_View_Private_Data* priv, Evas_Coord x, Evas_Coord y, Evas_Coord width, Evas_Coord height)
+ {
+     Eina_Rectangle* rect;
++    size_t newSize = 0;
+ 
+-    // fprintf(stderr, ">>> repaint requested: %d,%d+%dx%d\n", x, y, w, h);
+     if (priv->repaints.allocated == priv->repaints.count) {
+-        size_t size;
+-        if (!priv->repaints.allocated)
+-            size = EWK_VIEW_REPAINTS_SIZE_INITIAL;
+-        else
+-            size = priv->repaints.allocated + EWK_VIEW_REPAINTS_SIZE_STEP;
+-        if (!_ewk_view_repaints_resize(priv, size))
++        newSize = priv->repaints.allocated + EWK_VIEW_REPAINTS_SIZE_STEP;
++    } else if (!priv->repaints.count && priv->repaints.allocated > EWK_VIEW_REPAINTS_SIZE_INITIAL) {
++        newSize = EWK_VIEW_REPAINTS_SIZE_INITIAL;
++    }
++    if (newSize) {
++        if (!_ewk_view_repaints_resize(priv, newSize))
+             return;
+     }
+ 
+@@ -924,7 +924,6 @@ static void _ewk_view_smart_calculate(Evas_Object* ewkView)
+ 
+     if (!smartData->api->repaints_process(smartData))
+         ERR("failed to process repaints.");
+-    _ewk_view_repaints_flush(priv);
+ 
+     if (smartData->changed.frame_rect) {
+         WebCore::FrameView* view = priv->mainFrame->view();
+@@ -2453,13 +2452,16 @@ Ewk_View_Smart_Data* ewk_view_smart_data_get(const Evas_Object* ewkView)
+  * @note this is not for general use but just for subclasses that want
+  *       to define their own backing store.
+  */
+-const Eina_Rectangle* ewk_view_repaints_get(const Ewk_View_Private_Data* priv, size_t* count)
++const Eina_Rectangle* ewk_view_repaints_pop(Ewk_View_Private_Data* priv, size_t* count)
+ {
+     if (count)
+         *count = 0;
+     EINA_SAFETY_ON_NULL_RETURN_VAL(priv, 0);
+     if (count)
+         *count = priv->repaints.count;
++
++    priv->repaints.count = 0;
++
+     return priv->repaints.array;
+ }
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_view_single.cpp b/Source/WebKit/efl/ewk/ewk_view_single.cpp
+index fb74486..c5a7ed9 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_single.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_single.cpp
+@@ -429,9 +429,7 @@ static Eina_Bool _ewk_view_single_smart_repaints_process(Ewk_View_Smart_Data* sm
+         goto error_tiler;
+     }
+ 
+-    ewk_view_layout_if_needed_recursive(smartData->_priv);
+-
+-    pr = ewk_view_repaints_get(smartData->_priv, &count);
++    pr = ewk_view_repaints_pop(smartData->_priv, &count);
+     pr_end = pr + count;
+     for (; pr < pr_end; pr++)
+         eina_tiler_rect_add(tiler, pr);
+@@ -446,6 +444,8 @@ static Eina_Bool _ewk_view_single_smart_repaints_process(Ewk_View_Smart_Data* sm
+     int sx, sy;
+     ewk_frame_scroll_pos_get(smartData->main_frame, &sx, &sy);
+ 
++    ewk_view_layout_if_needed_recursive(smartData->_priv);
++
+     EINA_ITERATOR_FOREACH(iterator, rect) {
+         Eina_Rectangle scrolled_rect = {
+             rect->x + sx, rect->y + sy,
+diff --git a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+index 7ded885..578c3d1 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+@@ -145,7 +145,7 @@ static Eina_Bool _ewk_view_tiled_smart_repaints_process(Ewk_View_Smart_Data* sma
+ 
+     ewk_frame_scroll_pos_get(smartData->main_frame, &sx, &sy);
+ 
+-    pr = ewk_view_repaints_get(smartData->_priv, &count);
++    pr = ewk_view_repaints_pop(smartData->_priv, &count);
+     pr_end = pr + count;
+     for (; pr < pr_end; pr++) {
+         Eina_Rectangle r;

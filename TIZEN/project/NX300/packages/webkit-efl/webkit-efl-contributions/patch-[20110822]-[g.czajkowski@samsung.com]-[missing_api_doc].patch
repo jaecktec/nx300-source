@@ -1,0 +1,160 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 898a244..029d1e5 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,21 @@
++2011-08-24  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL] Add missing API documentation.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Adds missing documentation for ewk_context_menu_item_checked_get/set.
++        Moves API documentation from cpp to the headers.
++        Adds brief and file commands for ewk_js.h.
++
++        * ewk/ewk_contextmenu.h:
++        * ewk/ewk_cookies.cpp:
++        * ewk/ewk_cookies.h:
++        * ewk/ewk_frame.cpp:
++        * ewk/ewk_frame.h:
++        * ewk/ewk_js.h:
++
+ 2011-08-23  KwangHyuk Kim  <hyuki.kim@samsung.com>
+ 
+         [EFL] Change parameter type for some APIs in ewk_tile_matrix.
+diff --git a/Source/WebKit/efl/ewk/ewk_contextmenu.h b/Source/WebKit/efl/ewk/ewk_contextmenu.h
+index cf0e9b7..0f76aa7 100644
+--- a/Source/WebKit/efl/ewk/ewk_contextmenu.h
++++ b/Source/WebKit/efl/ewk/ewk_contextmenu.h
+@@ -192,7 +192,7 @@ EAPI const Eina_List            *ewk_context_menu_item_list_get(Ewk_Context_Menu
+  * @param action specifies a action of the item
+  * @param submenu specifies a submenu of the item
+  * @param title specifies a title of the item
+- * @param checked
++ * @param checked @c EINA_TRUE if the item should be toggled or @c EINA_FALSE if not
+  * @param enabled @c EINA_TRUE to enable the item or @c EINA_FALSE to disable
+  * @return the pointer to the new item on success or @c 0 on failure
+  *
+@@ -282,7 +282,21 @@ EAPI const char                 *ewk_context_menu_item_title_get(Ewk_Context_Men
+  */
+ EAPI const char                 *ewk_context_menu_item_title_set(Ewk_Context_Menu_Item *o, const char *title);
+ 
++/**
++ * Queries if the item is toggled.
++ *
++ * @param o the item to query if the item is toggled
++ * @return @c EINA_TRUE if the item is toggled or @c EINA_FALSE if not or on failure
++ */
+ EAPI Eina_Bool                   ewk_context_menu_item_checked_get(Ewk_Context_Menu_Item *o);
++
++/**
++ * Sets if the item should be toggled.
++ *
++ * @param o the item to be toggled
++ * @param checked @c EINA_TRUE if the item should be toggled or @c EINA_FALSE if not
++ * @return @c EINA_TRUE on success or @c EINA_FALSE on failure
++ */
+ EAPI Eina_Bool                   ewk_context_menu_item_checked_set(Ewk_Context_Menu_Item *o, Eina_Bool checked);
+ 
+ /**
+diff --git a/Source/WebKit/efl/ewk/ewk_cookies.cpp b/Source/WebKit/efl/ewk/ewk_cookies.cpp
+index ee448a8..79d553d 100644
+--- a/Source/WebKit/efl/ewk/ewk_cookies.cpp
++++ b/Source/WebKit/efl/ewk/ewk_cookies.cpp
+@@ -165,12 +165,6 @@ void ewk_cookies_policy_set(Ewk_Cookie_Policy p)
+ #endif
+ }
+ 
+-/**
+- * Gets the acceptance policy used in the current cookie jar.
+- *
+- * @return the current acceptance policy
+- * @see Ewk_Cookie_Policy
+- */
+ Ewk_Cookie_Policy ewk_cookies_policy_get(void)
+ {
+     Ewk_Cookie_Policy ewk_policy = EWK_COOKIE_JAR_ACCEPT_ALWAYS;
+diff --git a/Source/WebKit/efl/ewk/ewk_cookies.h b/Source/WebKit/efl/ewk/ewk_cookies.h
+index 2875e0e..acd1559 100644
+--- a/Source/WebKit/efl/ewk/ewk_cookies.h
++++ b/Source/WebKit/efl/ewk/ewk_cookies.h
+@@ -122,6 +122,13 @@ EAPI void               ewk_cookies_cookie_free(Ewk_Cookie *cookie);
+  * @see Ewk_Cookie_Policy
+  */
+ EAPI void               ewk_cookies_policy_set(Ewk_Cookie_Policy p);
++
++/**
++ * Gets the acceptance policy used in the current cookie jar.
++ *
++ * @return the current acceptance policy
++ * @see Ewk_Cookie_Policy
++ */
+ EAPI Ewk_Cookie_Policy  ewk_cookies_policy_get(void);
+ 
+ #ifdef __cplusplus
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.cpp b/Source/WebKit/efl/ewk/ewk_frame.cpp
+index 91f2237..bba0cf9 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.cpp
++++ b/Source/WebKit/efl/ewk/ewk_frame.cpp
+@@ -494,14 +494,6 @@ Eina_Bool ewk_frame_text_matches_unmark_all(Evas_Object *o)
+     return EINA_TRUE;
+ }
+ 
+-/**
+- * Sets whether matches marked with ewk_frame_text_matches_mark() should be highlighted.
+- *
+- * @param o frame object where to set if matches are highlighted or not
+- * @param highlight @c EINA_TRUE if matches are highlighted, @c EINA_FALSE if not
+- *
+- * @return @c EINA_TRUE on success, @c EINA_FALSE on failure
+- */
+ Eina_Bool ewk_frame_text_matches_highlight_set(Evas_Object *o, Eina_Bool highlight)
+ {
+     EWK_FRAME_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.h b/Source/WebKit/efl/ewk/ewk_frame.h
+index a35677b..2d9ae5e 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.h
++++ b/Source/WebKit/efl/ewk/ewk_frame.h
+@@ -381,7 +381,6 @@ EAPI Eina_Bool    ewk_frame_text_search(const Evas_Object *o, const char *string
+  * @return number of matched @a string
+  */
+ EAPI unsigned int ewk_frame_text_matches_mark(Evas_Object *o, const char *string, Eina_Bool case_sensitive, Eina_Bool highlight, unsigned int limit);
+-EAPI Eina_Bool    ewk_frame_text_matches_unmark_all(Evas_Object *o);
+ 
+ /**
+  * Unmarks all marked matches in a document.
+@@ -391,6 +390,16 @@ EAPI Eina_Bool    ewk_frame_text_matches_unmark_all(Evas_Object *o);
+  *
+  * @return @c EINA_TRUE on success, @c EINA_FALSE on failure
+  */
++EAPI Eina_Bool    ewk_frame_text_matches_unmark_all(Evas_Object *o);
++
++/**
++ * Sets whether matches marked with ewk_frame_text_matches_mark() should be highlighted.
++ *
++ * @param o frame object where to set if matches are highlighted or not
++ * @param highlight @c EINA_TRUE if matches are highlighted, @c EINA_FALSE if not
++ *
++ * @return @c EINA_TRUE on success, @c EINA_FALSE on failure
++ */
+ EAPI Eina_Bool    ewk_frame_text_matches_highlight_set(Evas_Object *o, Eina_Bool highlight);
+ 
+ /**
+diff --git a/Source/WebKit/efl/ewk/ewk_js.h b/Source/WebKit/efl/ewk/ewk_js.h
+index c0ea018..7331da2 100644
+--- a/Source/WebKit/efl/ewk/ewk_js.h
++++ b/Source/WebKit/efl/ewk/ewk_js.h
+@@ -17,6 +17,11 @@
+     Boston, MA 02110-1301, USA.
+ */
+ 
++/**
++ * @file    ewk_js.h
++ * @brief   Allows to export objects to JavaScript API.
++ */
++
+ #ifndef ewk_js_h
+ #define ewk_js_h
+ 

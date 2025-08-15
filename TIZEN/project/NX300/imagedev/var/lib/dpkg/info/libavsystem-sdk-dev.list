@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/avsysaudio.pc
+/usr/lib/pkgconfig/avsystem.pc
+/usr/lib/libavsysaudio.a
+/usr/lib/libavsysaudio.la
+/usr/share
+/usr/share/doc
+/usr/share/doc/libavsystem-sdk-dev
+/usr/share/doc/libavsystem-sdk-dev/buildinfo.gz
+/usr/share/doc/libavsystem-sdk-dev/changelog.Debian.gz
+/usr/share/doc/libavsystem-sdk-dev/copyright

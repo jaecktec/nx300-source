@@ -1,0 +1,3 @@
+856ec72c3b7f362d29eb43543dc9585e  usr/include/version/board/VersionInformation.h
+dfad09ec291d87d66d5e65f93e8b084d  usr/include/version/board/board_version.h
+f787f41c6a26b784dcfe4f2b9f8d6149  usr/lib/pkgconfig/libversion-info.pc

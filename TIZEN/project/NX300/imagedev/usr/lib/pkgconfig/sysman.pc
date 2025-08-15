@@ -1,0 +1,15 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${prefix}/lib
+includedir=${prefix}/include/sysman
+
+Name: libsysman
+Description: system manager interface library
+Version: 0.2.0
+Requires: 
+Libs: -L${libdir} -lsysman
+Cflags: -I${includedir}
+
+

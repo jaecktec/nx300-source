@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libembryo0
+/usr/share/doc/libembryo0/changelog.gz
+/usr/share/doc/libembryo0/AUTHORS
+/usr/share/doc/libembryo0/copyright
+/usr/share/doc/libembryo0/buildinfo.gz
+/usr/share/doc/libembryo0/NEWS.gz
+/usr/share/doc/libembryo0/README
+/usr/lib
+/usr/lib/libembryo.so.1.2.0
+/usr/lib/libembryo.so.1

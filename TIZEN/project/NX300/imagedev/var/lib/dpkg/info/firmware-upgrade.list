@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/sbin
+/usr/sbin/fw_upgrade_display
+/usr/sbin/fw_upgrade_start
+/usr/sbin/pivot_rootfs.sh
+/usr/sbin/hib_gui.raw
+/usr/sbin/mk_partitions.sh
+/usr/sbin/pivot_rootfs_ubi.sh
+/usr/sbin/rcS.pivot
+/usr/sbin/fw_upgrade
+/usr/lib
+/usr/lib/libfirmware-upgrade.so
+/usr/share
+/usr/share/doc
+/usr/share/doc/firmware-upgrade
+/usr/share/doc/firmware-upgrade/changelog

@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libmm-type.pc
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-type-dev
+/usr/share/doc/libmm-type-dev/changelog.gz
+/usr/include
+/usr/include/libmm-type
+/usr/include/libmm-type/MMType.h
+/usr/include/libmm-type/Ycc.h

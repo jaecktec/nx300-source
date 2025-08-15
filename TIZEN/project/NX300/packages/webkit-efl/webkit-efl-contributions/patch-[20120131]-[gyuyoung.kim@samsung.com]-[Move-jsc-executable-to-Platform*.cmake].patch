@@ -1,0 +1,141 @@
+diff --git a/Source/JavaScriptCore/ChangeLog b/Source/JavaScriptCore/ChangeLog
+index 973aae4..81f49a3 100644
+--- a/Source/JavaScriptCore/ChangeLog
++++ b/Source/JavaScriptCore/ChangeLog
+@@ -1,3 +1,20 @@
++2012-01-31  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [CMAKE] Change installation directory for jsc excutable.
++        https://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        Efl and WinCE as well as Blackberry port are now using Cmake as its build system and they are share
++        the make file to create jsc excutable. In order to run "run-javascriptcore-tests", EFL port needs to
++        change jsc installation configuration with executable output directory(e.g. Programs). So, this patch
++        moves jsc installation configuration to Platform*.cmake.
++
++        * shell/CMakeLists.txt:
++        * shell/PlatformBlackBerry.cmake:
++        * shell/PlatformEfl.cmake:
++        * shell/PlatformWinCE.cmake:
++
+ 2012-01-29  Zoltan Herczeg  <zherczeg@webkit.org>
+ 
+         Custom written CSS lexer
+@@ -92,7 +109,7 @@
+         (JSC::symbolName):
+             - Helper function to get the name of a symbol in the framework.
+         (JSC::truncateTrace):
+-            - Helper to truncate traces into methods know to have uninformatively deep stacks.
++            - 1GHelper to truncate traces into methods know to have uninformatively deep stacks.
+         (JSC::CodeProfile::sample):
+             - Record a stack trace classifying samples.
+         (JSC::CodeProfile::report):
+@@ -128,7 +145,7 @@
+         * wtf/MetaAllocatorHandle.h:
+         (MetaAllocatorHandle):
+         (WTF::MetaAllocatorHandle::ownerUID):
+-            - Allow allocation handles to track information about their owner.
++            1G- Allow allocation handles to track information about their owner.
+         * wtf/OSAllocator.h:
+         (WTF::OSAllocator::reallocateCommitted):
+             - reallocate an existing, committed memory allocation.
+diff --git a/Source/JavaScriptCore/shell/CMakeLists.txt b/Source/JavaScriptCore/shell/CMakeLists.txt
+index fa04b85..2693870 100644
+--- a/Source/JavaScriptCore/shell/CMakeLists.txt
++++ b/Source/JavaScriptCore/shell/CMakeLists.txt
+@@ -10,20 +10,3 @@ SET(JSC_LIBRARIES
+ )
+ 
+ INCLUDE_IF_EXISTS(${JAVASCRIPTCORE_DIR}/shell/Platform${PORT}.cmake)
+-
+-WEBKIT_WRAP_SOURCELIST(${JSC_SOURCES})
+-INCLUDE_DIRECTORIES(./ ${JavaScriptCore_INCLUDE_DIRECTORIES})
+-ADD_EXECUTABLE(${JSC_EXECUTABLE_NAME} ${JSC_HEADERS} ${JSC_SOURCES})
+-TARGET_LINK_LIBRARIES(${JSC_EXECUTABLE_NAME} ${JSC_LIBRARIES})
+-
+-IF (JSC_LINK_FLAGS)
+-    ADD_TARGET_PROPERTIES(${JSC_EXECUTABLE_NAME} LINK_FLAGS "${JSC_LINK_FLAGS}")
+-ENDIF ()
+-
+-IF (SHARED_CORE)
+-    SET_TARGET_PROPERTIES(${JSC_EXECUTABLE_NAME} PROPERTIES VERSION ${PROJECT_VERSION})
+-ENDIF ()
+-
+-IF (SHOULD_INSTALL_JS_SHELL)
+-    INSTALL(TARGETS ${JSC_EXECUTABLE_NAME} DESTINATION bin)
+-ENDIF ()
+diff --git a/Source/JavaScriptCore/shell/PlatformBlackBerry.cmake b/Source/JavaScriptCore/shell/PlatformBlackBerry.cmake
+index 4271148..432d619 100644
+--- a/Source/JavaScriptCore/shell/PlatformBlackBerry.cmake
++++ b/Source/JavaScriptCore/shell/PlatformBlackBerry.cmake
+@@ -13,3 +13,20 @@ IF (PROFILING)
+         ${PROFILING_LIBRARY}
+     )
+ ENDIF ()
++
++WEBKIT_WRAP_SOURCELIST(${JSC_SOURCES})
++INCLUDE_DIRECTORIES(./ ${JavaScriptCore_INCLUDE_DIRECTORIES})
++ADD_EXECUTABLE(${JSC_EXECUTABLE_NAME} ${JSC_HEADERS} ${JSC_SOURCES})
++TARGET_LINK_LIBRARIES(${JSC_EXECUTABLE_NAME} ${JSC_LIBRARIES})
++
++IF (JSC_LINK_FLAGS)
++    ADD_TARGET_PROPERTIES(${JSC_EXECUTABLE_NAME} LINK_FLAGS "${JSC_LINK_FLAGS}")
++ENDIF ()
++
++IF (SHARED_CORE)
++    SET_TARGET_PROPERTIES(${JSC_EXECUTABLE_NAME} PROPERTIES VERSION ${PROJECT_VERSION})
++ENDIF ()
++
++IF (SHOULD_INSTALL_JS_SHELL)
++    INSTALL(TARGETS ${JSC_EXECUTABLE_NAME} DESTINATION bin)
++ENDIF ()
+diff --git a/Source/JavaScriptCore/shell/PlatformEfl.cmake b/Source/JavaScriptCore/shell/PlatformEfl.cmake
+index c35af2d..f61dbe7 100644
+--- a/Source/JavaScriptCore/shell/PlatformEfl.cmake
++++ b/Source/JavaScriptCore/shell/PlatformEfl.cmake
+@@ -7,3 +7,18 @@ LIST(APPEND JSC_LIBRARIES
+ LIST(APPEND JSC_LINK_FLAGS
+     ${ECORE_LDFLAGS}
+ )
++
++WEBKIT_WRAP_SOURCELIST(${JSC_SOURCES})
++INCLUDE_DIRECTORIES(./ ${JavaScriptCore_INCLUDE_DIRECTORIES})
++ADD_EXECUTABLE(Programs/${JSC_EXECUTABLE_NAME} ${JSC_HEADERS} ${JSC_SOURCES})
++TARGET_LINK_LIBRARIES(Programs/${JSC_EXECUTABLE_NAME} ${JSC_LIBRARIES})
++
++IF (JSC_LINK_FLAGS)
++    ADD_TARGET_PROPERTIES(Programs/${JSC_EXECUTABLE_NAME} LINK_FLAGS "${JSC_LINK_FLAGS}")
++ENDIF ()
++
++SET_TARGET_PROPERTIES(Programs/${JSC_EXECUTABLE_NAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
++
++IF (SHOULD_INSTALL_JS_SHELL)
++    INSTALL(TARGETS ${JSC_EXECUTABLE_NAME} DESTINATION bin)
++ENDIF ()
+diff --git a/Source/JavaScriptCore/shell/PlatformWinCE.cmake b/Source/JavaScriptCore/shell/PlatformWinCE.cmake
+index 0b7a3bf..de08924 100644
+--- a/Source/JavaScriptCore/shell/PlatformWinCE.cmake
++++ b/Source/JavaScriptCore/shell/PlatformWinCE.cmake
+@@ -1,3 +1,20 @@
+ LIST(APPEND JSC_SOURCES
+     ../os-win32/WinMain.cpp
+ )
++
++WEBKIT_WRAP_SOURCELIST(${JSC_SOURCES})
++INCLUDE_DIRECTORIES(./ ${JavaScriptCore_INCLUDE_DIRECTORIES})
++ADD_EXECUTABLE(${JSC_EXECUTABLE_NAME} ${JSC_HEADERS} ${JSC_SOURCES})
++TARGET_LINK_LIBRARIES(${JSC_EXECUTABLE_NAME} ${JSC_LIBRARIES})
++
++IF (JSC_LINK_FLAGS)
++    ADD_TARGET_PROPERTIES(${JSC_EXECUTABLE_NAME} LINK_FLAGS "${JSC_LINK_FLAGS}")
++ENDIF ()
++
++IF (SHARED_CORE)
++    SET_TARGET_PROPERTIES(${JSC_EXECUTABLE_NAME} PROPERTIES VERSION ${PROJECT_VERSION})
++ENDIF ()
++
++IF (SHOULD_INSTALL_JS_SHELL)
++    INSTALL(TARGETS ${JSC_EXECUTABLE_NAME} DESTINATION bin)
++ENDIF ()

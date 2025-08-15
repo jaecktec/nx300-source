@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/include
+/usr/include/X11
+/usr/include/X11/fonts
+/usr/include/X11/fonts/fontenc.h
+/usr/lib
+/usr/lib/libfontenc.a
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/fontenc.pc
+/usr/lib/libfontenc.la
+/usr/lib/libfontenc.so

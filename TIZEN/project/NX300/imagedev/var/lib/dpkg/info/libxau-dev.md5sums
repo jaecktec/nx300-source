@@ -1,0 +1,13 @@
+e21c38cf39ccfabc896a312cd550e66b  usr/include/X11/Xauth.h
+c13824911f1d5f62b23f9e39346e8ef6  usr/lib/libXau.a
+496c337ba6d839c19dbd6ac7d82885d9  usr/lib/libXau.la
+a0c5b3f12c2126fc9187cae5ab5aedbd  usr/lib/pkgconfig/xau.pc
+6ee26026b70c67fcdba9325012f256e6  usr/share/man/man3/Xau.3.gz
+9cbe58e584cdd641b7eb0cdad5cb6afa  usr/share/man/man3/XauDisposeAuth.3.gz
+9cbe58e584cdd641b7eb0cdad5cb6afa  usr/share/man/man3/XauFileName.3.gz
+9cbe58e584cdd641b7eb0cdad5cb6afa  usr/share/man/man3/XauGetAuthByAddr.3.gz
+9cbe58e584cdd641b7eb0cdad5cb6afa  usr/share/man/man3/XauGetBestAuthByAddr.3.gz
+9cbe58e584cdd641b7eb0cdad5cb6afa  usr/share/man/man3/XauLockAuth.3.gz
+9cbe58e584cdd641b7eb0cdad5cb6afa  usr/share/man/man3/XauReadAuth.3.gz
+9cbe58e584cdd641b7eb0cdad5cb6afa  usr/share/man/man3/XauUnlockAuth.3.gz
+9cbe58e584cdd641b7eb0cdad5cb6afa  usr/share/man/man3/XauWriteAuth.3.gz

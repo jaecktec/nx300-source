@@ -1,0 +1,5 @@
+libug-isfsetting efl libisf-bin
+libug-keyboard-setting-wizard efl libisf-bin
+libscim-x11utils-1.0 8 libisf-bin
+libisf-imf module libisf-bin
+libscim-1.0 8 libisf-bin

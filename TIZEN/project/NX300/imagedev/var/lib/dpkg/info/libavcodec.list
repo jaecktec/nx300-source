@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libavcodec
+/usr/share/doc/libavcodec/copyright
+/usr/share/doc/libavcodec/changelog.Debian.gz
+/usr/lib
+/usr/lib/libavcodec.so.53.7.0
+/usr/lib/libavcodec.so.53
+/usr/lib/libavcodec.so

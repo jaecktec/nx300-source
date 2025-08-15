@@ -1,0 +1,15 @@
+'IN2R PGA IN2RN Switch':1:1
+'IN2R PGA IN2RP Switch':1:1
+'IN2R Switch':1:1
+'MIXINR IN2R Switch':1:1
+'ADCR Mux':1:0
+'DAC1R Mixer Right Sidetone Switch':1:1
+'DAC1L Mixer Right Sidetone Switch':1:1
+'DAC1 Switch':2:1,1
+'SPKL DAC1 Switch':1:1
+'SPKR DAC1 Switch':1:1
+'SPKL Boost SPKL Switch':1:1
+'SPKR Boost SPKR Switch':1:1
+'Speaker Switch':2:1,1
+'SPK Switch':1:1
+'FM In Switch':1:1

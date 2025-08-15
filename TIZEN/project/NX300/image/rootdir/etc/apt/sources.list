@@ -1,0 +1,2 @@
+deb http://10.220.232.93/apt.sbs/armel slp2-target main contrib non-free
+deb http://10.220.232.93/drime4 drime4-unstable main

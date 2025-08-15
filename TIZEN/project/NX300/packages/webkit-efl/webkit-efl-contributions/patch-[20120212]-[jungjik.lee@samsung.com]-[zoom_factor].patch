@@ -1,0 +1,35 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 4401767..7726d6d 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,17 @@
++2012-02-12  JungJik Lee  <jungjik.lee@samsung.com>
++
++        [EFL] Check the tile's zoom factor before rendering.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Before rendering the tile, it needs to check the zoom factor too.
++        Currently the render function only checks the tile's width and height.
++
++        * ewk/ewk_tiled_backing_store.cpp:
++        (_Ewk_Tiled_Backing_Store_Item):
++        (_ewk_tiled_backing_store_render):
++
+ 2012-02-09  Gustavo Lima Chaves  <glima@profusion.mobi>
+ 
+         [EFL] Introducing functions to set local storage db path and clear
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
+index e0dde4d..3f561f5 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
+@@ -606,7 +606,7 @@ static void _ewk_tiled_backing_store_render(void* data, Ewk_Tile* tile, const Ei
+     if (!tile->visible)
+         return;
+ 
+-    if (priv->view.tile.width != tile->width || priv->view.tile.height != tile->height)
++    if (priv->view.tile.zoom != tile->zoom || priv->view.tile.width != tile->width || priv->view.tile.height != tile->height)
+         return; // todo: remove me later, don't even flag as dirty!
+ 
+     EINA_SAFETY_ON_NULL_RETURN(priv->render.callback);

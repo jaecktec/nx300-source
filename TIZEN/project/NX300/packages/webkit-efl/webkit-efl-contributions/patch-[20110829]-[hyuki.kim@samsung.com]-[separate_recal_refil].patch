@@ -1,0 +1,64 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 597638a..7ffb06f 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,18 @@
++2011-08-28  KwangHyuk Kim  <hyuki.kim@samsung.com>
++
++        [EFL] Separates two different cases to fill tiles on viewport for weak zoom.
++        https://bugs.webkit.org/show_bug.cgi?id=xxxxx
++
++        From ewk_tiled_backing_store_zoom_weak_set, _ewk_tiled_backing_store_fill_renderers
++        is called several times since _ewk_tiled_backing_store_recalc_renderers is also
++        using it internally.
++        As a result, each recalc and refill cases were separated by this patch.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_tiled_backing_store.c:
++        (ewk_tiled_backing_store_zoom_weak_set):
++
+ 2011-08-25  Raphael Kubo da Costa  <kubo@profusion.mobi>
+ 
+         [EFL] Add API to allow scripts to close windows automatically via JavaScript.
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
+index 1a8e09c..d9ba5aa 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
+@@ -1584,6 +1584,7 @@ Eina_Bool ewk_tiled_backing_store_zoom_weak_set(Evas_Object *o, float zoom, Evas
+     Ewk_Tiled_Backing_Store_Item *it;
+     Evas_Coord tw, th;
+     Eina_Bool recalc = EINA_FALSE;
++    Eina_Bool refill = EINA_FALSE;
+ 
+     float scale = zoom / priv->view.tile.zoom;
+ 
+@@ -1606,22 +1607,23 @@ Eina_Bool ewk_tiled_backing_store_zoom_weak_set(Evas_Object *o, float zoom, Evas
+     unsigned long base_row = -new_y / th;
+     unsigned long base_col = -new_x / tw;
+ 
++    if (vrows > priv->view.rows || vcols > priv->view.cols)
++        recalc = EINA_TRUE;
++
+     if (base_row != priv->model.base.row || base_col != priv->model.base.col) {
+         priv->model.base.row = base_row;
+         priv->model.base.col = base_col;
+-        recalc = EINA_TRUE;
++        refill = EINA_TRUE;
+     }
+ 
+-    if (vrows > priv->view.rows || vcols > priv->view.cols)
+-        recalc = EINA_TRUE;
+-
+     if (recalc) {
+         Evas_Coord w, h;
+         evas_object_geometry_get(o, NULL, NULL, &w, &h);
+         _ewk_tiled_backing_store_recalc_renderers(priv, w, h, tw, th);
+-        _ewk_tiled_backing_store_fill_renderers(priv);
+         _ewk_tiled_backing_store_updates_process(priv);
+     }
++    else if (refill)
++        _ewk_tiled_backing_store_fill_renderers(priv);
+ 
+     Evas_Coord base_ox = bx + priv->view.x;
+     Evas_Coord oy = by + priv->view.y;

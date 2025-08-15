@@ -1,0 +1,30 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 8052447..e5da11f 100755
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,12 @@
++2011-08-21  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        Fix build error when inspector is disabled.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        * inspector/InspectorDatabaseResource.h: Add ENABLE(INSPECTOR) macro.
++
+ 2011-08-21  Martin Robinson  <mrobinson@igalia.com>
+ 
+         Fix 'make dist' for WebKitGTK+.
+diff --git a/Source/WebCore/inspector/InspectorDatabaseResource.h b/Source/WebCore/inspector/InspectorDatabaseResource.h
+index 281568c..37bae40 100644
+--- a/Source/WebCore/inspector/InspectorDatabaseResource.h
++++ b/Source/WebCore/inspector/InspectorDatabaseResource.h
+@@ -31,7 +31,7 @@
+ #ifndef InspectorDatabaseResource_h
+ #define InspectorDatabaseResource_h
+ 
+-#if ENABLE(DATABASE)
++#if ENABLE(DATABASE) && ENABLE(INSPECTOR)
+ #include "InspectorFrontend.h"
+ #include "PlatformString.h"
+ #include <wtf/PassRefPtr.h>

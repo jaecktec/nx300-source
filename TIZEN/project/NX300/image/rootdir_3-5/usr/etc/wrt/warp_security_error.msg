@@ -1,0 +1,1 @@
+document.write("This request was blocked because 'request schema' was not recognized or 'request domain' was not listed in config.xml file. For more information check WARP(Widget Access Request Policy) standard.");

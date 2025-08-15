@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/include
+/usr/include/X11
+/usr/include/X11/extensions
+/usr/include/X11/extensions/XKBbells.h
+/usr/include/X11/extensions/XKBrules.h
+/usr/include/X11/extensions/XKBconfig.h
+/usr/include/X11/extensions/XKMformat.h
+/usr/include/X11/extensions/XKM.h
+/usr/include/X11/extensions/XKBfile.h
+/usr/lib
+/usr/lib/libxkbfile.la
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/xkbfile.pc
+/usr/lib/libxkbfile.a
+/usr/lib/libxkbfile.so

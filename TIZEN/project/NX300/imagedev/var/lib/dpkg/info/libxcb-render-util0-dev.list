@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/include
+/usr/include/xcb
+/usr/include/xcb/xcb_renderutil.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libxcb-render-util0-dev
+/usr/share/doc/libxcb-render-util0-dev/copyright
+/usr/share/doc/libxcb-render-util0-dev/buildinfo.gz
+/usr/share/doc/libxcb-render-util0-dev/README
+/usr/share/doc/libxcb-render-util0-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/libxcb-render-util.a
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/xcb-renderutil.pc
+/usr/lib/libxcb-render-util.so

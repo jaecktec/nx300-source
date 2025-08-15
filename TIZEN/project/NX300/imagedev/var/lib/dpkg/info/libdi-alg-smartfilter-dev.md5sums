@@ -1,0 +1,6 @@
+688fdd1de2a756d2a93b8d91ff70a8d7  usr/include/alg/ADE_Common.h
+3ff3dd2318a669be60eba2d8123f457b  usr/include/alg/ADE_Effect.h
+fa37c0b4a85e43a905ea3fbfb4f6a8ab  usr/include/alg/ADE_ExtraEffect.h
+2040df53f9e5274a460eede0fe307c81  usr/include/alg/CMetaImpl_SmartFilter.h
+52d4bdb99b16e4e06c50be623c05ff19  usr/include/alg/CSmartFilter_Repeater.h
+425f9f545380b7dff9e976484c986fef  usr/lib/pkgconfig/di-alg-smartfilter.pc

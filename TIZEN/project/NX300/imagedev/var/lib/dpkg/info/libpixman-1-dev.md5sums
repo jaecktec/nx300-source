@@ -1,0 +1,8 @@
+3eac160fb08897471828b0b70877f262  usr/include/pixman-1/pixman-version.h
+043ec6c2c4716ea4c73bcda345fccdc0  usr/include/pixman-1/pixman.h
+3acb7075f8bc26ba3a72a908e6a1f0b5  usr/lib/libpixman-1.a
+f6eb2c76d15dd716198e34f255a4ac37  usr/lib/libpixman-1.la
+77923ed10a99ba1458285b969956eba4  usr/lib/pkgconfig/pixman-1.pc
+022687c46bb3d31a5fbdb46b94f7c5a3  usr/share/doc/libpixman-1-dev/changelog.Debian.gz
+4a4dd3598707603b3f76a2378a4504aa  usr/share/doc/libpixman-1-dev/changelog.gz
+8f36a0ad945cfcc5813c212556191f53  usr/share/doc/libpixman-1-dev/copyright

@@ -1,0 +1,7 @@
+ddb8e9b00fd29758a1982912fcef0178  usr/include/iq-fw-slpcam/CIQParamInfo.h
+c153eb0763cd800d7051a476ca5dd6fb  usr/include/iq-fw-slpcam/IPC_Type.h
+43a08f33ac6fd6f415ec9169fc1b4156  usr/include/iq-fw-slpcam/IQDataRepeater.h
+f9ee8e504601d054ac7392e7789edd41  usr/include/iq-fw-slpcam/IQInterface.h
+f3136a559c04f77122c1dee2142f808f  usr/include/iq-fw-slpcam/IQSrwInfo.h
+da5c42348a3cef556647d84113edc29c  usr/include/iq-fw-slpcam/eAEMsgType.h
+bd36110b7f9a701b36d2cc97e6a4a651  usr/lib/pkgconfig/libiq-fw-slpcam.pc

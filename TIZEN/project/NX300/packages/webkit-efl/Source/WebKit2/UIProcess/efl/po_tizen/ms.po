@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Halaman ralat"
+
+msgid "Web page temporarily not available"
+msgstr "Halaman Web tidak tersedia buat sementara waktu"
+
+msgid "Web page not available"
+msgstr "Halaman Web tidak tersedia"
+
+msgid "Failed to load frames"
+msgstr "Gagal memuatkan bingkai"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Semasa mendapatkan semula halaman Web %s, ralat berikut berlaku."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Tidak boleh mendapatkan semula halaman Web. (Halaman Web mungkin tidak berfungsi buat sementara waktu atau telah dialihkan ke URL baru)"
+
+msgid "The most likely cause is given below"
+msgstr "Punca paling sesuai diberikan di bawah"
+
+msgid "Network connection not established normally"
+msgstr "Sambungan rangkaian tidak diwujudkan secara biasa"
+
+msgid "Check Web page URL"
+msgstr "Semak URL halaman Web"
+
+msgid "Reload Web page later"
+msgstr "Muat semula halaman Web kemudian"
+

@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Сторінка з помилкою"
+
+msgid "Web page temporarily not available"
+msgstr "Веб-сторінка тимчасово недоступна"
+
+msgid "Web page not available"
+msgstr "Веб-сторінка недоступна"
+
+msgid "Failed to load frames"
+msgstr "Не вдалося завантажити рамки"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Під час завантаження веб-сторінки %s сталася така помилка."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Неможливо завантажити веб-сторінку. (Веб-сторінка може тимчасово не працювати або її було переміщено на іншу URL-адресу)"
+
+msgid "The most likely cause is given below"
+msgstr "Наймовірнішу причину наведено нижче"
+
+msgid "Network connection not established normally"
+msgstr "Не вдалося встановити стандартне підключення до мережі"
+
+msgid "Check Web page URL"
+msgstr "Перевірте URL-адресу веб-сторінки"
+
+msgid "Reload Web page later"
+msgstr "Перезавантажте веб-сторінку пізніше"
+

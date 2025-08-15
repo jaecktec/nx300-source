@@ -1,0 +1,11 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: ecore-file
+Description: E core library, File module
+Requires.private: ecore-con >= 1.2.0 ecore >= 1.2.0 eina >= 1.2.0 
+Version: 1.2.0-beta
+Libs: -L${libdir} -lecore_file
+Cflags: -I${includedir}/ecore-1

@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmedia-utils
+/usr/share/doc/libmedia-utils/changelog.gz
+/usr/share/doc/libmedia-utils/copyright
+/usr/lib
+/usr/lib/libmedia-utils.la
+/usr/lib/libmedia-utils.a
+/usr/lib/libmedia-utils.so.0.0.0
+/usr/lib/libmedia-utils.so.0
+/usr/lib/libmedia-utils.so

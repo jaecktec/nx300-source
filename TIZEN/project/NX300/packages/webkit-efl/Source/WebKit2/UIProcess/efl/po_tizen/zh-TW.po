@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "錯誤頁面"
+
+msgid "Web page temporarily not available"
+msgstr "網頁暫時不可用"
+
+msgid "Web page not available"
+msgstr "網頁不可用"
+
+msgid "Failed to load frames"
+msgstr "無法載入框架"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "取得網頁 %s 時，發生以下錯誤"
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "無法取得網頁。（網頁可能暫時關閉或遷移至新的網址）"
+
+msgid "The most likely cause is given below"
+msgstr "可能導致此問題的原因如下"
+
+msgid "Network connection not established normally"
+msgstr "網路連接未正常建立"
+
+msgid "Check Web page URL"
+msgstr "檢查網頁網址"
+
+msgid "Reload Web page later"
+msgstr "稍候重新載入網頁"
+

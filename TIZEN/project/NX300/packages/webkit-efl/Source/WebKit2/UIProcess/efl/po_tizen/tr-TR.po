@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Hata sayfası"
+
+msgid "Web page temporarily not available"
+msgstr "Web sayfası geçici olarak kullanılamıyor"
+
+msgid "Web page not available"
+msgstr "Web sayfası kullanılamıyor"
+
+msgid "Failed to load frames"
+msgstr "Çerçeveler yüklenemedi"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Web sayfası %s alınırken, aşağıdaki hata oluştu."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Web sayfası alınamıyor. (Web sayfası geçici olarak çökmüş veya yeni URL'ye taşınmış olabilir)"
+
+msgid "The most likely cause is given below"
+msgstr "En muhtemel neden aşağıda verilmiştir"
+
+msgid "Network connection not established normally"
+msgstr "Ağ bağlantısı normal olarak kurulamadı"
+
+msgid "Check Web page URL"
+msgstr "Web sayfası URL'sini kontrol edin"
+
+msgid "Reload Web page later"
+msgstr "Web sayfasını daha sonra tekrar yükle"
+

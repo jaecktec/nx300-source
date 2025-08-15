@@ -1,0 +1,8 @@
+8f1a4647a2b554f0cc7b0336d7bf527a  usr/include/wolf/WM_Command.h
+0e1b0c5d957bfe8e8b0d4df3a37fca25  usr/include/wolf/WM_Wifi_Operation.h
+0ffd63ee3ad785227ae87e90c6fd9f02  usr/include/wolf/ath6k_config.h
+7dd108f2ca3076e98b071dd208fc43a2  usr/include/wolf/ath_production_handler.h
+df42604f202521630486461b73e879e0  usr/include/wolf/reg_domain_table.h
+e16c5315256d6673b45359aa79d92b33  usr/include/wolf/wolf_config.h
+523e56c5ca47567b6955b1be0aa2ed5a  usr/lib/pkgconfig/libwifi-wolf-client.pc
+b539b53f951deb1bcea87956db268799  usr/share/doc/libwifi-wolf-client-dev/changelog.gz

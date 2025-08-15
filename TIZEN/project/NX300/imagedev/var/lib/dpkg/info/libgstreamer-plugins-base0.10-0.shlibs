@@ -1,0 +1,13 @@
+libgstaudio-0.10 0 libgstreamer-plugins-base0.10-0
+libgstvideo-0.10 0 libgstreamer-plugins-base0.10-0
+libgstriff-0.10 0 libgstreamer-plugins-base0.10-0
+libgstpbutils-0.10 0 libgstreamer-plugins-base0.10-0
+libgstapp-0.10 0 libgstreamer-plugins-base0.10-0
+libgstinterfaces-0.10 0 libgstreamer-plugins-base0.10-0
+libgsttag-0.10 0 libgstreamer-plugins-base0.10-0
+libgstsdp-0.10 0 libgstreamer-plugins-base0.10-0
+libgstrtp-0.10 0 libgstreamer-plugins-base0.10-0
+libgstnetbuffer-0.10 0 libgstreamer-plugins-base0.10-0
+libgstrtsp-0.10 0 libgstreamer-plugins-base0.10-0
+libgstcdda-0.10 0 libgstreamer-plugins-base0.10-0
+libgstfft-0.10 0 libgstreamer-plugins-base0.10-0

@@ -1,0 +1,5 @@
+e6254385d5f6bde544de4bbfe9501c0c  usr/bin/ail_initdb
+5744c2cf3db790df38be9855c913a956  usr/lib/libail.so.0.1.0
+7a8272ecd32fc2c11db9c5e8fe4f22e0  usr/share/doc/libail-0/CMakeLists.txt
+883022e5b15c77ea2fcac41db5e104ce  usr/share/doc/libail-0/changelog.gz
+06b8977e83e6c2403cdfb9cfc4c7fd38  usr/share/install-info/desktop.conf

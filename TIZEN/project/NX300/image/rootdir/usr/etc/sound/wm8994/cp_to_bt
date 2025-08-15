@@ -1,0 +1,6 @@
+'AIF2DAC Mux':1:0
+'AIF2DAC2L Mixer AIF2 Switch':1:1
+'AIF2DAC2R Mixer AIF2 Switch':1:1
+'DAC2 Switch':2:1,1
+'AIF3ADC Mux':1:1
+'Enable on Suspend':1:1

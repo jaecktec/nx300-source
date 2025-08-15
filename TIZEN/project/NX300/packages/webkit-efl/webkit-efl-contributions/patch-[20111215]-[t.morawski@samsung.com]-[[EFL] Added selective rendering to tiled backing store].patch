@@ -1,0 +1,397 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index b472726..8cc406f 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,35 @@
++2011-12-16  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Added selective rendering to tiled backing store
++        https://bugs.webkit.org/show_bug.cgi?id=??????
++
++        Reviewed by NOBODY (OOPS!).
++
++        The selective rendering allows to render and update tiles during scrolling without blocking of UI. This is
++        especially useful on mobile devices comparing to the old implementation of tiled backing store where UI can be
++        blocked for long time when there was a lot of tiles to update.
++
++        * ewk/ewk_tiled_backing_store.cpp: Added new variable selective_rendering to _Ewk_Tiled_Backing_Store_Data
++        (_ewk_tiled_backing_store_updates_process): Starts selective rendering if needed
++        (_ewk_tiled_backing_store_item_fill): Allows to add new requests to the render queue when selective rendering is enabled.
++        (_ewk_tiled_backing_store_smart_add): Added default value for new selective_rendering variable
++        (ewk_tiled_backing_store_zoom_set): Temporary disable selective rendering while zooming
++        (ewk_tiled_backing_store_zoom_weak_set): Temporary disable selective rendering while zooming
++        (ewk_tiled_backing_store_selective_rendering_set): Added new function.
++        (ewk_tiled_backing_store_selective_rendering_get): Added new function.
++        * ewk/ewk_tiled_backing_store.h: New functions headers
++        * ewk/ewk_tiled_matrix.cpp:
++        (ewk_tile_matrix_selective_rendering_updates_process): Added new function. Updates tiles in specific time.
++        * ewk/ewk_tiled_matrix.h: New function headers
++        * ewk/ewk_view.cpp:
++        (ewk_view_selective_rendering_get): Added new function. Check if slective rendering is enabled.
++        (ewk_view_selective_rendering_set): Added new function. Enable or disable selective rendering.
++        * ewk/ewk_view.h: Added new function pointers to _Ewk_View_Smart_Class structure and new functions headers.
++        * ewk/ewk_view_tiled.cpp:
++        (_ewk_view_tiled_selective_rendering_set): Implementation of function for view tiled object.
++        (_ewk_view_tiled_selective_rendering_get): Implementation of function for view tiled object.
++        (ewk_view_tiled_smart_set): Assign above functions to new function pointers in _Ewk_View_Smart_Class
++
+ 2011-12-15  Raphael Kubo da Costa  <kubo@profusion.mobi>
+ 
+         [EFL] Clean up and refactor the memory cache functions in ewk_settings.
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
+index 25268b3..99f0a2b 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
+@@ -91,6 +91,7 @@ struct _Ewk_Tiled_Backing_Store_Data {
+         Ecore_Idler* idler;
+         bool disabled;
+         bool suspend : 1;
++        bool selective_rendering : 1; // Set if selective tile rendering should be used. This setting allows to create a new tiles when are needed.
+     } render;
+     struct {
+         void* (*preCallback)(void* data, Evas_Object* ewkBackingStore);
+@@ -132,13 +133,16 @@ static inline void _ewk_tiled_backing_store_updates_process(Ewk_Tiled_Backing_St
+      * in the queue in order to not miss any updates after the render is
+      * resumed.
+      */
+-    if (priv->render.suspend || !evas_object_visible_get(priv->self))
++    if (!priv->render.selective_rendering && (priv->render.suspend || !evas_object_visible_get(priv->self)))
+         return;
+ 
+     if (priv->process.preCallback)
+         data = priv->process.preCallback(priv->process.preData, priv->self);
+ 
+-    ewk_tile_matrix_updates_process(priv->model.matrix);
++    if (priv->render.selective_rendering)
++        ewk_tile_matrix_selective_rendering_updates_process(priv->model.matrix);
++    else
++        ewk_tile_matrix_updates_process(priv->model.matrix);
+ 
+     if (priv->process.postCallback)
+         priv->process.postCallback(priv->process.postData, data, priv->self);
+@@ -445,7 +449,7 @@ static inline Eina_Bool _ewk_tiled_backing_store_item_fill(Ewk_Tiled_Backing_Sto
+             }
+ 
+             /* Do not add new requests to the render queue */
+-            if (!priv->render.suspend) {
++            if (!priv->render.suspend || priv->render.selective_rendering) {
+                 tile = _ewk_tiled_backing_store_tile_new(priv, currentColumn, currentRow, zoom);
+                 if (!tile)
+                     return false;
+@@ -712,6 +716,7 @@ static void _ewk_tiled_backing_store_smart_add(Evas_Object* ewkBackingStore)
+     priv->model.width = 0;
+     priv->model.height = 0;
+     priv->render.suspend = false;
++    priv->render.selective_rendering = false;
+     priv->colorSpace = EVAS_COLORSPACE_ARGB8888; // TODO: detect it.
+ 
+     evas_object_smart_data_set(ewkBackingStore, priv);
+@@ -1578,7 +1583,14 @@ Eina_Bool ewk_tiled_backing_store_zoom_set(Evas_Object* ewkBackingStore, float*
+ 
+     PRIV_DATA_GET_OR_RETURN(ewkBackingStore, priv, false);
+ 
+-    return _ewk_tiled_backing_store_zoom_set_internal(priv, zoom, currentX, currentY, offsetX, offsetY);
++    // disable selective rendering if zooming
++    bool selectiveRenderingValue = priv->render.selective_rendering;
++    priv->render.selective_rendering = false;
++
++    Eina_Bool ret = _ewk_tiled_backing_store_zoom_set_internal(priv, zoom, currentX, currentY, offsetX, offsetY);
++
++    priv->render.selective_rendering = selectiveRenderingValue;
++    return ret;
+ }
+ 
+ Eina_Bool ewk_tiled_backing_store_zoom_weak_set(Evas_Object* ewkBackingStore, float zoom, Evas_Coord currentX, Evas_Coord currentY)
+@@ -1625,9 +1637,16 @@ Eina_Bool ewk_tiled_backing_store_zoom_weak_set(Evas_Object* ewkBackingStore, fl
+     if (reCalculate) {
+         Evas_Coord width, height;
+         evas_object_geometry_get(ewkBackingStore, 0, 0, &width, &height);
++
++        // disable selective rendering if zooming
++        bool selectiveRenderingValue = priv->render.selective_rendering;
++        priv->render.selective_rendering = false;
++
+         _ewk_tiled_backing_store_recalc_renderers(priv, width, height, tileWidth, tileHeight);
+         _ewk_tiled_backing_store_fill_renderers(priv);
+         _ewk_tiled_backing_store_updates_process(priv);
++
++        priv->render.selective_rendering = selectiveRenderingValue;
+     }
+ 
+     Evas_Coord baseTilePositionX = baseX + priv->view.x;
+@@ -1780,6 +1799,27 @@ void ewk_tiled_backing_store_updates_clear(Evas_Object* ewkBackingStore)
+     ewk_tile_matrix_updates_clear(priv->model.matrix);
+ }
+ 
++Eina_Bool ewk_tiled_backing_store_selective_rendering_set(Evas_Object* ewkBackingStore, Eina_Bool value)
++{
++    PRIV_DATA_GET_OR_RETURN(ewkBackingStore, priv, EINA_FALSE);
++    if (priv->render.selective_rendering == value)
++        return EINA_TRUE;
++
++    priv->render.selective_rendering = value;
++
++    // update pending updates now
++    if (!value)
++        ewk_tile_matrix_updates_process(priv->model.matrix);
++
++    return EINA_TRUE;
++}
++
++Eina_Bool ewk_tiled_backing_store_selective_rendering_get(Evas_Object* ewkBackingStore)
++{
++    PRIV_DATA_GET_OR_RETURN(ewkBackingStore, priv, EINA_FALSE);
++    return priv->render.selective_rendering;
++}
++
+ void ewk_tiled_backing_store_contents_resize(Evas_Object* ewkBackingStore, Evas_Coord width, Evas_Coord height)
+ {
+     PRIV_DATA_GET_OR_RETURN(ewkBackingStore, priv);
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h
+index 0e50b87..020f958 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h
+@@ -120,4 +120,7 @@ void ewk_tiled_backing_store_pre_render_cancel(Evas_Object* o);
+ 
+ Eina_Bool ewk_tiled_backing_store_disable_render(Evas_Object* o);
+ Eina_Bool ewk_tiled_backing_store_enable_render(Evas_Object* o);
++
++Eina_Bool ewk_tiled_backing_store_selective_rendering_set(Evas_Object* o, Eina_Bool value);
++Eina_Bool ewk_tiled_backing_store_selective_rendering_get(Evas_Object* o);
+ #endif // ewk_tiled_backing_store_h
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+index 69236b5..d029168 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+@@ -24,6 +24,7 @@
+ 
+ #include "ewk_tiled_backing_store.h"
+ #include "ewk_tiled_private.h"
++#include <Ecore.h>
+ #include <Eina.h>
+ #include <errno.h>
+ #include <inttypes.h>
+@@ -66,6 +67,10 @@ struct _Ewk_Tile_Matrix {
+ 
+ // Default 40 MB size of newly created cache
+ static const size_t DEFAULT_CACHE_SIZE = 40 * 1024 * 1024;
++// Maximum time(in seconds) for update and render tiles during selective
++// rendering update. Used in
++// ewk_tile_matrix_selective_rendering_updates_process function.
++static const float SELECTIVE_RENDERING_MAX_TILES_UPDATE_TIME = 0.005f;
+ 
+ #ifdef DEBUG_MEM_LEAKS
+ static uint64_t tiles_leaked = 0;
+@@ -665,6 +670,29 @@ void ewk_tile_matrix_updates_process(Ewk_Tile_Matrix* tileMatrix)
+     }
+ }
+ 
++void ewk_tile_matrix_selective_rendering_updates_process(Ewk_Tile_Matrix* tileMatrix)
++{
++    EINA_SAFETY_ON_NULL_RETURN(tileMatrix);
++
++    Eina_List* list, *listPrev;
++    Ewk_Tile* tile;
++    void* item;
++
++    double started = ecore_time_get();
++
++    EINA_LIST_REVERSE_FOREACH_SAFE(tileMatrix->updates, list, listPrev, item) {
++        tile = static_cast<Ewk_Tile*>(item);
++        ewk_tile_updates_process(tile, tileMatrix->render.callback, tileMatrix->render.data);
++        if (tile->visible) {
++            ewk_tile_updates_clear(tile);
++            tileMatrix->updates = eina_list_remove_list(tileMatrix->updates, list);
++        }
++
++        if ((ecore_time_get() - started) > SELECTIVE_RENDERING_MAX_TILES_UPDATE_TIME)
++            break;
++    }
++}
++
+ void ewk_tile_matrix_updates_clear(Ewk_Tile_Matrix* tileMatrix)
+ {
+     void* item;
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.h b/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
+index fe6b668..98736b9 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
+@@ -48,6 +48,7 @@ void ewk_tile_matrix_tile_updates_clear(Ewk_Tile_Matrix* tm, Ewk_Tile* t);
+ Eina_Bool ewk_tile_matrix_update(Ewk_Tile_Matrix* tm, const Eina_Rectangle* update, float zoom);
+ void ewk_tile_matrix_updates_process(Ewk_Tile_Matrix* tm);
+ void ewk_tile_matrix_updates_clear(Ewk_Tile_Matrix* tm);
++void ewk_tile_matrix_selective_rendering_updates_process(Ewk_Tile_Matrix* tm);
+ void ewk_tile_matrix_freeze(Ewk_Tile_Matrix* tm);
+ void ewk_tile_matrix_thaw(Ewk_Tile_Matrix* tm);
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index b30926e..c0fefbe 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -1863,6 +1863,23 @@ Eina_Bool ewk_view_disable_render(const Evas_Object* ewkView)
+     return smartData->api->disable_render(smartData);
+ }
+ 
++Eina_Bool ewk_view_selective_rendering_get(const Evas_Object* ewkView)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData, false);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(smartData->api->selective_rendering_get, false);
++
++    return smartData->api->selective_rendering_get(smartData);
++}
++
++Eina_Bool ewk_view_selective_rendering_set(const Evas_Object* ewkView, Eina_Bool value)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData, false);
++    EWK_VIEW_PRIV_GET_OR_RETURN(smartData, priv, false);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(smartData->api->selective_rendering_set, false);
++
++    return smartData->api->selective_rendering_set(smartData, value);
++}
++
+ const char* ewk_view_setting_user_agent_get(const Evas_Object* ewkView)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData, 0);
+diff --git a/Source/WebKit/efl/ewk/ewk_view.h b/Source/WebKit/efl/ewk/ewk_view.h
+index ec5665c..b74e97b 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.h
++++ b/Source/WebKit/efl/ewk/ewk_view.h
+@@ -139,6 +139,9 @@ struct _Ewk_View_Smart_Class {
+     Eina_Bool (*disable_render)(Ewk_View_Smart_Data *sd);
+     Eina_Bool (*enable_render)(Ewk_View_Smart_Data *sd);
+ 
++    Eina_Bool (*selective_rendering_set)(Ewk_View_Smart_Data *sd, Eina_Bool value);
++    Eina_Bool (*selective_rendering_get)(Ewk_View_Smart_Data *sd);
++
+     // event handling:
+     //  - returns true if handled
+     //  - if overridden, have to call parent method if desired
+@@ -180,7 +183,7 @@ struct _Ewk_View_Smart_Class {
+  * @see EWK_VIEW_SMART_CLASS_INIT_VERSION
+  * @see EWK_VIEW_SMART_CLASS_INIT_NAME_VERSION
+  */
+-#define EWK_VIEW_SMART_CLASS_INIT(smart_class_init) {smart_class_init, EWK_VIEW_SMART_CLASS_VERSION, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
++#define EWK_VIEW_SMART_CLASS_INIT(smart_class_init) {smart_class_init, EWK_VIEW_SMART_CLASS_VERSION, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0}
+ 
+ /**
+  * Initializes to zero a whole @a Ewk_View_Smart_Class structure.
+@@ -1279,6 +1282,26 @@ EAPI Eina_Bool    ewk_view_enable_render(const Evas_Object *o);
+ EAPI Eina_Bool    ewk_view_disable_render(const Evas_Object *o);
+ 
+ /**
++ * Checks if selective rendering is enabled or disabled.
++ *
++ * @param [in] view to enable or disable selective rendering feature.
++ * @return EINA_TRUE if selective rendering is enabled, EINA_FALSE otherwise.
++ */
++EAPI Eina_Bool ewk_view_selective_rendering_get(const Evas_Object *o);
++
++/**
++ * Enable or disable selective rendering that allows to render and update tiles
++ * during scrolling. It should be enabled when scroll is started and disabled
++ * after scroll end.
++ *
++ * @param [in] view to enable or disable selective rendering feature.
++ * @param [in] selective_render The true to enable it or false to disable.
++ * @return EINA_TRUE if selective rendering was enabled successful, EINA_FALSE
++ *         otherwise.
++ */
++EAPI Eina_Bool ewk_view_selective_rendering_set(const Evas_Object *o, Eina_Bool value);
++
++/**
+  * Gets the input method hints.
+  *
+  * @param o view object to get the input method hints
+diff --git a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+index daf979f..a61941b 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+@@ -38,6 +38,16 @@ static Eina_Bool _ewk_view_tiled_render_cb(void* data, Ewk_Tile* tile, const Ein
+     return ewk_view_paint_contents(priv, tile->cairo, &rect);
+ }
+ 
++static Eina_Bool _ewk_view_tiled_selective_rendering_set(Ewk_View_Smart_Data* smartData, Eina_Bool value)
++{
++    return ewk_tiled_backing_store_selective_rendering_set(smartData->backing_store, value);
++}
++
++static Eina_Bool _ewk_view_tiled_selective_rendering_get(Ewk_View_Smart_Data* smartData)
++{
++    return ewk_tiled_backing_store_selective_rendering_get(smartData->backing_store);
++}
++
+ static void* _ewk_view_tiled_updates_process_pre(void* data, Evas_Object* ewkView)
+ {
+     Ewk_View_Private_Data* priv = static_cast<Ewk_View_Private_Data*>(data);
+@@ -258,6 +268,8 @@ Eina_Bool ewk_view_tiled_smart_set(Ewk_View_Smart_Class* api)
+     api->pre_render_cancel = _ewk_view_tiled_smart_pre_render_cancel;
+     api->disable_render = _ewk_view_tiled_smart_disable_render;
+     api->enable_render = _ewk_view_tiled_smart_enable_render;
++    api->selective_rendering_set = _ewk_view_tiled_selective_rendering_set;
++    api->selective_rendering_get = _ewk_view_tiled_selective_rendering_get;
+     return true;
+ }
+ 
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index f471ccc..2e7166c 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,21 @@
++2011-12-16  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Added selective rendering to tiled backing store
++        https://bugs.webkit.org/show_bug.cgi?id=??????
++
++        Reviewed by NOBODY (OOPS!).
++
++        The selective rendering allows to render and update tiles during scrolling without blocking of UI. This is
++        especially useful on mobile devices comparing to the old implementation of tiled backing store where UI can be
++        blocked for long time when there was a lot of tiles to update.
++
++        Added to EWebLauncher handling of "up" and "down" arrow to simulate gesture processor that starts and stops
++        selective rendering during scrolling.
++
++        * EWebLauncher/main.c:
++        (disable_selective_rendering): New function that disabled selective rendering on timer.
++        (on_key_down): Enable selective rendering and start timer that will disable selective rendering.
++
+ 2011-12-16  Kentaro Hara  <haraken@chromium.org>
+ 
+         [Refactoring] Remove all global variables from prepare-ChangeLog
+diff --git a/Tools/EWebLauncher/main.c b/Tools/EWebLauncher/main.c
+index 1118183..0bb8094 100644
+--- a/Tools/EWebLauncher/main.c
++++ b/Tools/EWebLauncher/main.c
+@@ -144,6 +144,7 @@ typedef struct _ELauncher {
+     const char *userAgent;
+     const char *backingStore;
+     unsigned char isFlattening;
++    Ecore_Timer *selectiveRendering;
+ } ELauncher;
+ 
+ static void browserDestroy(Ecore_Evas *ee);
+@@ -195,6 +196,12 @@ nearest_zoom_level_get(float factor)
+     return i;
+ }
+ 
++static
++Eina_Bool disable_selective_rendering(void *data)
++{
++    ewk_view_selective_rendering_set((Evas_Object*)data, EINA_FALSE);
++}
++
+ static Eina_Bool
+ zoom_level_set(Evas_Object *webview, int level)
+ {
+@@ -548,6 +555,11 @@ on_key_down(void *data, Evas *e, Evas_Object *obj, void *event_info)
+     } else if (!strcmp(ev->key, "e")) {
+         info("Render resumed");
+         ewk_view_enable_render(obj);
++    } else if (!strcmp(ev->key, "Down") || !strcmp(ev->key, "Up")) {
++        ewk_view_selective_rendering_set(obj, EINA_TRUE);
++        if (app->selectiveRendering)
++            ecore_timer_del(app->selectiveRendering);
++        app->selectiveRendering = ecore_timer_add(1, disable_selective_rendering, obj);
+     }
+ }
+ 

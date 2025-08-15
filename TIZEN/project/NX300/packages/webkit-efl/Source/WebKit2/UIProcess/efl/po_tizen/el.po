@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Σελίδα σφάλματος"
+
+msgid "Web page temporarily not available"
+msgstr "Η ιστοσελίδα δεν είναι διαθέσιμη προσωρινά"
+
+msgid "Web page not available"
+msgstr "Η ιστοσελίδα δεν είναι διαθέσιμη"
+
+msgid "Failed to load frames"
+msgstr "Η φόρτωση των πλαισίων απέτυχε"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Προέκυψε το παρακάτω σφάλμα κατά την ανάκτηση της ιστοσελίδας %s."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Δεν είναι δυνατή η ανάκτηση της ιστοσελίδας. (Η ιστοσελίδα ενδέχεται να μην είναι διαθέσιμη προσωρινά ή να έχει μετακινηθεί σε νέα διεύθυνση URL)"
+
+msgid "The most likely cause is given below"
+msgstr "Παρακάτω θα βρείτε την πιο πιθανή αιτία για αυτό"
+
+msgid "Network connection not established normally"
+msgstr "Η σύνδεση στο δίκτυο δεν έγινε κανονικά"
+
+msgid "Check Web page URL"
+msgstr "Ελέγξτε τη διεύθυνση URL της ιστοσελίδας"
+
+msgid "Reload Web page later"
+msgstr "Να γίνει επαναφόρτωση της ιστοσελίδας αργότερα"
+

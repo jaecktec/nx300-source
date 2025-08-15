@@ -1,0 +1,98 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index aed3547..0338b5b 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,19 @@
++2011-08-03  Tomasz Morawski  <t.morawski@samsung.com>
++
++        Call startTileBufferUpdateTimer only if there is something to update.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Tile should return information if dirty rectangle invalidated it.
++        Base on it the backing store may decide if startTileBufferUpdateTimer
++        should be called or not.
++
++        * platform/graphics/Tile.h:
++        * platform/graphics/TiledBackingStore.cpp:
++        (WebCore::TiledBackingStore::invalidate):
++        * platform/graphics/qt/TileQt.cpp:
++        (WebCore::Tile::invalidate):
++
+ 2011-08-03  Philippe Normand  <pnormand@igalia.com>
+ 
+         libsoup-CRITICAL **: soup_message_io_pause: assertion `io != NULL' failed
+diff --git a/Source/WebCore/platform/graphics/Tile.h b/Source/WebCore/platform/graphics/Tile.h
+index fa38a07..493b76d 100644
+--- a/Source/WebCore/platform/graphics/Tile.h
++++ b/Source/WebCore/platform/graphics/Tile.h
+@@ -53,7 +53,7 @@ public:
+     ~Tile();
+     
+     bool isDirty() const;
+-    void invalidate(const IntRect&);
++    bool invalidate(const IntRect&);
+     Vector<IntRect> updateBackBuffer();
+     void swapBackBufferToFront();
+     bool isReadyToPaint() const;
+diff --git a/Source/WebCore/platform/graphics/TiledBackingStore.cpp b/Source/WebCore/platform/graphics/TiledBackingStore.cpp
+index d876f0f..eb7788b 100644
+--- a/Source/WebCore/platform/graphics/TiledBackingStore.cpp
++++ b/Source/WebCore/platform/graphics/TiledBackingStore.cpp
+@@ -79,20 +79,28 @@ void TiledBackingStore::setKeepAndCoverAreaMultipliers(const FloatSize& keepMult
+ void TiledBackingStore::invalidate(const IntRect& contentsDirtyRect)
+ {
+     IntRect dirtyRect(mapFromContents(contentsDirtyRect));
+-    
++
++    if (dirtyRect.isEmpty())
++        return;
++
+     Tile::Coordinate topLeft = tileCoordinateForPoint(dirtyRect.location());
+     Tile::Coordinate bottomRight = tileCoordinateForPoint(innerBottomRight(dirtyRect));
+-    
++
++    bool invalidated = false;
++
+     for (unsigned yCoordinate = topLeft.y(); yCoordinate <= bottomRight.y(); ++yCoordinate) {
+         for (unsigned xCoordinate = topLeft.x(); xCoordinate <= bottomRight.x(); ++xCoordinate) {
+             RefPtr<Tile> currentTile = tileAt(Tile::Coordinate(xCoordinate, yCoordinate));
+             if (!currentTile)
+                 continue;
+-            currentTile->invalidate(dirtyRect);
++
++            if (currentTile->invalidate(dirtyRect))
++                invalidated = true;
+         }
+     }
+ 
+-    startTileBufferUpdateTimer();
++    if (invalidated)
++        startTileBufferUpdateTimer();
+ }
+ 
+ void TiledBackingStore::updateTileBuffers()
+diff --git a/Source/WebCore/platform/graphics/cairo/TileCairo.cpp b/Source/WebCore/platform/graphics/cairo/TileCairo.cpp
+index 34d4ccb..2fa95aa 100644
+--- a/Source/WebCore/platform/graphics/cairo/TileCairo.cpp
++++ b/Source/WebCore/platform/graphics/cairo/TileCairo.cpp
+@@ -92,15 +92,15 @@ bool Tile::isReadyToPaint() const
+     return m_buffer; 
+ }
+ 
+-void Tile::invalidate(const IntRect& dirtyRect)
++bool Tile::invalidate(const IntRect& dirtyRect)
+ {
+     IntRect tileDirtyRect = intersection(dirtyRect, m_rect);
+     if (tileDirtyRect.isEmpty())
+-        return;
++        return false;
+ 
+     cairo_rectangle_int_t rect = tileDirtyRect;
+     cairo_region_union_rectangle(m_dirtyRegion.get(), &rect);
+-
++    return true;
+ }
+ 
+ static void regionToRects(cairo_region_t* region, Vector<IntRect>& updateRects)

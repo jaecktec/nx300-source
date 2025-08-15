@@ -1,0 +1,5 @@
+790a6278fb5cf67d4677cdff9d053463  usr/include/dlog/dlog.h
+ebeb9191637ef6b5a76f4006b5225b1f  usr/lib/libdlog.la
+4106ee640ce84303e6a71c04b02dd7ee  usr/lib/pkgconfig/dlog.pc
+48aa17ec8bc9c4d57cf6293d983fce88  usr/share/doc/dlog-dev/changelog.Debian.gz
+332225027c1c3ee72b5acf06daa7d264  usr/share/doc/dlog-dev/copyright

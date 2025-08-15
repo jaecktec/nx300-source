@@ -1,0 +1,230 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index f7c80ef..99172bd 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,40 @@
++2011-10-28  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        Add NULL checks for setting access which is obtained on frame and document.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Generally WebCore checks NULL which may be returned from settings obtained
++        on frame and document. These checks are not needed while setting's acces on
++        page object.
++
++        * html/HTMLCanvasElement.cpp:
++        (WebCore::HTMLCanvasElement::shouldAccelerate):
++        * loader/DocumentLoader.cpp:
++        (WebCore::DocumentLoader::scheduleArchiveLoad):
++        * loader/SubframeLoader.cpp:
++        (WebCore::SubframeLoader::requestPlugin):
++        * loader/appcache/ApplicationCacheGroup.cpp:
++        (WebCore::ApplicationCacheGroup::selectCache):
++        (WebCore::ApplicationCacheGroup::selectCacheWithoutManifestURL):
++        * page/DragController.cpp:
++        (WebCore::DragController::draggableNode):
++        * page/EventHandler.cpp:
++        (WebCore::EventHandler::handleMouseReleaseEvent):
++        * page/FocusController.cpp:
++        (WebCore::FocusController::advanceFocusInDocumentOrder):
++        * page/Frame.cpp:
++        (WebCore::Frame::injectUserScripts):
++        * rendering/RenderFrameSet.cpp:
++        (WebCore::RenderFrameSet::flattenFrameSet):
++        * rendering/RenderIFrame.cpp:
++        (WebCore::RenderIFrame::flattenFrame):
++        * rendering/RenderLayerCompositor.cpp:
++        (WebCore::RenderLayerCompositor::updateBacking):
++        * rendering/RenderText.cpp:
++        (WebCore::SecureTextTimer::restartWithNewText):
++
+ 2011-10-25  Sheriff Bot  <webkit.review.bot@gmail.com>
+ 
+         Unreviewed, rolling out r98379.
+diff --git a/Source/WebCore/html/HTMLCanvasElement.cpp b/Source/WebCore/html/HTMLCanvasElement.cpp
+index 87ce9e9..df5c6d0 100644
+--- a/Source/WebCore/html/HTMLCanvasElement.cpp
++++ b/Source/WebCore/html/HTMLCanvasElement.cpp
+@@ -407,15 +407,15 @@ CSSStyleSelector* HTMLCanvasElement::styleSelector()
+ 
+ bool HTMLCanvasElement::shouldAccelerate(const IntSize& size) const
+ {
++    Settings* settings = document()->settings();
+ #if USE(IOSURFACE_CANVAS_BACKING_STORE)
+     UNUSED_PARAM(size);
+-    return document()->settings()->canvasUsesAcceleratedDrawing();
++    return settings && settings->canvasUsesAcceleratedDrawing();
+ #elif ENABLE(ACCELERATED_2D_CANVAS)
+     if (m_context && !m_context->is2d())
+         return false;
+ 
+-    Settings* settings = document()->settings();
+-    if (!settings->accelerated2dCanvasEnabled())
++    if (!settings || !settings->accelerated2dCanvasEnabled())
+         return false;
+ 
+     // Do not use acceleration for small canvas.
+diff --git a/Source/WebCore/loader/DocumentLoader.cpp b/Source/WebCore/loader/DocumentLoader.cpp
+index d51ca14..d0ff14d 100644
+--- a/Source/WebCore/loader/DocumentLoader.cpp
++++ b/Source/WebCore/loader/DocumentLoader.cpp
+@@ -640,7 +640,7 @@ bool DocumentLoader::scheduleArchiveLoad(ResourceLoader* loader, const ResourceR
+ #if ENABLE(WEB_ARCHIVE)
+     case Archive::WebArchive:
+         // WebArchiveDebugMode means we fail loads instead of trying to fetch them from the network if they're not in the archive.
+-        return m_frame->settings()->webArchiveDebugModeEnabled() && ArchiveFactory::isArchiveMimeType(responseMIMEType());
++        return m_frame->settings && m_frame->settings()->webArchiveDebugModeEnabled() && ArchiveFactory::isArchiveMimeType(responseMIMEType());
+ #endif
+ #if ENABLE(MHTML)
+     case Archive::MHTML:
+diff --git a/Source/WebCore/loader/SubframeLoader.cpp b/Source/WebCore/loader/SubframeLoader.cpp
+index 7f48b9d..051121b 100644
+--- a/Source/WebCore/loader/SubframeLoader.cpp
++++ b/Source/WebCore/loader/SubframeLoader.cpp
+@@ -108,7 +108,7 @@ bool SubframeLoader::requestPlugin(HTMLPlugInImageElement* ownerElement, const K
+          // as opposed to third-party code such as Flash. The user agent decides whether or not they are
+          // permitted, rather than WebKit.
+          && !MIMETypeRegistry::isApplicationPluginMIMEType(mimeType))
+-        || (!settings->isJavaEnabled() && MIMETypeRegistry::isJavaAppletMIMEType(mimeType)))
++        || ((!settings || !settings->isJavaEnabled()) && MIMETypeRegistry::isJavaAppletMIMEType(mimeType)))
+         return false;
+ 
+     if (m_frame->document()) {
+diff --git a/Source/WebCore/loader/appcache/ApplicationCacheGroup.cpp b/Source/WebCore/loader/appcache/ApplicationCacheGroup.cpp
+index d453e93..1e49f24 100644
+--- a/Source/WebCore/loader/appcache/ApplicationCacheGroup.cpp
++++ b/Source/WebCore/loader/appcache/ApplicationCacheGroup.cpp
+@@ -138,7 +138,7 @@ void ApplicationCacheGroup::selectCache(Frame* frame, const KURL& passedManifest
+ {
+     ASSERT(frame && frame->page());
+     
+-    if (!frame->settings()->offlineWebApplicationCacheEnabled())
++    if (!frame->settings() || !frame->settings()->offlineWebApplicationCacheEnabled())
+         return;
+     
+     DocumentLoader* documentLoader = frame->loader()->documentLoader();
+@@ -193,7 +193,7 @@ void ApplicationCacheGroup::selectCache(Frame* frame, const KURL& passedManifest
+         return;
+ 
+     // Don't change anything on disk if private browsing is enabled.
+-    if (!frame->settings() || frame->settings()->privateBrowsingEnabled()) {
++    if (frame->settings()->privateBrowsingEnabled()) {
+         postListenerTask(ApplicationCacheHost::CHECKING_EVENT, documentLoader);
+         postListenerTask(ApplicationCacheHost::ERROR_EVENT, documentLoader);
+         return;
+@@ -211,7 +211,7 @@ void ApplicationCacheGroup::selectCache(Frame* frame, const KURL& passedManifest
+ 
+ void ApplicationCacheGroup::selectCacheWithoutManifestURL(Frame* frame)
+ {
+-    if (!frame->settings()->offlineWebApplicationCacheEnabled())
++    if (!frame->settings() || !frame->settings()->offlineWebApplicationCacheEnabled())
+         return;
+ 
+     DocumentLoader* documentLoader = frame->loader()->documentLoader();
+diff --git a/Source/WebCore/page/DragController.cpp b/Source/WebCore/page/DragController.cpp
+index f099690..72686e7 100644
+--- a/Source/WebCore/page/DragController.cpp
++++ b/Source/WebCore/page/DragController.cpp
+@@ -578,6 +578,7 @@ Node* DragController::draggableNode(const Frame* src, Node* startNode, const Int
+             if (dragMode == DRAG_AUTO) {
+                 if ((m_dragSourceAction & DragSourceActionImage)
+                     && node->hasTagName(HTMLNames::imgTag)
++                    && src->settings()
+                     && src->settings()->loadsImagesAutomatically()) {
+                     state.m_dragType = static_cast<DragSourceAction>(state.m_dragType | DragSourceActionImage);
+                     return node;
+diff --git a/Source/WebCore/page/EventHandler.cpp b/Source/WebCore/page/EventHandler.cpp
+index ce6744a..8033985 100644
+--- a/Source/WebCore/page/EventHandler.cpp
++++ b/Source/WebCore/page/EventHandler.cpp
+@@ -762,7 +762,7 @@ bool EventHandler::handleMouseReleaseEvent(const MouseEventWithHitTestResults& e
+             && event.event().button() != RightButton) {
+         VisibleSelection newSelection;
+         Node* node = targetNode(event);
+-        bool caretBrowsing = m_frame->settings()->caretBrowsingEnabled();
++        bool caretBrowsing = m_frame->settings() && m_frame->settings()->caretBrowsingEnabled();
+         if (node && (caretBrowsing || node->rendererIsEditable()) && node->renderer()) {
+             VisiblePosition pos = node->renderer()->positionForPoint(event.localPoint());
+             newSelection = VisibleSelection(pos);
+diff --git a/Source/WebCore/page/FocusController.cpp b/Source/WebCore/page/FocusController.cpp
+index 8d881a0..f6ee152 100644
+--- a/Source/WebCore/page/FocusController.cpp
++++ b/Source/WebCore/page/FocusController.cpp
+@@ -239,7 +239,7 @@ bool FocusController::advanceFocusInDocumentOrder(FocusDirection direction, Keyb
+ 
+     Node* currentNode = document->focusedNode();
+     // FIXME: Not quite correct when it comes to focus transitions leaving/entering the WebView itself
+-    bool caretBrowsing = focusedOrMainFrame()->settings()->caretBrowsingEnabled();
++    bool caretBrowsing = frame->settings() && frame->settings()->caretBrowsingEnabled();
+ 
+     if (caretBrowsing && !currentNode)
+         currentNode = frame->selection()->start().deprecatedNode();
+diff --git a/Source/WebCore/page/Frame.cpp b/Source/WebCore/page/Frame.cpp
+index 1a23fa5..b21cd03 100644
+--- a/Source/WebCore/page/Frame.cpp
++++ b/Source/WebCore/page/Frame.cpp
+@@ -552,7 +552,7 @@ void Frame::injectUserScripts(UserScriptInjectionTime injectionTime)
+     if (!m_page)
+         return;
+ 
+-    if (loader()->stateMachine()->creatingInitialEmptyDocument() && !settings()->shouldInjectUserScriptsInInitialEmptyDocument())
++    if (loader()->stateMachine()->creatingInitialEmptyDocument() && settings() && !settings()->shouldInjectUserScriptsInInitialEmptyDocument())
+         return;
+ 
+     // Walk the hashtable. Inject by world.
+diff --git a/Source/WebCore/rendering/RenderFrameSet.cpp b/Source/WebCore/rendering/RenderFrameSet.cpp
+index 00d9c0d..074f3ed 100644
+--- a/Source/WebCore/rendering/RenderFrameSet.cpp
++++ b/Source/WebCore/rendering/RenderFrameSet.cpp
+@@ -662,7 +662,7 @@ void RenderFrameSet::positionFramesWithFlattening()
+ 
+ bool RenderFrameSet::flattenFrameSet() const
+ {
+-    return frame() && frame()->settings()->frameFlatteningEnabled();
++    return frame() && frame()->settings() && frame()->settings()->frameFlatteningEnabled();
+ }
+ 
+ void RenderFrameSet::startResizing(GridAxis& axis, int position)
+diff --git a/Source/WebCore/rendering/RenderIFrame.cpp b/Source/WebCore/rendering/RenderIFrame.cpp
+index ce0f43b..1e51d38 100644
+--- a/Source/WebCore/rendering/RenderIFrame.cpp
++++ b/Source/WebCore/rendering/RenderIFrame.cpp
+@@ -95,7 +95,7 @@ bool RenderIFrame::flattenFrame()
+     }
+ 
+     Frame* frame = element->document()->frame();
+-    bool enabled = frame && frame->settings()->frameFlatteningEnabled();
++    bool enabled = frame && frame->settings() && frame->settings()->frameFlatteningEnabled();
+ 
+     if (!enabled || !frame->page())
+         return false;
+diff --git a/Source/WebCore/rendering/RenderLayerCompositor.cpp b/Source/WebCore/rendering/RenderLayerCompositor.cpp
+index 6e650cb..731b10f 100644
+--- a/Source/WebCore/rendering/RenderLayerCompositor.cpp
++++ b/Source/WebCore/rendering/RenderLayerCompositor.cpp
+@@ -360,7 +360,8 @@ bool RenderLayerCompositor::updateBacking(RenderLayer* layer, CompositingChangeR
+             layer->ensureBacking();
+ 
+ #if PLATFORM(MAC) && USE(CA)
+-            if (m_renderView->document()->settings()->acceleratedDrawingEnabled())
++            Settings* settings = m_renderView->document()->settings();
++            if (settings && settings->acceleratedDrawingEnabled())
+                 layer->backing()->graphicsLayer()->setAcceleratesDrawing(true);
+             else if (layer->renderer()->isCanvas()) {
+                 HTMLCanvasElement* canvas = static_cast<HTMLCanvasElement*>(layer->renderer()->node());
+diff --git a/Source/WebCore/rendering/RenderText.cpp b/Source/WebCore/rendering/RenderText.cpp
+index 6089074..c118417 100644
+--- a/Source/WebCore/rendering/RenderText.cpp
++++ b/Source/WebCore/rendering/RenderText.cpp
+@@ -68,7 +68,8 @@ public:
+     void restartWithNewText(unsigned lastTypedCharacterOffset)
+     {
+         m_lastTypedCharacterOffset = lastTypedCharacterOffset;
+-        startOneShot(m_renderText->document()->settings()->passwordEchoDurationInSeconds());
++        Settings* settings = m_renderText->document()->settings();
++        startOneShot(settings && settings->passwordEchoDurationInSeconds());
+     }
+     void invalidate() { m_lastTypedCharacterOffset = -1; }
+     unsigned lastTypedCharacterOffset() { return m_lastTypedCharacterOffset; }

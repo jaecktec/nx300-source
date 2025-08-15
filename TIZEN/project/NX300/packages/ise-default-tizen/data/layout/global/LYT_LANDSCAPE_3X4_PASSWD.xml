@@ -1,0 +1,142 @@
+<?xml version="1.0"?>
+<layout direction="landscape" width="800" height="288" name="LANDSCAPE_3X4_PASSWD">
+  <image_path>
+    <button_normal>textinput_panel_land_bg.png</button_normal>
+  </image_path>
+  <row x="100" y="3" key_width="200" key_height="70">
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="1" sound_style="1" x="100" y="3" label_type="label_name_6">
+      <label>
+        <rec>1</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_key_btn_01.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">B09_key_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="1" sound_style="1" x="300" y="3" label_type="label_name_6">
+      <label>
+        <rec>2</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_key_btn_01.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">B09_key_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="1" sound_style="1" x="500" y="3" label_type="label_name_6">
+      <label>
+        <rec>3</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_key_btn_01.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">B09_key_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key key_type="control" use_magnifier="true" longkey_magnifier="true" vibe_style="1" sound_style="1" x="100" y="74" label_type="label_name_6">
+      <image_label>
+        <rec button="normal">textinput_land_qwerty_icon_clear.png</rec>
+        <rec button="pressed">textinput_land_qwerty_icon_clear.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">B09_key_btn_02.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">B09_key_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>BackSpace</rec>
+      </key_value>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="1" sound_style="1" x="300" y="74" label_type="label_name_6">
+      <label>
+        <rec>4</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_key_btn_01.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">B09_key_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="1" sound_style="1" x="500" y="74" label_type="label_name_6">
+      <label>
+        <rec>5</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_key_btn_01.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">B09_key_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="1" sound_style="1" x="100" y="145" label_type="label_name_6">
+      <label>
+        <rec>6</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_key_btn_01.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">B09_key_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="1" sound_style="1" x="300" y="145" label_type="label_name_6">
+      <label>
+        <rec>7</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_key_btn_01.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">B09_key_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="1" sound_style="1" x="500" y="145" label_type="label_name_6">
+      <label>
+        <rec>8</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_key_btn_01.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">B09_key_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="1" sound_style="1" x="100" y="216" label_type="label_name_6">
+      <label>
+        <rec>9</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_key_btn_01.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">B09_key_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="1" sound_style="1" x="300" y="216" label_type="label_name_6">
+      <label>
+        <rec>*</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_key_btn_01.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">B09_key_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="1" sound_style="1" x="500" y="216" label_type="label_name_6">
+      <label>
+        <rec>0</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_key_btn_01.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">B09_key_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" vibe_style="1" sound_style="1" x="0" y="0" width="0" height="0" label_type="label_name_6">
+      <label>
+        <rec>#</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_key_btn_01.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">B09_key_btn_01.png</rec>
+      </background_image>
+    </key>
+  </row>
+</layout>

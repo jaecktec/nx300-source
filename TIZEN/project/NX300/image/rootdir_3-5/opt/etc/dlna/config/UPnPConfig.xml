@@ -1,0 +1,48 @@
+<!-- SMPDEBUG_LEVEL 1:INFO 2:ERROR  3:INFO & ERROR -->
+<UPnPConfig>
+<WebServerPort>5215</WebServerPort>
+<UPnPServerPort>5216</UPnPServerPort>
+<HTTPTCPServerPort>7676</HTTPTCPServerPort>
+<HTTPUDPServerPort>24234</HTTPUDPServerPort>
+<HTTPMulticastServerPort>1900</HTTPMulticastServerPort>
+<HTTPMulticastEventServerPort>7900</HTTPMulticastEventServerPort>
+<HTTPStreamingPort>7679</HTTPStreamingPort>
+<OsVersion>Windows</OsVersion>
+<ProductVersion>Samsung-DigitalMediaServer</ProductVersion>
+ <ProfileList>
+    <Profile>
+      <ProfileName>DMS</ProfileName>
+      <ProfileDescPath>/opt/etc/dlna/config/DMS/xml</ProfileDescPath>
+    </Profile>
+    <Profile>
+      <ProfileName>DMC</ProfileName>
+      <ProfileDescPath>/opt/etc/dlna/config/DMC</ProfileDescPath>
+    </Profile>
+    <Profile>
+      <ProfileName>MSCP</ProfileName>
+      <ProfileDescPath>/opt/etc/dlna/config/DMC/MSCP/xml</ProfileDescPath>
+    </Profile>
+    <Profile>
+      <ProfileName>MRCP</ProfileName>
+      <ProfileDescPath>/opt/etc/dlna/config/DMC/MRCP/xml</ProfileDescPath>
+    </Profile>
+    <Profile>
+      <ProfileName>GenericDeviceProfile</ProfileName>
+      <ProfileDescPath>/opt/etc/dlna/config/GenericDeviceProfile/xml</ProfileDescPath>
+    </Profile>
+    <Profile>
+      <ProfileName>GenericCPProfile</ProfileName>
+      <ProfileDescPath>/opt/etc/dlna/config/GenericCPProfile/xml</ProfileDescPath>
+    </Profile>
+ </ProfileList>
+<DescFileName>ServerDeviceDescription.xml</DescFileName>
+<CacheControlTime>1800</CacheControlTime>
+<TTL>2</TTL>
+<MaxAge>1810</MaxAge>
+<AutoAuthenticate>0</AutoAuthenticate>
+<SHARED-MEDIA-FOLDER-PATH>0</SHARED-MEDIA-FOLDER-PATH>
+<MEDIA-DB-FILEPATH>/opt/etc/dlna/db/.dlna-media.db</MEDIA-DB-FILEPATH>
+<DefaultContainer>7</DefaultContainer>
+<MSCP-DB-FILEPATH>/opt/etc/dlna/db/.dlna-mscp.db</MSCP-DB-FILEPATH>
+<SMPDEBUG_LEVEL>0</SMPDEBUG_LEVEL>
+</UPnPConfig>

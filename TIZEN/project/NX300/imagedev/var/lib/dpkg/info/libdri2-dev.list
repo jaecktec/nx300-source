@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/include
+/usr/include/dri2
+/usr/include/dri2/dri2.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libdri2-dev
+/usr/share/doc/libdri2-dev/changelog.gz
+/usr/share/doc/libdri2-dev/copyright
+/usr/share/doc/libdri2-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/libdri2.a
+/usr/lib/libdri2.la
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libdri2.pc
+/usr/lib/libdri2.so

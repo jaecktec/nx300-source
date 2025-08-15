@@ -1,0 +1,5 @@
+kcontrol "IN1R Volume" = "11"
+kcontrol "MIXINR IN1R Volume" = "1"
+kcontrol "MIXINR IN1RP Volume" = "7"
+kcontrol "DAC2 Left Sidetone Volume" = "12"
+kcontrol "AIF2ADC Volume" = "119"

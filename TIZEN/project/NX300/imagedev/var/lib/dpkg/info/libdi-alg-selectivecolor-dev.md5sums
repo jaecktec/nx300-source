@@ -1,0 +1,5 @@
+89777f6bc4b5fd91559789fff6d23340  usr/include/alg/ADE_SelectiveColor.h
+09fd2a54e590e096a595099c61c9b6ff  usr/include/alg/ADE_SelectiveColor_Interface.h
+8e58a9387083259e67fe96dfd152240d  usr/include/alg/CMetaImpl_SelectiveColor.h
+83fd12d73af411fa91e415c8e9c15599  usr/include/alg/CSelectiveColor_Repeater.h
+67a389b348871fac05e5220fc19c3569  usr/lib/pkgconfig/di-alg-selectivecolor.pc

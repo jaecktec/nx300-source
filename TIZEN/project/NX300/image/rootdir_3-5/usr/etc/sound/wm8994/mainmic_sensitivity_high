@@ -1,0 +1,6 @@
+'AIF1ADC1L Mixer ADC/DMIC Switch':1:0
+'AIF1ADC1R Mixer ADC/DMIC Switch':1:0
+'AIF1ADC1 Volume':2:119,119
+'IN1L Volume':1:31
+'IN1R Volume':1:31
+'AIF1ADC1 HPF Switch':2:1,1

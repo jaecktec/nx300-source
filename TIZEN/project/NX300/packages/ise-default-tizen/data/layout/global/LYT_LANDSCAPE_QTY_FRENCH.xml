@@ -1,0 +1,961 @@
+<?xml version="1.0"?>
+<layout direction="landscape" width="1280" height="316" magnifier="true" key_width="108" key_height="64" key_spacing="18" row_spacing="14" hit_left="9" hit_right="9" hit_top="7" hit_bottom="7" label_type="QTY_LAND_DEFAULT">
+  <image_path>
+    <button_normal>B09_panel_h.png</button_normal>
+  </image_path>
+  <row x="18" y="11">
+    <key use_magnifier="true" multitouch_type="settle_previous" popup_type="auto_popup">
+      <label>
+        <rec auto_upper="true">a</rec>
+        <rec multi="1">1</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">1</label>
+        <label shift="off" autopopup="1">&#xE0;</label>
+        <label shift="off" autopopup="2">&#xE1;</label>
+        <label shift="off" autopopup="3">&#xE2;</label>
+        <label shift="off" autopopup="4">&#xE3;</label>
+        <label shift="off" autopopup="5">&#xE4;</label>
+        <label shift="off" autopopup="6">&#xE5;</label>
+        <label shift="off" autopopup="7">&#xE6;</label>
+        <label shift="off" autopopup="8">&#x101;</label>
+        <label shift="off" autopopup="9">&#x103;</label>
+        <label shift="off" autopopup="10">&#x105;</label>
+        <label shift="on" autopopup="0">1</label>
+        <label shift="on" autopopup="1">&#xC0;</label>
+        <label shift="on" autopopup="2">&#xC1;</label>
+        <label shift="on" autopopup="3">&#xC2;</label>
+        <label shift="on" autopopup="4">&#xC3;</label>
+        <label shift="on" autopopup="5">&#xC4;</label>
+        <label shift="on" autopopup="6">&#xC5;</label>
+        <label shift="on" autopopup="7">&#xC6;</label>
+        <label shift="on" autopopup="8">&#x100;</label>
+        <label shift="on" autopopup="9">&#x102;</label>
+        <label shift="on" autopopup="10">&#x104;</label>
+        <label shift="loc" autopopup="0">1</label>
+        <label shift="loc" autopopup="1">&#xC0;</label>
+        <label shift="loc" autopopup="2">&#xC1;</label>
+        <label shift="loc" autopopup="3">&#xC2;</label>
+        <label shift="loc" autopopup="4">&#xC3;</label>
+        <label shift="loc" autopopup="5">&#xC4;</label>
+        <label shift="loc" autopopup="6">&#xC5;</label>
+        <label shift="loc" autopopup="7">&#xC6;</label>
+        <label shift="loc" autopopup="8">&#x100;</label>
+        <label shift="loc" autopopup="9">&#x102;</label>
+        <label shift="loc" autopopup="10">&#x104;</label>
+      </auto_popup_keys>
+    </key>
+    <key use_magnifier="true" multitouch_type="settle_previous" popup_type="auto_popup">
+      <label>
+        <rec auto_upper="true">z</rec>
+        <rec multi="1">2</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">2</label>
+        <label shift="off" autopopup="1">&#x17A;</label>
+        <label shift="off" autopopup="2">&#x17C;</label>
+        <label shift="off" autopopup="3">&#x17E;</label>
+        <label shift="on" autopopup="0">2</label>
+        <label shift="on" autopopup="1">&#x179;</label>
+        <label shift="on" autopopup="2">&#x17B;</label>
+        <label shift="on" autopopup="3">&#x17D;</label>
+        <label shift="loc" autopopup="0">2</label>
+        <label shift="loc" autopopup="1">&#x179;</label>
+        <label shift="loc" autopopup="2">&#x17B;</label>
+        <label shift="loc" autopopup="3">&#x17D;</label>
+      </auto_popup_keys>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">e</rec>
+        <rec multi="1">3</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">3</label>
+        <label shift="off" autopopup="1">&#xE8;</label>
+        <label shift="off" autopopup="2">&#xE9;</label>
+        <label shift="off" autopopup="3">&#xEA;</label>
+        <label shift="off" autopopup="4">&#xEB;</label>
+        <label shift="off" autopopup="5">&#x113;</label>
+        <label shift="off" autopopup="6">&#x117;</label>
+        <label shift="off" autopopup="7">&#x119;</label>
+        <label shift="off" autopopup="8">&#x11B;</label>
+        <label shift="off" autopopup="9">&#x259;</label>
+        <label shift="on" autopopup="0">3</label>
+        <label shift="on" autopopup="1">&#xC8;</label>
+        <label shift="on" autopopup="2">&#xC9;</label>
+        <label shift="on" autopopup="3">&#xCA;</label>
+        <label shift="on" autopopup="4">&#xCB;</label>
+        <label shift="on" autopopup="5">&#x112;</label>
+        <label shift="on" autopopup="6">&#x116;</label>
+        <label shift="on" autopopup="7">&#x118;</label>
+        <label shift="on" autopopup="8">&#x11A;</label>
+        <label shift="on" autopopup="9">&#x18F;</label>
+        <label shift="loc" autopopup="0">3</label>
+        <label shift="loc" autopopup="1">&#xC8;</label>
+        <label shift="loc" autopopup="2">&#xC9;</label>
+        <label shift="loc" autopopup="3">&#xCA;</label>
+        <label shift="loc" autopopup="4">&#xCB;</label>
+        <label shift="loc" autopopup="5">&#x112;</label>
+        <label shift="loc" autopopup="6">&#x116;</label>
+        <label shift="loc" autopopup="7">&#x118;</label>
+        <label shift="loc" autopopup="8">&#x11A;</label>
+        <label shift="loc" autopopup="9">&#x18F;</label>
+      </auto_popup_keys>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">r</rec>
+        <rec multi="1">4</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">4</label>
+        <label shift="off" autopopup="1">&#x155;</label>
+        <label shift="off" autopopup="2">&#x159;</label>
+        <label shift="on" autopopup="0">4</label>
+        <label shift="on" autopopup="1">&#x154;</label>
+        <label shift="on" autopopup="2">&#x158;</label>
+        <label shift="loc" autopopup="0">4</label>
+        <label shift="loc" autopopup="1">&#x154;</label>
+        <label shift="loc" autopopup="2">&#x158;</label>
+      </auto_popup_keys>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">t</rec>
+        <rec multi="1">5</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">5</label>
+        <label shift="off" autopopup="1">&#xFE;</label>
+        <label shift="off" autopopup="2">&#x165;</label>
+        <label shift="off" autopopup="3">&#x21B;</label>
+        <label shift="on" autopopup="0">5</label>
+        <label shift="on" autopopup="1">&#xDE;</label>
+        <label shift="on" autopopup="2">&#x164;</label>
+        <label shift="on" autopopup="3">&#x21A;</label>
+        <label shift="loc" autopopup="0">5</label>
+        <label shift="loc" autopopup="1">&#xDE;</label>
+        <label shift="loc" autopopup="2">&#x164;</label>
+        <label shift="loc" autopopup="3">&#x21A;</label>
+      </auto_popup_keys>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">y</rec>
+        <rec multi="1">6</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">&#xFD;</label>
+        <label shift="off" autopopup="1">6</label>
+        <label shift="on" autopopup="0">&#xDD;</label>
+        <label shift="on" autopopup="1">6</label>
+        <label shift="loc" autopopup="0">&#xDD;</label>
+        <label shift="loc" autopopup="1">6</label>
+      </auto_popup_keys>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">u</rec>
+        <rec multi="1">7</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">&#xFC;</label>
+        <label shift="off" autopopup="1">&#xFB;</label>
+        <label shift="off" autopopup="2">&#xFA;</label>
+        <label shift="off" autopopup="3">&#xF9;</label>
+        <label shift="off" autopopup="4">7</label>
+        <label shift="off" autopopup="5">&#x173;</label>
+        <label shift="off" autopopup="6">&#x171;</label>
+        <label shift="off" autopopup="7">&#x16F;</label>
+        <label shift="off" autopopup="8">&#x16B;</label>
+        <label shift="on" autopopup="0">&#xDC;</label>
+        <label shift="on" autopopup="1">&#xDB;</label>
+        <label shift="on" autopopup="2">&#xDA;</label>
+        <label shift="on" autopopup="3">&#xD9;</label>
+        <label shift="on" autopopup="4">7</label>
+        <label shift="on" autopopup="5">&#x172;</label>
+        <label shift="on" autopopup="6">&#x170;</label>
+        <label shift="on" autopopup="7">&#x16E;</label>
+        <label shift="on" autopopup="8">&#x16A;</label>
+        <label shift="loc" autopopup="0">&#xDC;</label>
+        <label shift="loc" autopopup="1">&#xDB;</label>
+        <label shift="loc" autopopup="2">&#xDA;</label>
+        <label shift="loc" autopopup="3">&#xD9;</label>
+        <label shift="loc" autopopup="4">7</label>
+        <label shift="loc" autopopup="5">&#x172;</label>
+        <label shift="loc" autopopup="6">&#x170;</label>
+        <label shift="loc" autopopup="7">&#x16E;</label>
+        <label shift="loc" autopopup="8">&#x16A;</label>
+      </auto_popup_keys>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">i</rec>
+        <rec multi="1">8</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">&#xEE;</label>
+        <label shift="off" autopopup="1">&#xED;</label>
+        <label shift="off" autopopup="2">&#xEC;</label>
+        <label shift="off" autopopup="3">8</label>
+        <label shift="off" autopopup="4">&#x131;</label>
+        <label shift="off" autopopup="5">&#x12F;</label>
+        <label shift="off" autopopup="6">&#x12B;</label>
+        <label shift="off" autopopup="7">&#xEF;</label>
+        <label shift="on" autopopup="0">&#xCE;</label>
+        <label shift="on" autopopup="1">&#xCD;</label>
+        <label shift="on" autopopup="2">&#xCC;</label>
+        <label shift="on" autopopup="3">8</label>
+        <label shift="on" autopopup="4">&#x130;</label>
+        <label shift="on" autopopup="5">&#x12E;</label>
+        <label shift="on" autopopup="6">&#x12A;</label>
+        <label shift="on" autopopup="7">&#xCF;</label>
+        <label shift="loc" autopopup="0">&#xCE;</label>
+        <label shift="loc" autopopup="1">&#xCD;</label>
+        <label shift="loc" autopopup="2">&#xCC;</label>
+        <label shift="loc" autopopup="3">8</label>
+        <label shift="loc" autopopup="4">&#x130;</label>
+        <label shift="loc" autopopup="5">&#x12E;</label>
+        <label shift="loc" autopopup="6">&#x12A;</label>
+        <label shift="loc" autopopup="7">&#xCF;</label>
+      </auto_popup_keys>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">o</rec>
+        <rec multi="1">9</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">&#xF5;</label>
+        <label shift="off" autopopup="1">&#xF4;</label>
+        <label shift="off" autopopup="2">&#xF3;</label>
+        <label shift="off" autopopup="3">&#xF2;</label>
+        <label shift="off" autopopup="4">9</label>
+        <label shift="off" autopopup="5">&#x153;</label>
+        <label shift="off" autopopup="6">&#x151;</label>
+        <label shift="off" autopopup="7">&#xF8;</label>
+        <label shift="off" autopopup="8">&#xF6;</label>
+        <label shift="on" autopopup="0">&#xD5;</label>
+        <label shift="on" autopopup="1">&#xD4;</label>
+        <label shift="on" autopopup="2">&#xD3;</label>
+        <label shift="on" autopopup="3">&#xD2;</label>
+        <label shift="on" autopopup="4">9</label>
+        <label shift="on" autopopup="5">&#x152;</label>
+        <label shift="on" autopopup="6">&#x150;</label>
+        <label shift="on" autopopup="7">&#xD8;</label>
+        <label shift="on" autopopup="8">&#xD6;</label>
+        <label shift="loc" autopopup="0">&#xD5;</label>
+        <label shift="loc" autopopup="1">&#xD4;</label>
+        <label shift="loc" autopopup="2">&#xD3;</label>
+        <label shift="loc" autopopup="3">&#xD2;</label>
+        <label shift="loc" autopopup="4">9</label>
+        <label shift="loc" autopopup="5">&#x152;</label>
+        <label shift="loc" autopopup="6">&#x150;</label>
+        <label shift="loc" autopopup="7">&#xD8;</label>
+        <label shift="loc" autopopup="8">&#xD6;</label>
+      </auto_popup_keys>
+    </key>
+    <key use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">p</rec>
+        <rec multi="1">0</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+    </key>
+  </row>
+  <row x="18">
+    <key use_magnifier="true" longkey_magnifier="true" long_key_value="-" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">q</rec>
+        <rec multi="1">-</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">s</rec>
+        <rec multi="1">@</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">@</label>
+        <label shift="off" autopopup="1">&#xDF;</label>
+        <label shift="off" autopopup="2">&#x15B;</label>
+        <label shift="off" autopopup="3">&#x161;</label>
+        <label shift="off" autopopup="4">&#x15F;</label>
+        <label shift="on" autopopup="0">@</label>
+        <label shift="on" autopopup="1">&#xDF;</label>
+        <label shift="on" autopopup="2">&#x15A;</label>
+        <label shift="on" autopopup="3">&#x160;</label>
+        <label shift="on" autopopup="4">&#x15E;</label>
+        <label shift="loc" autopopup="0">@</label>
+        <label shift="loc" autopopup="1">&#xDF;</label>
+        <label shift="loc" autopopup="2">&#x15A;</label>
+        <label shift="loc" autopopup="3">&#x160;</label>
+        <label shift="loc" autopopup="4">&#x15E;</label>
+      </auto_popup_keys>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">d</rec>
+        <rec multi="1">*</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">*</label>
+        <label shift="off" autopopup="1">&#x10F;</label>
+        <label shift="off" autopopup="2">&#x111;</label>
+        <label shift="on" autopopup="0">*</label>
+        <label shift="on" autopopup="1">&#x10E;</label>
+        <label shift="on" autopopup="2">&#x110;</label>
+        <label shift="loc" autopopup="0">*</label>
+        <label shift="loc" autopopup="1">&#x10E;</label>
+        <label shift="loc" autopopup="2">&#x110;</label>
+      </auto_popup_keys>
+    </key>
+    <key use_magnifier="true" longkey_magnifier="true" long_key_value="^" long_key_event="^" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">f</rec>
+        <rec multi="1">^</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">g</rec>
+        <rec multi="1">:</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">:</label>
+        <label shift="off" autopopup="1">&#x123;</label>
+        <label shift="off" autopopup="2">&#x1E7;</label>
+        <label shift="on" autopopup="0">:</label>
+        <label shift="on" autopopup="1">&#x122;</label>
+        <label shift="on" autopopup="2">&#x1E6;</label>
+        <label shift="loc" autopopup="0">:</label>
+        <label shift="loc" autopopup="1">&#x122;</label>
+        <label shift="loc" autopopup="2">&#x1E6;</label>
+      </auto_popup_keys>
+    </key>
+    <key use_magnifier="true" longkey_magnifier="true" long_key_value=";" long_key_event=";" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">h</rec>
+        <rec multi="1">;</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key use_magnifier="true" longkey_magnifier="true" long_key_value="(" long_key_event="(" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">j</rec>
+        <rec multi="1">(</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">k</rec>
+        <rec multi="1">)</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">&#x137;</label>
+        <label shift="off" autopopup="1">)</label>
+        <label shift="on" autopopup="0">&#x136;</label>
+        <label shift="on" autopopup="1">)</label>
+        <label shift="loc" autopopup="0">&#x136;</label>
+        <label shift="loc" autopopup="1">)</label>
+      </auto_popup_keys>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">l</rec>
+        <rec multi="1">~</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">&#x142;</label>
+        <label shift="off" autopopup="1">&#x13E;</label>
+        <label shift="off" autopopup="2">&#x13C;</label>
+        <label shift="off" autopopup="3">&#x13A;</label>
+        <label shift="off" autopopup="4">~</label>
+        <label shift="on" autopopup="0">&#x141;</label>
+        <label shift="on" autopopup="1">&#x13D;</label>
+        <label shift="on" autopopup="2">&#x13B;</label>
+        <label shift="on" autopopup="3">&#x139;</label>
+        <label shift="on" autopopup="4">~</label>
+        <label shift="loc" autopopup="0">&#x141;</label>
+        <label shift="loc" autopopup="1">&#x13D;</label>
+        <label shift="loc" autopopup="2">&#x13B;</label>
+        <label shift="loc" autopopup="3">&#x139;</label>
+        <label shift="loc" autopopup="4">~</label>
+      </auto_popup_keys>
+    </key>
+    <key use_magnifier="true" longkey_magnifier="true" long_key_value="!" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">m</rec>
+        <rec multi="1">!</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_btn_01.png</rec>
+      </background_image>
+    </key>
+  </row>
+  <row x="18">
+    <key button_type="selfish" key_type="control" use_magnifier="true" longkey_magnifier="true" width="140" key_spacing="108">
+      <image_label>
+        <rec shift="off" button="normal">B09_icon_shift.png</rec>
+        <rec shift="on" button="normal">B09_icon_shift_on.png</rec>
+        <rec shift="loc" button="normal">B09_icon_shift_on.png</rec>
+        <rec button="pressed">B09_icon_shift_press.png</rec>
+        <rec button="disabled">B09_icon_shift_dim.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>Shift</rec>
+      </key_value>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">w</rec>
+        <rec multi="1">/</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key use_magnifier="true" longkey_magnifier="true" long_key_value="'" long_key_event="'" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">x</rec>
+        <rec multi="1">'</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">c</rec>
+        <rec multi="1">"</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">"</label>
+        <label shift="off" autopopup="1">&#x107;</label>
+        <label shift="off" autopopup="2">&#x10D;</label>
+        <label shift="off" autopopup="3">&#xE7;</label>
+        <label shift="on" autopopup="0">"</label>
+        <label shift="on" autopopup="1">&#xC7;</label>
+        <label shift="on" autopopup="2">&#x106;</label>
+        <label shift="on" autopopup="3">&#x10C;</label>
+        <label shift="loc" autopopup="0">"</label>
+        <label shift="loc" autopopup="1">&#xC7;</label>
+        <label shift="loc" autopopup="2">&#x106;</label>
+        <label shift="loc" autopopup="3">&#x10C;</label>
+      </auto_popup_keys>
+    </key>
+    <key use_magnifier="true" longkey_magnifier="true" long_key_value="." multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">v</rec>
+        <rec multi="1">.</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key use_magnifier="true" longkey_magnifier="true" long_key_value="," long_key_event="," multitouch_type="settle_previous">
+      <label>
+        <rec auto_upper="true">b</rec>
+        <rec multi="1">,</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+    </key>
+    <key popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" multitouch_type="settle_previous" key_spacing="108">
+      <label>
+        <rec auto_upper="true">n</rec>
+        <rec multi="1">?</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_01.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_01.png</rec>
+      </background_image>
+      <magnifier_label>
+        <rec multi="1">...</rec>
+      </magnifier_label>
+      <auto_popup_keys>
+        <label shift="off" autopopup="0">&#x148;</label>
+        <label shift="off" autopopup="1">&#x146;</label>
+        <label shift="off" autopopup="2">&#x144;</label>
+        <label shift="off" autopopup="3">&#xF1;</label>
+        <label shift="off" autopopup="4">?</label>
+        <label shift="on" autopopup="0">&#x147;</label>
+        <label shift="on" autopopup="1">&#x145;</label>
+        <label shift="on" autopopup="2">&#x143;</label>
+        <label shift="on" autopopup="3">&#xD1;</label>
+        <label shift="on" autopopup="4">?</label>
+        <label shift="loc" autopopup="0">&#x147;</label>
+        <label shift="loc" autopopup="1">&#x145;</label>
+        <label shift="loc" autopopup="2">&#x143;</label>
+        <label shift="loc" autopopup="3">&#xD1;</label>
+        <label shift="loc" autopopup="4">?</label>
+      </auto_popup_keys>
+    </key>
+    <key key_type="control" use_magnifier="true" longkey_magnifier="true" use_repeat_key="true" width="140">
+      <image_label>
+        <rec button="normal">B09_icon_back.png</rec>
+        <rec button="pressed">B09_icon_back_press.png</rec>
+        <rec button="disabled">B09_icon_back_dim.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>BackSpace</rec>
+      </key_value>
+    </key>
+  </row>
+  <row x="18" sub_layout="DEFAULT">
+    <key button_type="selfish" key_type="modechange" label_type="QTY_?123" image_label_type="IMAGE_CUE" width="140">
+      <label>
+        <rec>?123</rec>
+      </label>
+      <image_label>
+        <rec button="normal">B09_icon_cue.png</rec>
+        <rec button="pressed">B09_icon_cue.png</rec>
+        <rec button="disabled">B09_icon_cue.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>SYM_QTY_1</rec>
+      </key_value>
+    </key>
+    <key button_type="selfish" key_type="user" key_spacing="50">
+      <image_label>
+        <rec button="normal">B09_icon_setting.png</rec>
+        <rec button="pressed">B09_icon_setting_press.png</rec>
+        <rec button="disabled">B09_icon_setting_dim.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>OPTION</rec>
+      </key_value>
+    </key>
+    <key button_type="direction" key_type="control" width="612" hit_left="32" hit_right="30" key_spacing="48" image_label_type="IMAGE_SPACE" label_type="QTY_LAND_SPACE">
+      <label>
+        <rec>Fran&#xE7;ais</rec>
+      </label>
+      <image_label>
+        <rec button="normal">B09_icon_space.png</rec>
+        <rec button="pressed">B09_icon_space_press.png</rec>
+        <rec button="disabled">B09_icon_space_dim.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>Space</rec>
+      </key_value>
+    </key>
+    <key key_type="string" popup_type="longpress_popup_once" popup_offset_x="-472" popup_offset_y="-326" label_type="QTY_DOT" image_label_type="IMAGE_CUE">
+      <label>
+        <rec>.</rec>
+      </label>
+      <image_label>
+        <rec button="normal">B09_icon_cue.png</rec>
+        <rec button="pressed">B09_icon_cue.png</rec>
+        <rec button="disabled">B09_icon_cue.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <popup_input_mode_record>
+        <popup_input_mode>PUNCTUATION_POPUP</popup_input_mode>
+      </popup_input_mode_record>
+    </key>
+    <key button_type="selfish" key_type="control" width="140" hit_right="6" label_type="QTY_?123" custom_id="Enter">
+      <image_label>
+        <rec button="normal">B09_icon_enter.png</rec>
+        <rec button="pressed">B09_icon_enter_press.png</rec>
+        <rec button="disabled">B09_icon_enter_dim.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>Enter</rec>
+      </key_value>
+    </key>
+  </row>
+  <row x="18" sub_layout="URL" key_width="108" key_spacing="18">
+    <key button_type="selfish" key_type="modechange" width="140" label_type="QTY_?123" image_label_type="IMAGE_CUE">
+      <label>
+        <rec>?123</rec>
+      </label>
+      <image_label>
+        <rec button="normal">B09_icon_cue.png</rec>
+        <rec button="pressed">B09_icon_cue.png</rec>
+        <rec button="disabled">B09_icon_cue.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>SYM_QTY_1</rec>
+      </key_value>
+    </key>
+    <key button_type="selfish" key_type="user" key_spacing="50">
+      <image_label>
+        <rec button="normal">B09_icon_setting.png</rec>
+        <rec button="pressed">B09_icon_setting_press.png</rec>
+        <rec button="disabled">B09_icon_setting_dim.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>OPTION</rec>
+      </key_value>
+    </key>
+    <key button_type="direction" key_type="control" width="358" hit_left="32" hit_right="32" key_spacing="50" image_label_type="IMAGE_SPACE" label_type="QTY_LAND_SPACE">
+      <label>
+        <rec>Fran&#xE7;ais</rec>
+      </label>
+      <image_label>
+        <rec button="normal">B09_icon_space.png</rec>
+        <rec button="pressed">B09_icon_space_press.png</rec>
+        <rec button="disabled">B09_icon_space_dim.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>Space</rec>
+      </key_value>
+    </key>
+    <key key_type="string" label_type="QTY_ATSLASH">
+      <label>
+        <rec>@</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" popup_type="longpress_popup_once" popup_offset_x="-472" popup_offset_y="-326" label_type="QTY_DOT" image_label_type="IMAGE_CUE">
+      <label>
+        <rec>.</rec>
+      </label>
+      <image_label>
+        <rec button="normal">B09_icon_cue.png</rec>
+        <rec button="pressed">B09_icon_cue.png</rec>
+        <rec button="disabled">B09_icon_cue.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <popup_input_mode_record>
+        <popup_input_mode>PUNCTUATION_POPUP</popup_input_mode>
+      </popup_input_mode_record>
+    </key>
+    <key key_type="string" label_type="QTY_WWWCOM">
+      <label>
+        <rec>www.</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+    </key>
+    <key button_type="selfish" key_type="control" width="140" hit_right="6" label_type="QTY_?123" custom_id="Enter">
+      <image_label>
+        <rec button="normal">B09_icon_enter.png</rec>
+        <rec button="pressed">B09_icon_enter_press.png</rec>
+        <rec button="disabled">B09_icon_enter_dim.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>Enter</rec>
+      </key_value>
+    </key>
+  </row>
+  <row x="18" sub_layout="EMAIL" key_width="108" key_spacing="18">
+    <key button_type="selfish" key_type="modechange" width="140" label_type="QTY_?123" image_label_type="IMAGE_CUE">
+      <label>
+        <rec>?123</rec>
+      </label>
+      <image_label>
+        <rec button="normal">B09_icon_cue.png</rec>
+        <rec button="pressed">B09_icon_cue.png</rec>
+        <rec button="disabled">B09_icon_cue.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>SYM_QTY_1</rec>
+      </key_value>
+    </key>
+    <key key_type="user" key_spacing="50">
+      <image_label>
+        <rec button="normal">B09_icon_setting.png</rec>
+        <rec button="pressed">B09_icon_setting_press.png</rec>
+        <rec button="disabled">B09_icon_setting_dim.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>OPTION</rec>
+      </key_value>
+    </key>
+    <key button_type="direction" key_type="control" width="358" hit_left="32" hit_right="32" key_spacing="50" image_label_type="IMAGE_SPACE" label_type="QTY_LAND_SPACE">
+      <label>
+        <rec>Fran&#xE7;ais</rec>
+      </label>
+      <image_label>
+        <rec button="normal">B09_icon_space.png</rec>
+        <rec button="pressed">B09_icon_space_press.png</rec>
+        <rec button="disabled">B09_icon_space_dim.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>Space</rec>
+      </key_value>
+    </key>
+    <key key_type="string" label_type="QTY_ATSLASH">
+      <label>
+        <rec>@</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" label_type="QTY_DOT">
+      <label>
+        <rec>.</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" label_type="QTY_WWWCOM">
+      <label>
+        <rec>.com</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+    </key>
+    <key button_type="selfish" key_type="control" width="140" hit_right="6" label_type="QTY_?123" custom_id="Enter">
+      <image_label>
+        <rec button="normal">B09_icon_enter.png</rec>
+        <rec button="pressed">B09_icon_enter_press.png</rec>
+        <rec button="disabled">B09_icon_enter_dim.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_Qwerty_l_btn_02.png</rec>
+        <rec button="pressed">button/B09_Qwerty_l_btn_press.png</rec>
+        <rec button="disabled">button/B09_Qwerty_l_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>Enter</rec>
+      </key_value>
+    </key>
+  </row>
+</layout>

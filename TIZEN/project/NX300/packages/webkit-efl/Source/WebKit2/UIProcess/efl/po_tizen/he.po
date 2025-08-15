@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "דף שגיאה"
+
+msgid "Web page temporarily not available"
+msgstr "דף האינטרנט אינו זמין באופן זמני"
+
+msgid "Web page not available"
+msgstr "דף האינטרנט אינו זמין"
+
+msgid "Failed to load frames"
+msgstr "טעינת המסגרות נכשלה"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "בעת אחזור דף האינטרנט %s, אירעה השגיאה הבאה."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "לא ניתן לאחזר את דף האינטרנט. (ייתכן שדף האינטרנט מושבת באופן זמני או שהועבר לכתובת URL חדשה)"
+
+msgid "The most likely cause is given below"
+msgstr "הסיבה הסבירה ביותר מוצגת להלן"
+
+msgid "Network connection not established normally"
+msgstr "חיבור רשת לא נוצר כהלכה"
+
+msgid "Check Web page URL"
+msgstr "בדוק את כתובת ה-URL של דף האינטרנט"
+
+msgid "Reload Web page later"
+msgstr "טען מחדש דף אינטרנט מאוחר יותר"
+

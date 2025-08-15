@@ -1,0 +1,10 @@
+/.
+/usr
+/usr/bin
+/usr/sbin
+/usr/share
+/usr/share/doc
+/usr/share/doc/libfilelistmanagement
+/usr/share/doc/libfilelistmanagement/changelog.Debian.gz
+/usr/lib
+/usr/lib/libfilelistmanagement.so

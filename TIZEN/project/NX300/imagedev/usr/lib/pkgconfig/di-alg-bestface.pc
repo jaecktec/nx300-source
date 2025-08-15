@@ -1,0 +1,12 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=/usr/bin
+libdir=/usr/lib
+includedir=/usr/include/alg
+
+Name: libdi-alg-bestface
+Description: bestface Library
+Version: @0.0.1@
+Libs: -L${libdir} -ldi-alg-bestface
+Cflags: -I${includedir}

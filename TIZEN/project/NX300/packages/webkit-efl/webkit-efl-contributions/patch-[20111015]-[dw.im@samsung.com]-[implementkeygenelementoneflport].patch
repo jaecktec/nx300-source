@@ -1,0 +1,410 @@
+diff --git a/ChangeLog b/ChangeLog
+index b9aaf75..efb25de 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,18 @@
++2011-10-14  Dongwoo Im  <dw.im@samsung.com>
++
++        [EFL] Implement port layer of keygen element.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Keygen element is new feature of HTML5, and supported on most of port of WebKit already.
++        Keygen element is one of children of form element, make a private/public key pair, and
++        return the public key which is encoded as base64 when the form is submitted.
++        (http://www.w3.org/TR/html5/the-button-element.html#the-keygen-element)
++
++        * Source/cmake/FindSSL.cmake: OpenSSL is required for keygen element on EFL port.
++        * Source/cmake/OptionsEfl.cmake: ditto.
++
+ 2011-10-14  Mark Hahnenberg  <mhahnenberg@apple.com>
+ 
+         Rename virtual put to putVirtual
+diff --git a/Source/WebCore/CMakeListsEfl.txt b/Source/WebCore/CMakeListsEfl.txt
+index 7e19074..eac4f06 100644
+--- a/Source/WebCore/CMakeListsEfl.txt
++++ b/Source/WebCore/CMakeListsEfl.txt
+@@ -50,6 +50,8 @@ LIST(APPEND WebCore_SOURCES
+   platform/efl/SharedBufferEfl.cpp
+   platform/efl/SharedTimerEfl.cpp
+   platform/efl/SoundEfl.cpp
++  platform/efl/SSLKeyGeneratorEfl.cpp
++  platform/efl/SSLPrivateKeyStoreEfl.cpp
+   platform/efl/SystemTimeEfl.cpp
+   platform/efl/TemporaryLinkStubs.cpp
+   platform/efl/WidgetEfl.cpp
+@@ -210,6 +212,7 @@ LIST(APPEND WebCore_LIBRARIES
+   ${ICU_LIBRARIES}
+   ${LIBXML2_LIBRARIES}
+   ${LIBXSLT_LIBRARIES}
++  ${SSL_LIBRARIES}
+   ${SQLITE_LIBRARIES}
+ )
+ 
+@@ -243,6 +246,7 @@ LIST(APPEND WebCore_INCLUDE_DIRECTORIES
+   ${ICU_INCLUDE_DIRS}
+   ${LIBXML2_INCLUDE_DIR}
+   ${LIBXSLT_INCLUDE_DIR}
++  ${SSL_INCLUDE_DIRS}
+   ${SQLITE_INCLUDE_DIR}
+ )
+ 
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index f09e6de..44d84a2 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,29 @@
++2011-10-14  Dongwoo Im  <dw.im@samsung.com>
++
++        [EFL] Implement port layer of keygen element.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Keygen element is new feature of HTML5, and supported on most of port of WebKit already.
++        Keygen element is one of children of form element, make a private/public key pair, and
++        return the public key which is encoded as base64 when the form is submitted.
++        (http://www.w3.org/TR/html5/the-button-element.html#the-keygen-element)
++
++        * CMakeListsEfl.txt: Add new files and set SSL path.
++        * platform/efl/SSLKeyGeneratorEfl.cpp: Implement two functions which are already defined in WebCore.
++        (WebCore::getSupportedKeySizes): Return the key sizes.
++        (WebCore::SSLErrorHandler): Deallocate instances when error occurs.
++        (WebCore::signedPublicKeyAndChallengeString): Make RSA key pair, and return encoded public key.
++        * platform/efl/SSLPrivateKeyStoreEfl.cpp: Offer a HashMap to store/fetch the private keys.
++        (WebCore::SSLPrivateKeyStoreEfl::~SSLPrivateKeyStoreEfl): Destructor function.
++        (WebCore::SSLPrivateKeyStoreEfl::getInstance): Singleton pattern.
++        (WebCore::SSLPrivateKeyStoreEfl::storePrivateKey): Store the private key into the HashMap.
++        (WebCore::SSLPrivateKeyStoreEfl::fetchPrivateKey): Return the private key.
++        * platform/efl/SSLPrivateKeyStoreEfl.h: Add public prototypes.
++        (WebCore::SSLPrivateKeyStoreEfl::SSLPrivateKeyStoreEfl): Constructor function.
++        * platform/efl/TemporaryLinkStubs.cpp: Delete not implemented functions.
++
+ 2011-10-14  Ryosuke Niwa  <rniwa@webkit.org>
+ 
+         Windows build fix attempt after r97533.
+diff --git a/Source/WebCore/platform/efl/SSLKeyGeneratorEfl.cpp b/Source/WebCore/platform/efl/SSLKeyGeneratorEfl.cpp
+new file mode 100644
+index 0000000..bb5a393
+--- /dev/null
++++ b/Source/WebCore/platform/efl/SSLKeyGeneratorEfl.cpp
+@@ -0,0 +1,109 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in the
++ *    documentation and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE INC. ``AS IS'' AND ANY
++ * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL APPLE INC. OR
++ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
++ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
++ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
++ * PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
++ * OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
++ * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#include "config.h"
++#include "SSLKeyGenerator.h"
++
++#include "SSLPrivateKeyStoreEfl.h"
++#include <openssl/asn1.h>
++#include <openssl/evp.h>
++#include <openssl/pem.h>
++#include <openssl/rsa.h>
++#include <openssl/x509.h>
++#include <wtf/text/CString.h>
++
++namespace WebCore {
++
++void getSupportedKeySizes(Vector<String>& supportedKeySizes)
++{
++    ASSERT(supportedKeySizes.isEmpty());
++    supportedKeySizes.append("2048 (High Grade)");
++    supportedKeySizes.append("1024 (Medium Grade)");
++    supportedKeySizes.append("512 (Low Grade)");
++}
++
++String SSLErrorHandler(RSA* rsa, EVP_PKEY* pkey, NETSCAPE_SPKI* spki)
++{
++    NETSCAPE_SPKI_free(spki);
++    EVP_PKEY_free(pkey);
++    RSA_free(rsa);
++    return String();
++}
++
++String signedPublicKeyAndChallengeString(unsigned keySizeIndex, const String& challengeString, const KURL& url)
++{
++    RSA* rsa = 0;
++    NETSCAPE_SPKI* spki = 0;
++    EVP_PKEY* pkey = 0;
++    int keySize;
++
++    switch (keySizeIndex) {
++    case 0:
++        keySize = 2048;
++        break;
++    case 1:
++        keySize = 1024;
++        break;
++    case 2:
++        keySize = 512;
++        break;
++    default:
++        ASSERT_NOT_REACHED();
++        return String();
++    }
++
++    rsa = RSA_new();
++    pkey = EVP_PKEY_new();
++    spki = NETSCAPE_SPKI_new();
++
++    rsa = RSA_generate_key(keySize, 3, 0, 0);
++
++    if (!(RSA_check_key(rsa) == 1))
++        return SSLErrorHandler(rsa, pkey, spki);
++
++    if (!EVP_PKEY_assign_RSA(pkey, rsa))
++        return SSLErrorHandler(rsa, pkey, spki);
++
++    if (!SSLPrivateKeyStoreEfl::getInstance()->storePrivateKey(url, pkey))
++        return SSLErrorHandler(rsa, pkey, spki);
++
++    if (!NETSCAPE_SPKI_set_pubkey(spki, pkey))
++        return SSLErrorHandler(rsa, pkey, spki);
++
++    if (!ASN1_STRING_set((ASN1_STRING *)spki->spkac->challenge, challengeString.utf8().data(),  challengeString.length()))
++        return SSLErrorHandler(rsa, pkey, spki);
++
++    if (!NETSCAPE_SPKI_sign(spki, pkey, EVP_md5()))
++        return SSLErrorHandler(rsa, pkey, spki);
++
++    char* spkistr = NETSCAPE_SPKI_b64_encode(spki);
++    String result(spkistr);
++    OPENSSL_free(spkistr);
++
++    return result;
++}
++
++} // namespace WebCore
++
+diff --git a/Source/WebCore/platform/efl/SSLPrivateKeyStoreEfl.cpp b/Source/WebCore/platform/efl/SSLPrivateKeyStoreEfl.cpp
+new file mode 100644
+index 0000000..00b32e5
+--- /dev/null
++++ b/Source/WebCore/platform/efl/SSLPrivateKeyStoreEfl.cpp
+@@ -0,0 +1,70 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in the
++ *    documentation and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE INC. ``AS IS'' AND ANY
++ * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL APPLE INC. OR
++ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
++ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
++ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
++ * PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
++ * OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
++ * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#include "config.h"
++#include "SSLPrivateKeyStoreEfl.h"
++
++#include "NotImplemented.h"
++#include <utility>
++
++namespace WebCore {
++
++static SSLPrivateKeyStoreEfl* s_SSLPrivateKeyStoreEfl = 0;
++static Mutex s_SSLPrivateKeyStoreMutex;
++
++SSLPrivateKeyStoreEfl::~SSLPrivateKeyStoreEfl()
++{
++    PrivateKeyMap::const_iterator end = m_privateKeyMap.end();
++    for (PrivateKeyMap::const_iterator i = m_privateKeyMap.begin(); i != end; ++i)
++        EVP_PKEY_free((EVP_PKEY*)(i->second));
++
++    m_privateKeyMap.clear();
++}
++
++SSLPrivateKeyStoreEfl* SSLPrivateKeyStoreEfl::getInstance()
++{
++    if (!s_SSLPrivateKeyStoreEfl) {
++        MutexLocker locker(s_SSLPrivateKeyStoreMutex);
++
++        if (!s_SSLPrivateKeyStoreEfl)
++            s_SSLPrivateKeyStoreEfl = new SSLPrivateKeyStoreEfl();
++    }
++
++    return s_SSLPrivateKeyStoreEfl;
++}
++
++bool SSLPrivateKeyStoreEfl::storePrivateKey(const KURL& url, EVP_PKEY* pkey)
++{
++    std::pair<PrivateKeyMap::iterator, bool> result = m_privateKeyMap.set(url.host(), pkey);
++    return result.second;
++}
++
++EVP_PKEY* SSLPrivateKeyStoreEfl::fetchPrivateKey(const KURL& url)
++{
++    return (EVP_PKEY*)m_privateKeyMap.get(url.host());
++}
++
++} // namespace WebCore
++
+diff --git a/Source/WebCore/platform/efl/SSLPrivateKeyStoreEfl.h b/Source/WebCore/platform/efl/SSLPrivateKeyStoreEfl.h
+new file mode 100644
+index 0000000..fb7c400
+--- /dev/null
++++ b/Source/WebCore/platform/efl/SSLPrivateKeyStoreEfl.h
+@@ -0,0 +1,58 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in the
++ *    documentation and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE INC. ``AS IS'' AND ANY
++ * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL APPLE INC. OR
++ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
++ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
++ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
++ * PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
++ * OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
++ * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#ifndef SSLPrivateKeyStoreEfl_h
++#define SSLPrivateKeyStoreEfl_h
++
++#include "KURL.h"
++#include "PlatformString.h"
++#include <openssl/evp.h>
++#include <wtf/HashMap.h>
++#include <wtf/RefCounted.h>
++#include <wtf/Threading.h>
++#include <wtf/text/CString.h>
++#include <wtf/text/StringHash.h>
++
++namespace WebCore {
++class SSLPrivateKeyStoreEfl : public RefCounted<SSLPrivateKeyStoreEfl> {
++private:
++    SSLPrivateKeyStoreEfl() { };
++
++public:
++    ~SSLPrivateKeyStoreEfl();
++
++    static SSLPrivateKeyStoreEfl* getInstance();
++
++    bool storePrivateKey(const KURL&, EVP_PKEY*);
++    EVP_PKEY* fetchPrivateKey(const KURL&);
++
++private:
++    typedef WTF::HashMap<String, EVP_PKEY*> PrivateKeyMap;
++    PrivateKeyMap m_privateKeyMap;
++};
++} // namespace WebCore
++
++#endif // SSLPrivateKeyStore_h
++
+diff --git a/Source/WebCore/platform/efl/TemporaryLinkStubs.cpp b/Source/WebCore/platform/efl/TemporaryLinkStubs.cpp
+index be38565..f5bf8bb 100644
+--- a/Source/WebCore/platform/efl/TemporaryLinkStubs.cpp
++++ b/Source/WebCore/platform/efl/TemporaryLinkStubs.cpp
+@@ -46,16 +46,6 @@ using namespace WebCore;
+ 
+ namespace WebCore {
+ 
+-void getSupportedKeySizes(Vector<String>&)
+-{
+-    notImplemented();
+-}
+-
+-String signedPublicKeyAndChallengeString(unsigned keySizeIndex, const String &challengeString, const KURL &url)
+-{
+-    return String();
+-}
+-
+ void setCookieStoragePrivateBrowsingEnabled(bool)
+ {
+     notImplemented();
+diff --git a/Source/cmake/FindSSL.cmake b/Source/cmake/FindSSL.cmake
+new file mode 100644
+index 0000000..d1bf294
+--- /dev/null
++++ b/Source/cmake/FindSSL.cmake
+@@ -0,0 +1,30 @@
++# - Try to find SSL
++# Once done, this will define
++#
++#  SSL_FOUND - system has SSL
++#  SSL_INCLUDE_DIRS - the SSL include directory
++#  SSL_LIBRARIES - Link these to use SSL
++
++include(LibFindMacros)
++
++# Use pkg-config to get hints about paths
++libfind_pkg_check_modules(SSL_PKGCONF vconf)
++
++# Include dir
++find_path(SSL_INCLUDE_DIR
++  NAMES openssl/ssl.h
++  PATHS ${SSL_PKGCONF_INCLUDE_DIRS}
++)
++
++# Finally the library itself
++find_library(SSL_LIBRARY
++  NAMES ssl
++  PATHS ${SSL_PKGCONF_LIBRARY_DIRS}
++)
++
++# Set the include dir variables and the libraries and let libfind_process do the rest.
++# NOTE: Singular variables for this library, plural for libraries this this lib depends on.
++set(SSL_PROCESS_INCLUDES SSL_INCLUDE_DIR SSL_INCLUDE_DIRS)
++set(SSL_PROCESS_LIBS SSL_LIBRARY SSL_LIBRARIES)
++libfind_process(SSL)
++
+diff --git a/Source/cmake/OptionsEfl.cmake b/Source/cmake/OptionsEfl.cmake
+index d045a41..e9303d1 100644
+--- a/Source/cmake/OptionsEfl.cmake
++++ b/Source/cmake/OptionsEfl.cmake
+@@ -36,6 +36,7 @@ FIND_PACKAGE(ICU REQUIRED)
+ FIND_PACKAGE(Threads REQUIRED)
+ FIND_PACKAGE(JPEG REQUIRED)
+ FIND_PACKAGE(PNG REQUIRED)
++FIND_PACKAGE(SSL REQUIRED)
+ 
+ ADD_DEFINITIONS(-DENABLE_CONTEXT_MENUS=0)
+ 

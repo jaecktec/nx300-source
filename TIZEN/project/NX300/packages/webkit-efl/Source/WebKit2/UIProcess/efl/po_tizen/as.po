@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "ত্ৰুটি পৃষ্ঠা"
+
+msgid "Web page temporarily not available"
+msgstr "ৱেব পৃষ্ঠা অস্থায়ীভাৱে উপলভ্য নহয়"
+
+msgid "Web page not available"
+msgstr "ৱেব পৃষ্ঠা উপলভ্য নহয়"
+
+msgid "Failed to load frames"
+msgstr "ফ্ৰেম লোড কৰিবলৈ বিফল হৈছে"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "ৱেব পৃষ্ঠা %s পুনৰোদ্ধাৰ কৰাৰ সময়ত, নিম্নোক্ত ত্ৰুটি ঘটিছে৷"
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "ৱেব পৃষ্ঠা পুনৰুদ্ধাৰ কৰিবলৈ অক্ষম৷ (ৱেব পৃষ্ঠা সম্ভৱ অস্থায়ীভাৱে ডাউন হৈ আছে বা নতুন URL-লৈ লৈ যোৱা হৈছে)"
+
+msgid "The most likely cause is given below"
+msgstr "অতি সাম্ভাব্য কাৰণ তলত দিয়া হৈছে"
+
+msgid "Network connection not established normally"
+msgstr "নেটৱৰ্ক সংযোগ সাধাৰণভাৱে স্থাপন হোৱা নাই"
+
+msgid "Check Web page URL"
+msgstr "ৱেব পৃষ্ঠা URL পৰীক্ষা কৰক"
+
+msgid "Reload Web page later"
+msgstr "পিছত ৱেব পৃষ্ঠা পুনৰ লোড কৰক"
+

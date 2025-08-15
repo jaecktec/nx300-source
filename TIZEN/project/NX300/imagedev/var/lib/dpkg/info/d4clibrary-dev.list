@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/include
+/usr/include/drime4
+/usr/include/drime4/d4c
+/usr/include/drime4/d4c/d4c_common_type.h
+/usr/include/drime4/d4c/d4c_af_type.h
+/usr/include/drime4/d4c/d4c_mipi_type.h
+/usr/include/drime4/d4c/d4c_pnr_type.h
+/usr/include/drime4/d4c/d4c_ssif_type.h
+/usr/include/drime4/d4c/d4c_efs_type.h
+/usr/include/drime4/d4c/d4c_dpc_type.h
+/usr/include/drime4/d4c/d4c_api.h
+/usr/include/drime4/d4c/d4c_top_type.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/d4clibrary.pc

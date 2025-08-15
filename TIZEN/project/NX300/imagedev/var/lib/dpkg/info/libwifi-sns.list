@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/ssl
+/usr/ssl/pem
+/usr/ssl/pem/cacert.pem
+/usr/share
+/usr/share/doc
+/usr/share/doc/libwifi-sns
+/usr/share/doc/libwifi-sns/changelog.gz
+/usr/lib
+/usr/lib/libwifi-sns.so

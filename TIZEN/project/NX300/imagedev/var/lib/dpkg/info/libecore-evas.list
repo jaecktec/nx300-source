@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libecore-evas
+/usr/share/doc/libecore-evas/README
+/usr/share/doc/libecore-evas/buildinfo.gz
+/usr/share/doc/libecore-evas/NEWS.gz
+/usr/share/doc/libecore-evas/copyright
+/usr/share/doc/libecore-evas/AUTHORS
+/usr/share/doc/libecore-evas/changelog.gz
+/usr/lib
+/usr/lib/libecore_evas.so.1.2.0
+/usr/lib/libecore_evas.so.1

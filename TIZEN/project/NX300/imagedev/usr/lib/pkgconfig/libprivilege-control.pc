@@ -1,0 +1,16 @@
+#
+# Copyright (c) 2010 Samsung Electronics Co., Ltd.
+# All rights reserved.
+#
+
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${prefix}/lib
+includedir=${prefix}/include
+
+Name: libprivilege-control 
+Description: Library to control privilege of application
+Version: 0.0.2
+Requires: openssl
+Libs: -L${libdir} -lprivilege-control
+Cflags: -I${includedir}/

@@ -1,0 +1,840 @@
+prefman (0.0.140) unstable; urgency=low
+
+  * odnokla login info added 
+
+ -- eric.choi <eric.choi@samsung.com>  Fri, 07 Jun 2013 09:47:19 +0900
+
+prefman (0.0.139) unstable; urgency=low
+
+  *add min av auto index 
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Thu, 09 May 2013 18:31:25 +0900
+
+prefman (0.0.138) unstable; urgency=low
+
+  * kakao,odnoklassniki login info added 
+
+ -- eric.choi <eric.choi@samsung.com>  Thu, 09 May 2013 17:06:00 +0900
+
+prefman (0.0.137) unstable; urgency=low
+
+  *modify db id : mic level, delete touch  
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Tue, 07 May 2013 16:57:15 +0900
+
+prefman (0.0.136) unstable; urgency=low
+
+  *add sound, touch, modedialbg, av min index  
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Tue, 07 May 2013 15:20:22 +0900
+
+prefman (0.0.135) unstable; urgency=low
+
+  * modi pref_app_share
+
+ -- hero.jeon <hero.jeon@samsung.com>  Thu, 28 Mar 2013 15:13:53 +0900
+
+prefman (0.0.134) unstable; urgency=low
+
+  * change default value of flash_wifi.(0x0 -> 0x7)  
+
+ -- Junghwan Jo <junghwan.jo@samsung.com>  Wed, 27 Mar 2013 21:44:53 +0900
+
+prefman (0.0.133) unstable; urgency=low
+
+  * add app_share values.
+
+ -- Junghwan Jo <junghwan.jo@samsung.com>  Wed, 27 Mar 2013 21:31:14 +0900
+
+prefman (0.0.132) unstable; urgency=low
+
+  * add gold ver name 
+
+ -- hero.jeon <hero.jeon@samsung.com>  Wed, 20 Mar 2013 20:15:47 +0900
+
+prefman (0.0.131) unstable; urgency=low
+
+   * custom mode
+
+ -- sup_kim <nblubird.kim@samsung.com>  Mon, 25 Feb 2013 13:59:34 +0900
+
+prefman (0.0.130) unstable; urgency=low
+
+  * add VCONFKEY_BROWSER_DEFAULT_KEYBOARD 
+
+ -- hero.jeon <hero.jeon@samsung.com>  Thu, 21 Feb 2013 20:36:17 +0900
+
+prefman (0.0.129) unstable; urgency=low
+
+  * modi pref_app_share 
+
+ -- hero.jeon <hero.jeon@samsung.com>  Wed, 20 Feb 2013 18:53:35 +0900
+
+prefman (0.0.128) unstable; urgency=low
+
+  * Add LineData for shutter error 
+
+ -- Kang Jae Hyun <jaehyun00.kang@samsung.com>  Tue, 19 Feb 2013 19:25:15 +0900
+
+prefman (0.0.127) unstable; urgency=low
+
+  * lastest id length change  
+
+ -- eric.choi <eric.choi@samsung.com>  Mon, 18 Feb 2013 17:28:50 +0900
+
+prefman (0.0.126) unstable; urgency=low
+
+  * * modi default val of AF Area Scene1: 0x1(Multi) 
+
+ -- hero.jeon <hero.jeon@samsung.com>  Sat, 16 Feb 2013 17:18:10 +0900
+
+prefman (0.0.125) unstable; urgency=low
+
+  * * modi default val of AF Area Scene1: 0x1(Multi) 
+
+ -- hero.jeon <hero.jeon@samsung.com>  Sat, 16 Feb 2013 17:17:10 +0900
+
+prefman (0.0.124) unstable; urgency=low
+
+  * modi default val of AF Area Scene1: 0x1(Multi) 
+
+ -- hero.jeon <hero.jeon@samsung.com>  Sat, 16 Feb 2013 17:16:30 +0900
+
+prefman (0.0.123) unstable; urgency=low
+
+  * add VCONFKEY_BROWSER_DEFAULT_LANG, VCONFKEY_BROWSER_IS_GLOBAL 
+
+ -- hero.jeon <hero.jeon@samsung.com>  Fri, 15 Feb 2013 17:26:23 +0900
+
+prefman (0.0.122) unstable; urgency=low
+
+  * add VCONFKEY_BROWSER_COUNTRY_CODE
+
+ -- hero.jeon <hero.jeon@samsung.com>  Fri, 15 Feb 2013 16:34:52 +0900
+
+prefman (0.0.121) unstable; urgency=low
+
+  * add PCBACKUP_POWEROFF 
+
+ -- Junghwan Jo <junghwan.jo@samsung.com>  Thu, 14 Feb 2013 16:20:15 +0900
+
+prefman (0.0.120) unstable; urgency=low
+
+  * BestFace Image Size default value change : 4.9M -> 5.9M 
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Thu, 14 Feb 2013 11:06:03 +0900
+
+prefman (0.0.119) unstable; urgency=low
+
+  * add dual band mobile ap 
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Tue, 12 Feb 2013 16:30:45 +0900
+
+prefman (0.0.118) unstable; urgency=low
+
+  * add mov size for 3d mode
+
+ -- hero.jeon <hero.jeon@samsung.com>  Mon, 11 Feb 2013 18:10:37 +0900
+
+prefman (0.0.117) unstable; urgency=low
+
+  *add reboot flag 
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Fri, 08 Feb 2013 11:34:26 +0900
+
+prefman (0.0.116) unstable; urgency=low
+
+  * add mov size for 3d
+
+ -- hero.jeon <hero.jeon@samsung.com>  Thu, 07 Feb 2013 13:24:13 +0900
+
+prefman (0.0.115) unstable; urgency=low
+
+  * add i_depth 
+
+ -- hero.jeon <hero.jeon@samsung.com>  Wed, 06 Feb 2013 15:12:21 +0900
+
+prefman (0.0.114) unstable; urgency=low
+
+  * add focus_peaking_level 
+
+ -- hero.jeon <hero.jeon@samsung.com>  Wed, 06 Feb 2013 13:46:27 +0900
+
+prefman (0.0.113) unstable; urgency=low
+
+  * modify AllShareTvLinkDeviceInfo value. 
+
+ -- Junghwan Jo <junghwan.jo@samsung.com>  Fri, 01 Feb 2013 19:03:08 +0900
+
+prefman (0.0.112) unstable; urgency=low
+
+  * add AllShareTvLinkDeviceInfo value for TV Link.
+
+ -- Junghwan Jo <junghwan.jo@samsung.com>  Fri, 01 Feb 2013 16:33:41 +0900
+
+prefman (0.0.111) unstable; urgency=low
+
+  * fix bugs reported from WAS.
+
+ -- HyeogMan Kwon <hman.kwon@samsung.com>  Thu, 31 Jan 2013 15:42:23 +0900
+
+prefman (0.0.110) unstable; urgency=low
+
+  * High ISO NR Default Change : High -> Normal 
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Tue, 29 Jan 2013 20:02:43 +0900
+
+prefman (0.0.109) unstable; urgency=low
+
+  *[shutter]Add compensation data.. (missed file) 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Mon, 28 Jan 2013 13:52:20 +0900
+
+prefman (0.0.108) unstable; urgency=low
+
+  * [shutter]add shutter compensation data 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Mon, 28 Jan 2013 13:43:36 +0900
+
+prefman (0.0.107) unstable; urgency=low
+
+  *change value of folder name
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Sat, 26 Jan 2013 20:28:16 +0900
+
+prefman (0.0.106) unstable; urgency=low
+
+  *add capture wifi mode db 
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Thu, 24 Jan 2013 16:59:04 +0900
+
+prefman (0.0.105) unstable; urgency=low
+
+  *add capture wifi mode db 
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Thu, 24 Jan 2013 15:56:37 +0900
+
+prefman (0.0.104) unstable; urgency=low
+
+  * create pref_sysrw.bin for shutter count. (not removed even upgrade done)
+
+ -- HyeogMan Kwon <hman.kwon@samsung.com>  Wed, 23 Jan 2013 10:23:57 +0900
+
+prefman (0.0.103) unstable; urgency=low
+
+  * White Balance 3D DB Addition
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Mon, 21 Jan 2013 19:42:00 +0900
+
+prefman (0.0.102) unstable; urgency=low
+
+  * White Balance 3D DB Addition 
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Mon, 21 Jan 2013 19:36:38 +0900
+
+prefman (0.0.101) unstable; urgency=low
+
+  * White Balance 3D DB Addition 
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Mon, 21 Jan 2013 19:34:35 +0900
+
+prefman (0.0.100) unstable; urgency=low
+
+  * Auto ISO default value change : 1600 -> 3200 
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Thu, 17 Jan 2013 22:40:49 +0900
+
+prefman (0.0.99) unstable; urgency=low
+
+  * Auto ISO default value change : 1600 -> 3200
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Thu, 17 Jan 2013 22:26:08 +0900
+
+prefman (0.0.98) unstable; urgency=low
+
+  * Auto ISO default value change : 800 -> 1600 
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Thu, 17 Jan 2013 21:31:52 +0900
+
+prefman (0.0.97) unstable; urgency=low
+
+  * update nx2000 setting 
+
+ -- sup_kim <nblubird.kim@samsung.com>  Tue, 15 Jan 2013 21:09:11 +0900
+
+prefman (0.0.96) unstable; urgency=low
+
+  * add gps valid time 
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Tue, 15 Jan 2013 19:29:04 +0900
+
+prefman (0.0.95) unstable; urgency=low
+
+  *add pb share value 
+
+ -- sy7.maeng <sy7.maeng@samsung.com>  Tue, 15 Jan 2013 14:22:15 +0900
+
+prefman (0.0.94) unstable; urgency=low
+
+  *add photo size wifi rvf  
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Mon, 14 Jan 2013 19:03:58 +0900
+
+prefman (0.0.93) unstable; urgency=low
+
+  * change default value 
+
+ -- sup_kim <nblubird.kim@samsung.com>  Mon, 14 Jan 2013 16:42:06 +0900
+
+prefman (0.0.92) unstable; urgency=low
+
+  * change default value 
+
+ -- sup_kim <nblubird.kim@samsung.com>  Mon, 14 Jan 2013 16:38:00 +0900
+
+prefman (0.0.91) unstable; urgency=low
+
+  * update prefman 
+
+ -- sup_kim <nblubird.kim@samsung.com>  Mon, 14 Jan 2013 14:40:39 +0900
+
+prefman (0.0.90) unstable; urgency=low
+
+  * add dlna access control  
+
+ -- eric.choi <eric.choi@samsung.com>  Thu, 10 Jan 2013 22:01:04 +0900
+
+prefman (0.0.89) unstable; urgency=low
+
+  * add multi motion for miniature
+
+ -- hero.jeon <hero.jeon@samsung.com>  Wed, 09 Jan 2013 16:44:41 +0900
+
+prefman (0.0.88) unstable; urgency=low
+
+  * modi default val of photo size of best face
+
+ -- hero.jeon <hero.jeon@samsung.com>  Mon, 07 Jan 2013 21:59:13 +0900
+
+prefman (0.0.87) unstable; urgency=low
+
+  * update prefman 
+
+ -- skim <nblubird.kim@samsung.com>  Mon, 07 Jan 2013 18:13:33 +0900
+
+prefman (0.0.86) unstable; urgency=low
+
+  * version update
+
+ -- skim <nblubird.kim@samsung.com>  Mon, 07 Jan 2013 16:31:32 +0900
+
+prefman (0.0.85) unstable; urgency=low
+
+  * version update 
+
+ -- skim <nblubird.kim@samsung.com>  Mon, 07 Jan 2013 16:20:54 +0900
+
+prefman (0.0.84) unstable; urgency=low
+
+  * update prefman
+
+ -- skim <nblubird.kim@samsung.com>  Mon, 07 Jan 2013 16:11:53 +0900
+
+prefman (0.0.83) unstable; urgency=low
+
+  * update prefman
+
+ -- skim <nblubird.kim@samsung.com>  Mon, 07 Jan 2013 16:08:44 +0900
+
+prefman (0.0.82) unstable; urgency=low
+ 
+  * update Selection Af position 
+
+ -- jae2.jeon <jae2.jeon@samsung.com>  Fri, 04 Jan 2013 22:14:15 +0900
+
+prefman (0.0.81) unstable; urgency=low
+
+  * update Selection Af position 
+
+ -- jae2.jeon <jae2.jeon@samsung.com>  Fri, 04 Jan 2013 22:08:51 +0900
+
+prefman (0.0.80) unstable; urgency=low
+
+  * add photo_size_best_face
+
+ -- hero.jeon <hero.jeon@samsung.com>  Fri, 04 Jan 2013 16:37:30 +0900
+
+prefman (0.0.79) unstable; urgency=low
+
+  * CES Version DB Addtion 
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Mon, 31 Dec 2012 10:55:49 +0900
+
+prefman (0.0.78) unstable; urgency=low
+
+  * Add PTP Auto Enable to line Data 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Fri, 28 Dec 2012 16:42:05 +0900
+
+prefman (0.0.77) unstable; urgency=low
+
+  * add help disp ce show
+
+ -- hero.jeon <hero.jeon@samsung.com>  Fri, 28 Dec 2012 15:18:21 +0900
+
+prefman (0.0.76) unstable; urgency=low
+
+  * Add Line Data Type 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Thu, 27 Dec 2012 13:35:08 +0900
+
+prefman (0.0.75) unstable; urgency=low
+
+  * modify pref_load: load default data even if save failed.
+
+ -- Kwon Hyeog-Man <hman.kwon@samsung.com>  Mon, 24 Dec 2012 14:51:12 +0900
+
+prefman (0.0.74) unstable; urgency=low
+
+  * webstorage default server name field added 
+
+ -- eric.choi <eric.choi@samsung.com>  Sat, 15 Dec 2012 17:01:38 +0900
+
+prefman (0.0.73) unstable; urgency=low
+
+  * 12/14 selection af init pos x (rollback) 
+
+ -- jae2.jeon <jae2.jeon@samsung.com>  Fri, 14 Dec 2012 21:58:35 +0900
+
+prefman (0.0.72) unstable; urgency=low
+
+  * add e_3d_rec_mode, e_3d_hdmi_output
+
+ -- hero.jeon <hero.jeon@samsung.com>  Tue, 11 Dec 2012 19:27:48 +0900
+
+prefman (0.0.71) unstable; urgency=low
+
+  * modify nvd_write to handle EINTR for safely write.
+
+ -- Kwon Hyeog-Man <hman.kwon@samsung.com>  Fri, 07 Dec 2012 16:17:55 +0900
+
+prefman (0.0.70) unstable; urgency=low
+
+  * default auto brightness : off > on
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Fri, 07 Dec 2012 15:51:47 +0900
+
+prefman (0.0.69) unstable; urgency=low
+
+  * default val of focus_peaking: 0x0 > 0x1
+
+ -- hero.jeon <hero.jeon@samsung.com>  Wed, 05 Dec 2012 13:58:22 +0900
+
+prefman (0.0.68) unstable; urgency=low
+
+  * add VCONFKEY_BROWSER_EXIT_KEY
+
+ -- hero.jeon <hero.jeon@samsung.com>  Tue, 04 Dec 2012 14:39:27 +0900
+
+prefman (0.0.67) unstable; urgency=low
+
+  * add last_autobackup_ap[] for AUTO BACKUP of smart-wifi-app.
+
+ -- Junghwan Jo <junghwan.jo@samsung.com>  Mon, 03 Dec 2012 20:53:51 +0900
+
+prefman (0.0.66) unstable; urgency=low
+
+  * help display default value change : off -> on 
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Sat, 01 Dec 2012 16:06:39 +0900
+
+prefman (0.0.65) unstable; urgency=low
+
+  * change value of VCONFKEY_WIFIAPP_STATE. 
+
+ -- Junghwan Jo <junghwan.jo@samsung.com>  Thu, 29 Nov 2012 23:55:10 +0900
+
+prefman (0.0.64) unstable; urgency=low
+
+  * modi compile error
+
+ -- hero.jeon <hero.jeon@samsung.com>  Thu, 29 Nov 2012 15:03:56 +0900
+
+prefman (0.0.63) unstable; urgency=low
+
+  * modi compile error
+
+ -- hero.jeon <hero.jeon@samsung.com>  Thu, 29 Nov 2012 14:58:20 +0900
+
+prefman (0.0.62) unstable; urgency=low
+
+  * add browser vconfs
+
+ -- hero.jeon <hero.jeon@samsung.com>  Thu, 29 Nov 2012 14:53:19 +0900
+
+prefman (0.0.61) unstable; urgency=low
+
+  * add allshare play webstorage info added 
+
+ -- eric.choi <eric.choi@samsung.com>  Wed, 28 Nov 2012 19:11:41 +0900
+
+prefman (0.0.60) unstable; urgency=low
+
+  * add firmware notification vconf added  
+
+ -- eric.choi <eric.choi@samsung.com>  Fri, 23 Nov 2012 20:16:39 +0900
+
+prefman (0.0.59) unstable; urgency=low
+
+  * add af_failed_release_enable
+
+ -- hero.jeon <hero.jeon@samsung.com>  Wed, 21 Nov 2012 14:20:34 +0900
+
+prefman (0.0.58) unstable; urgency=low
+
+  * modify app share info. 
+
+ -- Junghwan Jo <junghwan.jo@samsung.com>  Tue, 20 Nov 2012 10:49:17 +0900
+
+prefman (0.0.57) unstable; urgency=low
+
+  * add network firmware notification info added 
+
+ -- eric.choi <eric.choi@samsung.com>  Sat, 17 Nov 2012 17:00:03 +0900
+
+prefman (0.0.56) unstable; urgency=low
+
+  * add vconf for state of wifi-app. 
+
+ -- Junghwan Jo <junghwan.jo@samsung.com>  Fri, 16 Nov 2012 23:32:43 +0900
+
+prefman (0.0.55) unstable; urgency=low
+
+  * init val of photo size of 3d: 0x2 -> 0x7
+
+ -- hero.jeon <hero.jeon@samsung.com>  Fri, 16 Nov 2012 21:17:19 +0900
+
+prefman (0.0.54) unstable; urgency=low
+
+  * add evc_smart_auto, fw_upgrade_check
+
+ -- hero.jeon <hero.jeon@samsung.com>  Thu, 15 Nov 2012 21:11:10 +0900
+
+prefman (0.0.53) unstable; urgency=low
+
+  * add FolderName and last_essid for smart-wifi-app. 
+
+ -- Junghwan Jo <junghwan.jo@samsung.com>  Wed, 14 Nov 2012 19:23:39 +0900
+
+prefman (0.0.52) unstable; urgency=low
+
+  *add pb display set value  
+
+ -- sy7.maeng <sy7.maeng@samsung.com>  Thu, 08 Nov 2012 17:50:14 +0900
+
+prefman (0.0.51) unstable; urgency=low
+
+  * add i fn customizing - i zoom
+
+ -- hero.jeon <hero.jeon@samsung.com>  Mon, 05 Nov 2012 21:06:20 +0900
+
+prefman (0.0.50) unstable; urgency=low
+
+  *all pref_add photo_size_3d  
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Sat, 03 Nov 2012 12:36:00 +0900
+
+prefman (0.0.49) unstable; urgency=low
+
+  * add pref_app_share.h for all applications. 
+
+ -- Junghwan Jo <junghwan.jo@samsung.com>  Fri, 02 Nov 2012 19:39:42 +0900
+
+prefman (0.0.48) unstable; urgency=low
+
+  * Help Display Default Change : Off (temporary) 
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Fri, 02 Nov 2012 10:57:08 +0900
+
+prefman (0.0.47) unstable; urgency=low
+
+  * Movie Quality, Link AE to AF Point Default Value Change(2)
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Thu, 01 Nov 2012 17:05:37 +0900
+
+prefman (0.0.46) unstable; urgency=low
+
+  * Movie Quality, Link AE to AF Point Default Value Change 
+
+ -- Eom TaeWon <woni.eom@samsung.com>  Thu, 01 Nov 2012 16:36:49 +0900
+
+prefman (0.0.45) unstable; urgency=low
+
+  *add app pb_vloume, pb_auto_rotate 
+
+ -- sy7.maeng <sy7.maeng@samsung.com>  Mon, 29 Oct 2012 19:46:20 +0900
+
+prefman (0.0.44) unstable; urgency=low
+
+  *add app ptp enable 
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Mon, 29 Oct 2012 14:32:53 +0900
+
+prefman (0.0.43) unstable; urgency=low
+
+  *del app data 
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Fri, 26 Oct 2012 22:30:05 +0900
+
+prefman (0.0.42) unstable; urgency=low
+
+  * add leveler adjust x,y,z
+
+ -- hero.jeon <hero.jeon@samsung.com>  Thu, 25 Oct 2012 19:37:12 +0900
+
+prefman (0.0.41) unstable; urgency=low
+
+  * fix save code.
+
+ -- Kwon Hyeog-Man <hman.kwon@samsung.com>  Tue, 23 Oct 2012 15:48:31 +0900
+
+prefman (0.0.40) unstable; urgency=low
+
+  * add load/save from/to file.
+
+ -- Kwon Hyeog-Man <hman.kwon@samsung.com>  Mon, 22 Oct 2012 23:51:59 +0900
+
+prefman (0.0.39) unstable; urgency=low
+
+  * add leveler adj roll/pitch
+
+ -- hero.jeon <hero.jeon@samsung.com>  Mon, 22 Oct 2012 18:14:24 +0900
+
+prefman (0.0.38) unstable; urgency=low
+
+  * add var_evc
+
+ -- hero.jeon <hero.jeon@samsung.com>  Fri, 19 Oct 2012 18:26:54 +0900
+
+prefman (0.0.37) unstable; urgency=low
+
+  * modify af_area position & size.
+  * add RVF/STL values. 
+
+ -- Junghwan Jo <junghwan.jo@samsung.com>  Thu, 18 Oct 2012 23:24:27 +0900
+
+prefman (0.0.36) unstable; urgency=low
+
+  *modify af area init value 
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Wed, 17 Oct 2012 19:15:25 +0900
+
+prefman (0.0.35) unstable; urgency=low
+
+  * fix save error.
+
+ -- Kwon Hyeog-Man <hman.kwon@samsung.com>  Mon, 15 Oct 2012 23:32:08 +0900
+
+prefman (0.0.34) unstable; urgency=low
+
+  * distortion correct: 0x0 - > 0x1
+
+ -- hero.jeon <hero.jeon@samsung.com>  Mon, 15 Oct 2012 18:59:50 +0900
+
+prefman (0.0.33) unstable; urgency=low
+
+  * add smart panel customizing
+
+ -- hero.jeon <hero.jeon@samsung.com>  Fri, 12 Oct 2012 16:42:33 +0900
+
+prefman (0.0.32) unstable; urgency=low
+
+  *modufy display adjust info 
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Thu, 11 Oct 2012 13:46:08 +0900
+
+prefman (0.0.31) unstable; urgency=low
+
+  *modify wb info 
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Wed, 10 Oct 2012 17:46:19 +0900
+
+prefman (0.0.30) unstable; urgency=low
+
+  * fix PREF_SIZE error.
+
+ -- Kwon Hyeog-Man <hman.kwon@samsung.com>  Sat, 06 Oct 2012 01:52:57 +0900
+
+prefman (0.0.29) unstable; urgency=low
+
+  * modify sys_pref to use read-only parition in snapshot boot.
+
+ -- Kwon Hyeog-Man <hman.kwon@samsung.com>  Fri, 05 Oct 2012 23:19:48 +0900
+
+prefman (0.0.28) unstable; urgency=low
+
+  *add app data : wb auto  data 
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Thu, 04 Oct 2012 20:51:21 +0900
+
+prefman (0.0.27) unstable; urgency=low
+
+  *add app data : cwb data 
+
+ -- Yoo Jeounggon <jeounggon.yoo@samsung.com>  Thu, 04 Oct 2012 19:12:03 +0900
+
+prefman (0.0.26) unstable; urgency=low
+
+  *[SYS]Merge all adjust DATA to DATA_BOBY[XXX] 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Fri, 28 Sep 2012 13:05:54 +0900
+
+prefman (0.0.25) unstable; urgency=low
+
+  * modi app
+
+ -- hero.jeon <hero.jeon@samsung.com>  Wed, 26 Sep 2012 13:25:16 +0900
+
+prefman (0.0.24) unstable; urgency=low
+
+  *add pw valuue, auto iso init value  
+
+ -- YooJeounggon <jeounggon.yoo@samsung.com>  Tue, 25 Sep 2012 20:58:08 +0900
+
+prefman (0.0.23) unstable; urgency=low
+
+  *modify af area init value 
+
+ -- YooJeounggon <jeounggon.yoo@samsung.com>  Fri, 21 Sep 2012 17:21:41 +0900
+
+prefman (0.0.22) unstable; urgency=low
+
+  *modify app user value init  
+
+ -- YooJeounggon <jeounggon.yoo@samsung.com>  Thu, 20 Sep 2012 16:54:27 +0900
+
+prefman (0.0.21) unstable; urgency=low
+
+  *Add System Data ID 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Mon, 17 Sep 2012 13:33:36 +0900
+
+prefman (0.0.20) unstable; urgency=low
+
+  * add capture value
+
+ -- YooJeounggon <jeounggon.yoo@samsung.com>  Mon, 10 Sep 2012 20:24:11 +0900
+
+prefman (0.0.19) unstable; urgency=low
+
+  * Add elements of smart-wifi-app.
+
+ -- Junghwan Jo <junghwan.jo@samsung.com>  Thu, 06 Sep 2012 10:41:53 +0900
+
+prefman (0.0.18) unstable; urgency=low
+
+  * Add 3D Auto Mode  
+
+ -- woni.eom <woni.eom@samsung.com>  Wed, 05 Sep 2012 13:56:54 +0900
+
+prefman (0.0.17) unstable; urgency=low
+
+  * App: Mov size default: 0x0 -> 0x1
+
+ -- hero.jeon <hero.jeon@samsung.com>  Tue, 04 Sep 2012 16:23:26 +0900
+
+prefman (0.0.16) unstable; urgency=low
+
+  * Add get_addr API.
+
+ -- Kwon Hyeog-Man <hman.kwon@samsung.com>  Mon, 03 Sep 2012 21:51:11 +0900
+
+prefman (0.0.15) unstable; urgency=low
+
+  * Add reset API (reset to default value)
+
+ -- Kwon Hyeog-Man <hman.kwon@samsung.com>  Mon, 03 Sep 2012 14:51:26 +0900
+
+prefman (0.0.14) unstable; urgency=low
+
+  * Add DCF seed number.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Fri, 31 Aug 2012 18:50:45 +0900
+
+prefman (0.0.13) unstable; urgency=low
+
+  * Hel Display Init Value 0x01 -> 0x00
+
+ -- hero.jeon <hero.jeon@samsung.com>  Tue, 28 Aug 2012 18:50:45 +0900
+
+prefman (0.0.12) unstable; urgency=low
+
+  * Package Reupload 
+
+ -- hero.jeon <hero.jeon@samsung.com>  Tue, 28 Aug 2012 16:43:10 +0900
+
+prefman (0.0.11) unstable; urgency=low
+
+  * Add UI DB Val: Smart Pro
+
+ -- hero.jeon <hero.jeon@samsung.com>  Tue, 28 Aug 2012 16:38:56 +0900
+
+prefman (0.0.10) unstable; urgency=low
+
+  * Package Reupload
+
+ -- hero.jeon <hero.jeon@samsung.com>  Fri, 24 Aug 2012 17:10:48 +0900
+
+prefman (0.0.9) unstable; urgency=low
+
+  * Package Reupload 
+
+ -- hero.jeon <hero.jeon@samsung.com>  Fri, 24 Aug 2012 16:52:52 +0900
+
+prefman (0.0.8) unstable; urgency=low
+
+  * Add UI DB Values
+
+ -- hero.jeon <hero.jeon@samsung.com>  Fri, 24 Aug 2012 11:20:58 +0900
+
+prefman (0.0.7) unstable; urgency=low
+
+  * Solve Segmentation Fault. (crc32() -> pref_rc32)
+
+ -- hero.jeon <hero.jeon@samsung.com>  Thu, 23 Aug 2012 16:36:04 +0900
+
+prefman (0.0.6) unstable; urgency=low
+
+  * Edit pref_app > Add UI DB
+
+ -- hero.jeon <hero.jeon@samsung.com>  Wed, 22 Aug 2012 13:26:28 +0900
+
+prefman (0.0.5) unstable; urgency=low
+
+  * Add Automaker(pref_app) by hero.jeon
+
+ -- hero.jeon <hero.jeon@samsung.com>  Wed, 22 Aug 2012 11:27:11 +0900
+
+prefman (0.0.4) unstable; urgency=low
+
+  * Add Automaker(pref_sys) by hero.jeon
+
+ -- hero.jeon <hero.jeon@samsung.com>  Tue, 21 Aug 2012 13:35:29 +0900
+
+prefman (0.0.3) unstable; urgency=low
+
+  * upload pkg.
+
+ -- Hyeog Man Kwon <hman.kwon@samsung.com>  Fri, 17 Aug 2012 16:14:04 +0900
+
+prefman (0.0.2) unstable; urgency=low
+
+  * create /pref.
+
+ -- Hyeog Man Kwon <hman.kwon@samsung.com>  Fri, 17 Aug 2012 10:55:42 +0900
+
+prefman (0.0.1) unstable; urgency=low
+
+  * Init
+
+ -- Hyeog Man Kwon <hman.kwon@samsung.com>  Wed, 1 August 2012 10:50:00 +0900

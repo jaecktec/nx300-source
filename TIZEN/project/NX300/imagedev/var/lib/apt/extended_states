@@ -1,0 +1,1356 @@
+Package: libc-dev-bin
+Auto-Installed: 1
+
+Package: linux-libc-dev
+Auto-Installed: 1
+
+Package: libc6-dev
+Auto-Installed: 1
+
+Package: libxgesture0
+Auto-Installed: 1
+
+Package: libevas-engines
+Auto-Installed: 1
+
+Package: libharfbuzz-dev
+Auto-Installed: 1
+
+Package: liblens-fw-prod
+Auto-Installed: 1
+
+Package: libwifi-sns-dev
+Auto-Installed: 1
+
+Package: libsm-dev
+Auto-Installed: 1
+
+Package: libmm-fileinfo
+Auto-Installed: 1
+
+Package: libmmf-modules
+Auto-Installed: 1
+
+Package: libwifi-wolf-client-dev
+Auto-Installed: 1
+
+Package: libmm-slideshow
+Auto-Installed: 1
+
+Package: libxfixes3
+Auto-Installed: 1
+
+Package: libecore
+Auto-Installed: 1
+
+Package: libhdmi-cec
+Auto-Installed: 1
+
+Package: libelm-dev
+Auto-Installed: 1
+
+Package: libface-dev
+Auto-Installed: 1
+
+Package: libproduction-commands
+Auto-Installed: 1
+
+Package: d4library
+Auto-Installed: 1
+
+Package: libice-dev
+Auto-Installed: 1
+
+Package: misc
+Auto-Installed: 1
+
+Package: x11proto-xext-dev
+Auto-Installed: 1
+
+Package: libecore-config
+Auto-Installed: 1
+
+Package: libvideo-player-ext-engine-dev
+Auto-Installed: 1
+
+Package: libavcodec
+Auto-Installed: 1
+
+Package: libhibernation-slpcam-dev
+Auto-Installed: 1
+
+Package: libmm-session-sdk-dev
+Auto-Installed: 1
+
+Package: libdevman-0
+Auto-Installed: 1
+
+Package: libecore-dev
+Auto-Installed: 1
+
+Package: libascenario-0
+Auto-Installed: 1
+
+Package: libecore-con
+Auto-Installed: 1
+
+Package: libidn11
+Auto-Installed: 1
+
+Package: libgstreamer0.10-0
+Auto-Installed: 1
+
+Package: libedbus-dev
+Auto-Installed: 1
+
+Package: pkg-config
+Auto-Installed: 1
+
+Package: libglib2.0-bin
+Auto-Installed: 1
+
+Package: libjpeg8-dev
+Auto-Installed: 1
+
+Package: libstorage-manager-dev
+Auto-Installed: 1
+
+Package: libiq-fw-slpcam-dev
+Auto-Installed: 1
+
+Package: x11proto-kb-dev
+Auto-Installed: 1
+
+Package: libslp-sensor-0
+Auto-Installed: 1
+
+Package: libglib2.0-dev
+Auto-Installed: 1
+
+Package: libecore-fb
+Auto-Installed: 1
+
+Package: libredeye-dev
+Auto-Installed: 1
+
+Package: libefreet-dev
+Auto-Installed: 1
+
+Package: libjpeg8
+Auto-Installed: 1
+
+Package: libvorbisfile3
+Auto-Installed: 1
+
+Package: libfilelistmanagement-dev
+Auto-Installed: 1
+
+Package: libslp-setting-dev
+Auto-Installed: 1
+
+Package: libxv-dev
+Auto-Installed: 1
+
+Package: slp-shell-command-dev
+Auto-Installed: 1
+
+Package: libdlog-0
+Auto-Installed: 1
+
+Package: libmm-photo-dev
+Auto-Installed: 1
+
+Package: libecore-imf
+Auto-Installed: 1
+
+Package: libpixman-1-0
+Auto-Installed: 1
+
+Package: libecore-ipc
+Auto-Installed: 1
+
+Package: libx11-data
+Auto-Installed: 1
+
+Package: libpulse-dev
+Auto-Installed: 1
+
+Package: libdcm-dev
+Auto-Installed: 1
+
+Package: x11proto-xinerama-dev
+Auto-Installed: 1
+
+Package: libappcore-common-0
+Auto-Installed: 1
+
+Package: libefreet
+Auto-Installed: 1
+
+Package: libmm-log
+Auto-Installed: 1
+
+Package: libgui-dev
+Auto-Installed: 1
+
+Package: libavsystem-0
+Auto-Installed: 1
+
+Package: libdi-network-dlna-autobackup-dev
+Auto-Installed: 1
+
+Package: libsf-common-0
+Auto-Installed: 1
+
+Package: libdbus-1-0
+Auto-Installed: 1
+
+Package: libwifi-sns
+Auto-Installed: 1
+
+Package: libmm-player
+Auto-Installed: 1
+
+Package: libmm-camcorder-dev
+Auto-Installed: 1
+
+Package: libdbus-glib-1-2
+Auto-Installed: 1
+
+Package: libail-0-dev
+Auto-Installed: 1
+
+Package: x11proto-render-dev
+Auto-Installed: 1
+
+Package: libecore-x
+Auto-Installed: 1
+
+Package: libecore-data
+Auto-Installed: 1
+
+Package: libcap2
+Auto-Installed: 1
+
+Package: libslp-pm-0
+Auto-Installed: 1
+
+Package: libslp-db-util-0
+Auto-Installed: 1
+
+Package: libdi-alg-smartart-dev
+Auto-Installed: 1
+
+Package: libappsvc-0
+Auto-Installed: 1
+
+Package: libmm-ta
+Auto-Installed: 1
+
+Package: x11proto-video-dev
+Auto-Installed: 1
+
+Package: libmdm-0
+Auto-Installed: 1
+
+Package: x11proto-gesture-dev
+Auto-Installed: 1
+
+Package: libstill-image-framework-dev
+Auto-Installed: 1
+
+Package: libxi-dev
+Auto-Installed: 1
+
+Package: libdi-alg-hdrart
+Auto-Installed: 1
+
+Package: libsqlite3-dev
+Auto-Installed: 1
+
+Package: libdi-alg-ipplatform
+Auto-Installed: 1
+
+Package: libxrender-dev
+Auto-Installed: 1
+
+Package: libmmf-osal
+Auto-Installed: 1
+
+Package: slp-shell-command
+Auto-Installed: 1
+
+Package: firmware-upgrade
+Auto-Installed: 1
+
+Package: libslp-setting-0
+Auto-Installed: 1
+
+Package: libdi-alg-bestface-dev
+Auto-Installed: 1
+
+Package: libappcore-common-dev
+Auto-Installed: 1
+
+Package: libstill-image-framework
+Auto-Installed: 1
+
+Package: d4library-dev
+Auto-Installed: 1
+
+Package: libmm-common
+Auto-Installed: 1
+
+Package: firmware-upgrade-dev
+Auto-Installed: 1
+
+Package: libdi-alg-selectivecolor
+Auto-Installed: 1
+
+Package: libfontconfig1
+Auto-Installed: 1
+
+Package: popt
+Auto-Installed: 1
+
+Package: libslp-pm-dev
+Auto-Installed: 1
+
+Package: fontconfig-config
+Auto-Installed: 1
+
+Package: libslp-db-util-dev
+Auto-Installed: 1
+
+Package: libdi-alg-tracking
+Auto-Installed: 1
+
+Package: libsqlite3-0
+Auto-Installed: 1
+
+Package: libstrobe
+Auto-Installed: 1
+
+Package: libmm-camcorder
+Auto-Installed: 1
+
+Package: libmm-displayer
+Auto-Installed: 1
+
+Package: libxdmcp-dev
+Auto-Installed: 1
+
+Package: libdi-network-dlna-api
+Auto-Installed: 1
+
+Package: libfilelistmanagement
+Auto-Installed: 1
+
+Package: libvorbisenc2
+Auto-Installed: 1
+
+Package: libdi-network-dlna-dmsui
+Auto-Installed: 1
+
+Package: libdi-alg-smartfilter
+Auto-Installed: 1
+
+Package: libogg-dev
+Auto-Installed: 1
+
+Package: libavutil
+Auto-Installed: 1
+
+Package: libasl-dev
+Auto-Installed: 1
+
+Package: sys-mmap-manager
+Auto-Installed: 1
+
+Package: libethumb-dev
+Auto-Installed: 1
+
+Package: libmm-log-sdk-dev
+Auto-Installed: 1
+
+Package: libpng12-dev
+Auto-Installed: 1
+
+Package: libdi-network-dlna-extlib-dev
+Auto-Installed: 1
+
+Package: libdi-alg-hdrart-dev
+Auto-Installed: 1
+
+Package: libfribidi0
+Auto-Installed: 1
+
+Package: libexpat1
+Auto-Installed: 1
+
+Package: libedje
+Auto-Installed: 1
+
+Package: libmm-type-dev
+Auto-Installed: 1
+
+Package: libxdgmime-dev
+Auto-Installed: 1
+
+Package: libcmm-effects
+Auto-Installed: 1
+
+Package: libface
+Auto-Installed: 1
+
+Package: libgif-dev
+Auto-Installed: 1
+
+Package: libeet1
+Auto-Installed: 1
+
+Package: libdi-aac
+Auto-Installed: 1
+
+Package: libfontconfig1-dev
+Auto-Installed: 1
+
+Package: libiq-fw-slpcam
+Auto-Installed: 1
+
+Package: libecore-file
+Auto-Installed: 1
+
+Package: x11proto-record-dev
+Auto-Installed: 1
+
+Package: x11proto-composite-dev
+Auto-Installed: 1
+
+Package: xtrans-dev
+Auto-Installed: 1
+
+Package: libheynoti-0
+Auto-Installed: 1
+
+Package: libmm-sound-sdk-dev
+Auto-Installed: 1
+
+Package: libvideo-player-ext-engine
+Auto-Installed: 1
+
+Package: libimprint
+Auto-Installed: 1
+
+Package: libeina
+Auto-Installed: 1
+
+Package: libdi-alg-selectivecolor-dev
+Auto-Installed: 1
+
+Package: di-sensor-dev
+Auto-Installed: 1
+
+Package: libreadline5-dev
+Auto-Installed: 1
+
+Package: x11proto-core-dev
+Auto-Installed: 1
+
+Package: libxcursor-dev
+Auto-Installed: 1
+
+Package: libxcb1
+Auto-Installed: 1
+
+Package: libmm-displayer-dev
+Auto-Installed: 1
+
+Package: libredeye
+Auto-Installed: 1
+
+Package: libdi-network-dlna-rvf-dev
+Auto-Installed: 1
+
+Package: libgstreamer-plugins-base0.10-sdk-dev
+Auto-Installed: 1
+
+Package: libxgesture-dev
+Auto-Installed: 1
+
+Package: libdustreduction
+Auto-Installed: 1
+
+Package: arcsofthdr
+Auto-Installed: 1
+
+Package: libfribidi-dev
+Auto-Installed: 1
+
+Package: libexif-dev
+Auto-Installed: 1
+
+Package: libxau6
+Auto-Installed: 1
+
+Package: libecore-evas
+Auto-Installed: 1
+
+Package: libproduction-commands-dev
+Auto-Installed: 1
+
+Package: prefman-dev
+Auto-Installed: 1
+
+Package: libvconf-keys-dev
+Auto-Installed: 1
+
+Package: libcurl3
+Auto-Installed: 1
+
+Package: libevas-dev
+Auto-Installed: 1
+
+Package: liblens-fw-prod-dev
+Auto-Installed: 1
+
+Package: libsecurity-server-client-0
+Auto-Installed: 1
+
+Package: libgif4
+Auto-Installed: 1
+
+Package: x11proto-randr-dev
+Auto-Installed: 1
+
+Package: libmm-utility-dev
+Auto-Installed: 1
+
+Package: x11proto-damage-dev
+Auto-Installed: 1
+
+Package: libmm-fileinfo-dev
+Auto-Installed: 1
+
+Package: libdbus-1-dev
+Auto-Installed: 1
+
+Package: libnl2-dev
+Auto-Installed: 1
+
+Package: libembryo-bin
+Auto-Installed: 1
+
+Package: libbundle-dev
+Auto-Installed: 1
+
+Package: libhibernation-slpcam-0
+Auto-Installed: 1
+
+Package: libmmf-modules-dev
+Auto-Installed: 1
+
+Package: libssl-dev
+Auto-Installed: 1
+
+Package: libstrobe-dev
+Auto-Installed: 1
+
+Package: libdi-network-dlna-rvf
+Auto-Installed: 1
+
+Package: libxt-dev
+Auto-Installed: 1
+
+Package: libedje-bin
+Auto-Installed: 1
+
+Package: libavformat-dev
+Auto-Installed: 1
+
+Package: libembryo-dev
+Auto-Installed: 1
+
+Package: libxcomposite1
+Auto-Installed: 1
+
+Package: libmmf-core
+Auto-Installed: 1
+
+Package: libxext-dev
+Auto-Installed: 1
+
+Package: libedje-dev
+Auto-Installed: 1
+
+Package: libice6
+Auto-Installed: 1
+
+Package: libdi-alg-focuspeak
+Auto-Installed: 1
+
+Package: ca-certificates
+Auto-Installed: 1
+
+Package: libxdmcp6
+Auto-Installed: 1
+
+Package: libevas
+Auto-Installed: 1
+
+Package: device-manager-plugin-nx300
+Auto-Installed: 1
+
+Package: diosal-dev
+Auto-Installed: 1
+
+Package: libmm-type
+Auto-Installed: 1
+
+Package: libecore-input
+Auto-Installed: 1
+
+Package: libdi-alg-beautymode
+Auto-Installed: 1
+
+Package: libwifi-wolf-client
+Auto-Installed: 1
+
+Package: libxdamage-dev
+Auto-Installed: 1
+
+Package: libproduction-plugin-dev
+Auto-Installed: 1
+
+Package: libavsystem-sdk-dev
+Auto-Installed: 1
+
+Package: libxml2
+Auto-Installed: 1
+
+Package: libhdmi-cec-dev
+Auto-Installed: 1
+
+Package: libembryo0
+Auto-Installed: 1
+
+Package: libversion-info-dev
+Auto-Installed: 1
+
+Package: libeina-dev
+Auto-Installed: 1
+
+Package: libslp-sysman-dev
+Auto-Installed: 1
+
+Package: libdi-alg-focuspeak-dev
+Auto-Installed: 1
+
+Package: zlib1g-dev
+Auto-Installed: 1
+
+Package: libxml2-dev
+Auto-Installed: 1
+
+Package: x11proto-input-dev
+Auto-Installed: 1
+
+Package: libtiff4-dev
+Auto-Installed: 1
+
+Package: libglib2.0-data
+Auto-Installed: 1
+
+Package: libslp-sysman
+Auto-Installed: 1
+
+Package: libraw-data-compressor-0
+Auto-Installed: 1
+
+Package: libasound2
+Auto-Installed: 1
+
+Package: libfreetype6-dev
+Auto-Installed: 1
+
+Package: libmmf-osal-dev
+Auto-Installed: 1
+
+Package: libdcm
+Auto-Installed: 1
+
+Package: libasl
+Auto-Installed: 1
+
+Package: capture-fw-plat
+Auto-Installed: 1
+
+Package: x11proto-fixes-dev
+Auto-Installed: 1
+
+Package: libxrender1
+Auto-Installed: 1
+
+Package: libvconf-dev
+Auto-Installed: 1
+
+Package: libdi-network-dlna-extlib
+Auto-Installed: 1
+
+Package: libdi-alg-panorama-dev
+Auto-Installed: 1
+
+Package: libpthread-stubs0-dev
+Auto-Installed: 1
+
+Package: libmm-ta-sdk-dev
+Auto-Installed: 1
+
+Package: logutil-dev
+Auto-Installed: 1
+
+Package: libasound2-sdk-dev
+Auto-Installed: 1
+
+Package: prefman
+Auto-Installed: 1
+
+Package: diosal
+Auto-Installed: 1
+
+Package: libxau-dev
+Auto-Installed: 1
+
+Package: libharfbuzz
+Auto-Installed: 1
+
+Package: di-sensor
+Auto-Installed: 1
+
+Package: libmm-common-dev
+Auto-Installed: 1
+
+Package: libmm-sound-dev
+Auto-Installed: 1
+
+Package: libnetwork-0
+Auto-Installed: 1
+
+Package: libdi-alg-beautymode-dev
+Auto-Installed: 1
+
+Package: libdbus-glib-1-dev
+Auto-Installed: 1
+
+Package: libelm
+Auto-Installed: 1
+
+Package: misc-dev
+Auto-Installed: 1
+
+Package: libpthread-stubs0
+Auto-Installed: 1
+
+Package: libvconf-0
+Auto-Installed: 1
+
+Package: libdi-network-dlna-api-dev
+Auto-Installed: 1
+
+Package: libaul-1
+Auto-Installed: 1
+
+Package: libeet-dev
+Auto-Installed: 1
+
+Package: iniparser
+Auto-Installed: 1
+
+Package: sqlfs-bin
+Auto-Installed: 1
+
+Package: libtiff4
+Auto-Installed: 1
+
+Package: libslp-sensor-dev
+Auto-Installed: 1
+
+Package: libxcomposite-dev
+Auto-Installed: 1
+
+Package: libdi-alg-smartart
+Auto-Installed: 1
+
+Package: libpng12-0
+Auto-Installed: 1
+
+Package: libappcore-efl-0
+Auto-Installed: 1
+
+Package: libproduction-mode
+Auto-Installed: 1
+
+Package: libmm-utility
+Auto-Installed: 1
+
+Package: libgui
+Auto-Installed: 1
+
+Package: libtiffxx0c2
+Auto-Installed: 1
+
+Package: libavcodec-dev
+Auto-Installed: 1
+
+Package: liblua5.1-0-dev
+Auto-Installed: 1
+
+Package: libascenario-dev
+Auto-Installed: 1
+
+Package: d4clibrary
+Auto-Installed: 1
+
+Package: libfreetype6
+Auto-Installed: 1
+
+Package: libraw-data-compressor-dev
+Auto-Installed: 1
+
+Package: libxtst6
+Auto-Installed: 1
+
+Package: libdi-network-dlna-stack-dev
+Auto-Installed: 1
+
+Package: libxrandr-dev
+Auto-Installed: 1
+
+Package: libbundle-0
+Auto-Installed: 1
+
+Package: libdi-network-dlna-dmsui-dev
+Auto-Installed: 1
+
+Package: libexpat1-dev
+Auto-Installed: 1
+
+Package: libmdm-dev
+Auto-Installed: 1
+
+Package: libc-ares2
+Auto-Installed: 1
+
+Package: libnl2
+Auto-Installed: 1
+
+Package: libglib2.0-0
+Auto-Installed: 1
+
+Package: libproduction-mode-dev
+Auto-Installed: 1
+
+Package: libproduction-util-dev
+Auto-Installed: 1
+
+Package: liblua5.1-0
+Auto-Installed: 1
+
+Package: libcurl-dev
+Auto-Installed: 1
+
+Package: x11-common
+Auto-Installed: 1
+
+Package: libsndfile1-dev
+Auto-Installed: 1
+
+Package: libdi-alg-panorama
+Auto-Installed: 1
+
+Package: libncurses5-dev
+Auto-Installed: 1
+
+Package: libdi-alg-tracking-dev
+Auto-Installed: 1
+
+Package: capture-fw-plat-dev
+Auto-Installed: 1
+
+Package: libdi-alg-smartfilter-dev
+Auto-Installed: 1
+
+Package: libgstreamer0.10-sdk-dev
+Auto-Installed: 1
+
+Package: libx11-6
+Auto-Installed: 1
+
+Package: libmm-sound-0
+Auto-Installed: 1
+
+Package: libswscale
+Auto-Installed: 1
+
+Package: libcapture-fw-slpcam-dev
+Auto-Installed: 1
+
+Package: libaul-1-dev
+Auto-Installed: 1
+
+Package: libcapture-fw-slpcam-nx300
+Auto-Installed: 1
+
+Package: libmmf-core-dev
+Auto-Installed: 1
+
+Package: dlog-dev
+Auto-Installed: 1
+
+Package: libpixman-1-dev
+Auto-Installed: 1
+
+Package: libsm6
+Auto-Installed: 1
+
+Package: libpulse0
+Auto-Installed: 1
+
+Package: libx11-dev
+Auto-Installed: 1
+
+Package: libversion-info-nx300
+Auto-Installed: 1
+
+Package: drm-service-dev
+Auto-Installed: 1
+
+Package: libxdamage1
+Auto-Installed: 1
+
+Package: libmm-player-internal-dev
+Auto-Installed: 1
+
+Package: libaudiosessionmgr-0
+Auto-Installed: 1
+
+Package: libxdgmime
+Auto-Installed: 1
+
+Package: drm-service-0
+Auto-Installed: 1
+
+Package: libdustreduction-dev
+Auto-Installed: 1
+
+Package: libdi-alg-photoeditor-dev
+Auto-Installed: 1
+
+Package: libmm-session-0
+Auto-Installed: 1
+
+Package: libexif12
+Auto-Installed: 1
+
+Package: libxfixes-dev
+Auto-Installed: 1
+
+Package: libmm-photo
+Auto-Installed: 1
+
+Package: sqlite3
+Auto-Installed: 1
+
+Package: libaudiosessionmgr-sdk-dev
+Auto-Installed: 1
+
+Package: libxi6
+Auto-Installed: 1
+
+Package: libvorbis0a
+Auto-Installed: 1
+
+Package: libmm-player-dev
+Auto-Installed: 1
+
+Package: libxcb1-dev
+Auto-Installed: 1
+
+Package: libavutil-dev
+Auto-Installed: 1
+
+Package: libdevman-haptic-dev
+Auto-Installed: 1
+
+Package: libxcursor1
+Auto-Installed: 1
+
+Package: libavformat
+Auto-Installed: 1
+
+Package: libxinerama-dev
+Auto-Installed: 1
+
+Package: libxt6
+Auto-Installed: 1
+
+Package: libxinerama1
+Auto-Installed: 1
+
+Package: libxv1
+Auto-Installed: 1
+
+Package: libdi-network-dlna-autobackup
+Auto-Installed: 1
+
+Package: arcsofthdr-dev
+Auto-Installed: 1
+
+Package: libdevman-dev
+Auto-Installed: 1
+
+Package: libxext6
+Auto-Installed: 1
+
+Package: libgstreamer-plugins-base0.10-0
+Auto-Installed: 1
+
+Package: libdi-alg-ipplatform-dev
+Auto-Installed: 1
+
+Package: libmdm-common-0
+Auto-Installed: 1
+
+Package: libvorbis-dev
+Auto-Installed: 1
+
+Package: libswscale-dev
+Auto-Installed: 1
+
+Package: libslp-utilx-0
+Auto-Installed: 1
+
+Package: libmm-slideshow-dev
+Auto-Installed: 1
+
+Package: libxrandr2
+Auto-Installed: 1
+
+Package: libslp-utilx-dev
+Auto-Installed: 1
+
+Package: libdi-alg-photoeditor
+Auto-Installed: 1
+
+Package: libxtst-dev
+Auto-Installed: 1
+
+Package: d4clibrary-dev
+Auto-Installed: 1
+
+Package: libsndfile1
+Auto-Installed: 1
+
+Package: libimprint-dev
+Auto-Installed: 1
+
+Package: libedbus
+Auto-Installed: 1
+
+Package: libstorage-manager
+Auto-Installed: 1
+
+Package: libidn11-dev
+Auto-Installed: 1
+
+Package: libethumb
+Auto-Installed: 1
+
+Package: logutil
+Auto-Installed: 1
+
+Package: libssl1.0.0
+Auto-Installed: 1
+
+Package: libcurl4-openssl-dev
+Auto-Installed: 1
+
+Package: libail-0
+Auto-Installed: 1
+
+Package: libnetwork-dev
+Auto-Installed: 1
+
+Package: libdi-network-dlna-stack
+Auto-Installed: 1
+
+Package: libappcore-efl-dev
+Auto-Installed: 1
+
+Package: libdi-alg-bestface
+Auto-Installed: 1
+
+Package: libogg0
+Auto-Installed: 1
+
+Package: sys-mmap-manager-dev
+Auto-Installed: 1
+
+Package: libheynoti-dev
+Auto-Installed: 1
+
+Package: libmmf-internal-dev
+Auto-Installed: 1
+
+Package: libdi-aac-dev
+Auto-Installed: 1
+
+Package: libasound2-dev
+Auto-Installed: 1
+
+Package: execstack
+Auto-Installed: 1
+
+Package: libelfg0
+Auto-Installed: 1
+
+Package: libmm-common-internal-dev
+Auto-Installed: 1
+
+Package: libmm-log-dev
+Auto-Installed: 1
+
+Package: libmm-session-dev
+Auto-Installed: 1
+
+Package: libmm-ta-dev
+Auto-Installed: 1
+
+Package: libaudiosessionmgr-dev
+Auto-Installed: 1
+
+Package: libui-gadget-0
+Auto-Installed: 1
+
+Package: libprivilege-control-dev
+Auto-Installed: 1
+
+Package: libui-gadget-dev
+Auto-Installed: 1
+
+Package: libprivilege-control-0
+Auto-Installed: 1
+
+Package: libsecurity-server-client-dev
+Auto-Installed: 1
+
+Package: libattr1-dev
+Auto-Installed: 1
+
+Package: syspopup-caller-0
+Auto-Installed: 1
+
+Package: libslp-tapi-0
+Auto-Installed: 1
+
+Package: libslp-tapi-dev
+Auto-Installed: 1
+
+Package: syspopup-caller-dev
+Auto-Installed: 1
+
+Package: libappsvc-dev
+Auto-Installed: 1
+
+Package: libeet-bin
+Auto-Installed: 1
+
+Package: opengl-es-dev
+Auto-Installed: 1
+
+Package: opengl-es-mali400mp
+Auto-Installed: 1
+
+Package: opengl-es
+Auto-Installed: 1
+
+Package: libdri2
+Auto-Installed: 1
+
+Package: libdrm2
+Auto-Installed: 1
+
+Package: libdrm-dev
+Auto-Installed: 1
+
+Package: libxpm4
+Auto-Installed: 1
+
+Package: libxpm-dev
+Auto-Installed: 1
+
+Package: libdrm-slp1
+Auto-Installed: 1
+
+Package: libump
+Auto-Installed: 1
+
+Package: opengl-es-mali400mp-dev
+Auto-Installed: 1
+
+Package: libdri2-dev
+Auto-Installed: 1
+
+Package: iptables-dev
+Auto-Installed: 1
+
+Package: iptables
+Auto-Installed: 1
+
+Package: x11proto-fonts-dev
+Auto-Installed: 1
+
+Package: xserver-xorg-dev
+Auto-Installed: 1
+
+Package: libpciaccess-dev
+Auto-Installed: 1
+
+Package: libpciaccess0
+Auto-Installed: 1
+
+Package: x11proto-dri2-dev
+Auto-Installed: 1
+
+Package: libudev-dev
+Auto-Installed: 1
+
+Package: libudev0
+Auto-Installed: 1
+
+Package: libxkbfile1
+Auto-Installed: 1
+
+Package: libxkbfile-dev
+Auto-Installed: 1
+
+Package: xutils-dev
+Auto-Installed: 1
+
+Package: libsvi-0
+Auto-Installed: 1
+
+Package: libscl-dev
+Auto-Installed: 1
+
+Package: x11proto-resource-dev
+Auto-Installed: 1
+
+Package: libfontenc-dev
+Auto-Installed: 1
+
+Package: libxmuu-dev
+Auto-Installed: 1
+
+Package: libxaw7-dev
+Auto-Installed: 1
+
+Package: x11proto-xf86dga-dev
+Auto-Installed: 1
+
+Package: x11proto-bigreqs-dev
+Auto-Installed: 1
+
+Package: libxmu-headers
+Auto-Installed: 1
+
+Package: libxmuu1
+Auto-Installed: 1
+
+Package: libdmx-dev
+Auto-Installed: 1
+
+Package: libxfont-dev
+Auto-Installed: 1
+
+Package: libxfont1
+Auto-Installed: 1
+
+Package: libdmx1
+Auto-Installed: 1
+
+Package: libxres1
+Auto-Installed: 1
+
+Package: x11proto-dmx-dev
+Auto-Installed: 1
+
+Package: libxaw7
+Auto-Installed: 1
+
+Package: x11proto-scrnsaver-dev
+Auto-Installed: 1
+
+Package: x11proto-xf86bigfont-dev
+Auto-Installed: 1
+
+Package: libxmu-dev
+Auto-Installed: 1
+
+Package: libxmu6
+Auto-Installed: 1
+
+Package: libfontenc1
+Auto-Installed: 1
+
+Package: xfonts-utils
+Auto-Installed: 1
+
+Package: x11proto-xf86vidmode-dev
+Auto-Installed: 1
+
+Package: x11-xkb-utils
+Auto-Installed: 1
+
+Package: libxres-dev
+Auto-Installed: 1
+
+Package: x11proto-xcmisc-dev
+Auto-Installed: 1
+
+Package: x11proto-xf86dri-dev
+Auto-Installed: 1
+
+Package: libusb-0.1-4
+Auto-Installed: 1
+
+Package: xserver-common
+Auto-Installed: 1
+
+Package: xkb-data
+Auto-Installed: 1
+
+Package: udev
+Auto-Installed: 1
+
+Package: libmedia-service
+Auto-Installed: 1
+
+Package: libmedia-service-dev
+Auto-Installed: 1
+
+Package: libmedia-thumbnail
+Auto-Installed: 1
+
+Package: liblzo2-2
+Auto-Installed: 1
+
+
+Package: uuid-dev
+Auto-Installed: 1
+
+
+Package: liblzo2-dev
+Auto-Installed: 1
+
+

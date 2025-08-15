@@ -1,0 +1,222 @@
+di-sensor (0.0.36) unstable; urgency=low
+
+  * Add debug message for thermal sensor callback information 
+
+ -- Jeong Jeong Sup <jeongsup.jeong@samsung.com>  Tue, 06 Aug 2013 15:36:55 +0900
+
+di-sensor (0.0.35) unstable; urgency=low
+
+  * Removed useless code 
+
+ -- Jeong Jeong Sup <jeongsup.jeong@samsung.com>  Wed, 17 Jul 2013 13:48:57 +0900
+
+di-sensor (0.0.34) unstable; urgency=low
+
+  * Added Flip-up detection (package)
+
+ -- Jeong Jeong Sup <jeongsup.jeong@samsung.com>  Mon, 15 Jul 2013 12:50:01 +0900
+
+di-sensor (0.0.33) unstable; urgency=low
+
+  * Added Thermal sensor change event with threshold setting 
+
+ -- Jeong Jeong Sup <jeongsup.jeong@samsung.com>  Wed, 10 Jul 2013 13:54:05 +0900
+
+di-sensor (0.0.32) unstable; urgency=low
+
+  * fix horizontal calibration problem.
+
+ -- HyeogMan Kwon <hman.kwon@samsung.com>  Thu, 21 Mar 2013 16:20:41 +0900
+
+di-sensor (0.0.31) unstable; urgency=low
+
+  * using DIOSAL
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Mon, 25 Feb 2013 16:19:51 +0900
+
+di-sensor (0.0.30) unstable; urgency=low
+
+  * modify stop() API to stop immediately
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Sat, 23 Feb 2013 19:41:23 +0900
+
+di-sensor (0.0.29) unstable; urgency=low
+
+  * Remove deque allocateion routin in median filter.
+    because malloc operation fail during power off sometime
+
+ -- Kang Jae Hyun <jaehyun00.kang@samsung.com>  Mon, 18 Feb 2013 15:52:49 +0900
+
+di-sensor (0.0.28) unstable; urgency=low
+
+  * fix stop() halt problem when trying power-off with not started yet.
+
+ -- HyeogMan Kwon <hman.kwon@samsung.com>  Sat, 16 Feb 2013 13:56:04 +0900
+
+di-sensor (0.0.27) unstable; urgency=low
+
+  * fix user-fault in stop().
+
+ -- HyeogMan Kwon <hman.kwon@samsung.com>  Fri, 15 Feb 2013 16:16:36 +0900
+
+di-sensor (0.0.26) unstable; urgency=low
+
+  * fix user-fault in stop() when trying warm on/off repeatedly.
+
+ -- HyeogMan Kwon <hman.kwon@samsung.com>  Thu, 14 Feb 2013 21:44:24 +0900
+
+di-sensor (0.0.25) unstable; urgency=low
+
+  * add hw init command 
+
+ -- Kang Jae Hyun <jaehyun00.kang@samsung.com>  Fri, 08 Feb 2013 11:35:23 +0900
+
+di-sensor (0.0.24) unstable; urgency=low
+
+  * rebuild again
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Thu, 07 Feb 2013 20:26:58 +0900
+
+di-sensor (0.0.23) unstable; urgency=low
+
+  * add start() and stop() method
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Thu, 07 Feb 2013 20:05:27 +0900
+
+di-sensor (0.0.22) unstable; urgency=low
+
+  * Change sampling rate & apply median filter to accel data 
+
+ -- Kang Jae Hyun <jaehyun00.kang@samsung.com>  Wed, 06 Feb 2013 19:43:59 +0900
+
+di-sensor (0.0.21) unstable; urgency=low
+
+  * change sample rate(100ms -> 65ms) 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Tue, 29 Jan 2013 00:04:20 +0900
+
+di-sensor (0.0.20) unstable; urgency=low
+
+  * Now, horizontal data is even number. (0, 2, 4 ...)
+    reduce detail of degree
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Thu, 24 Jan 2013 21:52:29 +0900
+
+di-sensor (0.0.19) unstable; urgency=low
+
+  *[accel]Add progress rate during horizontal  calibration.
+          and add cancelation function during horizontal calibration.
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Thu, 17 Jan 2013 11:39:45 +0900
+
+di-sensor (0.0.18) unstable; urgency=low
+
+  * Add horizotal filter.(HPF)
+    Do not send noise
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Tue, 15 Jan 2013 16:47:14 +0900
+
+di-sensor (0.0.17) unstable; urgency=low
+
+  * fix wrong data transfer when roll & pitch are negative value both.
+    (just type casting problem)
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Tue, 08 Jan 2013 19:17:16 +0900
+
+di-sensor (0.0.16) unstable; urgency=low
+
+  * again build erro
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Tue, 08 Jan 2013 15:28:01 +0900
+
+di-sensor (0.0.15) unstable; urgency=low
+
+  * just rebuild 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Tue, 08 Jan 2013 15:26:19 +0900
+
+di-sensor (0.0.14) unstable; urgency=low
+
+  * now, the direction of sensor is decided by kernel.
+    application use direction data directly
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Tue, 08 Jan 2013 15:24:26 +0900
+
+di-sensor (0.0.13) unstable; urgency=low
+
+  * add chattering at getOrientation 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Mon, 07 Jan 2013 20:50:18 +0900
+
+di-sensor (0.0.12) unstable; urgency=low
+
+  * Fix set_callback implement problem 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Fri, 21 Dec 2012 14:35:57 +0900
+
+di-sensor (0.0.11) unstable; urgency=low
+
+  * Fix link Error (pthread) 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Wed, 19 Dec 2012 10:59:15 +0900
+
+di-sensor (0.0.10) unstable; urgency=low
+
+  * Fix compile Error 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Wed, 19 Dec 2012 10:51:16 +0900
+
+di-sensor (0.0.9) unstable; urgency=low
+
+  * Add unset_callback & add accel callback ID 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Wed, 19 Dec 2012 10:35:44 +0900
+
+di-sensor (0.0.8) unstable; urgency=low
+
+  *fix the problem which do not apply adjust value 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Sat, 15 Dec 2012 18:58:59 +0900
+
+di-sensor (0.0.7) unstable; urgency=low
+
+  *Change calibration way
+  (old: X, Y,Z -> new: Roll, Pitch)
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Thu, 13 Dec 2012 17:12:31 +0900
+
+di-sensor (0.0.6) unstable; urgency=low
+
+  *[Thermister]Add DSP thermist 
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Fri, 30 Nov 2012 14:56:24 +0900
+
+di-sensor (0.0.5) unstable; urgency=low
+
+  * Move Rotate enum value to interface header
+
+ -- JaeHyun Kang <jaehyun00.kang@samsung.com>  Tue, 27 Nov 2012 15:45:10 +0900
+
+di-sensor (0.0.4) unstable; urgency=low
+
+  * add error handling for bma sensor
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Fri, 16 Nov 2012 22:47:27 +0900
+
+di-sensor (0.0.3) unstable; urgency=low
+
+  * make more stable version
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Fri, 16 Nov 2012 18:10:00 +0900
+
+di-sensor (0.0.2) unstable; urgency=low
+
+  * enable accel and temperture sensor
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Fri, 16 Nov 2012 14:17:02 +0900
+
+di-sensor (0.0.1) unstable; urgency=low
+
+  * Init
+
+ -- Seunchul Jeon <sc.jun@samsung.com>  Fri, 22 June 2012 10:50:00 +0900

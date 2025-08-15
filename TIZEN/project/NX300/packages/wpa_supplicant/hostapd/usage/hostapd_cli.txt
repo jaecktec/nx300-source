@@ -1,0 +1,34 @@
+hostapd_cli v2.0-devel
+Copyright (c) 2004-2012, Jouni Malinen <j@w1.fi> and contributors
+ 
+usage: hostapd_cli [-p<path>] [-i<ifname>] [-hvB] [-a<path>] \
+                   [-G<ping interval>] [command..]
+ 
+Options:
+   -h           help (show this usage text)
+   -v           shown version information
+   -p<path>     path to find control sockets (default: /var/run/hostapd)
+   -a<file>     run in daemon mode executing the action file based on events
+                from hostapd
+   -B           run a daemon in the background
+   -i<ifname>   Interface to listen on (default: first interface found in the
+                socket path)
+ 
+Commands:
+   mib                  get MIB variables (dot1x, dot11, radius)
+   sta <addr>           get MIB variables for one station
+   all_sta              get MIB variables for all stations
+   new_sta <addr>       add a new station
+   deauthenticate <addr>  deauthenticate a station
+   disassociate <addr>  disassociate a station
+   wps_pin <uuid> <pin> [timeout] [addr]  add WPS Enrollee PIN
+   wps_check_pin <PIN>  verify PIN checksum
+   wps_pbc              indicate button pushed to initiate PBC
+   wps_ap_pin <cmd> [params..]  enable/disable AP PIN
+   wps_config <SSID> <auth> <encr> <key>  configure AP
+   get_config           show current configuration
+   help                 show this usage help
+   interface [ifname]   show interfaces/select interface
+   level <debug level>  change debug level
+   license              show full hostapd_cli license
+   quit                 exit hostapd_cli

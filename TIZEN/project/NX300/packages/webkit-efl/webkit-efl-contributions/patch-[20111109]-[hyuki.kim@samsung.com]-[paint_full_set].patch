@@ -1,0 +1,95 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 9321669..b45ec85 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,24 @@
++2011-11-10  KwangHyuk Kim  <hyuki.kim@samsung.com>
++
++        [EFL] Invalidation request for outside of visible area doesn't seem to occur when tiled view is used.
++        https://bugs.webkit.org/show_bug.cgi?id=70873
++
++        Reviewed by NOBODY (OOPS!).
++
++        In order to guarantee the paint outside of viewport when ewk_view_tiled is used,
++        ewk_frame_paint_full_set should be called by ewk_frame_view_create_for_view
++        when frame is created because frame view can be created newly as soon as page is created.
++        But for the ewk_view_single, as it doesn't need to paint outside of viewport,
++        ewk_frame_paint_full_set must not be called for single view.
++
++        * ewk/ewk_frame.cpp:
++        (ewk_frame_view_create_for_view):
++        * ewk/ewk_private.h:
++        * ewk/ewk_view.cpp:
++        (ewk_view_frame_view_creation_notify):
++        * ewk/ewk_view_tiled.cpp:
++        (ewk_view_tiled_smart_set):
++
+ 2011-11-09  Raphael Kubo da Costa  <kubo@profusion.mobi>
+ 
+         [EFL] Remove unnecessary casts when creating the WebCoreSupport objects in ewk_view.
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.cpp b/Source/WebKit/efl/ewk/ewk_frame.cpp
+index 483a880..e5007bd 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.cpp
++++ b/Source/WebKit/efl/ewk/ewk_frame.cpp
+@@ -1460,6 +1460,8 @@ void ewk_frame_view_create_for_view(Evas_Object* ewkFrame, Evas_Object* view)
+     if (!smartData->frame->view())
+         return;
+ 
++    ewk_view_frame_view_creation_notify(view);
++
+     const char* theme = ewk_view_theme_get(view);
+     smartData->frame->view()->setEdjeTheme(theme);
+     smartData->frame->view()->setEvasObject(ewkFrame);
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index f128255..9ab8526 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -151,6 +151,7 @@ void ewk_view_editor_client_contents_changed(Evas_Object* o);
+ void ewk_view_editor_client_selection_changed(Evas_Object* o);
+ 
+ bool ewk_view_focus_can_cycle(Evas_Object *o, Ewk_Focus_Direction direction);
++void ewk_view_frame_view_creation_notify(const Evas_Object* ewkView);
+ 
+ #if ENABLE(NETSCAPE_PLUGIN_API)
+ void ewk_view_js_window_object_clear(Evas_Object* o, Evas_Object* frame);
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 5b80b21..30c7e4e 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -3924,6 +3924,19 @@ Ewk_Page_Visibility_State ewk_view_visibility_state_get(const Evas_Object* ewkVi
+ #endif
+ }
+ 
++#define EWK_VIEW_TILED_TYPE_CHECK_OR_RETURN(ewkView, ...) \
++    if (!evas_object_smart_type_check(ewkView, "Ewk_View_Tiled")) { \
++        INF("object is not a instance of Ewk_View_Tiled"); \
++        return __VA_ARGS__; \
++    }
++
++void ewk_view_frame_view_creation_notify(const Evas_Object* ewkView)
++{
++    EWK_VIEW_TILED_TYPE_CHECK_OR_RETURN(ewkView);
++    EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData);
++    ewk_frame_paint_full_set(smartData->main_frame, true);
++}
++
+ namespace EWKPrivate {
+ 
+ WebCore::Page *corePage(const Evas_Object *ewkView)
+diff --git a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+index 7ded885..b0a82ae 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+@@ -234,8 +234,11 @@ Eina_Bool ewk_view_tiled_smart_set(Ewk_View_Smart_Class* api)
+     if (!ewk_view_base_smart_set(api))
+         return false;
+ 
+-    if (EINA_UNLIKELY(!_parent_sc.sc.add))
++    if (EINA_UNLIKELY(!_parent_sc.sc.add)) {
++        _parent_sc.sc.name =  "Ewk_View_Tiled";
+         ewk_view_base_smart_set(&_parent_sc);
++        api->sc.parent = (Evas_Smart_Class *)&_parent_sc;
++    }
+ 
+     api->sc.add = _ewk_view_tiled_smart_add;
+ 

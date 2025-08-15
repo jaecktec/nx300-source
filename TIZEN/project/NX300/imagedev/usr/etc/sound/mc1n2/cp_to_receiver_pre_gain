@@ -1,0 +1,8 @@
+kcontrol "Enable Codec" = "1"
+kcontrol "Master Playback Volume" = "1"
+kcontrol "DAC Playback Volume" = "1"
+kcontrol "Voice Playback Volume" = "1"
+kcontrol "DIR#1 ATT Volume" = "1"
+kcontrol "DIR#1 Volume" = "1"
+kcontrol "Receiver Playback Volume" = "1"
+kcontrol "Disable Codec" = "1"

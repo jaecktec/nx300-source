@@ -1,0 +1,7 @@
+c8732d30d204d3b55e956489f635cefb  usr/include/xcb/xcb_renderutil.h
+88d56eb5a0256d222bec473583a556f7  usr/lib/libxcb-render-util.a
+795ae9694c6059ade577541b9f9ced0b  usr/lib/pkgconfig/xcb-renderutil.pc
+993e49e676592abafe780c0ef231089f  usr/share/doc/libxcb-render-util0-dev/README
+89e93f164a07ce6eab88ffed868c5ba7  usr/share/doc/libxcb-render-util0-dev/buildinfo.gz
+08cb5db1e7fda135cecf7443e91fd507  usr/share/doc/libxcb-render-util0-dev/changelog.Debian.gz
+b18dbf7225f6ab054debd90cb9024bf5  usr/share/doc/libxcb-render-util0-dev/copyright

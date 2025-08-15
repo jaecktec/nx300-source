@@ -1,0 +1,18 @@
+Source: filesystem
+Section: admin
+Priority: optional
+Maintainer: Nandan Chaturbhuj <n.chaturbhuj@samsung.com>
+Uploaders: Nandan Chaturbhuj <n.chaturbhuj@samsung.com>
+
+Package: filesystem
+Architecture: armel
+Depends: 
+Description: Meta package to manage binaries of File System for SLP Camera
+ This package is maintained by Nandan Chaturbhuj
+
+
+Package: filesystem-dev
+Section: libdevel
+Architecture: any
+Depends: ${misc:Depends}, filesystem (= ${Source-Version})
+Description: Application development files

@@ -1,0 +1,7 @@
+7dc97e4b4d1acd25fdda4b947d4ff422  usr/include/mmf/mm_player.h
+daeb5a548026749a01835fb67aed548c  usr/lib/libmmfplayer.a
+285dce9f334b3bd6ecc7ca02bc3b3a8a  usr/lib/libmmfplayer.la
+5aad93764e158a7498367d95e15d14cb  usr/lib/libmmfplayer_m3u8.a
+7d5abada839e0b467626794069924a16  usr/lib/libmmfplayer_m3u8.la
+7a1edf3f5aa46cb88f5b6e69f3b432c5  usr/lib/pkgconfig/mm-player.pc
+41a0e5157eddd6f2156c186e10ca1612  usr/share/doc/libmm-player-dev/changelog.Debian.gz

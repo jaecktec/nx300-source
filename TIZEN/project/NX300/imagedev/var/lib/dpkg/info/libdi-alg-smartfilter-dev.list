@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/include
+/usr/include/alg
+/usr/include/alg/ADE_Common.h
+/usr/include/alg/ADE_Effect.h
+/usr/include/alg/ADE_ExtraEffect.h
+/usr/include/alg/CSmartFilter_Repeater.h
+/usr/include/alg/CMetaImpl_SmartFilter.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/di-alg-smartfilter.pc

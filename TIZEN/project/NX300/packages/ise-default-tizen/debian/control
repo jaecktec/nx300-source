@@ -1,0 +1,18 @@
+Source: ise-default-tizen
+Section: libs
+Priority: optional
+Maintainer: Ji Hoon Lee <dalton.lee@samsung.com>, Li Zhang <li2012.zhang@samsung.com>
+Uploaders: Jihoon Kim <jihoon48.kim@samsung.com>
+Build-Depends: debhelper (>= 5), autotools-dev, libelm-dev, libslp-utilx-dev, libisf-dev, libvconf-dev, libsvi-dev, libslp-sensor-dev, dlog-dev, libui-gadget-dev, libscl-dev
+Standards-Version: 3.7.2
+
+Package: ise-default-tizen
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}, libscl
+Description: Tizen Default keyboard ISE
+
+Package: ise-default-tizen-dbg
+Section: debug
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Tizen Default keyboard ISE (unstripped)

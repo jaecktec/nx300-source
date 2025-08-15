@@ -1,0 +1,65 @@
+//
+//Sys-mmap-manager GALAXYNX init script
+//This is a script for GALAXYNX Project
+//
+//Define opmode Map
+//BUFFER TOP ADDR = 0xC6800000, SIZE = 385MB
+//OPMODE <opmode name> <opmode id>  <opmode buf size>
+//parameter <opmode name> : max 12 char, don't use space
+//parameter <opmode id> : using unsigned int
+//parameter <opmode buf size> : opmode buffer size, set MByte Size, if set 0, use full size of buffer
+//ex) OPMODE test 0 0 : set "test" opmode, it use full of buffer
+//ex) OPMODE abc 1 100 : set "abc" opmode, it use 100MB of buffer
+OPMODE capture 0 0
+OPMODE movie 1 0
+OPMODE cap-hdmi 2 0
+OPMODE mov-hdmi 3 0
+OPMODE rvf 4 0
+OPMODE hib 9 0
+
+//Define Client
+//CLIENT <client name> <opmode id> <start offset> <size> <attribute>
+//parameter <client name> : max 12 char, don't use space
+//parameter <opmode name> : target op mode name
+//parameter <start offset> : using hex value
+//                                       if you dont want offset input 0
+//parameter <attribute> : set client attribute( n : normal client, it must be released when op mode change, s : Specification client, don't released when op mode changed)
+//Define Capture Map
+CLIENT cap-still capture n 0 351
+CLIENT cap-cmm capture s 0 33
+CLIENT srp capture n 0 1
+CLIENT iq_ipc_s capture s 0 2
+CLIENT iq_ipc_n capture n 0 4
+
+//Define Movie Map
+CLIENT cap-cmm movie s 0 33
+CLIENT srp movie n 0 1
+CLIENT cap-movie movie n 0 45
+CLIENT iq_ipc_s movie s 0 2
+CLIENT iq_ipc_n movie n 0 4
+
+//Define Capture-HDMI Map
+CLIENT cap-cmmhdmi cap-hdmi s 0 26
+CLIENT srp cap-hdmi n 0 1
+CLIENT cap-stlhdmi cap-hdmi n 0 358
+
+//Define Movie-HDMI Map
+CLIENT cap-cmmhdmi mov-hdmi s 0 26
+CLIENT cap-movhdmi mov-hdmi n 0 45
+CLIENT srp mov-hdmi n 0 1
+CLIENT iq_ipc_s mov-hdmi s 0 2
+CLIENT iq_ipc_n mov-hdmi n 0 4
+
+//Define Rvf(Remote Viewfiner) Map
+CLIENT cap-cmm rvf s 0 22
+CLIENT cap-still rvf n 0 242
+CLIENT srp rvf n 0 1
+CLIENT iq_ipc_s rvf s 0 2
+CLIENT iq_ipc_n rvf n 0 4
+
+//Define hib Map
+CLIENT hib-ext hib n 0 100
+
+//Script End
+END
+

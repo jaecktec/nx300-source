@@ -1,0 +1,8 @@
+d9fbc095aa0f12df58c8645ac2aaacef  usr/include/alg/ADE_MetaImpl_SmartArt.h
+6af21c92f33add586fa0b4b6a7b3d170  usr/include/alg/ADSmart_Art.h
+e26e4cfdacb74bd4b25bfec994469c3f  usr/include/alg/ADSmart_ArtCommon.h
+1f3d7dd26048d94a57e2172b9c798b5e  usr/include/alg/ADSmart_ArtRepeater.h
+c85eefc16f3ec7156eebc754a37907e7  usr/include/alg/ADSmart_Common.h
+5942323ffa7d7237555791f393a3a887  usr/include/alg/ADSmart_Interface.h
+88ea86987bdc5abeec971f395c9a8a80  usr/include/alg/ADSmart_ProjectDefine.h
+2f0f01258e9838a435df73ccf43ada91  usr/lib/pkgconfig/di-alg-smartart.pc

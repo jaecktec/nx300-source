@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Stranica sa greškom"
+
+msgid "Web page temporarily not available"
+msgstr "Web stranica privremeno nije dostupna"
+
+msgid "Web page not available"
+msgstr "Web stranica nije dostupna"
+
+msgid "Failed to load frames"
+msgstr "Neuspešno učitavanje okvira"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Tokom učitavanja web stranice %s, došlo je do sledeće greške."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Nije moguće vratiti web stranicu. (Web stranica je možda privremeno ukinuta ili premeštena na novu URL adresu)"
+
+msgid "The most likely cause is given below"
+msgstr "Najverovatniji uzrok je dat ispod"
+
+msgid "Network connection not established normally"
+msgstr "Mrežna veza nije normalno uspostavljena"
+
+msgid "Check Web page URL"
+msgstr "Proveri URL adresu Web stranice"
+
+msgid "Reload Web page later"
+msgstr "Ponovo učitaj web stranicu kasnije"
+

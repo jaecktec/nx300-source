@@ -1,0 +1,315 @@
+diff --git a/ChangeLog b/ChangeLog
+index 9e22a95..60fafd4 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,14 @@
++2011-10-20  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Port tiled backing store
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Sets WTF_USE_TILED_BACKING_STORE define
++
++        * Source/cmake/OptionsEfl.cmake:
++
+ 2011-10-19  Gustavo Noronha Silva  <gns@gnome.org>
+ 
+         [GTK] Streamline wk1 documentation build
+diff --git a/Source/WebCore/CMakeListsEfl.txt b/Source/WebCore/CMakeListsEfl.txt
+index c9ae5bf..f15ef07 100644
+--- a/Source/WebCore/CMakeListsEfl.txt
++++ b/Source/WebCore/CMakeListsEfl.txt
+@@ -103,6 +103,14 @@ IF (WTF_USE_CAIRO)
+     platform/image-decoders/cairo/ImageDecoderCairo.cpp
+   )
+ 
++  IF (WTF_USE_TILED_BACKING_STORE)
++    LIST(APPEND WebCore_SOURCES
++        platform/graphics/cairo/IntRectCairo.cpp
++        platform/graphics/cairo/TiledBackingStoreBackendCairo.cpp
++        platform/graphics/cairo/TileCairo.cpp
++    )
++  ENDIF ()
++
+   IF (WTF_USE_FREETYPE)
+     LIST(APPEND WebCore_INCLUDE_DIRECTORIES
+       "${WEBCORE_DIR}/platform/graphics/freetype"
+@@ -139,6 +147,12 @@ IF (WTF_USE_CAIRO)
+   ENDIF ()
+ ENDIF ()
+ 
++IF (WTF_USE_TILED_BACKING_STORE)
++    LIST(APPEND WebCore_SOURCES
++        platform/graphics/TiledBackingStore.cpp
++    )
++ENDIF ()
++
+ IF (WTF_USE_SOUP)
+   LIST(APPEND WebCore_INCLUDE_DIRECTORIES
+     "${WEBCORE_DIR}/platform/network/soup"
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 5626436..6b2d0b6 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,14 @@
++2011-10-20  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Port tiled backing store
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Added new files compile needed by Tiled Backing Store implementation.
++
++        * CMakeListsEfl.txt:
++
+ 2011-10-20 Julien Chaffraix  <jchaffraix@codeaurora.org>, Zaheer Ahmad  <zahmad@codeaurora.org>, Joone Hur  <joone.hur@collabora.co.uk>, Tomasz Morawski  <t.morawski@samsung.com>
+ 
+         Added TileCairo and TiledBackingStoreBackend files
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 762cdcc..9d76c4d 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,33 @@
++2011-10-20  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Port tiled backing store
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Ported tiled backing store to EFL WebKit port.
++        Major changes:
++        - Added new functions to ChromeClientEfl
++        - Added new functions to ewk_view
++        - From ewk_view_single calls
++          ewk_view_setting_tiled_backingstore_enable_set to enable/disable
++          use of tiled backing store
++
++        * WebCoreSupport/ChromeClientEfl.cpp:
++        (WebCore::ChromeClientEfl::delegatedScrollRequested):
++        (WebCore::ChromeClientEfl::visibleRectForTiledBackingStore):
++        (WebCore::ChromeClientEfl::invalidateWindow):
++        * WebCoreSupport/ChromeClientEfl.h:
++        * ewk/ewk_private.h:
++        * ewk/ewk_view.cpp:
++        (ewk_view_setting_tiled_backingstore_enable_set):
++        (ewk_view_paint_context_paint_contents):
++        (ewk_view_backingstore_invalidate):
++        (ewk_view_backingstore_adjuct_visible_rect):
++        * ewk/ewk_view_single.cpp:
++        (_ewk_view_single_smart_add):
++        (_ewk_view_single_smart_repaints_process):
++
+ 2011-10-19  Rafael Antognolli  <antognolli@profusion.mobi>
+ 
+         [EFL] Fix typos on ewk_view and ewk_js.
+diff --git a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
+index 8c99e9f..d7f7807 100644
+--- a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
+@@ -64,6 +64,10 @@
+ #include <Evas.h>
+ #include <wtf/text/CString.h>
+ 
++#if USE(TILED_BACKING_STORE)
++#include "TiledBackingStore.h"
++#endif
++
+ using namespace WebCore;
+ 
+ static inline Evas_Object* kit(Frame* frame)
+@@ -425,6 +429,24 @@ NotificationPresenter* ChromeClientEfl::notificationPresenter() const
+ }
+ #endif
+ 
++#if USE(TILED_BACKING_STORE)
++void ChromeClientEfl::delegatedScrollRequested(const IntPoint& point)
++{
++    notImplemented();
++}
++
++IntRect ChromeClientEfl::visibleRectForTiledBackingStore() const
++{
++    WebCore::FloatRect rect = ewk_view_page_rect_get(m_view);
++    Evas_Object* frame = ewk_view_frame_main_get(m_view);
++    int x, y;
++
++    ewk_frame_scroll_pos_get(frame, &x, &y);
++
++    return IntRect(x, y, rect.width(), rect.height());
++}
++#endif
++
+ void ChromeClientEfl::runOpenPanel(Frame* frame, PassRefPtr<FileChooser> prpFileChooser)
+ {
+     RefPtr<FileChooser> chooser = prpFileChooser;
+@@ -487,7 +509,14 @@ void ChromeClientEfl::invalidateContents(const IntRect& updateRect, bool immedia
+ 
+ void ChromeClientEfl::invalidateWindow(const IntRect& updateRect, bool immediate)
+ {
++#if USE(TILED_BACKING_STORE)
++    Eina_Rectangle area;
++    EINA_RECTANGLE_SET(&area, updateRect.x(), updateRect.y(), updateRect.width(), updateRect.height());
++
++    ewk_view_backingstore_invalidate(m_view, &area);
++#else
+     notImplemented();
++#endif
+ }
+ 
+ void ChromeClientEfl::invalidateContentsAndWindow(const IntRect& updateRect, bool immediate)
+diff --git a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h
+index 25c6a62..bff3549 100644
+--- a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h
++++ b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h
+@@ -138,6 +138,11 @@ public:
+     virtual void exitFullScreenForElement(WebCore::Element*);
+ #endif
+ 
++#if USE(TILED_BACKING_STORE)
++    virtual void delegatedScrollRequested(const IntPoint&);
++    virtual IntRect visibleRectForTiledBackingStore() const;
++#endif
++
+     virtual void runOpenPanel(Frame*, PassRefPtr<FileChooser>);
+     virtual void loadIconForFiles(const Vector<String>&, FileIconLoader*);
+     virtual void formStateDidChange(const Node*);
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index a92ab7a..1b77e7b 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -158,6 +158,12 @@ void ewk_view_js_window_object_clear(Evas_Object* o, Evas_Object* frame);
+ 
+ int ewk_util_dpi_get();
+ 
++#if USE(TILED_BACKING_STORE)
++EAPI void ewk_view_backingstore_invalidate(Evas_Object* o, const Eina_Rectangle *area);
++EAPI void ewk_view_backingstore_adjuct_visible_rect(Evas_Object* o);
++EAPI Eina_Bool ewk_view_setting_tiled_backingstore_enable_set(Evas_Object* o, Eina_Bool enable);
++#endif
++
+ #if ENABLE(TOUCH_EVENTS)
+ void ewk_view_need_touch_events_set(Evas_Object*, bool needed);
+ Eina_Bool ewk_view_need_touch_events_get(const Evas_Object*);
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index d5e6ebd..58a5a1a 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -33,6 +33,7 @@
+ #include "EditorClientEfl.h"
+ #include "EventHandler.h"
+ #include "FocusController.h"
++#include "Frame.h"
+ #include "FrameLoaderClientEfl.h"
+ #include "FrameView.h"
+ #include "GraphicsContext.h"
+@@ -67,6 +68,10 @@
+ #include "DeviceOrientationClientEfl.h"
+ #endif
+ 
++#if USE(TILED_BACKING_STORE)
++#include "TiledBackingStore.h"
++#endif
++
+ #define ZOOM_MIN (0.05)
+ #define ZOOM_MAX (4.0)
+ 
+@@ -2243,6 +2248,16 @@ Eina_Bool ewk_view_setting_font_monospace_size_set(Evas_Object* ewkView, int siz
+     return EINA_TRUE;
+ }
+ 
++#if USE(TILED_BACKING_STORE)
++Eina_Bool ewk_view_setting_tiled_backingstore_enable_set(Evas_Object* o, Eina_Bool enable)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
++    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
++    priv->page_settings->setTiledBackingStoreEnabled(enable);
++    return EINA_TRUE;
++}
++#endif
++
+ const char* ewk_view_font_family_name_get(const Evas_Object* ewkView, Ewk_Font_Family fontFamily)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(ewkView, sd, 0);
+@@ -2587,9 +2602,39 @@ void ewk_view_paint_context_paint_contents(Ewk_View_Paint_Context* context, cons
+     if (context->view->isTransparent())
+         context->gc->clearRect(rect);
+ 
++#if USE(TILED_BACKING_STORE)
++    if (context->view->frame()->tiledBackingStore())
++        context->view->frame()->tiledBackingStore()->paint(context->gc, rect);
++    else
++#endif
+     context->view->paintContents(context->gc, rect);
+ }
+ 
++#if USE(TILED_BACKING_STORE)
++void ewk_view_backingstore_invalidate(Evas_Object* o, const Eina_Rectangle *area)
++{
++    EINA_SAFETY_ON_NULL_RETURN(o);
++    EINA_SAFETY_ON_NULL_RETURN(area);
++    EWK_VIEW_SD_GET_OR_RETURN(o, sd);
++    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv);
++
++    if (priv->main_frame->tiledBackingStore()) {
++        WebCore::IntRect rect(area->x, area->y, area->w, area->h);
++        priv->main_frame->tiledBackingStore()->invalidate(rect);
++    }
++}
++
++void ewk_view_backingstore_adjuct_visible_rect(Evas_Object* o)
++{
++    EINA_SAFETY_ON_NULL_RETURN(o);
++    EWK_VIEW_SD_GET_OR_RETURN(o, sd);
++    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv);
++
++    if (priv->main_frame->tiledBackingStore())
++        priv->main_frame->tiledBackingStore()->adjustVisibleRect();
++}
++#endif
++
+ void ewk_view_paint_context_scale(Ewk_View_Paint_Context* context, float scaleX, float scaleY)
+ {
+     EINA_SAFETY_ON_NULL_RETURN(context);
+diff --git a/Source/WebKit/efl/ewk/ewk_view_single.cpp b/Source/WebKit/efl/ewk/ewk_view_single.cpp
+index 4d35e93..c859fd2 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_single.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_single.cpp
+@@ -52,6 +52,9 @@ static void _ewk_view_single_smart_add(Evas_Object* ewkSingle)
+ 
+     evas_object_event_callback_add
+         (sd->backing_store, EVAS_CALLBACK_DEL, _ewk_view_single_on_del, clip);
++#if USE(TILED_BACKING_STORE)
++    ewk_view_setting_tiled_backingstore_enable_set(ewkSingle, EINA_TRUE);
++#endif
+ }
+ 
+ static Evas_Object* _ewk_view_single_smart_backing_store_add(Ewk_View_Smart_Data* smartData)
+@@ -446,6 +449,10 @@ static Eina_Bool _ewk_view_single_smart_repaints_process(Ewk_View_Smart_Data* sm
+     int sx, sy;
+     ewk_frame_scroll_pos_get(smartData->main_frame, &sx, &sy);
+ 
++#if USE(TILED_BACKING_STORE)
++    ewk_view_backingstore_adjuct_visible_rect(smartData->self);
++#endif
++
+     EINA_ITERATOR_FOREACH(itr, r) {
+         Eina_Rectangle scrolled_rect = {
+             r->x + sx, r->y + sy,
+diff --git a/Source/cmake/OptionsEfl.cmake b/Source/cmake/OptionsEfl.cmake
+index 1287420..4e025c5 100644
+--- a/Source/cmake/OptionsEfl.cmake
++++ b/Source/cmake/OptionsEfl.cmake
+@@ -48,6 +48,9 @@ ADD_DEFINITIONS(-DWTF_USE_ICU_UNICODE=1)
+ SET(WTF_USE_CAIRO 1)
+ ADD_DEFINITIONS(-DWTF_USE_CAIRO=1)
+ 
++SET(WTF_USE_TILED_BACKING_STORE 1)
++ADD_DEFINITIONS(-DWTF_USE_TILED_BACKING_STORE=1)
++
+ SET(JSC_EXECUTABLE_NAME jsc_efl)
+ SET(WTF_LIBRARY_NAME wtf_efl)
+ SET(JavaScriptCore_LIBRARY_NAME javascriptcore_efl)

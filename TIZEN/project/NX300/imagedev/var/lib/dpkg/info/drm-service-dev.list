@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/include
+/usr/include/drm-service
+/usr/include/drm-service/drm-service.h
+/usr/include/drm-service/drm-pr-mtp.h
+/usr/include/drm-service/drm-pr-mtp-types.h
+/usr/include/drm-service/drm-service-types.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/drm-service.pc

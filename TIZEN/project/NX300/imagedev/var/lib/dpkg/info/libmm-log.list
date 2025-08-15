@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-log
+/usr/share/doc/libmm-log/copyright
+/usr/share/doc/libmm-log/changelog.Debian.gz
+/usr/sbin
+/usr/bin
+/usr/bin/mmlogviewer
+/usr/lib
+/usr/lib/libmm_log.so.0.0.0
+/opt
+/opt/etc
+/opt/etc/logmessage.conf
+/usr/lib/libmm_log.so
+/usr/lib/libmm_log.so.0

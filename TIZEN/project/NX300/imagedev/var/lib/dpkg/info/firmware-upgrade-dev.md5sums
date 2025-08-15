@@ -1,0 +1,4 @@
+824c762f4e5ed395e67f0984fa8fee02  usr/include/firmware/fw_upgrade.h
+06cd984ce45f7d57f896dc2ac4e84e97  usr/include/firmware/fw_upgrade_info.h
+10f1a152658f064313368dca9a0b2b3f  usr/lib/pkgconfig/firmware-upgrade.pc
+f7dfa53a1ce63cffc74e4b2ccc82eccc  usr/share/doc/firmware-upgrade-dev/changelog

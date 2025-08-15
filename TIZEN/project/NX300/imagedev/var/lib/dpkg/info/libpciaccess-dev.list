@@ -1,0 +1,9 @@
+/.
+/usr
+/usr/include
+/usr/include/pciaccess.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/pciaccess.pc
+/usr/lib/libpciaccess.a
+/usr/lib/libpciaccess.so

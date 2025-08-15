@@ -1,0 +1,4 @@
+kcontrol "AIF1DAC1 Volume" = "96"
+kcontrol "DAC2 Volume" = "96"
+kcontrol "AIF2ADC Volume" = "119"
+kcontrol "MIXINL IN1LP Volume" = "1"

@@ -1,0 +1,55 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 13d908b..f0b7977 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,16 @@
++2011-07-14  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL] Move macro checking inside ewk_view_context_menu_forward_event
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXX
++
++        When CONTEXT_MENUS macro is disabled method ewk_view_context_menu_forward_event just
++        returns EINA_FALSE and avoid undefined reference during building.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_view.cpp:
++        (ewk_view_context_menu_forward_event):
++
+ 2011-07-12  Joseph Pecoraro  <joepeck@webkit.org>
+ 
+         ApplicationCache update should not immediately fail when reaching per-origin quota
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 38e6c61..aabc600 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -1589,8 +1589,6 @@ Eina_Bool ewk_view_execute_editor_command(Evas_Object* o, const Ewk_Editor_Comma
+     }
+ }
+ 
+-#if ENABLE(CONTEXT_MENUS)
+-
+ /**
+  * Forwards a request of new Context Menu to WebCore.
+  *
+@@ -1601,6 +1599,7 @@ Eina_Bool ewk_view_execute_editor_command(Evas_Object* o, const Ewk_Editor_Comma
+  */
+ Eina_Bool ewk_view_context_menu_forward_event(Evas_Object* o, const Evas_Event_Mouse_Down* ev)
+ {
++#if ENABLE(CONTEXT_MENUS)
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+     EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+     Eina_Bool mouse_press_handled = EINA_FALSE;
+@@ -1629,9 +1628,10 @@ Eina_Bool ewk_view_context_menu_forward_event(Evas_Object* o, const Evas_Event_M
+     }
+ 
+     return EINA_TRUE;
+-}
+-
++#else
++    return EINA_FALSE;
+ #endif
++}
+ 
+ /**
+  * Get current load progress estimate from 0.0 to 1.0.

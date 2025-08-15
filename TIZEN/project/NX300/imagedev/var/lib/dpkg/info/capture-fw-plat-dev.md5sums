@@ -1,0 +1,15 @@
+c0ee48442f5624f2e21cf83a8fa8e334  usr/include/capture-fw-plat/CTimerFunc.h
+0273304f45ffabff0c03da5a953ce663  usr/include/capture-fw-plat/Callback.h
+cb7a6b5e9703cd5e0e5aac5f93a2c577  usr/include/capture-fw-plat/CallbackRegister.h
+ef7c8f3dcf22514232f5a0d7d9afde7c  usr/include/capture-fw-plat/CycController.h
+28c84cb3d6fbf7370f3b384fe1ee158b  usr/include/capture-fw-plat/DebugConsoleProxy.h
+6419d353296701cb1af006c5e2c76aa9  usr/include/capture-fw-plat/DebugProcess.h
+4d000bdf7ed19eee738c47508956289c  usr/include/capture-fw-plat/NotifyCompletion.h
+a80ee41c51cea310af015862b4be4017  usr/include/capture-fw-plat/PCList.h
+a43cd61f64c2d66a20675683e1b0e378  usr/include/capture-fw-plat/Semaphore.h
+f6ab91245222f053852315b908d116b0  usr/include/capture-fw-plat/Task.h
+27baa7dec0c5210431090a3d1c3f3e27  usr/include/capture-fw-plat/Trace.h
+0b7af3b38721454dc38562cb43eae3db  usr/include/capture-fw-plat/WatchDog.h
+c9d5647233fcaf41f0b0c0a8f63af5ff  usr/include/capture-fw-plat/WatchDogListener.h
+2ed25b2dc5f3c8500af50588e5d2d10f  usr/include/capture-fw-plat/cap_print_log.h
+aede53f31726da2fcf6050e1e6722c8d  usr/lib/pkgconfig/capture-fw-plat.pc

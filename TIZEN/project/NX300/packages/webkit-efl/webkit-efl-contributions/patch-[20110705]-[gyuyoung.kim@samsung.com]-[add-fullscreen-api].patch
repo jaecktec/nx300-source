@@ -1,0 +1,83 @@
+diff --git a/ChangeLog b/ChangeLog
+index 051888c..4208945 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,13 @@
++2011-07-04  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Add Fullscreen API feature
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        * Source/cmake/OptionsEfl.cmake: Add ENABLE_FULLSCREEN_API feature.
++        * Source/cmakeconfig.h.cmake: ditto.
++
+ 2011-07-04  Sheriff Bot  <webkit.review.bot@gmail.com>
+ 
+         Unreviewed, rolling out r90373.
+diff --git a/Source/WebCore/CMakeLists.txt b/Source/WebCore/CMakeLists.txt
+index 107835d..2364fb7 100644
+--- a/Source/WebCore/CMakeLists.txt
++++ b/Source/WebCore/CMakeLists.txt
+@@ -1212,6 +1212,7 @@ SET(WebCore_SOURCES
+     rendering/RenderFrame.cpp
+     rendering/RenderFrameBase.cpp
+     rendering/RenderFrameSet.cpp
++    rendering/RenderFullScreen.cpp
+     rendering/RenderHTMLCanvas.cpp
+     rendering/RenderIFrame.cpp
+     rendering/RenderImage.cpp
+@@ -1406,6 +1407,7 @@ SET(WebCore_USER_AGENT_STYLE_SHEETS
+     ${WEBCORE_DIR}/css/quirks.css
+     ${WEBCORE_DIR}/css/svg.css
+     ${WEBCORE_DIR}/css/view-source.css
++    ${WEBCORE_DIR}/css/fullscreen.css
+ )
+ 
+ IF (ENABLE_BLOB)
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 1c9302c..e07d305 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,5 +1,16 @@
+ 2011-07-04  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
++        [EFL] Add Fullscreen API feature
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Add needed files for enabling ENABLE_FULLSCREEN_API feature.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * CMakeLists.txt: Add RenderFullScreen.cpp, fullscreen.css
++
++2011-07-04  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
+         Reviewed by Kent Tamura.
+ 
+         [EFL] Add hasOwnDisabledStateHandlingFor() to RenderThemeEfl
+diff --git a/Source/cmake/OptionsEfl.cmake b/Source/cmake/OptionsEfl.cmake
+index 4e2bb20..96364f8 100644
+--- a/Source/cmake/OptionsEfl.cmake
++++ b/Source/cmake/OptionsEfl.cmake
+@@ -73,6 +73,7 @@ WEBKIT_FEATURE(ENABLE_FAST_MALLOC "Enable TCmalloc instead of system's allocator
+ WEBKIT_FEATURE(ENABLE_FAST_MOBILE_SCROLLING "Enable fast mobile scrolling" DEFAULT ON)
+ WEBKIT_FEATURE(ENABLE_FILTERS "Enable SVG filters" DEFAULT ON SVG)
+ WEBKIT_FEATURE(ENABLE_FTPDIR "Enable FTP directory support" DEFAULT ON)
++WEBKIT_FEATURE(ENABLE_FULLSCREEN_API "Enable the Fullscreen API support" DEFAULT OFF)
+ WEBKIT_FEATURE(ENABLE_GEOLOCATION "Enable geolocation" DEFAULT OFF)
+ WEBKIT_FEATURE(ENABLE_GLIB_SUPPORT "Enable Glib support" DEFAULT ON)
+ WEBKIT_FEATURE(ENABLE_ICONDATABASE "Enable icon database" DEFAULT ON)
+diff --git a/Source/cmakeconfig.h.cmake b/Source/cmakeconfig.h.cmake
+index 2c7c070..a14d928 100644
+--- a/Source/cmakeconfig.h.cmake
++++ b/Source/cmakeconfig.h.cmake
+@@ -18,6 +18,7 @@
+ #cmakedefine01 ENABLE_FAST_MOBILE_SCROLLING
+ #cmakedefine01 ENABLE_FILTERS
+ #cmakedefine01 ENABLE_FTPDIR
++#cmakedefine01 ENABLE_FULLSCREEN_API
+ #cmakedefine01 ENABLE_GEOLOCATION
+ #cmakedefine01 ENABLE_GLIB_SUPPORT
+ #cmakedefine01 ENABLE_ICONDATABASE

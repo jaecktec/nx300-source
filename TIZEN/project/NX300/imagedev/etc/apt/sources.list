@@ -1,0 +1,2 @@
+#deb http://10.220.205.35/apt.sbs.nx300/armel slp2-target main contrib non-free
+#deb http://10.220.205.35/drime4_nx300 drime4-unstable main contrib

@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libproduction-util.pc
+/usr/include
+/usr/include/pmode
+/usr/include/pmode/util
+/usr/include/pmode/util/CProductionOSD.h
+/usr/include/pmode/util/PModeTypedef.h
+/usr/include/pmode/util/CAdjustDataManager.h
+/usr/include/pmode/util/AdjustDataID.h
+/usr/include/pmode/util/CProductionCSV.h
+/usr/include/pmode/util/CPTPAdjInterface.h
+/usr/include/pmode/util/PModeDefines.h
+/usr/include/pmode/util/ptp_adj_protocol.h

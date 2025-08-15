@@ -1,0 +1,690 @@
+diff --git a/ChangeLog b/ChangeLog
+index e44e94b..ac6e82b 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,16 @@
++2011-12-02  Michał Pakuła vel Rutka  <m.pakula@samsung.com>
++
++        [EFL] Context menu restore.
++        https://bugs.webkit.org/show_bug.cgi?id=?????
++
++        Adds context menu support for EFL port using CROSS_PLATFORM_CONTEXT_MENUS
++        approach. As there are no native widgets in EFL ewk_context_menu
++        structures are used.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * Source/cmake/OptionsEfl.cmake: Turn on CONTEXT_MENUS flag for EFL port.
++
+ 2011-12-02  Alejandro G. Castro  <alex@igalia.com>
+ 
+         [GTK] Improve  C++0x compat warnings check
+diff --git a/Source/JavaScriptCore/ChangeLog b/Source/JavaScriptCore/ChangeLog
+index 07c7a2c..1592185 100644
+--- a/Source/JavaScriptCore/ChangeLog
++++ b/Source/JavaScriptCore/ChangeLog
+@@ -1,3 +1,16 @@
++2011-12-02  Michał Pakuła vel Rutka  <m.pakula@samsung.com>
++
++        [EFL] Context menu restore.
++        https://bugs.webkit.org/show_bug.cgi?id=?????
++
++        Adds context menu support for EFL port using CROSS_PLATFORM_CONTEXT_MENUS
++        approach. As there are no native widgets in EFL ewk_context_menu
++        structures are used.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * wtf/Platform.h: Enable CROSS_PLATFORM_CONTEXT_MENUS for EFL platform.
++
+ 2011-12-02  Hajime Morrita  <morrita@chromium.org>
+ 
+         Unreviewed, rolling out r101751 and r101775.
+diff --git a/Source/JavaScriptCore/wtf/Platform.h b/Source/JavaScriptCore/wtf/Platform.h
+index be0c64e..b9ae765 100644
+--- a/Source/JavaScriptCore/wtf/Platform.h
++++ b/Source/JavaScriptCore/wtf/Platform.h
+@@ -1076,7 +1076,7 @@
+ #define WTF_USE_PLATFORM_STRATEGIES 1
+ #endif
+ 
+-#if PLATFORM(WIN)
++#if PLATFORM(WIN) || PLATFORM(EFL)
+ #define WTF_USE_CROSS_PLATFORM_CONTEXT_MENUS 1
+ #endif
+ 
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 43c7998..137b777 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,25 @@
++2011-12-02  Michał Pakuła vel Rutka  <m.pakula@samsung.com>
++
++        [EFL] Context menu restore.
++        https://bugs.webkit.org/show_bug.cgi?id=?????
++
++        Adds context menu support for EFL port using CROSS_PLATFORM_CONTEXT_MENUS
++        approach. As there are no native widgets in EFL ewk_context_menu
++        structures are used.
++
++        No new tests.
++
++        * platform/ContextMenu.h: Changed NativeMenu definition to Ewk_Context_Menu_Core*.
++        * platform/ContextMenuItem.h: Changed NativeItem definition to Ewk_Context_Menu_Item* and changed constructor declaration.
++        * platform/efl/ContextMenuEfl.cpp:
++        (WebCore::ContextMenu::ContextMenu): Change parameter to match new NativeMenu definition.
++        (WebCore::ContextMenu::getContextMenuItems): Implemented.
++        (WebCore::ContextMenu::createNativeMenuFromItems): Implemented.
++        (WebCore::ContextMenu::nativeMenu): Changed return value to match new NativeMenu definition.
++        * platform/efl/ContextMenuItemEfl.cpp:
++        (WebCore::ContextMenuItem::ContextMenuItem): Implemented.
++        (WebCore::ContextMenuItem::nativeMenuItem): Changed return value to match new NativeItem definition.
++
+ 2011-12-02  Sami Kyostila  <skyostil@chromium.org>
+ 
+         [chromium] Make CCInputHandler scrolling stateful
+diff --git a/Source/WebCore/platform/ContextMenu.h b/Source/WebCore/platform/ContextMenu.h
+index cbdf53a..4a774e9 100644
+--- a/Source/WebCore/platform/ContextMenu.h
++++ b/Source/WebCore/platform/ContextMenu.h
+@@ -54,7 +54,7 @@ namespace WebCore {
+ #if PLATFORM(WIN)
+         typedef HMENU NativeMenu;
+ #elif PLATFORM(EFL)
+-        typedef void* NativeMenu;
++        typedef Ewk_Context_Menu_Core* NativeMenu;
+ #endif
+         explicit ContextMenu(NativeMenu);
+ 
+diff --git a/Source/WebCore/platform/ContextMenuItem.h b/Source/WebCore/platform/ContextMenuItem.h
+index e369348..c53232a 100644
+--- a/Source/WebCore/platform/ContextMenuItem.h
++++ b/Source/WebCore/platform/ContextMenuItem.h
+@@ -48,6 +48,8 @@ typedef struct _GtkAction GtkAction;
+ #include <QAction>
+ #elif PLATFORM(WX)
+ class wxMenuItem;
++#elif PLATFORM(EFL)
++#include "ewk_contextmenu.h"
+ #endif
+ 
+ namespace WebCore {
+@@ -253,10 +255,14 @@ namespace WebCore {
+ #if PLATFORM(WIN)
+         typedef MENUITEMINFO NativeItem;
+ #elif PLATFORM(EFL)
+-        typedef void* NativeItem;
++        typedef Ewk_Context_Menu_Item* NativeItem;
+ #endif
+         ContextMenuItem(ContextMenuAction, const String&, bool enabled, bool checked, const Vector<ContextMenuItem>& subMenuItems);
++#if PLATFORM(EFL)
++        explicit ContextMenuItem(NativeItem);
++#else
+         explicit ContextMenuItem(const NativeItem&);
++#endif
+ 
+         // On Windows, the title (dwTypeData of the MENUITEMINFO) is not set in this function. Callers can set the title themselves,
+         // and handle the lifetime of the title, if they need it.
+diff --git a/Source/WebCore/platform/efl/ContextMenuEfl.cpp b/Source/WebCore/platform/efl/ContextMenuEfl.cpp
+index 46a20dc..044b517 100644
+--- a/Source/WebCore/platform/efl/ContextMenuEfl.cpp
++++ b/Source/WebCore/platform/efl/ContextMenuEfl.cpp
+@@ -24,27 +24,36 @@
+ 
+ #include "NotImplemented.h"
+ #include "PlatformMenuDescription.h"
++#include "ewk_contextmenu.h"
++#include "ewk_private.h"
+ 
+ namespace WebCore {
+ 
+ #if USE(CROSS_PLATFORM_CONTEXT_MENUS)
+-ContextMenu::ContextMenu(void* menu)
++ContextMenu::ContextMenu(Ewk_Context_Menu_Core* menu)
+ {
+     getContextMenuItems(menu, m_items);
+ }
+ 
+-void ContextMenu::getContextMenuItems(void* menu, Vector<ContextMenuItem>& items)
++void ContextMenu::getContextMenuItems(Ewk_Context_Menu_Core* menu, Vector<ContextMenuItem>& items)
+ {
+-    notImplemented();
++    items.clear();
++    Vector<Ewk_Context_Menu_Item*> nativeItems;
++    ewk_context_menu_core_vector_get(menu, nativeItems);
++
++    for (size_t i = 0; i < nativeItems.size(); ++i)
++        items.append(ContextMenuItem(nativeItems[i]));
+ }
+ 
+-void* ContextMenu::createNativeMenuFromItems(const Vector<ContextMenuItem>& items)
++Ewk_Context_Menu_Core* ContextMenu::createNativeMenuFromItems(const Vector<ContextMenuItem>& items)
+ {
+-    notImplemented();
+-    return 0;
++    Ewk_Context_Menu_Core* coreMenu = ewk_context_menu_core_new();
++
++    for (size_t i = 0; i < items.size(); ++i)
++        ewk_context_menu_item_append(coreMenu, items[i]);
++    return coreMenu;
+ }
+ 
+-void* ContextMenu::nativeMenu() const
++Ewk_Context_Menu_Core* ContextMenu::nativeMenu() const
+ {
+     return createNativeMenuFromItems(m_items);
+ }
+diff --git a/Source/WebCore/platform/efl/ContextMenuItemEfl.cpp b/Source/WebCore/platform/efl/ContextMenuItemEfl.cpp
+index 425c6a6..fa3d597 100644
+--- a/Source/WebCore/platform/efl/ContextMenuItemEfl.cpp
++++ b/Source/WebCore/platform/efl/ContextMenuItemEfl.cpp
+@@ -31,11 +31,22 @@
+ #include "ContextMenuItem.h"
+ 
+ #include "NotImplemented.h"
++#include "ewk_contextmenu.h"
++#include "ewk_private.h"
+ 
+ namespace WebCore {
+ 
+ #if USE(CROSS_PLATFORM_CONTEXT_MENUS)
+-void* ContextMenuItem::nativeMenuItem() const
++ContextMenuItem::ContextMenuItem(Ewk_Context_Menu_Item* item)
++{
++    m_type = static_cast<ContextMenuItemType>(ewk_context_menu_item_type_get(item));
++    m_action = static_cast<ContextMenuAction>(ewk_context_menu_item_action_get(item));
++    m_title = ewk_context_menu_item_title_get(item);
++    m_enabled = ewk_context_menu_item_enabled_get(item);
++    m_checked = ewk_context_menu_item_checked_get(item);
++}
++
++Ewk_Context_Menu_Item* ContextMenuItem::nativeMenuItem() const
+ {
+     notImplemented();
+     return 0;
+diff --git a/Source/WebKit/efl/CMakeListsEfl.txt b/Source/WebKit/efl/CMakeListsEfl.txt
+index 4586ff0..d164dd8 100644
+--- a/Source/WebKit/efl/CMakeListsEfl.txt
++++ b/Source/WebKit/efl/CMakeListsEfl.txt
+@@ -64,6 +64,7 @@ ENDIF ()
+ 
+ LIST(APPEND WebKit_SOURCES
+     efl/WebCoreSupport/ChromeClientEfl.cpp
++    efl/WebCoreSupport/ContextMenuClientEfl.cpp
+     efl/WebCoreSupport/DeviceOrientationClientEfl.cpp
+     efl/WebCoreSupport/DeviceMotionClientEfl.cpp
+     efl/WebCoreSupport/DragClientEfl.cpp
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index dc17ab1..77e897c 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,36 @@
++2011-12-02  Michał Pakuła vel Rutka  <m.pakula@samsung.com>
++
++        [EFL] Context menu restore.
++        https://bugs.webkit.org/show_bug.cgi?id=?????
++
++        Adds context menu support for EFL port using CROSS_PLATFORM_CONTEXT_MENUS
++        approach. As there are no native widgets in EFL ewk_context_menu
++        structures are used.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * CMakeListsEfl.txt: Added ContextMenuClientEfl.cpp to sources list.
++        * WebCoreSupport/ContextMenuClientEfl.cpp: Restore the file.
++        (WebCore::ContextMenuClientEfl::ContextMenuClientEfl): Added and implemented.
++        (WebCore::ContextMenuClientEfl::contextMenuDestroyed): Added and implemented.
++        (WebCore::ContextMenuClientEfl::customizeMenu): Implemented.
++        (WebCore::ContextMenuClientEfl::contextMenuItemSelected): Added.
++        (WebCore::ContextMenuClientEfl::downloadURL): Added.
++        (WebCore::ContextMenuClientEfl::lookUpInDictionary): Added.
++        (WebCore::ContextMenuClientEfl::speak): Added.
++        (WebCore::ContextMenuClientEfl::isSpeaking): Added.
++        (WebCore::ContextMenuClientEfl::stopSpeaking): Added.
++        (WebCore::ContextMenuClientEfl::searchWithGoogle): Added.
++        * WebCoreSupport/ContextMenuClientEfl.h: Restore the file.
++        * ewk/ewk_contextmenu.cpp: Added _Ewk_Context_Menu_Core as a wrap for Eina_List.
++        (ewk_context_menu_unref): Updated Eina_List freeing.
++        (ewk_context_menu_item_list_get): Updated Eina_List return.
++        (ewk_context_menu_new): Added Ewk_Context_Menu_Core as parameter.
++        (ewk_context_menu_item_append): Changed paremeter from Ewk_Context_Menu to Ewk_Context_Menu_Core.
++        (ewk_context_menu_show):
++        (ewk_context_menu_core_vector_get): Added.
++        (ewk_context_menu_core_new): Added.
++        * ewk/ewk_contextmenu.h: Added new functions and definition of Ewk_Context_Menu_Core
++        * ewk/ewk_private.h: Added function definition.
++        * ewk/ewk_view.cpp:
++        (_ewk_view_priv_new): Added contextMenuClient initialisation.
++        (ewk_view_context_menu_forward_event): Changed condition.
++
+ 2011-12-01  Ryuan Choi  <ryuan.choi@samsung.com>
+ 
+         [EFL] Cleanup includes to reduce code complexity.
+diff --git a/Source/WebKit/efl/WebCoreSupport/ContextMenuClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/ContextMenuClientEfl.cpp
+new file mode 100644
+index 0000000..84adca6
+--- /dev/null
++++ b/Source/WebKit/efl/WebCoreSupport/ContextMenuClientEfl.cpp
+@@ -0,0 +1,101 @@
++/*
++ * Copyright (C) 2008 Apple Computer, Inc.  All rights reserved.
++ * Copyright (C) 2009 Igalia S.L.
++ * Copyright (C) 2010 ProFUSION embedded systems
++ * Copyright (C) 2011 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in the
++ *    documentation and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE COMPUTER, INC. ``AS IS'' AND ANY
++ * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL APPLE COMPUTER, INC. OR
++ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
++ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
++ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
++ * PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
++ * OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
++ * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#include "config.h"
++#include "ContextMenuClientEfl.h"
++
++#include "ContextMenu.h"
++#include "NotImplemented.h"
++#include "ewk_private.h"
++#include <wtf/RefCounted.h>
++
++namespace WebCore {
++
++ContextMenuClientEfl::ContextMenuClientEfl(Evas_Object* view)
++    : m_view(view)
++    , m_nativeMenu(0)
++{
++}
++
++void ContextMenuClientEfl::contextMenuDestroyed()
++{
++    if (m_nativeMenu)
++        ewk_context_menu_free(m_nativeMenu);
++    delete this;
++}
++
++PassOwnPtr<ContextMenu> ContextMenuClientEfl::customizeMenu(PassOwnPtr<ContextMenu> contextMenu)
++{
++    if (m_nativeMenu)
++        ewk_context_menu_free(m_nativeMenu);
++
++    Ewk_Context_Menu_Core* coreMenu = contextMenu->nativeMenu();
++    m_nativeMenu = ewk_context_menu_new(m_view, coreMenu, EWKPrivate::corePage(m_view)->contextMenuController());
++    ewk_context_menu_show(m_nativeMenu);
++    OwnPtr<ContextMenu> customizedMenu = adoptPtr(new ContextMenu(coreMenu));
++
++    return customizedMenu.release();
++}
++
++void ContextMenuClientEfl::contextMenuItemSelected(ContextMenuItem* item, const ContextMenu* parentMenu)
++{
++    notImplemented();
++}
++
++void ContextMenuClientEfl::downloadURL(const KURL&)
++{
++    notImplemented();
++}
++
++void ContextMenuClientEfl::lookUpInDictionary(Frame*)
++{
++    notImplemented();
++}
++
++void ContextMenuClientEfl::speak(const String&)
++{
++    notImplemented();
++}
++
++bool ContextMenuClientEfl::isSpeaking()
++{
++    notImplemented();
++    return false;
++}
++
++void ContextMenuClientEfl::stopSpeaking()
++{
++    notImplemented();
++}
++
++void ContextMenuClientEfl::searchWithGoogle(const Frame*)
++{
++    notImplemented();
++}
++
++}
+diff --git a/Source/WebKit/efl/WebCoreSupport/ContextMenuClientEfl.h b/Source/WebKit/efl/WebCoreSupport/ContextMenuClientEfl.h
+new file mode 100644
+index 0000000..68e4548
+--- /dev/null
++++ b/Source/WebKit/efl/WebCoreSupport/ContextMenuClientEfl.h
+@@ -0,0 +1,61 @@
++/*
++ * Copyright (C) 2008 Apple Computer, Inc.  All rights reserved.
++ * Copyright (C) 2009 Igalia S.L.
++ * Copyright (C) 2010 ProFUSION embedded systems
++ * Copyright (C) 2011 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in the
++ *    documentation and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE COMPUTER, INC. ``AS IS'' AND ANY
++ * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE
++ * IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED.  IN NO EVENT SHALL APPLE COMPUTER, INC. OR
++ * CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL,
++ * EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO,
++ * PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR
++ * PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY
++ * OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
++ * OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#ifndef ContextMenuClientEfl_h
++#define ContextMenuClientEfl_h
++
++#include "ContextMenuClient.h"
++
++#include <wtf/Forward.h>
++#include <wtf/PassOwnPtr.h>
++
++namespace WebCore {
++class ContextMenu;
++
++class ContextMenuClientEfl : public ContextMenuClient {
++public:
++    ContextMenuClientEfl(Evas_Object*);
++    virtual void contextMenuDestroyed();
++
++    virtual PassOwnPtr<WebCore::ContextMenu> customizeMenu(PassOwnPtr<WebCore::ContextMenu>);
++    virtual void contextMenuItemSelected(ContextMenuItem*, const ContextMenu*);
++
++    virtual void downloadURL(const KURL&);
++    virtual void lookUpInDictionary(Frame*);
++    virtual void speak(const String&);
++    virtual bool isSpeaking();
++    virtual void stopSpeaking();
++    virtual void searchWithGoogle(const Frame*);
++
++private:
++    Evas_Object* m_view;
++    Ewk_Context_Menu* m_nativeMenu;
++};
++}
++
++#endif
+diff --git a/Source/WebKit/efl/ewk/ewk_contextmenu.cpp b/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
+index d2b9f19..3398636 100644
+--- a/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
++++ b/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
+@@ -24,11 +24,16 @@
+ #include "ContextMenu.h"
+ #include "ContextMenuController.h"
+ #include "ContextMenuItem.h"
++#include "ewk_logging.h"
+ #include "ewk_private.h"
+ #include <Eina.h>
+ #include <eina_safety_checks.h>
+ #include <wtf/text/CString.h>
+ 
++struct _Ewk_Context_Menu_Core {
++    Eina_List* items; /**< the list of items */
++};
++
+ /**
+  * \struct  _Ewk_Context_Menu
+  * @brief   Contains the context menu data.
+@@ -40,7 +45,7 @@ struct _Ewk_Context_Menu {
+ #endif
+     Evas_Object* view; /**< the view object */
+ 
+-    Eina_List* items; /**< the list of items */
++    Ewk_Context_Menu_Core* coreMenu; /**< a wrapper for Eina_List containing context menu items */
+ };
+ 
+ /**
+@@ -72,7 +77,7 @@ void ewk_context_menu_unref(Ewk_Context_Menu* menu)
+     if (--menu->__ref)
+         return;
+ 
+-    EINA_LIST_FREE(menu->items, item)
++    EINA_LIST_FREE(menu->coreMenu->items, item)
+         ewk_context_menu_item_free(static_cast<Ewk_Context_Menu_Item*>(item));
+ 
+     free(menu);
+@@ -93,8 +98,9 @@ Eina_Bool ewk_context_menu_destroy(Ewk_Context_Menu* menu)
+ const Eina_List* ewk_context_menu_item_list_get(const Ewk_Context_Menu* menu)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(menu, 0);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(menu->coreMenu, 0);
+ 
+-    return menu->items;
++    return menu->coreMenu->items;
+ }
+ 
+ Ewk_Context_Menu_Item* ewk_context_menu_item_new(Ewk_Context_Menu_Item_Type type,
+@@ -220,10 +226,11 @@ Eina_Bool ewk_context_menu_item_enabled_set(Ewk_Context_Menu_Item* item, Eina_Bo
+  *
+  * @note emits a signal "contextmenu,new"
+  */
+-Ewk_Context_Menu* ewk_context_menu_new(Evas_Object* view, WebCore::ContextMenuController* controller)
++Ewk_Context_Menu* ewk_context_menu_new(Evas_Object* view, Ewk_Context_Menu_Core* coreMenu, WebCore::ContextMenuController* controller)
+ {
+     Ewk_Context_Menu* menu;
+     EINA_SAFETY_ON_NULL_RETURN_VAL(view, 0);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(coreMenu, 0);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(controller, 0);
+ 
+     menu = static_cast<Ewk_Context_Menu*>(malloc(sizeof(*menu)));
+@@ -235,7 +242,8 @@ Ewk_Context_Menu* ewk_context_menu_new(Evas_Object* view, WebCore::ContextMenuCo
+     menu->__ref = 1;
+     menu->view = view;
+     menu->controller = controller;
+-    menu->items = 0;
++    menu->coreMenu = coreMenu;
++
+     evas_object_smart_callback_call(menu->view, "contextmenu,new", menu);
+ 
+     return menu;
+@@ -273,7 +281,7 @@ bool ewk_context_menu_free(Ewk_Context_Menu* menu)
+  *
+  * @see ewk_context_menu_item_new
+  */
+-void ewk_context_menu_item_append(Ewk_Context_Menu* menu, WebCore::ContextMenuItem& core)
++void ewk_context_menu_item_append(Ewk_Context_Menu_Core* coreMenu, const WebCore::ContextMenuItem& core)
+ {
+     Ewk_Context_Menu_Item_Type type = static_cast<Ewk_Context_Menu_Item_Type>(core.type());
+     Ewk_Context_Menu_Action action = static_cast<Ewk_Context_Menu_Action>(core.action());
+@@ -283,42 +291,57 @@ void ewk_context_menu_item_append(Ewk_Context_Menu* menu, WebCore::ContextMenuIt
+                                            core.enabled());
+     EINA_SAFETY_ON_NULL_RETURN(menu_item);
+ 
+-    menu->items = eina_list_append(menu->items, menu_item);
+-    evas_object_smart_callback_call(menu->view, "contextmenu,item,appended", menu);
++    coreMenu->items = eina_list_append(coreMenu->items, menu_item);
+ }
+ 
+ /**
+  * @internal
+  *
+- * Emits a signal with the items of the context menu.
++ * Emits a signal "contextmenu,show"
+  *
+  * @param menu the context menu object
+- * @return the same context menu object that was given through parameter
+- *
+- * @note emits a signal "contextmenu,customize"
+- *
+- * @see ewk_context_menu_item_list_get
+  */
+-Ewk_Context_Menu* ewk_context_menu_customize(Ewk_Context_Menu* menu)
++void ewk_context_menu_show(Ewk_Context_Menu* menu)
+ {
+-    EINA_SAFETY_ON_NULL_RETURN_VAL(menu, 0);
++    EINA_SAFETY_ON_NULL_RETURN(menu);
+ 
+-    evas_object_smart_callback_call(menu->view, "contextmenu,customize", menu->items);
+-    return menu;
++    evas_object_smart_callback_call(menu->view, "contextmenu,show", menu);
+ }
+ 
+ /**
+  * @internal
+  *
+- * Emits a signal "contextmenu,show"
++ * Gets a Vector of context menu items
+  *
+- * @param menu the context menu object
++ * @param coreMenu the context menu core object
+  */
+-void ewk_context_menu_show(Ewk_Context_Menu* menu)
++void ewk_context_menu_core_vector_get(Ewk_Context_Menu_Core* coreMenu, Vector<Ewk_Context_Menu_Item*>& itemsVector))
+ {
+-    EINA_SAFETY_ON_NULL_RETURN(menu);
++    EINA_SAFETY_ON_NULL_RETURN(coreMenu);
+ 
+-    evas_object_smart_callback_call(menu->view, "contextmenu,show", menu);
++    Eina_List* l;
++    void* item;
++    EINA_LIST_FOREACH(coreMenu->items, l, item)
++        itemsVector.append(static_cast<Ewk_Context_Menu_Item*>(item));
+ }
+ 
++/**
++ * @internal
++ *
++ * Creates core context menu
++ *
++ */
++Ewk_Context_Menu_Core* ewk_context_menu_core_new()
++{
++    Ewk_Context_Menu_Core* coreMenu;
++    coreMenu = static_cast<Ewk_Context_Menu_Core*>(malloc(sizeof(*coreMenu)));
++    if (!coreMenu) {
++        CRITICAL("Could not allocate context menu memory.");
++        return 0;
++    }
++    coreMenu->items = 0;
++    return coreMenu;
++}
+ #endif
+diff --git a/Source/WebKit/efl/ewk/ewk_contextmenu.h b/Source/WebKit/efl/ewk/ewk_contextmenu.h
+index fd32400..9fbc48b 100644
+--- a/Source/WebKit/efl/ewk/ewk_contextmenu.h
++++ b/Source/WebKit/efl/ewk/ewk_contextmenu.h
+@@ -24,11 +24,7 @@
+  *
+  * The following signals (see evas_object_smart_callback_add()) are emitted:
+  *
+- *  - "contextmenu,customize", Eina_List *: customize context menu is taken
+- *    and it gives a list with items of context menu as an argument.
+  *  - "contextmenu,free", Ewk_Context_Menu *: a context menu is freed.
+- *  - "contextmenu,item,appended", Ewk_Context_Menu *: a new item was added to
+- *    the context menu.
+  *  - "contextmenu,new", Ewk_Context_Menu *: a new context menu was created
+  *    and it gives the context menu as an argument.
+  *  - "contextmenu,show", Ewk_Context_Menu *: a context menu is shown.
+@@ -138,6 +134,9 @@ enum _Ewk_Context_Menu_Item_Type {
+     EWK_SEPARATOR_TYPE,
+     EWK_SUBMENU_TYPE
+ };
++/** Creates a type name for _Ewk_Context_Menu_Core */
++typedef struct _Ewk_Context_Menu_Core Ewk_Context_Menu_Core;
++
+ /** Creates a type name for _Ewk_Context_Menu_Item_Type */
+ typedef enum _Ewk_Context_Menu_Item_Type    Ewk_Context_Menu_Item_Type;
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index 6f53321..61d5262 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -32,6 +32,7 @@
+ #include "NP_jsobject.h"
+ #include "Page.h"
+ #include "Widget.h"
++#include "ewk_contextmenu.h"
+ #include "ewk_history.h"
+ #include "ewk_js.h"
+ #include "ewk_view.h"
+@@ -164,11 +165,13 @@ Ewk_History* ewk_history_new(WebCore::BackForwardListImpl* history);
+ void ewk_history_free(Ewk_History* history);
+ 
+ #if ENABLE(CONTEXT_MENUS)
+-Ewk_Context_Menu* ewk_context_menu_new(Evas_Object* view, WebCore::ContextMenuController* controller);
++Ewk_Context_Menu* ewk_context_menu_new(Evas_Object* view, Ewk_Context_Menu_Core* coreMenu, WebCore::ContextMenuController* controller);
+ bool ewk_context_menu_free(Ewk_Context_Menu* o);
+-void ewk_context_menu_item_append(Ewk_Context_Menu* o, WebCore::ContextMenuItem& core);
++void ewk_context_menu_item_append(Ewk_Context_Menu_Core* o, const WebCore::ContextMenuItem& core);
+ Ewk_Context_Menu* ewk_context_menu_customize(Ewk_Context_Menu* o);
+ void ewk_context_menu_show(Ewk_Context_Menu* o);
++void ewk_context_menu_core_vector_get(Ewk_Context_Menu_Core* o, Vector<Ewk_Context_Menu_Item*>& itemsVector);
++Ewk_Context_Menu_Core* ewk_context_menu_core_new();
+ #endif
+ 
+ const Eina_Rectangle* ewk_view_repaints_get(const Ewk_View_Private_Data* priv, size_t* count);
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 22e1f11..5b4b410 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -26,6 +26,7 @@
+ #include "Bridge.h"
+ #include "Chrome.h"
+ #include "ChromeClientEfl.h"
++#include "ContextMenuClientEfl.h"
+ #include "ContextMenuController.h"
+ #include "DocumentLoader.h"
+ #include "DragClientEfl.h"
+@@ -599,6 +600,7 @@ static Ewk_View_Private_Data* _ewk_view_priv_new(Ewk_View_Smart_Data* smartData)
+ 
+     WebCore::Page::PageClients pageClients;
+     pageClients.chromeClient = new WebCore::ChromeClientEfl(smartData->self);
++    pageClients.contextMenuClient = new WebCore::ContextMenuClientEfl(smartData->self);
+     pageClients.editorClient = new WebCore::EditorClientEfl(smartData->self);
+     pageClients.dragClient = new WebCore::DragClientEfl;
+     pageClients.inspectorClient = new WebCore::InspectorClientEfl;
+@@ -1467,7 +1469,7 @@ Eina_Bool ewk_view_context_menu_forward_event(Evas_Object* ewkView, const Evas_E
+             mainFrame->eventHandler()->handleMousePressEvent(event);
+     }
+ 
+-    if (mainFrame->eventHandler()->sendContextMenuEvent(event))
++    if (!mainFrame->eventHandler()->sendContextMenuEvent(event))
+         return false;
+ 
+     WebCore::ContextMenu* coreMenu =
+diff --git a/Source/cmake/OptionsEfl.cmake b/Source/cmake/OptionsEfl.cmake
+index 23c4686..62e0a61 100644
+--- a/Source/cmake/OptionsEfl.cmake
++++ b/Source/cmake/OptionsEfl.cmake
+@@ -38,7 +38,7 @@ FIND_PACKAGE(JPEG REQUIRED)
+ FIND_PACKAGE(PNG REQUIRED)
+ FIND_PACKAGE(OpenGL REQUIRED)
+ 
+-ADD_DEFINITIONS(-DENABLE_CONTEXT_MENUS=0)
++ADD_DEFINITIONS(-DENABLE_CONTEXT_MENUS=1)
+ 
+ SET(WTF_USE_PTHREADS 1)
+ ADD_DEFINITIONS(-DWTF_USE_PTHREADS=1)
+-- 
+1.7.5.4
+

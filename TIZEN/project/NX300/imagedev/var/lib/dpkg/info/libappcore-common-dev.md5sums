@@ -1,0 +1,5 @@
+d552d943d5a2283c69d0069722375bfd  usr/include/SLP_Appcore_PG.h
+48c9cd5fe8953ea416ae37169f7560cb  usr/include/appcore/appcore-common.h
+80d6456f687220c3dc603a98fb0903e9  usr/lib/pkgconfig/appcore-common.pc
+b9e6482723d2e37d79121ce38239c141  usr/share/doc/libappcore-common-dev/CMakeLists.txt
+1735f27477229918ac117927135ca2ce  usr/share/doc/libappcore-common-dev/changelog.Debian.gz

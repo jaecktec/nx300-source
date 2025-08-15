@@ -1,0 +1,494 @@
+<?xml version="1.0"?>
+<layout direction="landscape" width="1280" height="316" name="LANDSCAPE_MOA_KOREAN" magnifier="true" key_width="185" key_height="65" label_type="QTY_LAND_DEFAULT">
+  <image_path>
+    <button_normal>../../korean/image/textinput_panel_land_bg.png</button_normal>
+  </image_path>
+  <row x="1" y="4" key_height="56">
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" popup_offset_y="40" multitouch_type="exclusive" width="176">
+      <label>
+        <rec>*</rec>
+      </label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-35" popup_offset_y="60" long_key_value="^" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_Q</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_01.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_01_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_JQ</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-35" popup_offset_y="60" long_key_value="*" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_W</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_02.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_02_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_JW</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-35" popup_offset_y="60" long_key_value=";" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_E</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_03.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_03_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_JE</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-35" popup_offset_y="60" long_key_value="&#x1173;" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_R</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_04.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_04_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_JR</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-31" popup_offset_y="60" long_key_value="&#x1172;" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_T</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_05.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_05_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_JT</rec>
+      </key_value>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" multitouch_type="exclusive" width="176">
+      <label>
+        <rec>!</rec>
+      </label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+    </key>
+  </row>
+  <row>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" multitouch_type="exclusive" width="176">
+      <label>
+        <rec>^</rec>
+      </label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-35" popup_offset_y="-35" long_key_value="1" long_key_event="1" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_Q</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_06.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_06_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Jq</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-35" popup_offset_y="-35" long_key_value="2" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_W</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_07.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_07_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Jw</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-35" popup_offset_y="-35" long_key_value="3" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_E</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_08.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_08_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Je</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-35" popup_offset_y="-35" long_key_value="4" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_R</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_09.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_09_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Jr</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-35" popup_offset_y="-35" long_key_value="5" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_T</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_10.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_10_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Jt</rec>
+      </key_value>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" multitouch_type="exclusive" width="176">
+      <label>
+        <rec>?</rec>
+      </label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+    </key>
+  </row>
+  <row>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" multitouch_type="exclusive" width="176">
+      <label>
+        <rec>-</rec>
+      </label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-35" popup_offset_y="-35" long_key_value="6" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_A</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_11.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_11_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Ja</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-35" popup_offset_y="-35" long_key_value="7" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_S</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_12.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_12_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Js</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-35" popup_offset_y="-35" long_key_value="8" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_D</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_13.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_13_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Jd</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-35" popup_offset_y="-35" long_key_value="9" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_F</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_14.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_14_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Jf</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-35" popup_offset_y="-35" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_G</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_15.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_15_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Jg</rec>
+      </key_value>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" multitouch_type="exclusive" width="176">
+      <label>
+        <rec>.</rec>
+      </label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+    </key>
+  </row>
+  <row>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" multitouch_type="exclusive" width="176">
+      <label>
+        <rec>,</rec>
+      </label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" is_side_button="true" popup_offset_x="-33" popup_offset_y="-37" long_key_value="." extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_Z</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_16.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_16_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Jz</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-33" popup_offset_y="-37" long_key_value="," extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_X</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_17.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_17_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Jx</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-33" popup_offset_y="-37" long_key_value="?" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_C</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_18.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_18_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Jc</rec>
+      </key_value>
+    </key>
+    <key button_type="relative_direction" key_type="user" popup_type="release_popup" use_magnifier="true" longkey_magnifier="true" popup_offset_x="-33" popup_offset_y="-37" long_key_value="!" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakey">
+      <popup_input_mode_record>
+        <popup_input_mode>MOA_POPUP_V</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec button="normal">../../korean/image/moa_kor_land_19.png</rec>
+        <rec button="pressed">../../korean/image/moa_kor_land_19_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_nml.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Jv</rec>
+      </key_value>
+    </key>
+    <key key_type="control" is_side_button="true" use_repeat_key="true" multitouch_type="exclusive" width="361">
+      <image_label>
+        <rec button="normal">../../korean/image/textinput_moa_icon_clear.png</rec>
+        <rec button="pressed">../../korean/image/textinput_moa_icon_clear.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_function.png</rec>
+      </background_image>
+      <key_value>
+        <rec>BackSpace</rec>
+      </key_value>
+    </key>
+  </row>
+  <row>
+    <key key_type="modechange" width="240" long_key_type="user" long_key_value="OPTION" multitouch_type="exclusive">
+      <image_label>
+        <rec button="normal">../../korean/image/moa_icon_k_eng_k.png</rec>
+        <rec button="pressed">../../korean/image/moa_icon_k_eng_k.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_function.png</rec>
+      </background_image>
+      <key_value>
+        <rec>NEXT_LANG</rec>
+      </key_value>
+    </key>
+    <key key_type="modechange" width="160" multitouch_type="exclusive">
+      <image_label>
+        <rec button="normal">../../korean/image/qwerty_icon_symbol.png</rec>
+        <rec button="pressed">../../korean/image/qwerty_icon_symbol.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_function.png</rec>
+      </background_image>
+      <key_value>
+        <rec>SYM_QTY_1</rec>
+      </key_value>
+    </key>
+    <key button_type="direction" key_type="control" width="480" long_key_value="DRAGONLY" long_key_event="0x901c" multitouch_type="exclusive" modifier_decoration_id="spacekey">
+      <image_label>
+        <rec button="normal">../../korean/image/textinput_icon_space_noarrow.png</rec>
+        <rec button="pressed">../../korean/image/textinput_icon_space_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_icon_space_noarrow.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/sip_button_space_popup_on.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/sip_button_space_popup_on.png</rec>
+      </background_image>
+      <key_value>
+        <rec>Space</rec>
+      </key_value>
+    </key>
+    <key key_type="control" popup_type="press_popup_drag" width="160" popup_offset_x="-64" popup_offset_y="-105" multitouch_type="exclusive">
+      <popup_input_mode_record>
+        <popup_input_mode>MOEUM_POPUP</popup_input_mode>
+      </popup_input_mode_record>
+      <image_label>
+        <rec>../../korean/image/moum_key.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_function.png</rec>
+      </background_image>
+    </key>
+    <key key_type="control" width="240" use_repeat_key="true" multitouch_type="exclusive">
+      <image_label>
+        <rec button="normal">../../korean/image/textinput_qwerty_icon_enter.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_icon_enter.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_icon_enter_disabled.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_qwerty_button_function.png</rec>
+        <rec button="pressed">../../korean/image/textinput_qwerty_button_press.png</rec>
+        <rec button="disabled">../../korean/image/textinput_qwerty_button_function.png</rec>
+      </background_image>
+      <key_event>
+        <rec>0xff0d</rec>
+      </key_event>
+    </key>
+  </row>
+</layout>

@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/include
+/usr/include/pmapi.h
+/usr/include/SLP_pm_PG.h
+/usr/bin
+/usr/share
+/usr/share/doc
+/usr/share/doc/libslp-pm-dev
+/usr/share/doc/libslp-pm-dev/changelog.Debian.gz
+/usr/sbin
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/pmapi.pc

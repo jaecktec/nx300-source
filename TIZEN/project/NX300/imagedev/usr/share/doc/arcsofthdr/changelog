@@ -1,0 +1,23 @@
+arcsofthdr (0.0.4) unstable; urgency=low
+
+  * Arcsoft HDR library version up - multi thread 
+
+ -- oh seung tae <seungtae05.oh@samsung.com>  Thu, 07 Feb 2013 22:41:05 +0900
+
+arcsofthdr (0.0.3) unstable; urgency=low
+
+  * Arcsoft HDR library version up 
+
+ -- oh seung tae <seungtae05.oh@samsung.com>  Wed, 06 Feb 2013 22:45:34 +0900
+
+arcsofthdr (0.0.2) unstable; urgency=low
+
+  * Arcsoft HDR porting ver1 
+
+ -- oh seung tae <seungtae05.oh@samsung.com>  Wed, 06 Feb 2013 18:49:46 +0900
+
+arcsofthdr (0.0.1) unstable; urgency=low
+
+  * Init
+
+ -- Seunchul Jeon <sc.jun@samsung.com>  Fri, 22 June 2012 10:50:00 +0900

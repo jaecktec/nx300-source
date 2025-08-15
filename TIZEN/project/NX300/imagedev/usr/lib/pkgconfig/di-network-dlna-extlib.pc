@@ -1,0 +1,12 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=/usr/bin
+libdir=/usr/lib
+includedir=/usr/include/dlna-extlib
+
+Name: libdi-network-dlna-extlib
+Description: dlna extlib
+Version: @VERSION@
+Libs: -L${libdir} -ldi-network-dlna-extlib
+Cflags: -I${includedir}

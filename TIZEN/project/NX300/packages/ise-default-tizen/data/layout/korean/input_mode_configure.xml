@@ -1,0 +1,212 @@
+<?xml version="1.0"?>
+<input_mode_table>
+  <mode name="KOREAN_MOA">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOA_KOREAN.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOA_KOREAN.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="KOREAN_MOA_DRAG">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOA_KOREAN.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOA_KOREAN.xml</landscape>
+    </layouts>
+  </mode>
+  
+  <mode name="MOA_POPUP_Q">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOAKEY_POPUP_Q.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOAKEY_POPUP_Q.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MOA_POPUP_W">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOAKEY_POPUP_W.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOAKEY_POPUP_W.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MOA_POPUP_E">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOAKEY_POPUP_E.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOAKEY_POPUP_E.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MOA_POPUP_R">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOAKEY_POPUP_R.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOAKEY_POPUP_R.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MOA_POPUP_T">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOAKEY_POPUP_T.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOAKEY_POPUP_T.xml</landscape>
+    </layouts>
+  </mode>
+
+  <mode name="MOA_POPUP_A">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOAKEY_POPUP_A.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOAKEY_POPUP_A.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MOA_POPUP_S">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOAKEY_POPUP_S.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOAKEY_POPUP_S.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MOA_POPUP_D">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOAKEY_POPUP_D.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOAKEY_POPUP_D.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MOA_POPUP_F">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOAKEY_POPUP_F.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOAKEY_POPUP_F.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MOA_POPUP_G">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOAKEY_POPUP_G.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOAKEY_POPUP_G.xml</landscape>
+    </layouts>
+  </mode>
+
+  <mode name="MOA_POPUP_Z">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOAKEY_POPUP_Z.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOAKEY_POPUP_Z.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MOA_POPUP_X">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOAKEY_POPUP_X.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOAKEY_POPUP_X.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MOA_POPUP_C">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOAKEY_POPUP_C.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOAKEY_POPUP_C.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MOA_POPUP_V">
+    <layouts>
+      <portrait>LYT_PORTRAIT_MOAKEY_POPUP_V.xml</portrait>
+      <landscape>LYT_LANDSCAPE_MOAKEY_POPUP_V.xml</landscape>
+    </layouts>
+  </mode>
+  
+  <mode name="PUNCTUATION_POPUP_KOR" dim_window="true">
+    <layouts>
+      <portrait>LYT_KOREAN_PUNCTUATION_POPUP.xml</portrait>
+      <landscape>LYT_KOREAN_PUNCTUATION_POPUP.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SCENETEXT_POPUP" dim_window="true">
+    <layouts>
+      <portrait>LYT_SCENETEXT_POPUP.xml</portrait>
+      <landscape>LYT_SCENETEXT_POPUP.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="URL_POPUP" dim_window="true">
+    <layouts>
+      <portrait>LYT_URL_POPUP.xml</portrait>
+      <landscape>LYT_URL_POPUP.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MOEUM_POPUP" virtual_window="true">
+    <layouts>
+      <portrait>LYT_MOEUM_POPUP.xml</portrait>
+      <landscape>LYT_MOEUM_POPUP.xml</landscape>
+    </layouts>
+  </mode>
+
+  <mode name="ENGLISH_QTY">
+    <layouts>
+      <portrait>../global/LYT_PORTRAIT_QTY_ENGLISH.xml</portrait>
+      <landscape>../global/LYT_LANDSCAPE_QTY_ENGLISH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="KOREAN_QTY">
+    <layouts>
+      <portrait>../global/LYT_PORTRAIT_QTY_KOREAN.xml</portrait>
+      <landscape>../global/LYT_LANDSCAPE_QTY_KOREAN.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="ENGLISH_3X4">
+    <layouts>
+      <portrait>../global/LYT_PORTRAIT_3X4_ENGLISH.xml</portrait>
+      <landscape>../global/LYT_LANDSCAPE_QTY_ENGLISH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="KOREAN_3X4">
+    <layouts>
+      <portrait>../global/LYT_PORTRAIT_3X4_KOREAN.xml</portrait>
+      <landscape>../global/LYT_LANDSCAPE_QTY_KOREAN.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SYM_QTY_1">
+    <layouts>
+      <portrait>../global/LYT_PORTRAIT_QTY_SYM_1.xml</portrait>
+      <landscape>../global/LYT_LANDSCAPE_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SYM_QTY_2">
+    <layouts>
+      <portrait>../global/LYT_PORTRAIT_QTY_SYM_2.xml</portrait>
+      <landscape>../global/LYT_LANDSCAPE_QTY_SYM_2.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SYM_3X4_1">
+    <layouts>
+      <portrait>../global/LYT_PORTRAIT_3X4_SYM_1.xml</portrait>
+      <landscape>../global/LYT_PORTRAIT_3X4_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="PHONE_3X4">
+    <layouts>
+      <portrait>../global/LYT_PORTRAIT_3X4_TELEPHONE.xml</portrait>
+      <landscape>../global/LYT_LANDSCAPE_3X4_NUM.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="IPv6_3X4_123">
+    <layouts>
+      <portrait>../global/LYT_PORTRAIT_3X4_IPv6_123.xml</portrait>
+      <landscape>../global/LYT_LANDSCAPE_3X4_IPv6_123.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="IPv6_3X4_ABC">
+    <layouts>
+      <portrait>../global/LYT_PORTRAIT_3X4_IPv6_ABC.xml</portrait>
+      <landscape>../global/LYT_LANDSCAPE_3X4_IPv6_ABC.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="NUMONLY_3X4">
+    <layouts>
+      <portrait>../global/LYT_PORTRAIT_3X4_NUMONLY.xml</portrait>
+      <landscape>../global/LYT_LANDSCAPE_3X4_NUMONLY.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MONTH_3X4">
+    <layouts>
+      <portrait>../global/LYT_PORTRAIT_3X4_MONTH.xml</portrait>
+      <landscape>../global/LYT_LANDSCAPE_3X4_NUMONLY.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="PUNCTUATION_POPUP" dim_window="true">
+    <layouts>
+      <portrait>../global/LYT_PUNCTUATION_POPUP.xml</portrait>
+      <landscape>../global/LYT_PUNCTUATION_POPUP.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MM_POPUP" dim_window="true">
+    <layouts>
+      <portrait>../global/LYT_MM_POPUP_6.xml</portrait>
+      <landscape>../global/LYT_MM_POPUP_6.xml</landscape>
+    </layouts>
+  </mode>
+</input_mode_table>

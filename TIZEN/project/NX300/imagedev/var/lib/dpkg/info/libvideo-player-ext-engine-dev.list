@@ -1,0 +1,10 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libvideo-player-ext-engine.pc
+/usr/include
+/usr/include/mp-video-trim.h
+/usr/include/siso_av_ves_util.h
+/usr/include/siso_av_trimmer.h
+/usr/include/siso_av_trimmer_api.h

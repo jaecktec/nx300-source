@@ -1,0 +1,10 @@
+87c89da8ac17f6e6ee47a4c546a7014d  usr/include/mmf/osal/cMmfClock.h
+fd2fb071739f87275d1cf8650d90ff66  usr/include/mmf/osal/cMmfDebug.h
+c6a80b94ded58ac8d2a88f91cc2577b1  usr/include/mmf/osal/cMmfMsgQue.h
+43045dddf83939c223da6e9ab7d61d0d  usr/include/mmf/osal/cMmfMutex.h
+8d148caaec499f8b4595cad6cf48c405  usr/include/mmf/osal/cMmfQueue.h
+5f18118cf8793e7707d0169d77e93607  usr/include/mmf/osal/cMmfSem.h
+4f4b6f19604f3d3d962a8b1e6a5f82b2  usr/include/mmf/osal/cMmfThread.h
+ca12f442916ec332db2c258765fe3092  usr/lib/libmmfosal.la
+f581b23a86d3317e34693fdd06f40f1d  usr/lib/pkgconfig/mmf-osal.pc
+79ebe126de785dc1cb10644080e7d273  usr/share/doc/libmmf-osal-dev/changelog.Debian.gz

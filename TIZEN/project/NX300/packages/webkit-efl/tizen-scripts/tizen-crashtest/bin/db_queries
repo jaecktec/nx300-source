@@ -1,0 +1,377 @@
+#!/bin/bash
+
+
+
+table_exists() {
+	TableNameResult=`sqlite3 $DBPATH "select name from sqlite_master where type='table' and name='$1';";`
+	if [ "$?" != "0" -o -z "$TableNameResult" ]
+	then
+		echo "no"
+		return 1
+	else
+		echo "yes"
+		return 0
+	fi
+}
+
+########### queue table #############
+
+## Table Name
+AT_TABLE_NAME_QUEUE="queue2"
+
+
+## Field Infomation
+AT_Q_FIELD_NAME_LAST_COMMIT_TIME="last_commit_time"
+AT_Q_FIELD_ID_LAST_COMMIT_TIME=1
+
+AT_Q_FIELD_NAME_RELEASE_VERSION="release_version"
+AT_Q_FIELD_ID_RELEASE_VERSION=2
+
+AT_Q_FIELD_NAME_LAST_COMMIT_ID="last_commit_id"
+AT_Q_FIELD_ID_LAST_COMMIT_ID=3
+
+AT_Q_FIELD_NAME_STARTED_TIME="started_time"
+AT_Q_FIELD_ID_STARTED_TIME=4
+
+AT_Q_FIELD_NAME_STATUS="status"
+AT_Q_FIELD_ID_STATUS=5
+AT_Q_STATUS_WAITING="waiting"
+AT_Q_STATUS_BUILDING="building"
+AT_Q_STATUS_PREPARED="prepared"
+AT_Q_STATUS_DOING="doing"
+AT_Q_STATUS_FINISHED="finished"
+
+AT_Q_FIELD_NAME_BINPKG_LINK="binpkg_link"
+AT_Q_FIELD_ID_BINPKG_LINK=6
+
+AT_Q_FIELD_NAME_DBGPKG_LINK="dbgpkg_link"
+AT_Q_FIELD_ID_DBGPKG_LINK=7
+
+AT_Q_FIELD_NAME_GERRIT_LINK="gerrit_link"
+AT_Q_FIELD_ID_GERRIT_LINK=8
+
+AT_Q_FIELD_NAME_LAST_COMMIT_MSG="last_commit_msg"
+AT_Q_FIELD_ID_LAST_COMMIT_MSG=9
+
+AT_Q_FIELD_NAME_INDEX="test_index"
+AT_Q_FIELD_ID_INDEX=10
+
+AT_Q_FIELD_NAME_TYPE="test_type"
+AT_Q_FIELD_ID_TYPE=11
+AT_Q_FIELD_TYPE_DEFAULT="default"
+AT_Q_FIELD_TYPE_REGRESSION="regression"
+
+
+AT_CREATE_QUEUE_TABLE="create table if not exists $AT_TABLE_NAME_QUEUE(\
+						$AT_Q_FIELD_NAME_LAST_COMMIT_TIME DATETIME,\
+						$AT_Q_FIELD_NAME_RELEASE_VERSION,\
+						$AT_Q_FIELD_NAME_LAST_COMMIT_ID,\
+						$AT_Q_FIELD_NAME_STARTED_TIME DATETIME,\
+						$AT_Q_FIELD_NAME_STATUS,\
+						$AT_Q_FIELD_NAME_BINPKG_LINK,\
+						$AT_Q_FIELD_NAME_DBGPKG_LINK,\
+						$AT_Q_FIELD_NAME_GERRIT_LINK,\
+						$AT_Q_FIELD_NAME_LAST_COMMIT_MSG,\
+						$AT_Q_FIELD_NAME_INDEX integer,\
+						$AT_Q_FIELD_NAME_TYPE,\
+						unique ($AT_Q_FIELD_NAME_RELEASE_VERSION,\
+							$AT_Q_FIELD_NAME_LAST_COMMIT_ID))"
+
+AT_Q_INDEX_NAME_SORT="idx_sort_of_${AT_TABLE_NAME_QUEUE}"
+
+AT_CREATE_SORT_INDEX_OF_QUEUE_TABLE="create index if not exists $AT_Q_INDEX_NAME_SORT on $AT_TABLE_NAME_QUEUE ( $AT_Q_FIELD_NAME_INDEX desc, $AT_Q_FIELD_NAME_RELEASE_VERSION desc )"
+
+
+
+
+AT_SELECT_LATEST_WAITING_TEST="select * from $AT_TABLE_NAME_QUEUE\
+			       where $AT_Q_FIELD_NAME_STATUS = '$AT_Q_STATUS_WAITING' \
+			       order by $AT_Q_FIELD_NAME_INDEX desc,\
+					$AT_Q_FIELD_NAME_RELEASE_VERSION desc\
+			       limit 1"
+
+AT_SELECT_LATEST_PREPARED_TEST="select * from $AT_TABLE_NAME_QUEUE\
+			       where $AT_Q_FIELD_NAME_STATUS = '$AT_Q_STATUS_PREPARED' \
+			       order by $AT_Q_FIELD_NAME_INDEX desc,\
+					$AT_Q_FIELD_NAME_RELEASE_VERSION desc\
+			       limit 1"
+
+AT_SELECT_DOING_TEST="select * from $AT_TABLE_NAME_QUEUE\
+		      where $AT_Q_FIELD_NAME_STATUS = '$AT_Q_STATUS_DOING' \
+		      order by $AT_Q_FIELD_NAME_INDEX desc limit 1"
+
+
+test_exists() {
+	IsExist=`sqlite3 $DBPATH "select count($AT_Q_FIELD_NAME_LAST_COMMIT_ID)\
+				  from $AT_TABLE_NAME_QUEUE\
+				  where $AT_Q_FIELD_NAME_RELEASE_VERSION = '$1' and\
+					$AT_Q_FIELD_NAME_LAST_COMMIT_ID == '$2';"`
+	if [ "$?" != "0" ]
+	then
+		echo "test_exists(): Failed to query" >&2
+		return 1
+	elif [ $IsExist -gt 0 ]
+	then
+		return 0
+	else
+		return 1
+	fi
+}
+
+add_new_test_list() {
+	if [ $# -ne 5 ]
+	then
+		echo "add_new_test_list(): <last commit time> <release version> <last commit id> <gerrit link> <last commit message>" >&2
+		return 1
+	fi
+
+	LastIndex=`sqlite3 $DBPATH "select max($AT_Q_FIELD_NAME_INDEX) from $AT_TABLE_NAME_QUEUE"`
+	if [ "$?" != "0" -o -z "$LastIndex" ]
+	then
+		echo "add_new_test_list(): Failed to get last index" >&2
+		return 1
+	fi
+	NewIndex=`expr $LastIndex + 1`
+	if [ "$?" != "0" -o -z "$NewIndex" ]
+	then
+		echo "add_new_test_list(): Failed to get new index from $LastIndex" >&2
+		return 1
+	fi
+
+	Encoded5=`echo $5 | sed -e 's/"/\&quot;/g' | sed -e "s/'/\&\#39;/g" | sed -e 's/|/\&\#124;/g'`
+
+	sqlite3 $DBPATH "insert into $AT_TABLE_NAME_QUEUE \
+			 values ('$1', '$2', '$3', '', '$AT_Q_STATUS_WAITING',\
+			 	 '', '', '$4', '$Encoded5', '$NewIndex', '');"
+}
+
+display_db() {
+	sqlite3 $DBPATH "select * from $AT_TABLE_NAME_QUEUE;"
+}
+
+
+set_prepared() {
+	if [ $# -ne 4 ]
+	then
+		echo "set_prepared(): <release version> <last commit id> <binary package link> <debug package link>" >&2
+		return 1
+	fi
+
+	sqlite3 $DBPATH "update $AT_TABLE_NAME_QUEUE \
+			 set $AT_Q_FIELD_NAME_STATUS='$AT_Q_STATUS_PREPARED',\
+			     $AT_Q_FIELD_NAME_BINPKG_LINK='$3', \
+			     $AT_Q_FIELD_NAME_DBGPKG_LINK='$4' \
+			 where $AT_Q_FIELD_NAME_RELEASE_VERSION='$1' and \
+			       $AT_Q_FIELD_NAME_LAST_COMMIT_ID='$2';"
+}
+
+select_prepared_test() {
+	sqlite3 $DBPATH "select * from $AT_TABLE_NAME_QUEUE\
+			 where $AT_Q_FIELD_NAME_STATUS = '$AT_Q_STATUS_PREPARED' and
+			       $AT_Q_FIELD_NAME_RELEASE_VERSION = '$1' and\
+			       $AT_Q_FIELD_NAME_LAST_COMMIT_ID == '$2';"
+}
+
+is_idle() {
+	DoingCnt=`sqlite3 $DBPATH "select count($AT_Q_FIELD_NAME_STATUS)\
+				   from $AT_TABLE_NAME_QUEUE\
+				   where $AT_Q_FIELD_NAME_STATUS == '$AT_Q_STATUS_DOING';"`
+	if [ "$?" != "0" ]
+	then
+		echo "is_idle(): query failed" >&2
+		return 1
+	elif [ $DoingCnt -gt 0 ]
+	then
+		return 1
+	fi
+	return 0
+}
+
+clear_all_doing() {
+	if ! sqlite3 $DBPATH "update $AT_TABLE_NAME_QUEUE set $AT_Q_FIELD_NAME_STATUS = '$AT_Q_STATUS_PREPARED' where $AT_Q_FIELD_NAME_STATUS == '$AT_Q_STATUS_DOING';"
+	then
+		echo "clear_all_doing(): Failed to query" >&2
+		return 1
+	else
+		return 0
+	fi
+}
+
+select_test() {
+	sqlite3 $DBPATH "select * from $AT_TABLE_NAME_QUEUE\
+			 where $AT_Q_FIELD_NAME_RELEASE_VERSION = '$1' and\
+			       $AT_Q_FIELD_NAME_LAST_COMMIT_ID == '$2';"
+}
+
+
+
+
+
+
+
+
+################# result table ###############
+
+## Table Name
+AT_TABLE_NAME_RESULT="result"
+
+
+## Field Information
+AT_R_FIELD_NAME_RELEASE_VERSION="release_version"
+AT_R_FIELD_ID_RELEASE_VERSION=1
+
+AT_R_FIELD_NAME_LAST_COMMIT_ID="last_commit_id"
+AT_R_FIELD_ID_LAST_COMMIT_ID=2
+
+AT_R_FIELD_NAME_TEST_ID="test_id"
+AT_R_FIELD_ID_TEST_ID=3
+
+AT_R_FIELD_NAME_URL="url"
+AT_R_FIELD_ID_URL=4
+
+AT_R_FIELD_NAME_START="start"
+AT_R_FIELD_ID_START=5
+
+AT_R_FIELD_NAME_END="end"
+AT_R_FIELD_ID_END=6
+
+AT_R_FIELD_NAME_RESULT="result"
+AT_R_FIELD_ID_RESULT=7
+
+AT_R_FIELD_NAME_CRASH="crash"
+AT_R_FIELD_ID_CRASH=8
+
+
+AT_CREATE_RESULT_TABLE="create table if not exists $AT_TABLE_NAME_RESULT (\
+						$AT_R_FIELD_NAME_RELEASE_VERSION,\
+						$AT_R_FIELD_NAME_LAST_COMMIT_ID,\
+						$AT_R_FIELD_NAME_TEST_ID,\
+						$AT_R_FIELD_NAME_URL,\
+						$AT_R_FIELD_NAME_START DATETIME,\
+						$AT_R_FIELD_NAME_END DATETIME,\
+						$AT_R_FIELD_NAME_RESULT,\
+						$AT_R_FIELD_NAME_CRASH,\
+						unique ($AT_R_FIELD_NAME_RELEASE_VERSION,\
+							$AT_R_FIELD_NAME_LAST_COMMIT_ID,\
+							$AT_R_FIELD_NAME_TEST_ID))"
+
+
+
+AT_R_INDEX_NAME_RESULT="idx_${AT_R_FIELD_NAME_RESULT}_of_${AT_TABLE_NAME_RESULT}"
+AT_CREATE_RESULT_INDEX_OF_RESULT_TABLE="create index if not exists $AT_R_INDEX_NAME_RESULT on $AT_TABLE_NAME_RESULT ( $AT_R_FIELD_NAME_RESULT )"
+
+
+
+AT_R_SELECT_CRASHED_URL="select $AT_R_FIELD_NAME_URL \
+			 from $AT_TABLE_NAME_RESULT \
+			 where $AT_R_FIELD_NAME_RESULT='$TEST_RESULT_CRASH' and \
+			       $AT_R_FIELD_NAME_URL <> 'tizen_blank' and \
+			       $AT_R_FIELD_NAME_URL like '%://%' \
+			 group by $AT_R_FIELD_NAME_URL"
+
+update_test_result_item() {
+	if [ $# -ne 8 ]
+	then
+		echo "update_test_result_item() <release version> <last commit id> <test id> <url> <start> <end> <result> <crash>" >&2
+		return 1
+	fi
+
+	sqlite3 $DBPATH "replace into $AT_TABLE_NAME_RESULT values ('$1', '$2', '$3', '$4', '$5', '$6', '$7', '$8');"
+}
+
+get_commit_index() {
+	if [ $# -ne 1 ]
+	then
+		echo "select_last_success_test_before() <crash commit id>" >&2
+		return 1
+	fi
+	sqlite3 $DBPATH "select $AT_Q_FIELD_NAME_INDEX \
+				    from $AT_TABLE_NAME_QUEUE \
+				    where $AT_Q_FIELD_NAME_LAST_COMMIT_ID='$1'"
+	if [ "$?" != "0" ]
+	then
+		echo "select_last_success_test_before: Failed to get commit index" >&2
+		return 1
+	fi
+}
+
+select_last_success_test_before() {
+	if [ $# -ne 1 ]
+	then
+		echo "select_last_success_test_before() <crash commit index>" >&2
+		return 1
+	fi
+	sqlite3 $DBPATH "select * \
+			 from $AT_TABLE_NAME_QUEUE \
+			 where\
+			 	$AT_Q_FIELD_NAME_STATUS = '$AT_Q_STATUS_FINISHED' and \
+				$AT_Q_FIELD_NAME_INDEX < $1 and \
+				$AT_Q_FIELD_NAME_LAST_COMMIT_ID not in (\
+					select q.$AT_Q_FIELD_NAME_LAST_COMMIT_ID \
+					from $AT_TABLE_NAME_QUEUE as q, $AT_TABLE_NAME_RESULT as r \
+					where q.$AT_Q_FIELD_NAME_LAST_COMMIT_ID = r.$AT_R_FIELD_NAME_LAST_COMMIT_ID and \
+					      q.$AT_Q_FIELD_NAME_RELEASE_VERSION = r.$AT_R_FIELD_NAME_RELEASE_VERSION and \
+					      (r.$AT_R_FIELD_NAME_RESULT == 'crash' or (r.$AT_R_FIELD_NAME_TEST_ID like 'usb%-initial' and\
+											r.$AT_R_FIELD_NAME_RESULT == 'silent')) and \
+					      q.$AT_Q_FIELD_NAME_STATUS == '$AT_Q_STATUS_FINISHED' \
+					group by q.$AT_Q_FIELD_NAME_LAST_COMMIT_ID)\
+				order by $AT_Q_FIELD_NAME_INDEX desc, $AT_Q_FIELD_NAME_RELEASE_VERSION desc \
+				limit 1;"
+}
+
+
+start_test() {
+	sqlite3 $DBPATH "update $AT_TABLE_NAME_QUEUE \
+			 set $AT_Q_FIELD_NAME_STATUS='$AT_Q_STATUS_DOING',\
+			     $AT_Q_FIELD_NAME_STARTED_TIME='`date +%s`' \
+			 where $AT_Q_FIELD_NAME_RELEASE_VERSION='$1' and \
+			       $AT_Q_FIELD_NAME_LAST_COMMIT_ID='$2';"
+
+}
+
+finish_test() {
+	sqlite3 $DBPATH "update $AT_TABLE_NAME_QUEUE \
+			 set $AT_Q_FIELD_NAME_STATUS='$1'\
+			 where $AT_Q_FIELD_NAME_RELEASE_VERSION='$2' and \
+			       $AT_Q_FIELD_NAME_LAST_COMMIT_ID='$3';"
+}
+
+get_last_status_test_between() {
+	if [ $# -lt 2 -o $# -gt 3 ]
+	then
+		echo "get_last_status_test_between() <status> <crashed index> [<last success index>]" >&2
+		exit 1
+	fi
+
+	LastSuccessIndex="$3"
+	if [ -z "$LastSuccessIndex" ]
+	then
+		LastSuccessIndex="0"
+	fi
+
+	if ! sqlite3 $DBPATH "select * \
+			      from $AT_TABLE_NAME_QUEUE \
+			      where $AT_Q_FIELD_NAME_INDEX <= $2 and \
+				    $AT_Q_FIELD_NAME_INDEX >= $LastSuccessIndex and \
+				    $AT_Q_FIELD_NAME_STATUS == '$1'
+			      order by $AT_Q_FIELD_NAME_INDEX, \
+				       $AT_Q_FIELD_NAME_RELEASE_VERSION \
+			      limit 1"
+	then
+		echo "available_test_exists() Failed to query" >&2
+		exit 1
+	fi
+
+	exit 0
+}
+
+
+
+
+
+
+
+
+
+
+

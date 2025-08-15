@@ -1,0 +1,15 @@
+/.
+/usr
+/usr/include
+/usr/include/mmf
+/usr/include/mmf/mm_session.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-session-sdk-dev
+/usr/share/doc/libmm-session-sdk-dev/copyright
+/usr/share/doc/libmm-session-sdk-dev/buildinfo.gz
+/usr/share/doc/libmm-session-sdk-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/libmmfsession.la
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/mm-session.pc

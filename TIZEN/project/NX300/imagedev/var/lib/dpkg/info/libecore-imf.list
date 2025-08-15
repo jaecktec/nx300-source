@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libecore-imf
+/usr/share/doc/libecore-imf/README
+/usr/share/doc/libecore-imf/buildinfo.gz
+/usr/share/doc/libecore-imf/NEWS.gz
+/usr/share/doc/libecore-imf/copyright
+/usr/share/doc/libecore-imf/AUTHORS
+/usr/share/doc/libecore-imf/changelog.gz
+/usr/lib
+/usr/lib/libecore_imf.so.1.2.0
+/usr/lib/libecore_imf_evas.so.1.2.0
+/usr/lib/libecore_imf.so.1
+/usr/lib/libecore_imf_evas.so.1

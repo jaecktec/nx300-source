@@ -1,0 +1,7 @@
+0ae0bb39026648127a620e9ae50ba71f  usr/include/fontconfig/fcfreetype.h
+a037b932174fd62c0d1f55769a95d608  usr/include/fontconfig/fcprivate.h
+8dd31d217e316acf6f23400fccd617cd  usr/include/fontconfig/fontconfig.h
+ce24aacb45e5b220b319cd01a953da42  usr/lib/libfontconfig.a
+2a45198bb3585f2c4ed782d7eb5855cb  usr/lib/pkgconfig/fontconfig.pc
+ac9c014ed41d7f6112838286b93fb93d  usr/share/doc/libfontconfig1-dev/changelog.Debian.gz
+d2c90c36b9e0873113afd7b8c4c16e37  usr/share/doc/libfontconfig1-dev/copyright

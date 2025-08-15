@@ -1,0 +1,95 @@
+libhdmi-cec (0.0.16) unstable; urgency=low
+
+  * modify CEC edid read 
+
+ -- jt0605.kim <jt0605.kim@samsung.com>  Fri, 01 Feb 2013 17:49:27 +0900
+
+libhdmi-cec (0.0.15) unstable; urgency=low
+
+  * modify CEC device vendor id 
+
+ -- jt0605.kim <jt0605.kim@samsung.com>  Wed, 23 Jan 2013 20:21:15 +0900
+
+libhdmi-cec (0.0.14) unstable; urgency=low
+
+  * compensate the msgQ error for CEC
+
+ -- jt0605.kim <jt0605.kim@samsung.com>  Mon, 21 Jan 2013 20:39:14 +0900
+
+libhdmi-cec (0.0.13) unstable; urgency=low
+
+  * add CEC Key ID
+
+ -- jt0605.kim <jt0605.kim@samsung.com>  Mon, 14 Jan 2013 20:33:36 +0900
+
+libhdmi-cec (0.0.12) unstable; urgency=low
+
+  * modify CEC device type
+
+ -- jt0605.kim <jt0605.kim@samsung.com>  Mon, 14 Jan 2013 16:02:27 +0900
+
+libhdmi-cec (0.0.11) unstable; urgency=low
+
+  * modify CEC transmit for signal free time
+
+ -- jt0605.kim <jt0605.kim@samsung.com>  Wed, 09 Jan 2013 15:14:54 +0900
+
+libhdmi-cec (0.0.10) unstable; urgency=low
+
+  * Saparate CEC main thread 
+
+ -- jt0605.kim <jt0605.kim@samsung.com>  Tue, 11 Dec 2012 18:56:01 +0900
+
+libhdmi-cec (0.0.9) unstable; urgency=low
+
+  * modify stop sequence
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Thu, 22 Nov 2012 11:13:21 +0900
+
+libhdmi-cec (0.0.8) unstable; urgency=low
+
+  * add power key
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Wed, 21 Nov 2012 17:51:35 +0900
+
+libhdmi-cec (0.0.7) unstable; urgency=low
+
+  * uload test
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Sat, 17 Nov 2012 09:44:05 +0900
+
+libhdmi-cec (0.0.6) unstable; urgency=low
+
+  * uload test
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Sat, 17 Nov 2012 09:41:26 +0900
+
+libhdmi-cec (0.0.5) unstable; urgency=low
+
+  * fix edid error
+
+ -- jt0605.kim <jt0605.kim@samsung.com>  Wed, 14 Nov 2012 15:32:32 +0900
+
+libhdmi-cec (0.0.4) unstable; urgency=low
+
+  * modify key code
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Tue, 06 Nov 2012 15:53:35 +0900
+
+libhdmi-cec (0.0.3) unstable; urgency=low
+
+  * modify cec package 
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Fri, 19 Oct 2012 19:30:57 +0900
+
+libhdmi-cec (0.0.2) unstable; urgency=low
+
+  * commit package 
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Fri, 19 Oct 2012 13:25:35 +0900
+
+libhdmi-cec (0.0.1) unstable; urgency=low
+
+  * Init
+
+ -- Youngrae Jo <youngrae0.cho@samsung.com>  Fri, 22 June 2012 10:50:00 +0900

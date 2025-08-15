@@ -1,0 +1,3 @@
+#!/bin/sh
+/usr/bin/menu-daemon &
+sleep 9

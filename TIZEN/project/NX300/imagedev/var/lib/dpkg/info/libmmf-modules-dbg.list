@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libmmfsnd.so.0.0.0
+/usr/lib/debug/usr/lib/libmmftrimmer.so.0.0.0
+/usr/lib/debug/usr/lib/libmmfhal.so.0.0.0
+/usr/lib/debug/usr/lib/libmmfeditor.so.0.0.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmmf-modules-dbg
+/usr/share/doc/libmmf-modules-dbg/changelog.Debian.gz

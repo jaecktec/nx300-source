@@ -1,0 +1,46 @@
+##
+## packages.slp.camera.efl
+##
+## History:
+##    2012/05/30 - [Hyeog Man Kwon] created file
+##
+##
+
+# Mandatory packages
+SLP_PACKAGES += \
+  e17 \
+  e17-data \
+  e17-extra-modules \
+  e17-misc \
+  libecore \
+  libecore-bin \
+  libecore-con \
+  libecore-config \
+  libecore-data \
+  libecore-evas \
+  libecore-fb \
+  libecore-file \
+  libecore-imf \
+  libecore-input \
+  libecore-ipc \
+  libecore-x \
+  libedbus \
+  libedje \
+  libedje-bin \
+  libeet1 \
+  libeet-bin \
+  libefreet \
+  libeina \
+  libelm \
+  libelm-bin \
+  libembryo0 \
+  libembryo-bin \
+  libethumb \
+  libevas \
+  libevas-engines \
+  libevas-engines-extras
+ 
+# Variant packages
+SLP_PACKAGES +=	\
+  efl-theme-tizen-hd
+

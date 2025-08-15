@@ -1,0 +1,4 @@
+4a2fbf862c9ef24176acf30e1c0916ed  usr/include/X11/Xcursor/Xcursor.h
+9d5a8b09cb3471235a886180bd2334ba  usr/lib/libXcursor.a
+c28f47c9ac9f32d7f6ad615998fecff9  usr/lib/libXcursor.la
+b73505a46ba2c4b11195c34807510541  usr/lib/pkgconfig/xcursor.pc

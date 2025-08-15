@@ -1,0 +1,271 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index b5a32e2..631397e 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,17 @@
++2011-08-11  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL] API fonts refactoring.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Add one consistent API to set/get the font name for the font family.
++
++        * ewk/ewk_view.cpp:
++        (ewk_view_font_family_name_get):
++        (ewk_view_font_family_name_set):
++        * ewk/ewk_view.h:
++
+ 2011-08-10  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
+ 
+         [EFL] Return from _ewk_view_smart_add if smart data can not be allocated
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 9e34fe6..43fddd2 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -2165,102 +2165,6 @@ Eina_Bool ewk_view_setting_font_monospace_size_set(Evas_Object *o, int size)
+     return EINA_TRUE;
+ }
+ 
+-const char* ewk_view_setting_font_standard_get(const Evas_Object *o)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(o, sd, 0);
+-    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, 0);
+-    return priv->settings.font_standard;
+-}
+-
+-Eina_Bool ewk_view_setting_font_standard_set(Evas_Object *o, const char *family)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+-    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+-    if (eina_stringshare_replace(&priv->settings.font_standard, family))
+-        priv->page_settings->setStandardFontFamily(AtomicString::fromUTF8(family));
+-    return EINA_TRUE;
+-}
+-
+-const char* ewk_view_setting_font_cursive_get(const Evas_Object *o)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(o, sd, 0);
+-    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, 0);
+-    return priv->settings.font_cursive;
+-}
+-
+-Eina_Bool ewk_view_setting_font_cursive_set(Evas_Object *o, const char *family)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+-    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+-    if (eina_stringshare_replace(&priv->settings.font_cursive, family))
+-        priv->page_settings->setCursiveFontFamily(AtomicString::fromUTF8(family));
+-    return EINA_TRUE;
+-}
+-
+-const char* ewk_view_setting_font_fantasy_get(const Evas_Object *o)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(o, sd, 0);
+-    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, 0);
+-    return priv->settings.font_fantasy;
+-}
+-
+-Eina_Bool ewk_view_setting_font_fantasy_set(Evas_Object *o, const char *family)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+-    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+-    if (eina_stringshare_replace(&priv->settings.font_fantasy, family))
+-        priv->page_settings->setFantasyFontFamily(AtomicString::fromUTF8(family));
+-    return EINA_TRUE;
+-}
+-
+-const char *ewk_view_setting_font_monospace_get(const Evas_Object *o)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(o, sd, 0);
+-    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, 0);
+-    return priv->settings.font_monospace;
+-}
+-
+-Eina_Bool ewk_view_setting_font_monospace_set(Evas_Object *o, const char *family)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+-    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+-    if (eina_stringshare_replace(&priv->settings.font_monospace, family))
+-        priv->page_settings->setFixedFontFamily(AtomicString::fromUTF8(family));
+-    return EINA_TRUE;
+-}
+-
+-const char *ewk_view_setting_font_serif_get(const Evas_Object *o)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(o, sd, 0);
+-    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, 0);
+-    return priv->settings.font_serif;
+-}
+-
+-Eina_Bool ewk_view_setting_font_serif_set(Evas_Object *o, const char *family)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+-    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+-    if (eina_stringshare_replace(&priv->settings.font_serif, family))
+-        priv->page_settings->setSerifFontFamily(AtomicString::fromUTF8(family));
+-    return EINA_TRUE;
+-}
+-
+-const char *ewk_view_setting_font_sans_serif_get(const Evas_Object *o)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(o, sd, 0);
+-    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, 0);
+-    return priv->settings.font_sans_serif;
+-}
+-
+-Eina_Bool ewk_view_setting_font_sans_serif_set(Evas_Object *o, const char *family)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+-    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+-    if (eina_stringshare_replace(&priv->settings.font_sans_serif, family))
+-        priv->page_settings->setSansSerifFontFamily(AtomicString::fromUTF8(family));
+-    return EINA_TRUE;
+-}
+-
+ Eina_Bool ewk_view_setting_spatial_navigation_get(Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+@@ -3635,6 +3539,65 @@ Ewk_View_Mode ewk_view_mode_get(Evas_Object *o)
+     return mode;
+ }
+ 
++const char *ewk_view_font_family_name_get(const Evas_Object *o, const Ewk_Font_Family font_family)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(o, sd, 0);
++    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, 0);
++
++    switch (font_family) {
++    case EWK_FONT_FAMILY_STANDARD:
++        return priv->settings.font_standard;
++    case EWK_FONT_FAMILY_CURSIVE:
++        return priv->settings.font_cursive;
++    case EWK_FONT_FAMILY_FANTASY:
++        return priv->settings.font_fantasy;
++    case EWK_FONT_FAMILY_MONOSPACE:
++        return priv->settings.font_monospace;
++    case EWK_FONT_FAMILY_SERIF:
++        return priv->settings.font_serif;
++    case EWK_FONT_FAMILY_SANS_SERIF:
++        return priv->settings.font_sans_serif;
++    }
++    return 0;
++}
++
++Eina_Bool ewk_view_font_family_name_set(const Evas_Object *o, const Ewk_Font_Family font_family, const char *name)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
++    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
++
++    switch (font_family) {
++    case EWK_FONT_FAMILY_STANDARD:
++        if (eina_stringshare_replace(&priv->settings.font_standard, name))
++            priv->page_settings->setStandardFontFamily(AtomicString::fromUTF8(name));
++        break;
++    case EWK_FONT_FAMILY_CURSIVE:
++        if (eina_stringshare_replace(&priv->settings.font_cursive, name))
++            priv->page_settings->setCursiveFontFamily(AtomicString::fromUTF8(name));
++        break;
++    case EWK_FONT_FAMILY_FANTASY:
++        if (eina_stringshare_replace(&priv->settings.font_fantasy, name))
++            priv->page_settings->setFantasyFontFamily(AtomicString::fromUTF8(name));
++        break;
++    case EWK_FONT_FAMILY_MONOSPACE:
++        if (eina_stringshare_replace(&priv->settings.font_monospace, name))
++            priv->page_settings->setFixedFontFamily(AtomicString::fromUTF8(name));
++        break;
++    case EWK_FONT_FAMILY_SERIF:
++        if (eina_stringshare_replace(&priv->settings.font_serif, name))
++            priv->page_settings->setSerifFontFamily(AtomicString::fromUTF8(name));
++        break;
++    case EWK_FONT_FAMILY_SANS_SERIF:
++        if (eina_stringshare_replace(&priv->settings.font_sans_serif, name))
++            priv->page_settings->setSansSerifFontFamily(AtomicString::fromUTF8(name));
++        break;
++    default:
++        return EINA_FALSE;
++    }
++
++    return EINA_TRUE;
++}
++
+ /**
+  * @internal
+  * Reports the view that editor client selection has changed.
+diff --git a/Source/WebKit/efl/ewk/ewk_view.h b/Source/WebKit/efl/ewk/ewk_view.h
+index b2d94ed..3d38742 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.h
++++ b/Source/WebKit/efl/ewk/ewk_view.h
+@@ -308,6 +308,18 @@ enum _Ewk_View_Mode {
+ };
+ typedef enum _Ewk_View_Mode Ewk_View_Mode;
+ 
++/// Defines the font families.
++enum _Ewk_Font_Family {
++    EWK_FONT_FAMILY_STANDARD = 0,
++    EWK_FONT_FAMILY_CURSIVE,
++    EWK_FONT_FAMILY_FANTASY,
++    EWK_FONT_FAMILY_MONOSPACE,
++    EWK_FONT_FAMILY_SERIF,
++    EWK_FONT_FAMILY_SANS_SERIF
++};
++/// Creates a type name for @a _Ewk_Font_Family.
++typedef enum _Ewk_Font_Family Ewk_Font_Family;
++
+ /**
+  * Cache (pool) that contains unused tiles for ewk_view_tiled.
+  *
+@@ -1266,24 +1278,6 @@ EAPI Eina_Bool    ewk_view_setting_font_default_size_set(Evas_Object *o, int siz
+ EAPI int          ewk_view_setting_font_monospace_size_get(const Evas_Object *o);
+ EAPI Eina_Bool    ewk_view_setting_font_monospace_size_set(Evas_Object *o, int size);
+ 
+-EAPI const char  *ewk_view_setting_font_standard_get(const Evas_Object *o);
+-EAPI Eina_Bool    ewk_view_setting_font_standard_set(Evas_Object *o, const char *family);
+-
+-EAPI const char  *ewk_view_setting_font_cursive_get(const Evas_Object *o);
+-EAPI Eina_Bool    ewk_view_setting_font_cursive_set(Evas_Object *o, const char *family);
+-
+-EAPI const char  *ewk_view_setting_font_monospace_get(const Evas_Object *o);
+-EAPI Eina_Bool    ewk_view_setting_font_monospace_set(Evas_Object *o, const char *family);
+-
+-EAPI const char  *ewk_view_setting_font_fantasy_get(const Evas_Object *o);
+-EAPI Eina_Bool    ewk_view_setting_font_fantasy_set(Evas_Object *o, const char *family);
+-
+-EAPI const char  *ewk_view_setting_font_serif_get(const Evas_Object *o);
+-EAPI Eina_Bool    ewk_view_setting_font_serif_set(Evas_Object *o, const char *family);
+-
+-EAPI const char  *ewk_view_setting_font_sans_serif_get(const Evas_Object *o);
+-EAPI Eina_Bool    ewk_view_setting_font_sans_serif_set(Evas_Object *o, const char *family);
+-
+ /**
+  * Gets if the spatial naviagtion is enabled.
+  *
+@@ -1686,6 +1680,27 @@ EAPI Eina_Bool ewk_view_mode_set(Evas_Object *o, Ewk_View_Mode view_mode);
+  * @return enum value of Ewk_View_Mode that indicates current view mode.
+  */
+ EAPI Ewk_View_Mode ewk_view_mode_get(Evas_Object *o);
++
++/**
++ * Gets the name of font for the given font family.
++ *
++ * @param o view object to get name of font the for font family
++ * @param font_family the font family as @a Ewk_Font_Family enum to get font name
++ *
++ * @return the name of font family
++ */
++EAPI const char *ewk_view_font_family_name_get(const Evas_Object *o, const Ewk_Font_Family font_family);
++
++/**
++ * Sets the font for the given family.
++ *
++ * @param o view object to set font for the given family
++ * @param font_family the font family as @a Ewk_Font_Family enum
++ * @param name the font name to set
++ *
++ * @return @c EINA_TRUE on success, @c EINA_FALSE on failure
++ */
++EAPI Eina_Bool ewk_view_font_family_name_set(Evas_Object *o, const Ewk_Font_Family font_family, const char *name);
+ #ifdef __cplusplus
+ }
+ #endif

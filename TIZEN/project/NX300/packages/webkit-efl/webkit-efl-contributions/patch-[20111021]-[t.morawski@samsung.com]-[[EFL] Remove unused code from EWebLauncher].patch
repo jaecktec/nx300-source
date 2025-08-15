@@ -1,0 +1,36 @@
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index 55283c1..ee7ac6e 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,14 @@
++2011-10-20  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Remove unused code from EWebLauncher
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Removed unused function on_closeWindow from EWebLauncher
++
++        * EWebLauncher/main.c:
++
+ 2011-10-20  Hao Zheng  <zhenghao@chromium.org>
+ 
+         [Chromium] Reduce dependencies of ImageDiff to compile it for Android.
+diff --git a/Tools/EWebLauncher/main.c b/Tools/EWebLauncher/main.c
+index 413f146..9e3fead 100644
+--- a/Tools/EWebLauncher/main.c
++++ b/Tools/EWebLauncher/main.c
+@@ -639,12 +639,6 @@ on_browser_del(void *data, Evas *evas, Evas_Object *browser, void *event)
+     evas_object_event_callback_del(app->browser, EVAS_CALLBACK_DEL, on_browser_del);
+ }
+ 
+-static void
+-on_closeWindow(Ecore_Evas *ee)
+-{
+-    browserDestroy(ee);
+-}
+-
+ static int
+ quit(Eina_Bool success, const char *msg)
+ {

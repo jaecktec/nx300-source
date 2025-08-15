@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/bin
+/usr/sbin
+/usr/share
+/usr/share/doc
+/usr/share/doc/libasl
+/usr/share/doc/libasl/copyright
+/usr/share/doc/libasl/changelog.gz
+/usr/lib
+/usr/lib/libasl.so

@@ -1,0 +1,5 @@
+ce5b985fb309dcaca87e278560da60e3  usr/include/X11/extensions/XI.h
+0942a84aed4658c3969bff73e6acba9a  usr/include/X11/extensions/XI2.h
+78bde5ff7e61fcc5c115ed6a391dd01d  usr/include/X11/extensions/XI2proto.h
+c864a525ba73ffa99df37fb746246a30  usr/include/X11/extensions/XIproto.h
+f55a21b31a57512b08b4ba4751ea0fe8  usr/lib/pkgconfig/inputproto.pc

@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/include
+/usr/include/alg
+/usr/include/alg/BaseK.h
+/usr/include/alg/ObjectTracking_Segment.h
+/usr/include/alg/FloodFill.h
+/usr/include/alg/OT_Typedef.h
+/usr/include/alg/CDib_YCC.h
+/usr/include/alg/ObjectTracking.h
+/usr/include/alg/ImageSegment.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/di-alg-tracking.pc

@@ -1,0 +1,5 @@
+999945635acf5262688158427c3e2b11  opt/etc/logmessage.conf
+e9f8c9e25602bc4f6fb8834667ca9a5e  usr/bin/mmlogviewer
+fe2c88df05856dfb0d3817df46917ba0  usr/lib/libmm_log.so.0.0.0
+912847ddc14dea0721a9d1159ff4ebf8  usr/share/doc/libmm-log/changelog.Debian.gz
+5015760460e4faaec47ddc6e769ebb5d  usr/share/doc/libmm-log/copyright

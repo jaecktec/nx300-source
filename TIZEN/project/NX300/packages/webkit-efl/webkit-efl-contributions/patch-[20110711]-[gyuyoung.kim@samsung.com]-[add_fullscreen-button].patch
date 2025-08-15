@@ -1,0 +1,242 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 700a761..d2c0e24 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,18 @@
++2011-07-10  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Add fullscreen button to media control UI.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Implement paintMediaFullscreenButton and Emit fullscreen signal.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * platform/efl/RenderThemeEfl.cpp:
++        (WebCore::RenderThemeEfl::edjeGroupFromFormType):
++        (WebCore::RenderThemeEfl::emitMediaButtonSignal):
++        (WebCore::RenderThemeEfl::paintMediaFullscreenButton):
++        * platform/efl/RenderThemeEfl.h:
++
+ 2011-07-10  Emil A Eklund  <eae@chromium.org>
+ 
+         Switch updateHitTestResult to to new layout types
+diff --git a/Source/WebCore/platform/efl/RenderThemeEfl.cpp b/Source/WebCore/platform/efl/RenderThemeEfl.cpp
+index 61351f5..984930f 100644
+--- a/Source/WebCore/platform/efl/RenderThemeEfl.cpp
++++ b/Source/WebCore/platform/efl/RenderThemeEfl.cpp
+@@ -622,6 +622,7 @@ const char* RenderThemeEfl::edjeGroupFromFormType(FormType type) const
+         W("mediacontrol/mute_button"),
+         W("mediacontrol/seekforward_button"),
+         W("mediacontrol/seekbackward_button"),
++        W("mediacontrol/fullscreen_button"),
+ #endif
+ #undef W
+         0
+@@ -1135,6 +1136,8 @@ bool RenderThemeEfl::emitMediaButtonSignal(FormType formType, MediaControlElemen
+         edje_object_signal_emit(entry->o, "seekforward", "");
+     else if (mediaElementType == MediaSeekBackButton)
+         edje_object_signal_emit(entry->o, "seekbackward", "");
++    else if (mediaElementType == MediaFullscreenButton)
++        edje_object_signal_emit(entry->o, "fullscreen", "");
+     else
+         return false;
+ 
+@@ -1153,8 +1156,14 @@ String RenderThemeEfl::formatMediaControlsCurrentTime(float currentTime, float d
+ 
+ bool RenderThemeEfl::paintMediaFullscreenButton(RenderObject* object, const PaintInfo& info, const IntRect& rect)
+ {
+-    notImplemented();
+-    return false;
++    Node* mediaNode = object->node() ? object->node()->shadowAncestorNode() : 0;
++    if (!mediaNode || (!mediaNode->hasTagName(videoTag)))
++        return false;
++
++    if (!emitMediaButtonSignal(FullScreenButton, MediaFullscreenButton, rect))
++        return false;
++
++    return paintThemePart(object, FullScreenButton, info, rect);
+ }
+ 
+ bool RenderThemeEfl::paintMediaMuteButton(RenderObject* object, const PaintInfo& info, const IntRect& rect)
+diff --git a/Source/WebCore/platform/efl/RenderThemeEfl.h b/Source/WebCore/platform/efl/RenderThemeEfl.h
+index da1c514..bc5cb67 100644
+--- a/Source/WebCore/platform/efl/RenderThemeEfl.h
++++ b/Source/WebCore/platform/efl/RenderThemeEfl.h
+@@ -63,6 +63,7 @@ enum FormType { // KEEP IN SYNC WITH edjeGroupFromFormType()
+     MuteUnMuteButton,
+     SeekForwardButton,
+     SeekBackwardButton,
++    FullScreenButton,
+ #endif
+     FormTypeLast
+ };
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 993df73..cc64141 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,24 @@
++2011-07-10  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Add fullscreen button to media control UI.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Implement functions for full screen in ChrmeClientEfl in order to display a full screen button on media control UI.
++        When full screen mode is requested by the button, the functions are called by Document. So, if there are no implementated
++        functions, full screen button is not shown.
++        In addition, an .edc file and an image are added for full screen button.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * DefaultTheme/default.edc:
++        * DefaultTheme/widget/mediacontrol/fullscreenbutton/fullscreen_button.edc: Added.
++        * DefaultTheme/widget/mediacontrol/fullscreenbutton/fullscreenbutton.png: Added.
++        * WebCoreSupport/ChromeClientEfl.cpp:
++        (WebCore::ChromeClientEfl::supportsFullScreenForElement):
++        (WebCore::ChromeClientEfl::enterFullScreenForElement):
++        (WebCore::ChromeClientEfl::exitFullScreenForElement):
++        * WebCoreSupport/ChromeClientEfl.h:
++
+ 2011-06-29  Kangil Han  <kangil.han@samsung.com>
+ 
+         Reviewed by Kenneth Rohde Christiansen.
+diff --git a/Source/WebKit/efl/DefaultTheme/default.edc b/Source/WebKit/efl/DefaultTheme/default.edc
+index e6fbde5..c484f21 100644
+--- a/Source/WebKit/efl/DefaultTheme/default.edc
++++ b/Source/WebKit/efl/DefaultTheme/default.edc
+@@ -80,4 +80,5 @@ collections {
+ #include "widget/mediacontrol/mutebutton/mute_button.edc"
+ #include "widget/mediacontrol/seekforwardbutton/seekforward_button.edc"
+ #include "widget/mediacontrol/seekbackwardbutton/seekbackward_button.edc"
++#include "widget/mediacontrol/fullscreenbutton/fullscreen_button.edc"
+ }
+diff --git a/Source/WebKit/efl/DefaultTheme/widget/mediacontrol/fullscreenbutton/fullscreen_button.edc b/Source/WebKit/efl/DefaultTheme/widget/mediacontrol/fullscreenbutton/fullscreen_button.edc
+new file mode 100644
+index 0000000..374a282
+--- /dev/null
++++ b/Source/WebKit/efl/DefaultTheme/widget/mediacontrol/fullscreenbutton/fullscreen_button.edc
+@@ -0,0 +1,50 @@
++/*
++    Copyright (C) 2008,2009 INdT - Instituto Nokia de Tecnologia
++    Copyright (C) 2009,2010 ProFUSION embedded systems
++    Copyright (C) 2011 Samsung Electronics
++
++    This file is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This file is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++*/
++
++   group {
++      name: "webkit/widget/mediacontrol/fullscreen_button";
++
++      images {
++         image: "widget/mediacontrol/fullscreenbutton/fullscreenbutton.png" COMP;
++      }
++
++      parts {
++         part {
++            name: "fullscreen_button";
++            type: IMAGE;
++            description { state: "default" 0.0;
++               min: 25 25;
++            }
++            description { state: "fullscreen" 0.0;
++               inherit: "default" 0.0;
++               image.normal: "widget/mediacontrol/fullscreenbutton/fullscreenbutton.png";
++            }
++         }
++      }
++
++      programs {
++         program {
++             signal: "fullscreen";
++             action: STATE_SET "fullscreen" 0.0;
++             target: "fullscreen_button";
++         }
++      }
++   }
+diff --git a/Source/WebKit/efl/DefaultTheme/widget/mediacontrol/fullscreenbutton/fullscreenbutton.png b/Source/WebKit/efl/DefaultTheme/widget/mediacontrol/fullscreenbutton/fullscreenbutton.png
+new file mode 100755
+index 0000000000000000000000000000000000000000..d6d487e136cee3cb3e74e9cabc329f66c432afdb
+GIT binary patch
+literal 892
+zcmV-?1B3jDP)<h;3K|Lk000e1NJLTq002n<002k`0{{R3jqxZ;00001b5ch_0zklh
+z#Q*>SO;Ai!MF0Q*0000S8yGP#D^pTQe*ge`004CW0C4~SYybdh003qH0Av6FVgLYP
+z003YB0Db@fcK`rz003(M0Am0Ec>n-t2ncTg0BQgLa{vH%8yj)}0BryOZU6vi004LZ
+z0CoTXX8-_Y003nK1aJ`%Y6u8y4GnP-5q=mLeE<M+1qF2p33(hGdKVXD1O#jd2z($Q
+zXl7i0e}9Jn0E++si~s<L004vl0EY$!h5!J7004#x3W5Ltg8%@54-b+*KaL<ElQA)g
+zGBS=iIgueDh$twKIy#9dDVj`7pGr!bNJyqbL#JI`pi4`(W@fQ+a<g=FsA6KeXJ@i=
+zbGdhSzl@B(hK9L=gU5}H#+R4LpP$*iz1FX<)3UPHwYA&7zt5wi*}lHYprGB^!~ehl
+z;>*kF-rnfl-Qv;F<<ryS($ezs^6cj3?&#?4=jW4eyl?;j00DGTPE!Ct=GbNc000Sa
+zNLh0L02dMf02dMgXP?qi0000PbVXQnQ*UN;cVTj608MFQa&L2QW^^D=W@c$)Wq<88
+zaR2}TmPtfGR9M69*Vj_QKokaGPzjJgmY8Tj1O*klq96$N-g__D1r_xDFWqcJk&@Xn
+zX1rkb+%R)UzARh*2^Nca^=M8piAhYVBWcVEs3s%H3Myl1oVxxXJ(2qUWK#V~=Iu=L
+zq&#&oDR1NK4ks_T+#*8j`hB~x_(VLB^hnLJpwLS#I;4oG^`tn2^T|{ynda=O7b5vo
+z0=ZG!)z7cFo=ST-$=}XHq<|dMAaSlxIx)}l9i4tv4ut^{kFQq5uD!B3&Mr8#!76Tg
+zi43SaQ@LInUNU|3l7gYdT(za&Cl8^Q@aiAb*hLpT_)B^TMJ{V@$V@K+NYNLAy`769
+zvrbE4iDiK<9U2=)^ipE$-2mDIoV(cc@@p+8y8_9A85=iyQyseP3qrD>pObt8r`4dl
+zL0A?@c0Z1f?Mmo4;KhLhIKd7z;KUiV`cVe$XkAbiIAuO4;IJEd`*q;fNEeg^AwdXh
+zIV46(((Zovs|(2jmrGH|EokJd2tADIO|8pLuxam4jS#5efBs7`iAnV+nN^>Bm4SIX
+S3VVnE0000<MNUMnLSTZ`Ensv2
+
+literal 0
+HcmV?d00001
+
+diff --git a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
+index 4e00fb1..a5fb8e6 100644
+--- a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
+@@ -564,4 +564,25 @@ ChromeClient::CompositingTriggerFlags ChromeClientEfl::allowedCompositingTrigger
+ }
+ #endif
+ 
++#if ENABLE(FULLSCREEN_API)
++bool ChromeClientEfl::supportsFullScreenForElement(const WebCore::Element* element, bool withKeyboard)
++{
++    if (withKeyboard)
++        return false;
++
++    return true;
++}
++
++void ChromeClientEfl::enterFullScreenForElement(WebCore::Element* element)
++{
++    element->document()->webkitWillEnterFullScreenForElement(element);
++    element->document()->webkitDidEnterFullScreenForElement(element);
++}
++
++void ChromeClientEfl::exitFullScreenForElement(WebCore::Element* element)
++{
++    element->document()->webkitWillExitFullScreenForElement(element);
++    element->document()->webkitDidExitFullScreenForElement(element);
++}
++#endif
+ }
+diff --git a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h
+index 577a6fe..92c2160 100644
+--- a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h
++++ b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h
+@@ -132,6 +132,12 @@ public:
+     virtual CompositingTriggerFlags allowedCompositingTriggers() const;
+ #endif
+ 
++#if ENABLE(FULLSCREEN_API)
++    virtual bool supportsFullScreenForElement(const WebCore::Element*, bool withKeyboard);
++    virtual void enterFullScreenForElement(WebCore::Element*);
++    virtual void exitFullScreenForElement(WebCore::Element*);
++#endif
++
+     virtual void runOpenPanel(Frame*, PassRefPtr<FileChooser>);
+     virtual void loadIconForFiles(const Vector<String>&, FileIconLoader*);
+     virtual void formStateDidChange(const Node*);

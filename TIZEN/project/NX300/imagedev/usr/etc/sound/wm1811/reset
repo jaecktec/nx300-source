@@ -1,0 +1,54 @@
+'Playback Mute':2:0,0
+'Earpiece Switch':1:0
+'RCV Switch':1:0
+'SPK Switch':1:0
+'HP Switch':1:0
+'FM In Switch':1:0
+'LINE Switch':1:0
+'HDMI Switch':1:0
+'DAC1 Switch':2:0,0
+'DAC2 Switch':2:0,0
+'Speaker Switch':2:0,0
+'Earpiece Switch':1:0
+'Headphone Switch':2:0,0
+'DAC1L Mixer AIF2 Switch':1:0
+'DAC1R Mixer AIF2 Switch':1:0
+'SPKL DAC1 Switch':1:0
+'SPKR DAC1 Switch':1:0
+'SPKL Boost SPKL Switch':1:0
+'SPKL Boost SPKR Switch':1:0
+'DAC1L Mixer AIF1.1 Switch':1:0
+'DAC1R Mixer AIF1.1 Switch':1:0
+'SPKR Boost SPKL Switch':1:0
+'SPKR Boost SPKR Switch':1:0
+'SPKR Input Switch':1:0
+'SPKL Input Switch':1:0
+'Earpiece Mixer Left Output Switch':1:0
+'Earpiece Mixer Right Output Switch':1:0
+'Right Output Mixer IN2RN Switch':1:0
+'Right Output Mixer DAC Switch':1:0
+'Left Output Mixer IN2LN Switch':1:0
+'Left Output Mixer DAC Switch':1:0
+'AIF2DAC2L Mixer AIF1.1 Switch':1:0
+'AIF2DAC2R Mixer AIF1.1 Switch':1:0
+'AIF2DAC2L Mixer AIF2 Switch':1:0
+'AIF2DAC2R Mixer AIF2 Switch':1:0
+'Speaker Mode':1:0
+'AIF2DAC2L Mixer AIF2 Switch':1:0
+'AIF2DAC2R Mixer AIF2 Switch':1:0
+'MIXINR IN2R Switch':1:0
+'MIXINL IN2L Switch':1:0
+'IN2R PGA IN2RN Switch':1:0
+'IN2L PGA IN2LN Switch':1:0
+'IN2L Switch':1:0
+'IN2R Switch':1:0
+'IN1L Switch':1:0
+'MIXINR IN1R Switch':1:0
+'MIXINL IN1L Switch':1:0
+'IN1R Switch':1:0
+'IN1R PGA IN1RP Switch':1:0
+'IN1R PGA IN1RN Switch':1:0
+'IN1L PGA IN1LP Switch':1:0
+'IN1L PGA IN1LN Switch':1:0
+'DAC1L Mixer Right Sidetone Switch':1:0
+'DAC1R Mixer Right Sidetone Switch':1:0

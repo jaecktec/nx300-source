@@ -1,0 +1,8 @@
+f23c44f59e76cd1552d0d1316bf0fa0f  usr/include/X11/extensions/Xrandr.h
+529ce29969a87c6e1f69d9b5806e13e5  usr/lib/libXrandr.a
+5e6faf36423107678c157ea336a50715  usr/lib/libXrandr.la
+249b53a8da621ef71cb49269b44e28d8  usr/lib/pkgconfig/xrandr.pc
+c4cab5ff11b1518cf477c2f34971b55b  usr/share/doc/libxrandr-dev/changelog.Debian.gz
+2e5b89af31a2a25e28fa234882226e06  usr/share/doc/libxrandr-dev/changelog.gz
+a5fbfe6bb4180a7f75ac0b0b3da3247c  usr/share/doc/libxrandr-dev/copyright
+3ad10308ae7675fde90bff0ff90daddc  usr/share/man/man3/Xrandr.3.gz

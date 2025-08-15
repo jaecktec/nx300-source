@@ -1,0 +1,17 @@
+d6340a7b57b81fc2704098136069cb57  usr/lib/debug/usr/lib/libecore.so.1.2.0
+082e654889d32ad1f21c65b0a91e4262  usr/lib/debug/usr/lib/libecore_con.so.1.2.0
+0e2a7b2a00706ffb6143d38285e16adf  usr/lib/debug/usr/lib/libecore_evas.so.1.2.0
+ee514c27b17fd889587157b77532093b  usr/lib/debug/usr/lib/libecore_fb.so.1.2.0
+2334b7c821f061fa9cd8b1eb4091a115  usr/lib/debug/usr/lib/libecore_file.so.1.2.0
+d006b47522206fdf342532db327d9754  usr/lib/debug/usr/lib/libecore_imf.so.1.2.0
+ac7e78244a94dbe2358f32a391e2124f  usr/lib/debug/usr/lib/libecore_imf_evas.so.1.2.0
+d1164ebcdfaf8c78aeadd07aa617e1d4  usr/lib/debug/usr/lib/libecore_input.so.1.2.0
+089a0c348a5e220da46ca631580de8e8  usr/lib/debug/usr/lib/libecore_input_evas.so.1.2.0
+b6568cb41d10611534ec99bc04c99d30  usr/lib/debug/usr/lib/libecore_ipc.so.1.2.0
+c663ca0d828c049d914f963665876481  usr/lib/debug/usr/lib/libecore_x.so.1.2.0
+6e3b9e9bd45a90f5acc1897db83972b4  usr/share/doc/libecore-dbg/AUTHORS
+67d61ab6f33cb9f50cc6baaf23f64970  usr/share/doc/libecore-dbg/NEWS.gz
+9e23007f5e9859377f3e07415d2496e1  usr/share/doc/libecore-dbg/README
+e8756198576f293214ad440f382fb73a  usr/share/doc/libecore-dbg/buildinfo.gz
+6ff6134be34b0a8eabecd592a8ca1a47  usr/share/doc/libecore-dbg/changelog.gz
+436078e6eba7895f1926553c0461f4cd  usr/share/doc/libecore-dbg/copyright

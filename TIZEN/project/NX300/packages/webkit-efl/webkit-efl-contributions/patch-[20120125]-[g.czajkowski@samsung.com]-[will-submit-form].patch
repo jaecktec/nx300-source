@@ -1,0 +1,303 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 17900fc..a66dc14 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,20 @@
++2012-01-24  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [WK2] Modify parameters of willSubmitForm callback.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Adds methods to FormState class to get input fields and form attributes.
++        To the input fields attributes an additional one is added which stores typed
++        text. They are used by willSubmitForm callback to pass input fields and form
++        attributes when submit button is being pressed.
++
++        * loader/FormState.cpp:
++        (WebCore::FormState::textFieldsPropertis):
++        (WebCore::FormState::formAttributes):
++        * loader/FormState.h:
++
+ 2012-01-19  Kenichi Ishibashi  <bashi@chromium.org>
+ 
+         WebKit fails IETC composition event types
+diff --git a/Source/WebCore/loader/FormState.cpp b/Source/WebCore/loader/FormState.cpp
+index 552789a..cb8cad2 100644
+--- a/Source/WebCore/loader/FormState.cpp
++++ b/Source/WebCore/loader/FormState.cpp
+@@ -29,11 +29,16 @@
+ #include "config.h"
+ #include "FormState.h"
+ 
++#include "FormAssociatedElement.h"
+ #include "Frame.h"
+ #include "HTMLFormElement.h"
++#include "HTMLInputElement.h"
++#include "HTMLNames.h"
+ 
+ namespace WebCore {
+ 
++static String currentValueKey = "currentValue";
++
+ inline FormState::FormState(PassRefPtr<HTMLFormElement> form, StringPairVector& textFieldValuesToAdopt, PassRefPtr<Frame> sourceFrame, FormSubmissionTrigger formSubmissionTrigger)
+     : m_form(form)
+     , m_sourceFrame(sourceFrame)
+@@ -47,4 +52,48 @@ PassRefPtr<FormState> FormState::create(PassRefPtr<HTMLFormElement> form, String
+     return adoptRef(new FormState(form, textFieldValuesToAdopt, sourceFrame, formSubmissionTrigger));
+ }
+ 
++const Vector<HashMap<String, String> > FormState::textFieldsPropertis() const
++{
++    Vector<HashMap<String, String> > textFieldsPropertis;
++    for (size_t i = 0; i < m_form->associatedElements().size(); ++i) {
++        FormAssociatedElement* control = m_form->associatedElements()[i];
++        if (!control)
++            continue;
++
++        HTMLElement* htmlElement = toHTMLElement(control);
++        if (!htmlElement || !htmlElement->hasTagName(HTMLNames::inputTag))
++            continue;
++
++        HTMLInputElement* inputElement = static_cast<HTMLInputElement*>(htmlElement);
++        if (!inputElement || !inputElement->isTextField() || !inputElement->hasAttributes())
++            continue;
++
++        HashMap<String, String> elementProperties;
++        NamedNodeMap* elementAttributes = inputElement->attributes(true);
++        for (size_t j = 0; j < elementAttributes->length(); ++j) {
++            Attribute* attribute = elementAttributes->attributeItem(j);
++            if (!attribute)
++                continue;
++            elementProperties.set(attribute->name().toString(), attribute->value().string());
++        }
++        elementProperties.set(currentValueKey, inputElement->value());
++
++        textFieldsPropertis.append(elementProperties);
++    }
++    return textFieldsPropertis;
++}
++
++const HashMap<String, String> FormState::formAttributes() const
++{
++    HashMap<String, String> formAttributes;
++    if (m_form->hasAttributes()) {
++        NamedNodeMap* attributes = m_form->attributes(true);
++        for (size_t i = 0; i < attributes->length(); ++i) {
++            Attribute* attribute = attributes->attributeItem(i);
++            formAttributes.set(attribute->name().toString(), attribute->value().string());
++        }
++    }
++    return formAttributes;
++}
++
+ }
+diff --git a/Source/WebCore/loader/FormState.h b/Source/WebCore/loader/FormState.h
+index da7985d..81bf6b5 100644
+--- a/Source/WebCore/loader/FormState.h
++++ b/Source/WebCore/loader/FormState.h
+@@ -30,6 +30,7 @@
+ #define FormState_h
+ 
+ #include "PlatformString.h"
++#include <wtf/HashMap.h>
+ #include <wtf/RefCounted.h>
+ 
+ namespace WebCore {
+@@ -52,6 +53,9 @@ namespace WebCore {
+         const StringPairVector& textFieldValues() const { return m_textFieldValues; }
+         Frame* sourceFrame() const { return m_sourceFrame.get(); }
+         FormSubmissionTrigger formSubmissionTrigger() const { return m_formSubmissionTrigger; }
++        // Returns list of input fields' attributes. An additional property "currentValue" is added which stores typed text to input field.
++        const Vector<HashMap<String, String> > textFieldsPropertis() const;
++        const HashMap<String, String> formAttributes() const;
+ 
+     private:
+         FormState(PassRefPtr<HTMLFormElement>, StringPairVector& textFieldValuesToAdopt, PassRefPtr<Frame>, FormSubmissionTrigger);
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index b11cffc..2690c60 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,27 @@
++2012-01-24  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [WK2] Modify parameters of willSubmitForm callback.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Modify parameters of willSubmitForm by changing WKDictionaryRef type to WKArrayRef<WKDictionary>
++        to allow passing all input fields' properties, not only pairs input field's name and typed text.
++        They can be obtained in the sam order as they occurr on page. Each item of array contains all
++        attributes of input fields (like type=text or type=password) as key-value hash map.
++        Additionally form's atrributes are added to willSubmitForm callback to associate input fields with form.
++
++        * UIProcess/API/C/WKPage.h:
++        * UIProcess/WebFormClient.cpp:
++        (WebKit::WebFormClient::willSubmitForm):
++        * UIProcess/WebFormClient.h:
++        * UIProcess/WebPageProxy.cpp:
++        (WebKit::WebPageProxy::willSubmitForm):
++        * UIProcess/WebPageProxy.h:
++        * UIProcess/WebPageProxy.messages.in:
++        * WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp:
++        (WebKit::WebFrameLoaderClient::dispatchWillSubmitForm):
++
+ 2012-01-21  Timothy Hatcher  <timothy@apple.com>
+ 
+         Make WebKit2 remember the height of the Web Inspector when it is docked.
+diff --git a/Source/WebKit2/UIProcess/API/C/WKPage.h b/Source/WebKit2/UIProcess/API/C/WKPage.h
+index 1de7062..1785c9b 100644
+--- a/Source/WebKit2/UIProcess/API/C/WKPage.h
++++ b/Source/WebKit2/UIProcess/API/C/WKPage.h
+@@ -130,7 +130,7 @@ typedef struct WKPagePolicyClient WKPagePolicyClient;
+ enum { kWKPagePolicyClientCurrentVersion = 0 };
+ 
+ // Form Client.
+-typedef void (*WKPageWillSubmitFormCallback)(WKPageRef page, WKFrameRef frame, WKFrameRef sourceFrame, WKDictionaryRef values, WKTypeRef userData, WKFormSubmissionListenerRef listener, const void* clientInfo);
++typedef void (*WKPageWillSubmitFormCallback)(WKPageRef page, WKFrameRef frame, WKFrameRef sourceFrame, WKArrayRef textFieldsProperties, WKDictionaryRef formAttributes, WKTypeRef userData, WKFormSubmissionListenerRef listener, const void* clientInfo);
+ 
+ struct WKPageFormClient {
+     int                                                                 version;
+diff --git a/Source/WebKit2/UIProcess/WebFormClient.cpp b/Source/WebKit2/UIProcess/WebFormClient.cpp
+index ecddbcc..afe22db 100644
+--- a/Source/WebKit2/UIProcess/WebFormClient.cpp
++++ b/Source/WebKit2/UIProcess/WebFormClient.cpp
+@@ -26,24 +26,36 @@
+ #include "config.h"
+ #include "WebFormClient.h"
+ 
++#include "ImmutableArray.h"
+ #include "ImmutableDictionary.h"
+ #include "WKAPICast.h"
+ #include "WebString.h"
++#include <wtf/HashMap.h>
+ #include <wtf/text/WTFString.h>
+ 
+ namespace WebKit {
+ 
+-bool WebFormClient::willSubmitForm(WebPageProxy* page, WebFrameProxy* frame, WebFrameProxy* sourceFrame, const Vector<std::pair<String, String> >& textFieldValues, APIObject* userData, WebFormSubmissionListenerProxy* listener)
++bool WebFormClient::willSubmitForm(WebPageProxy* page, WebFrameProxy* frame, WebFrameProxy* sourceFrame, const Vector<HashMap<String, String> > textFieldsProperties, const HashMap<String, String> formAttributes, APIObject* userData, WebFormSubmissionListenerProxy* listener)
+ {
+     if (!m_client.willSubmitForm)
+         return false;
+ 
+-    ImmutableDictionary::MapType map;
+-    for (size_t i = 0; i < textFieldValues.size(); ++i)
+-        map.set(textFieldValues[i].first, WebString::create(textFieldValues[i].second));
+-    RefPtr<ImmutableDictionary> textFieldsMap = ImmutableDictionary::adopt(map);
++    Vector<RefPtr<APIObject> > textfieldsPropertiesArray;
++    for (size_t i = 0; i < textFieldsProperties.size(); ++i) {
++        ImmutableDictionary::MapType fieldPropertiesMap;
++        HashMap<String, String>::const_iterator begin = textFieldsProperties[i].begin();
++        for (HashMap<String, String>::const_iterator it = begin; it != textFieldsProperties[i].end(); ++it)
++            fieldPropertiesMap.set(it->first, WebString::create(it->second));
+ 
+-    m_client.willSubmitForm(toAPI(page), toAPI(frame), toAPI(sourceFrame), toAPI(textFieldsMap.get()), toAPI(userData), toAPI(listener), m_client.clientInfo);
++        textfieldsPropertiesArray.append(ImmutableDictionary::adopt(fieldPropertiesMap).get());
++    }
++
++    ImmutableDictionary::MapType formAttributesMap;
++    HashMap<String, String>::const_iterator begin = formAttributes.begin();
++    for (HashMap<String, String>::const_iterator it = begin; it != formAttributes.end(); ++it)
++        formAttributesMap.set(it->first, WebString::create(it->second));
++
++    m_client.willSubmitForm(toAPI(page), toAPI(frame), toAPI(sourceFrame), toAPI(ImmutableArray::adopt(textfieldsPropertiesArray).get()), toAPI(ImmutableDictionary::adopt(formAttributesMap).get()), toAPI(userData), toAPI(listener), m_client.clientInfo);
+     return true;
+ }
+ 
+diff --git a/Source/WebKit2/UIProcess/WebFormClient.h b/Source/WebKit2/UIProcess/WebFormClient.h
+index 0592523..453bbaa 100644
+--- a/Source/WebKit2/UIProcess/WebFormClient.h
++++ b/Source/WebKit2/UIProcess/WebFormClient.h
+@@ -30,7 +30,9 @@
+ #include "WKPage.h"
+ #include <utility>
+ #include <wtf/Forward.h>
++#include <wtf/HashMap.h>
+ #include <wtf/Vector.h>
++#include <wtf/text/WTFString.h>
+ 
+ namespace WebKit {
+ 
+@@ -41,7 +43,7 @@ class WebFormSubmissionListenerProxy;
+ 
+ class WebFormClient : public APIClient<WKPageFormClient, kWKPageFormClientCurrentVersion> {
+ public:
+-    bool willSubmitForm(WebPageProxy*, WebFrameProxy*, WebFrameProxy*, const Vector<std::pair<String, String> >& textFieldValues, APIObject* userData, WebFormSubmissionListenerProxy*); 
++    bool willSubmitForm(WebPageProxy*, WebFrameProxy*, WebFrameProxy*, const Vector<HashMap<String, String> > textFieldsProperties, HashMap<String, String> formAttributes, APIObject* userData, WebFormSubmissionListenerProxy*);
+ };
+ 
+ } // namespace WebKit
+diff --git a/Source/WebKit2/UIProcess/WebPageProxy.cpp b/Source/WebKit2/UIProcess/WebPageProxy.cpp
+index 37f03e3..f99e2da 100644
+--- a/Source/WebKit2/UIProcess/WebPageProxy.cpp
++++ b/Source/WebKit2/UIProcess/WebPageProxy.cpp
+@@ -2029,7 +2029,7 @@ void WebPageProxy::unableToImplementPolicy(uint64_t frameID, const ResourceError
+ 
+ // FormClient
+ 
+-void WebPageProxy::willSubmitForm(uint64_t frameID, uint64_t sourceFrameID, const StringPairVector& textFieldValues, uint64_t listenerID, CoreIPC::ArgumentDecoder* arguments)
++void WebPageProxy::willSubmitForm(uint64_t frameID, uint64_t sourceFrameID, const Vector<HashMap<String, String> >& textFieldsProperties, HashMap<String, String> formAttributes, uint64_t listenerID, CoreIPC::ArgumentDecoder* arguments)
+ {
+     RefPtr<APIObject> userData;
+     WebContextUserMessageDecoder messageDecoder(userData, m_process->context());
+@@ -2043,7 +2043,7 @@ void WebPageProxy::willSubmitForm(uint64_t frameID, uint64_t sourceFrameID, cons
+     MESSAGE_CHECK(sourceFrame);
+ 
+     RefPtr<WebFormSubmissionListenerProxy> listener = frame->setUpFormSubmissionListenerProxy(listenerID);
+-    if (!m_formClient.willSubmitForm(this, frame, sourceFrame, textFieldValues.stringPairVector(), userData.get(), listener.get()))
++    if (!m_formClient.willSubmitForm(this, frame, sourceFrame, textFieldsProperties, formAttributes, userData.get(), listener.get()))
+         listener->continueSubmission();
+ }
+ 
+diff --git a/Source/WebKit2/UIProcess/WebPageProxy.h b/Source/WebKit2/UIProcess/WebPageProxy.h
+index 69ce98b..9f124d2 100644
+--- a/Source/WebKit2/UIProcess/WebPageProxy.h
++++ b/Source/WebKit2/UIProcess/WebPageProxy.h
+@@ -663,7 +663,7 @@ private:
+     void decidePolicyForResponse(uint64_t frameID, const WebCore::ResourceResponse&, const WebCore::ResourceRequest&, uint64_t listenerID, CoreIPC::ArgumentDecoder* arguments, bool& receivedPolicyAction, uint64_t& policyAction, uint64_t& downloadID);
+     void unableToImplementPolicy(uint64_t frameID, const WebCore::ResourceError&, CoreIPC::ArgumentDecoder* arguments);
+ 
+-    void willSubmitForm(uint64_t frameID, uint64_t sourceFrameID, const StringPairVector& textFieldValues, uint64_t listenerID, CoreIPC::ArgumentDecoder*);
++    void willSubmitForm(uint64_t frameID, uint64_t sourceFrameID, const Vector<HashMap<String, String> > &textFieldsProperties, HashMap<String, String> formAttributes, uint64_t listenerID, CoreIPC::ArgumentDecoder*);
+ 
+     // Resource load client
+     void didInitiateLoadForResource(uint64_t frameID, uint64_t resourceIdentifier, const WebCore::ResourceRequest&, bool pageIsProvisionallyLoading);
+diff --git a/Source/WebKit2/UIProcess/WebPageProxy.messages.in b/Source/WebKit2/UIProcess/WebPageProxy.messages.in
+index e0d90c1..679e914 100644
+--- a/Source/WebKit2/UIProcess/WebPageProxy.messages.in
++++ b/Source/WebKit2/UIProcess/WebPageProxy.messages.in
+@@ -132,7 +132,7 @@ messages -> WebPageProxy {
+     DidFinishLoadingDataForCustomRepresentation(WTF::String suggestedFilename, CoreIPC::DataReference data)
+ 
+     # Forms messages
+-    WillSubmitForm(uint64_t frameID, uint64_t sourceFrameID, WebKit::StringPairVector textFieldValues, uint64_t listenerID, WebKit::InjectedBundleUserMessageEncoder userData)
++    WillSubmitForm(uint64_t frameID, uint64_t sourceFrameID, Vector<HashMap<String,String> > textFieldsProperties, HashMap<String,String> formAttributes, uint64_t listenerID, WebKit::InjectedBundleUserMessageEncoder userData)
+ 
+     # Callback messages
+     VoidCallback(uint64_t callbackID)
+diff --git a/Source/WebKit2/WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp b/Source/WebKit2/WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp
+index a20a496..6461d12 100644
+--- a/Source/WebKit2/WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp
++++ b/Source/WebKit2/WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp
+@@ -721,15 +721,16 @@ void WebFrameLoaderClient::dispatchWillSubmitForm(FramePolicyFunction function,
+     HTMLFormElement* form = formState->form();
+     WebFrame* sourceFrame = static_cast<WebFrameLoaderClient*>(formState->sourceFrame()->loader()->client())->webFrame();    
+     const Vector<std::pair<String, String> >& values = formState->textFieldValues();
++    const Vector<HashMap<String, String> > textFieldsProperties = formState->textFieldsPropertis();
++    const HashMap<String, String> formAttributes = formState->formAttributes();
+ 
+     RefPtr<APIObject> userData;
+     webPage->injectedBundleFormClient().willSubmitForm(webPage, form, m_frame, sourceFrame, values, userData);
+ 
+ 
+     uint64_t listenerID = m_frame->setUpPolicyListener(function);
+-    StringPairVector valuesVector(values);
+ 
+-    webPage->send(Messages::WebPageProxy::WillSubmitForm(m_frame->frameID(), sourceFrame->frameID(), valuesVector, listenerID, InjectedBundleUserMessageEncoder(userData.get())));
++    webPage->send(Messages::WebPageProxy::WillSubmitForm(m_frame->frameID(), sourceFrame->frameID(), textFieldsProperties, formAttributes, listenerID, InjectedBundleUserMessageEncoder(userData.get())));
+ }
+ 
+ void WebFrameLoaderClient::dispatchDidLoadMainResource(DocumentLoader*)

@@ -1,0 +1,3 @@
+kcontrol "Speaker Mixer Volume" = "1"
+kcontrol "Speaker Volume" = "1"
+kcontrol "Speaker Boost Volume" = "1"

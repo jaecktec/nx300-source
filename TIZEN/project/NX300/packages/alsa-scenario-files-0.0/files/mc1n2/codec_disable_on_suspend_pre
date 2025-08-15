@@ -1,0 +1,3 @@
+kcontrol "Enable Codec" = "1"
+kcontrol "Enable on Suspend" = "1"
+kcontrol "Disable Codec" = "1"

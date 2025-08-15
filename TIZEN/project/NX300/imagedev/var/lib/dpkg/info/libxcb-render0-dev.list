@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/include
+/usr/include/xcb
+/usr/include/xcb/render.h
+/usr/lib
+/usr/lib/libxcb-render.a
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/xcb-render.pc
+/usr/lib/libxcb-render.la
+/usr/lib/libxcb-render.so

@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "خطأ في الصفحة"
+
+msgid "Web page temporarily not available"
+msgstr "صفحة الويب غير متاحة مؤقتا"
+
+msgid "Web page not available"
+msgstr "صفحة الويب‬ غير متاحة"
+
+msgid "Failed to load frames"
+msgstr "فشل تحميل إطارات"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "حدث الخطأ التالي أثناء استرداد صفحة الويب %s."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "يتعذر استرداد صفحة الويب. (ربما يوجد عطل مؤقت بصفحة الويب أو تم نقلها إلى عنوان URL جديد)"
+
+msgid "The most likely cause is given below"
+msgstr "السبب الأرجح موضح أدناه"
+
+msgid "Network connection not established normally"
+msgstr "لم يتم إنشاء اتصال الشبكة بطريقة عادية"
+
+msgid "Check Web page URL"
+msgstr "تحقق من عنوان URL لصفحة الويب"
+
+msgid "Reload Web page later"
+msgstr "إعادة تحميل صفحة الويب لاحقا"
+

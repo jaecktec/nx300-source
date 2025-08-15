@@ -1,0 +1,11 @@
+prefix = /usr
+exec_prefix= ${prefix}
+libdir = ${exec_prefix}/lib
+includedir = ${prefix}/include
+
+Name : avsysaudio
+Description : Multimedia Framework AV system Audio Library
+Requires : alsa libascenario mm-log libpulse-simple
+Version : 1.0
+Libs : -L${libdir} -lavsysaudio -lrt -lpthread 
+Cflags : -I${includedir}/avsystem

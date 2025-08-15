@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libdrm.so.2.4.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/libdrm2-dbg
+/usr/share/doc/libdrm2-dbg/copyright
+/usr/share/doc/libdrm2-dbg/changelog.Debian.gz
+/usr/share/doc/libdrm2-dbg/changelog.gz

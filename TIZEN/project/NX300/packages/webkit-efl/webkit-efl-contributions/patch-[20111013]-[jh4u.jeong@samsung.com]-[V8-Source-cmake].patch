@@ -1,0 +1,99 @@
+diff --git a/ChangeLog b/ChangeLog
+index d00a9e3..37fa9d3 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,16 @@
++2011-10-13  Jaehoon Jeong  <jh4u.jeong@samsung.com>
++
++        Reviewed by NOBODY (OOPS!).
++
++        [CMAKE] Add configurations of cmake files according to JavaScript engine
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Add configurations of module directories, compiler flags and prefix of factory classes
++        which generate element classes in DOM window accorting to JavaScript engine
++
++        * Source/CMakeLists.txt:
++        * Source/cmake/WebKitMacros.cmake:
++
+ 2011-10-04  Scott Graham  <scottmg@chromium.org>
+ 
+         Add GAMEPAD feature flag
+diff --git a/Source/CMakeLists.txt b/Source/CMakeLists.txt
+index 93a0fdf..f31c749 100644
+--- a/Source/CMakeLists.txt
++++ b/Source/CMakeLists.txt
+@@ -46,6 +46,21 @@ IF (${RET} EQUAL -1)
+ ENDIF ()
+ 
+ # -----------------------------------------------------------------------------
++# Determine which javascript engine will be used (JavaScriptCore is the default)
++# -----------------------------------------------------------------------------
++SET(ALL_JAVASCRIPT_ENGINES JSC V8)
++SET(JS_ENGINE "JSC" CACHE STRING "choose which javascrit engine to use (one of ${ALL_JAVASCRIPT_ENGINES})")
++
++IF (${JS_ENGINE} STREQUAL "V8")
++    ADD_DEFINITIONS(-DWTF_USE_V8=1)
++    SET(WTF_USE_V8 1)
++    SET(JAVASCRIPT_PREFIX "V8")
++ELSE ()
++    SET(WTF_USE_V8 0)
++    SET(JAVASCRIPT_PREFIX "JS")
++ENDIF ()
++
++# -----------------------------------------------------------------------------
+ # Find common packages (used by all ports)
+ # -----------------------------------------------------------------------------
+ FIND_PACKAGE(BISON REQUIRED)
+@@ -127,7 +142,11 @@ INCLUDE(WebKitPackaging)
+ # -----------------------------------------------------------------------------
+ # Add module directories
+ # -----------------------------------------------------------------------------
+-ADD_SUBDIRECTORY(JavaScriptCore)
++IF (WTF_USE_V8)
++    ADD_SUBDIRECTORY(JavaScriptCore/wtf)
++ELSE ()
++    ADD_SUBDIRECTORY(JavaScriptCore)
++ENDIF ()
+ ADD_SUBDIRECTORY(WebCore)
+ 
+ IF (ENABLE_WEBKIT)
+@@ -147,7 +166,9 @@ INCLUDE_IF_EXISTS(${TOOLS_DIR}/CMakeLists${PORT}.txt)
+ # Set compiler flags for all targets
+ # -----------------------------------------------------------------------------
+ WEBKIT_SET_EXTRA_COMPILER_FLAGS(${WTF_LIBRARY_NAME})
+-WEBKIT_SET_EXTRA_COMPILER_FLAGS(${JavaScriptCore_LIBRARY_NAME})
++IF (NOT WTF_USE_V8)
++    WEBKIT_SET_EXTRA_COMPILER_FLAGS(${JavaScriptCore_LIBRARY_NAME})
++ENDIF ()
+ WEBKIT_SET_EXTRA_COMPILER_FLAGS(${WebCore_LIBRARY_NAME})
+ 
+ IF (ENABLE_WEBKIT)
+diff --git a/Source/cmake/WebKitMacros.cmake b/Source/cmake/WebKitMacros.cmake
+index 1027ff3..43a800e 100644
+--- a/Source/cmake/WebKitMacros.cmake
++++ b/Source/cmake/WebKitMacros.cmake
+@@ -44,6 +44,12 @@ MACRO (GENERATE_DOM_NAMES _namespace _attrs)
+     SET(_extradef)
+     SET(_tags)
+ 
++    IF (WTF_USE_V8)
++        SET(_wrapperFactory --wrapperFactoryV8)
++    ELSE ()
++        SET(_wrapperFactory --wrapperFactory)
++    ENDIF ()
++
+     FOREACH (f ${ARGN})
+         IF (_tags)
+             SET(_extradef "${_extradef} ${f}")
+@@ -53,8 +59,8 @@ MACRO (GENERATE_DOM_NAMES _namespace _attrs)
+     ENDFOREACH ()
+ 
+     IF (_tags)
+-        SET(_arguments "${_arguments}" --tags ${_tags} --factory --wrapperFactory)
+-        SET(_outputfiles "${_outputfiles}" ${DERIVED_SOURCES_WEBCORE_DIR}/${_namespace}ElementFactory.cpp ${DERIVED_SOURCES_WEBCORE_DIR}/${_namespace}ElementFactory.h ${DERIVED_SOURCES_WEBCORE_DIR}/JS${_namespace}ElementWrapperFactory.cpp ${DERIVED_SOURCES_WEBCORE_DIR}/JS${_namespace}ElementWrapperFactory.h)
++        SET(_arguments "${_arguments}" --tags ${_tags} --factory ${_wrapperFactory})
++        SET(_outputfiles "${_outputfiles}" ${DERIVED_SOURCES_WEBCORE_DIR}/${_namespace}ElementFactory.cpp ${DERIVED_SOURCES_WEBCORE_DIR}/${_namespace}ElementFactory.h ${DERIVED_SOURCES_WEBCORE_DIR}/${JAVASCRIPT_PREFIX}${_namespace}ElementWrapperFactory.cpp ${DERIVED_SOURCES_WEBCORE_DIR}/${JAVASCRIPT_PREFIX}${_namespace}ElementWrapperFactory.h)
+     ENDIF ()
+ 
+     IF (_extradef)

@@ -1,0 +1,15 @@
+/.
+/etc
+/etc/rc.d
+/etc/rc.d/init.d
+/etc/rc.d/init.d/vconf-init
+/opt
+/opt/var
+/opt/var/kdb
+/opt/var/kdb/kdb_first_boot
+/usr
+/usr/bin
+/usr/bin/vconftool
+/usr/lib
+/usr/lib/libvconf.so.0.2.12
+/usr/lib/libvconf.so.0

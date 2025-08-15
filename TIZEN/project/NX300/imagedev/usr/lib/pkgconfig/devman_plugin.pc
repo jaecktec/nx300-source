@@ -1,0 +1,12 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${prefix}/lib
+includedir=${prefix}/include/devman
+
+Name: devman_plugin
+Description: SAMSUNG Linux platform devman plugin library
+Version: 0.1
+Requires:
+Cflags: -I${includedir}

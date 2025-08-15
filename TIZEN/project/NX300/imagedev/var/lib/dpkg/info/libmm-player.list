@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/sbin
+/usr/bin
+/usr/bin/mm_player_testsuite
+/usr/lib
+/usr/lib/libmmfplayer_m3u8.so.0.0.0
+/usr/lib/libmmfplayer.so.0.0.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-player
+/usr/share/doc/libmm-player/changelog.Debian.gz
+/usr/lib/libmmfplayer.so.0
+/usr/lib/libmmfplayer.so
+/usr/lib/libmmfplayer_m3u8.so.0
+/usr/lib/libmmfplayer_m3u8.so

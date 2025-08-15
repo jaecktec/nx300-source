@@ -1,0 +1,21 @@
+#!/bin/sh
+##
+mkdir -p /var/run/memory
+chmod 777 /var/run/memory
+
+# initial permission
+vconftool set -t int memory/app/wifi_app_state 0 -u 5000
+chown app:app /var/run/memory/app
+vconftool set -t int memory/app/wifi_firmwarenoti_state 0 -u 5000
+vconftool set -t int memory/app/wifi_landingpage_check 0 -u 5000
+vconftool set -t int memory/app/webstorage_name_check 0 -u 5000
+vconftool set -t string memory/app/keyboard_lang English -u 5000
+vconftool set -t string memory/app/keyboard_extra_lang English -u 5000
+vconftool set -t bool db/setting/autocapital_allow 0 -u 5000
+
+# Copy initialized memory backend key
+cp /opt/var/kdb/memory_init/memory/* /var/run/memory -r -p
+chown app:app /var/run/memory/wifi/state
+chown app:app /var/run/memory/wifi/strength
+
+touch /tmp/vconf-initialized

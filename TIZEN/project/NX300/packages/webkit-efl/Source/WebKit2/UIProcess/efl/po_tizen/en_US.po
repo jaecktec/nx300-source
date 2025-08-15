@@ -1,0 +1,41 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: DongJae KIM <dongjae1.kim@samsung.com>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=iso-8859-1\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Can't retrieve web page. ( web page might be temporarily down or moved to new web address )"
+msgstr "Can't retrieve web page. ( web page might be temporarily down or moved to new web address )"
+
+msgid "Check this web page address."
+msgstr "Check this web page address."
+
+msgid "Error Page"
+msgstr "Error Page"
+
+msgid "Frame load failed"
+msgstr "Frame load failed"
+
+msgid "Network connection is not established normally."
+msgstr "Network connection is not established normally."
+
+msgid "Reload this web page later."
+msgstr "Reload this web page later."
+
+msgid "The most likely cause is that"
+msgstr "The most likely cause is that"
+
+msgid "Web page not available."
+msgstr "Web page not available."
+
+msgid "Web page temporarily unavailable."
+msgstr "Web page temporarily unavailable."
+
+msgid "While retrieving Web page %s, following error occurred."
+msgstr "While retrieving Web page %s, following error occurred."
+

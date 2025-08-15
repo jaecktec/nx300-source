@@ -1,0 +1,38 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 1bc085a..e355dad 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,19 @@
++2012-02-08  Michal Ciepielski  <m.ciepielski@samsung.com>
++
++        [EFL] Sets alpha channel for new buffers.
++        https://bugs.webkit.org/show_bug.cgi?id=77101
++
++        Reviewed by NOBODY (OOPS!).
++
++        No new tests.
++
++        By default EFL creates buffers without alpha channel.
++        This causes improper rendering of HTML controls (i.e. radio buttons, checkboxes).
++        This commits sets alpha channel for all newly created buffers by EFL.
++
++        * platform/efl/RenderThemeEfl.cpp:
++        (WebCore::RenderThemeEfl::cacheThemePartNew):
++
+ 2012-02-06  Charles Wei  <charles.wei@torchmobile.com.cn>
+ 
+         [BlackBerry]Use extension for a mimetype as the suggested extension
+diff --git a/Source/WebCore/platform/efl/RenderThemeEfl.cpp b/Source/WebCore/platform/efl/RenderThemeEfl.cpp
+index ad662c4..aebdf3e 100644
+--- a/Source/WebCore/platform/efl/RenderThemeEfl.cpp
++++ b/Source/WebCore/platform/efl/RenderThemeEfl.cpp
+@@ -175,6 +175,9 @@ struct RenderThemeEfl::ThemePartCacheEntry* RenderThemeEfl::cacheThemePartNew(Fo
+         return 0;
+     }
+ 
++    // By default EFL creates buffers without alpha.
++    ecore_evas_alpha_set(entry->ee, EINA_TRUE);
++
+     entry->o = edje_object_add(ecore_evas_get(entry->ee));
+     ASSERT(entry->o);
+     if (!themePartCacheEntryReset(entry, type)) {

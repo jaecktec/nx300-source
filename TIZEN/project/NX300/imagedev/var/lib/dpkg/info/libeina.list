@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libeina
+/usr/share/doc/libeina/changelog.gz
+/usr/share/doc/libeina/AUTHORS
+/usr/share/doc/libeina/copyright
+/usr/share/doc/libeina/buildinfo.gz
+/usr/share/doc/libeina/NEWS.gz
+/usr/share/doc/libeina/README
+/usr/lib
+/usr/lib/libeina.so.1.2.0
+/usr/lib/libeina.so.1

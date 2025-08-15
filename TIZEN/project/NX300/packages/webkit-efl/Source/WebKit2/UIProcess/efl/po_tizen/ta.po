@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "பிழையுள்ள பக்கம்"
+
+msgid "Web page temporarily not available"
+msgstr "வலை பக்கம் தற்காலிகமாக கிடைக்கப் பெறவில்லை"
+
+msgid "Web page not available"
+msgstr "வலை பக்கம் கிடைக்கப் பெறவில்லை"
+
+msgid "Failed to load frames"
+msgstr "ஃப்ரேம்களை ஏற்ற இயலவில்லை"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "%s வலை பக்கத்தை சீர்செய்கையில், பின்வரும் பிழை ஏற்பட்டுள்ளது."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "வலை பக்கத்தை சீர்செய்ய இயலவில்லை. (வலை பக்கம் தற்காலிகமாக கிடைக்காமல் இருக்கலாம் அல்லது புதிய URLக்கு நகர்த்தப்பட்டிருக்கலாம்)"
+
+msgid "The most likely cause is given below"
+msgstr "மிகவும் விரும்புகிற காரணம் கீழே கொடுக்கப்பட்டுள்ளது"
+
+msgid "Network connection not established normally"
+msgstr "இயல்பாகவே நெட்வொர்க் இணைப்பு இணைக்கப்படவில்லை"
+
+msgid "Check Web page URL"
+msgstr "வலை பக்க URL சரிபார்க்கவும்"
+
+msgid "Reload Web page later"
+msgstr "பின்னர் வலை பக்கத்தை லோடு செய்க"
+

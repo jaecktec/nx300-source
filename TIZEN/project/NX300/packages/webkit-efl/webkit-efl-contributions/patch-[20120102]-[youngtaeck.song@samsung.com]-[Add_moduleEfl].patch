@@ -1,0 +1,122 @@
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index 3019de3..57ddbaf 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,20 @@
++2012-01-02  YoungTaeck Song  <youngtaeck.song@samsung.com>
++
++        [EFL][WK2] Add ModuleEfl.cpp
++        https://bugs.webkit.org/show_bug.cgi?id=
++
++        Reviewed by NOBODY (OOPS!).
++
++        Add first version of ModuleEfl.cpp including load(), unload() and platformFunctionPointer().
++
++        * Platform/Module.cpp:
++        (WebKit::Module::Module):
++        * Platform/Module.h:
++        * Platform/efl/ModuleEfl.cpp: Copied from Source/WebKit2/Platform/Module.cpp.
++        (WebKit::Module::load):
++        (WebKit::Module::unload):
++        (WebKit::Module::platformFunctionPointer):
++
+ 2012-01-01  Dan Bernstein  <mitz@apple.com>
+ 
+         EnvironmentUtilities::stripValuesEndingWithString enters an infinite loop if the search value
+diff --git a/Source/WebKit2/Platform/Module.cpp b/Source/WebKit2/Platform/Module.cpp
+index a78db29..ecc769d 100644
+--- a/Source/WebKit2/Platform/Module.cpp
++++ b/Source/WebKit2/Platform/Module.cpp
+@@ -30,7 +30,7 @@ namespace WebKit {
+ 
+ Module::Module(const String& path)
+     : m_path(path)
+-#if PLATFORM(WIN)
++#if PLATFORM(WIN) || PLATFORM(EFL)
+     , m_module(0)
+ #endif
+ #if PLATFORM(MAC) && !defined(__LP64__)
+diff --git a/Source/WebKit2/Platform/Module.h b/Source/WebKit2/Platform/Module.h
+index 736718a..3bf52ea 100644
+--- a/Source/WebKit2/Platform/Module.h
++++ b/Source/WebKit2/Platform/Module.h
+@@ -41,6 +41,10 @@
+ typedef struct _GModule GModule;
+ #endif
+ 
++#if PLATFORM(EFL)
++#include <Eina.h>
++#endif
++
+ namespace WebKit {
+ 
+ class Module {
+@@ -79,6 +83,8 @@ private:
+     QLibrary m_lib;
+ #elif PLATFORM(GTK)
+     GModule* m_handle;
++#elif PLATFORM(EFL)
++    Eina_Module* m_module;
+ #endif
+ };
+ 
+diff --git a/Source/WebKit2/Platform/efl/ModuleEfl.cpp b/Source/WebKit2/Platform/efl/ModuleEfl.cpp
+new file mode 100644
+index 0000000..3a4d0c0
+--- /dev/null
++++ b/Source/WebKit2/Platform/efl/ModuleEfl.cpp
+@@ -0,0 +1,54 @@
++/*
++    Copyright (C) 2012 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++ */
++
++#include "config.h"
++#include "Module.h"
++
++#include <wtf/text/CString.h>
++
++namespace WebKit {
++
++bool Module::load()
++{
++    m_module = eina_module_new(m_path.utf8().data());
++    if (m_module && eina_module_load(m_module))
++        return true;
++
++    return false;
++}
++
++void Module::unload()
++{
++    if (m_module) {
++        eina_module_unload(m_module);
++        m_module = 0;
++    }
++}
++
++void* Module::platformFunctionPointer(const char* functionName) const
++{
++    void* symbolPointer = 0;
++
++    if (m_module)
++        symbolPointer = eina_module_symbol_get(m_module, functionName);
++
++    return symbolPointer;
++}
++
++}

@@ -1,0 +1,121 @@
+##
+## config/seed.config.in
+##
+## History:
+##	2012/05/03 - [Jeon, Seungchul] Created.
+##
+## Copyright (C) 2008-2010, Samsung Elec. Co. LTD
+##
+## All rights reserved. No Part of this file may be reproduced, stored
+## in a retrieval system, or transmitted, in any form, or by any means,
+## electronic, mechanical, photocopying, recording, or otherwise,
+## without the prior consent of Samsung Elec. Co. LTD
+##
+
+mainmenu "SLP Build Configuration"
+
+choice
+	prompt "Project"
+	default CONFIG_PROJECT_NX300
+	help
+		Select project
+
+config CONFIG_PROJECT_NX300
+	bool "NX300"
+	help
+		NX300 project
+
+config CONFIG_PROJECT_NX2000
+	bool "NX2000"
+	help
+		NX2000 project
+
+
+config CONFIG_PROJECT_MINIF1
+	bool "NX MINI F1"
+	help
+		NX MINI F1 project
+		
+config CONFIG_PROJECT_XXX
+	bool "XXX"
+	help
+		XXX project
+
+config CONFIG_PROJECT_GALAXYNX
+	bool "GALAXY NX"
+	help
+		GALAXY NX project
+endchoice
+
+choice
+	prompt "Development stage"
+	default CONFIG_DEVELOPMENT_STAGE_DV1
+	help
+		Define development stage such like, DV1, PV2, PR1, SR1, etc...
+
+config CONFIG_DEVELOPMENT_STAGE_DV1
+	bool "DV1"
+
+config CONFIG_DEVELOPMENT_STAGE_DV2
+	bool "DV2"
+
+config CONFIG_DEVELOPMENT_STAGE_PV1
+	bool "PV1"
+
+config CONFIG_DEVELOPMENT_STAGE_PV2
+	bool "PV2"
+
+config CONFIG_DEVELOPMENT_STAGE_PR1
+	bool "PR1"
+
+config CONFIG_DEVELOPMENT_STAGE_SR1
+	bool "SR1"
+
+endchoice
+
+choice
+	prompt "Kernel config"
+	default CONFIG_KERNEL_DRIME4_DEFCONFIG
+	help
+		Select kernel config.
+
+config CONFIG_KERNEL_DRIME4_DEFCONFIG
+	bool "drime4_defconfig"
+	help
+		derime4 default config
+		
+config CONFIG_KERNEL_DRIME4_RAMFS_DEFCONFIG
+	bool "drime4_ramfs_defconfig"
+	help
+		derime4 default config with ramfs		
+
+config CONFIG_KERNEL_DRIME4_GALAXYNX_DEFCONFIG
+	bool "drime4_galaxynx_defconfig"
+	help
+		drime4 galaxynx config
+	
+config CONFIG_KERNEL_DRIME4_NX2000_DEFCONFIG
+	bool "drime4_nx2000_defconfig"
+	help
+		drime4 nx2000 config
+
+config CONFIG_KERNEL_DRIME4_MINIF1_DEFCONFIG
+	bool "drime4_minif1_defconfig"
+	help
+		drime4 nx mini-f1 config
+endchoice
+
+source ../config/bootloader.config.in
+
+menu "UBI Image Configuration"
+source ../config/slp.camera.in
+
+config CONFIG_INSTALL_WIFI
+	bool "WiFi packages"
+	default n
+	help
+		This option will install wifi-related packages into ubi image.
+
+source ../config/slp.web.in
+source ../config/slp.comm.in
+endmenu

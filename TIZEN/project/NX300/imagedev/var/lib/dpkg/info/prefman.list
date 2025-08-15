@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/bin
+/usr/bin/prefman
+/usr/bin/prefman.sh
+/usr/lib
+/usr/lib/libprefman.so
+/usr/share
+/usr/share/doc
+/usr/share/doc/prefman
+/usr/share/doc/prefman/changelog

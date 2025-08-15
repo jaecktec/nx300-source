@@ -1,0 +1,4 @@
+149ad0acf25a4f4478c9347274147039  usr/include/X11/extensions/Xfixes.h
+d448867ff1238f3c4ca905ed1266db20  usr/lib/libXfixes.a
+087b73fcc3919374c3eb544d06aeea78  usr/lib/libXfixes.la
+9598020b91eb76a954ab7e6536b4cf88  usr/lib/pkgconfig/xfixes.pc

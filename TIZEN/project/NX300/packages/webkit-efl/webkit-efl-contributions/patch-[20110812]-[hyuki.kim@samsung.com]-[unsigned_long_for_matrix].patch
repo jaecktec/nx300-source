@@ -1,0 +1,112 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index b5a32e2..b981755 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,24 @@
++2011-08-11  KwangHyuk Kim  <hyuki.kim@samsung.com>
++
++        [EFL] Change row parameter's type for the ewk_tile_matrix api.
++        https://bugs.webkit.org/show_bug.cgi?id=xxxxx
++
++        As type of both col and row parameter for ewk_tile_matrix's some APIs listed by this patch
++        are different from each other and eina_matrixsparse associated with ewk_tile_matrix is now
++        using unsigned long type for both col and row parameter, row parameter for ewk_tile_matrix
++        ewk_tile_matrix is also better to be specified as unsigned long type.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_tiled_matrix.c:
++        (ewk_tile_matrix_tile_exact_get):
++        (ewk_tile_matrix_tile_exact_exists):
++        (ewk_tile_matrix_tile_nearest_get):
++        (ewk_tile_matrix_tile_new):
++        (ewk_tile_matrix_tile_update):
++        (ewk_tile_matrix_tile_update_full):
++        * ewk/ewk_tiled_matrix.h:
++
+ 2011-08-10  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
+ 
+         [EFL] Return from _ewk_view_smart_add if smart data can not be allocated
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.c b/Source/WebKit/efl/ewk/ewk_tiled_matrix.c
+index 130a48a..ec5e866 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.c
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.c
+@@ -275,7 +275,7 @@ Ewk_Tile_Unused_Cache *ewk_tile_matrix_unused_cache_get(const Ewk_Tile_Matrix *t
+  * @see ewk_tile_matrix_tile_nearest_get()
+  * @see ewk_tile_matrix_tile_exact_get()
+  */
+-Ewk_Tile *ewk_tile_matrix_tile_exact_get(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, float zoom)
++Ewk_Tile *ewk_tile_matrix_tile_exact_get(Ewk_Tile_Matrix *tm, unsigned long col, unsigned long row, float zoom)
+ {
+     Ewk_Tile *t, *item, *item_found = NULL;
+     Eina_Inlist *inl;
+@@ -321,7 +321,7 @@ Ewk_Tile *ewk_tile_matrix_tile_exact_get(Ewk_Tile_Matrix *tm, unsigned long col,
+  *
+  * @see ewk_tile_matrix_tile_exact_get()
+  */
+-Eina_Bool ewk_tile_matrix_tile_exact_exists(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, float zoom)
++Eina_Bool ewk_tile_matrix_tile_exact_exists(Ewk_Tile_Matrix *tm, unsigned long col, unsigned long row, float zoom)
+ {
+     Ewk_Tile *t, *item;
+ 
+@@ -358,7 +358,7 @@ Eina_Bool ewk_tile_matrix_tile_exact_exists(Ewk_Tile_Matrix *tm, unsigned long c
+  *         considered used) and one should give it back with
+  *         ewk_tile_matrix_tile_put() afterwards.
+  */
+-Ewk_Tile *ewk_tile_matrix_tile_nearest_get(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, float zoom)
++Ewk_Tile *ewk_tile_matrix_tile_nearest_get(Ewk_Tile_Matrix *tm, unsigned long col, unsigned long row, float zoom)
+ {
+     Ewk_Tile *t, *item, *item_found = NULL;
+     Eina_Inlist *inl;
+@@ -422,7 +422,7 @@ Ewk_Tile *ewk_tile_matrix_tile_nearest_get(Ewk_Tile_Matrix *tm, unsigned long co
+  * @param row the row number.
+  * @param zoom the level to create tile, used to determine tile size.
+  */
+-Ewk_Tile *ewk_tile_matrix_tile_new(Ewk_Tile_Matrix *tm, Evas *evas, unsigned long col, unsigned int row, float zoom)
++Ewk_Tile *ewk_tile_matrix_tile_new(Ewk_Tile_Matrix *tm, Evas *evas, unsigned long col, unsigned long row, float zoom)
+ {
+     Evas_Coord s;
+     Eina_Inlist *old;
+@@ -497,7 +497,7 @@ Eina_Bool ewk_tile_matrix_tile_put(Ewk_Tile_Matrix *tm, Ewk_Tile *t, double last
+     return ewk_tile_unused_cache_tile_put(tm->tuc, t, _ewk_tile_matrix_tile_free, tm);
+ }
+ 
+-Eina_Bool ewk_tile_matrix_tile_update(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, const Eina_Rectangle *update)
++Eina_Bool ewk_tile_matrix_tile_update(Ewk_Tile_Matrix *tm, unsigned long col, unsigned long row, const Eina_Rectangle *update)
+ {
+     Ewk_Tile *l, *t;
+     Eina_Rectangle new_update;
+@@ -534,7 +534,7 @@ Eina_Bool ewk_tile_matrix_tile_update(Ewk_Tile_Matrix *tm, unsigned long col, un
+     return EINA_TRUE;
+ }
+ 
+-Eina_Bool ewk_tile_matrix_tile_update_full(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row)
++Eina_Bool ewk_tile_matrix_tile_update_full(Ewk_Tile_Matrix *tm, unsigned long col, unsigned long row)
+ {
+     Ewk_Tile *l, *t;
+     Eina_Matrixsparse_Cell *cell;
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.h b/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
+index 4ed5066..3a7dd46 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
+@@ -33,14 +33,14 @@ void ewk_tile_matrix_resize(Ewk_Tile_Matrix *tm, unsigned long cols, unsigned lo
+ 
+ Ewk_Tile_Unused_Cache *ewk_tile_matrix_unused_cache_get(const Ewk_Tile_Matrix *tm);
+ 
+-Ewk_Tile *ewk_tile_matrix_tile_exact_get(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, float zoom);
+-Eina_Bool ewk_tile_matrix_tile_exact_exists(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, float zoom);
+-Ewk_Tile *ewk_tile_matrix_tile_nearest_get(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, float zoom);
+-Ewk_Tile *ewk_tile_matrix_tile_new(Ewk_Tile_Matrix *tm, Evas *evas, unsigned long col, unsigned int row, float zoom);
++Ewk_Tile *ewk_tile_matrix_tile_exact_get(Ewk_Tile_Matrix *tm, unsigned long col, unsigned long row, float zoom);
++Eina_Bool ewk_tile_matrix_tile_exact_exists(Ewk_Tile_Matrix *tm, unsigned long col, unsigned long row, float zoom);
++Ewk_Tile *ewk_tile_matrix_tile_nearest_get(Ewk_Tile_Matrix *tm, unsigned long col, unsigned long row, float zoom);
++Ewk_Tile *ewk_tile_matrix_tile_new(Ewk_Tile_Matrix *tm, Evas *evas, unsigned long col, unsigned long row, float zoom);
+ Eina_Bool ewk_tile_matrix_tile_put(Ewk_Tile_Matrix *tm, Ewk_Tile *t, double last_used);
+ 
+-Eina_Bool ewk_tile_matrix_tile_update(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, const Eina_Rectangle *update);
+-Eina_Bool ewk_tile_matrix_tile_update_full(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row);
++Eina_Bool ewk_tile_matrix_tile_update(Ewk_Tile_Matrix *tm, unsigned long col, unsigned long row, const Eina_Rectangle *update);
++Eina_Bool ewk_tile_matrix_tile_update_full(Ewk_Tile_Matrix *tm, unsigned long col, unsigned long row);
+ void ewk_tile_matrix_tile_updates_clear(Ewk_Tile_Matrix *tm, Ewk_Tile *t);
+ 
+ Eina_Bool ewk_tile_matrix_update(Ewk_Tile_Matrix *tm, const Eina_Rectangle *update, float zoom);

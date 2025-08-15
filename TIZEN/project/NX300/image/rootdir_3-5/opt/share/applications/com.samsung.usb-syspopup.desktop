@@ -1,0 +1,8 @@
+Name=Usb-syspopup
+Exec=/usr/bin/usb-syspopup
+Type=Application
+Comment=Usb system popup application
+NoDisplay=true
+X-TIZEN-Removable=false
+X-TIZEN-TaskManage=false
+Version=0.1.0-0

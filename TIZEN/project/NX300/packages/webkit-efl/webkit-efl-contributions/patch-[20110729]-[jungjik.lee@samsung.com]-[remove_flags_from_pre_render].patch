@@ -1,0 +1,85 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 8fcca6b..4f745f6 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,19 @@
++2011-07-28  JungJik Lee  <jungjik.lee@samsung.com>
++
++        [EFL] Remove unused flags in pre-render implementation
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        High pre-render priority flag is not using anywhere. Only low priority is using.
++        As considering pre-render concept, it should be always low priority.
++        Remove _Ewk_Tiled_Backing_Store_Pre_Render_Priority to keep pace with upstream.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_tiled_backing_store.c:
++        (_ewk_tiled_backing_store_pre_render_request_add):
++        (ewk_tiled_backing_store_pre_render_region):
++        (ewk_tiled_backing_store_pre_render_relative_radius):
++
+ 2011-07-27  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Add dummy NotificationPresenterClientEfl
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
+index 3c1d20e..cd8e553 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
+@@ -41,16 +41,10 @@
+ # define MAX(a, b) ((a > b) ? a : b)
+ #endif
+ 
+-typedef enum _Ewk_Tiled_Backing_Store_Pre_Render_Priority Ewk_Tiled_Backing_Store_Pre_Render_Priority;
+ typedef struct _Ewk_Tiled_Backing_Store_Data Ewk_Tiled_Backing_Store_Data;
+ typedef struct _Ewk_Tiled_Backing_Store_Item Ewk_Tiled_Backing_Store_Item;
+ typedef struct _Ewk_Tiled_Backing_Store_Pre_Render_Request Ewk_Tiled_Backing_Store_Pre_Render_Request;
+ 
+-enum _Ewk_Tiled_Backing_Store_Pre_Render_Priority {
+-    PRE_RENDER_PRIORITY_LOW = 0, /**< Append the request to the list */
+-    PRE_RENDER_PRIORITY_HIGH     /**< Prepend the request to the list */
+-};
+-
+ struct _Ewk_Tiled_Backing_Store_Item {
+     EINA_INLIST;
+     Ewk_Tile *tile;
+@@ -258,18 +252,14 @@ static void _ewk_tiled_backing_store_tile_dissociate_all(Ewk_Tiled_Backing_Store
+     }
+ }
+ 
+-static inline Eina_Bool _ewk_tiled_backing_store_pre_render_request_add(Ewk_Tiled_Backing_Store_Data *priv, unsigned long col, unsigned long row, float zoom, Ewk_Tiled_Backing_Store_Pre_Render_Priority priority)
++static inline Eina_Bool _ewk_tiled_backing_store_pre_render_request_add(Ewk_Tiled_Backing_Store_Data *priv, unsigned long col, unsigned long row, float zoom)
+ {
+     Ewk_Tiled_Backing_Store_Pre_Render_Request *r;
+ 
+     MALLOC_OR_OOM_RET(r, sizeof(*r), EINA_FALSE);
+ 
+-    if (priority == PRE_RENDER_PRIORITY_HIGH)
+-        priv->render.pre_render_requests = eina_inlist_prepend
+-            (priv->render.pre_render_requests, EINA_INLIST_GET(r));
+-    else
+-        priv->render.pre_render_requests = eina_inlist_append
+-            (priv->render.pre_render_requests, EINA_INLIST_GET(r));
++    priv->render.pre_render_requests = eina_inlist_append
++        (priv->render.pre_render_requests, EINA_INLIST_GET(r));
+ 
+     r->col = col;
+     r->row = row;
+@@ -1860,7 +1850,7 @@ Eina_Bool ewk_tiled_backing_store_pre_render_region(Evas_Object *o, Evas_Coord x
+     while (eina_tile_grid_slicer_next(&slicer, &info)) {
+         const unsigned long c = info->col;
+         const unsigned long r = info->row;
+-        if (!_ewk_tiled_backing_store_pre_render_request_add(priv, c, r, zoom, PRE_RENDER_PRIORITY_LOW))
++        if (!_ewk_tiled_backing_store_pre_render_request_add(priv, c, r, zoom))
+             break;
+     }
+ 
+@@ -1891,7 +1881,7 @@ Eina_Bool ewk_tiled_backing_store_pre_render_relative_radius(Evas_Object *o, uns
+ 
+     for (i = start_row; i <= end_row; i++)
+         for (j = start_col; j <= end_col; j++)
+-            if (!_ewk_tiled_backing_store_pre_render_request_add(priv, j, i, zoom, PRE_RENDER_PRIORITY_LOW))
++            if (!_ewk_tiled_backing_store_pre_render_request_add(priv, j, i, zoom))
+                 goto start_processing;
+ 
+ start_processing:

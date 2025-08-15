@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libmmfcore.so.0.0.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmmf-core-dbg
+/usr/share/doc/libmmf-core-dbg/changelog.Debian.gz

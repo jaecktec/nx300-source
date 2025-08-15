@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "त्रुटी पेज"
+
+msgid "Web page temporarily not available"
+msgstr "वेब पेज तात्पुरता उपलब्ध नाही"
+
+msgid "Web page not available"
+msgstr "वेब पेज उपलब्ध नाही"
+
+msgid "Failed to load frames"
+msgstr "फ्रेम्स लोड करण्‍यात अयशस्‍वी"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "वेब पेज पुनर्प्राप्त करताना %s, खालील त्रुटी आली."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "वेब पेज पुनर्प्राप्त करण्यास अक्षम. (वेब पेज तात्पुरते डाउन असणे किवा नवीन URL मध्ये हलले असणे शक्य आहे)"
+
+msgid "The most likely cause is given below"
+msgstr "सर्वात जास्त शक्यता असलेले कारण खाली दिले आहे"
+
+msgid "Network connection not established normally"
+msgstr "नेटवर्क कनेक्शन सामान्य पणे स्थापलेले नाही"
+
+msgid "Check Web page URL"
+msgstr "वेब पेज URL तपासा"
+
+msgid "Reload Web page later"
+msgstr "वेब पेज नंतर रीलोड करा"
+

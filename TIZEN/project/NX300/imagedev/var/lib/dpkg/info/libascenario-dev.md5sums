@@ -1,0 +1,6 @@
+5190d6a4c27dfe58cdbce010bc141b94  usr/include/alsa/ascenario.h
+293a47a0df264fd382f3f9ffc221814a  usr/lib/libascenario.la
+4b280781c3404ea9654d1177621c198e  usr/lib/pkgconfig/libascenario.pc
+8ff796efea1f416c8d872d19fb3cf716  usr/share/doc/libascenario-dev/TODO
+d1c72168b57f090156737606ad50aa07  usr/share/doc/libascenario-dev/changelog.Debian.gz
+e646061e8166bf0849608aaf4b51614c  usr/share/doc/libascenario-dev/copyright

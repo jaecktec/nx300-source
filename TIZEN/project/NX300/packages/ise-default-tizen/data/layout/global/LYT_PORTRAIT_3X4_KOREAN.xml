@@ -1,0 +1,352 @@
+<?xml version="1.0"?>
+<layout direction="portrait" width="720" height="444" key_width="170" key_height="100" key_spacing="8" row_spacing="8" hit_left="4" hit_right="4" hit_top="4" hit_bottom="4" label_type="3X4_DEFAULT">
+  <image_path>
+    <button_normal>B09_panel.png</button_normal>
+  </image_path>
+  <row x="8" y="12">
+    <key>
+      <label>
+        <rec multi="0">&#x3163;</rec>
+        <rec multi="1">1</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>1</rec>
+      </key_value>
+    </key>
+    <key>
+      <label>
+        <rec multi="0">&#x318D;</rec>
+        <rec multi="1">2</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>2</rec>
+      </key_value>
+    </key>
+    <key>
+      <label>
+        <rec multi="0">&#x3161;</rec>
+        <rec multi="1">3</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>3</rec>
+      </key_value>
+    </key>
+    <key key_type="control" use_repeat_key="true">
+      <image_label>
+        <rec button="normal">B09_icon_back.png</rec>
+        <rec button="pressed">B09_icon_back_press.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_02.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>BackSpace</rec>
+      </key_value>
+    </key>
+  </row>
+  <row x="8">
+    <key>
+      <label>
+        <rec multi="0">&#x3131;&#x314B;</rec>
+        <rec multi="1">4</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>4</rec>
+      </key_value>
+    </key>
+    <key>
+      <label>
+        <rec multi="0">&#x3134;&#x3139;</rec>
+        <rec multi="1">5</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>5</rec>
+      </key_value>
+    </key>
+    <key>
+      <label>
+        <rec multi="0">&#x3137;&#x314C;</rec>
+        <rec multi="1">6</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>6</rec>
+      </key_value>
+    </key>
+    <key key_type="user">
+      <image_label>
+        <rec button="normal">B09_icon_setting.png</rec>
+        <rec button="pressed">B09_icon_setting_press.png</rec>
+        <rec button="disabled">B09_icon_setting_dim.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_02.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>OPTION</rec>
+      </key_value>
+    </key>
+  </row>
+  <row x="8" sub_layout="DEFAULT">
+    <key>
+      <label>
+        <rec multi="0">&#x3142;&#x314D;</rec>
+        <rec multi="1">7</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>7</rec>
+      </key_value>
+    </key>
+    <key>
+      <label>
+        <rec multi="0">&#x3145;&#x314E;</rec>
+        <rec multi="1">8</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>8</rec>
+      </key_value>
+    </key>
+    <key>
+      <label>
+        <rec multi="0">&#x3148;&#x314A;</rec>
+        <rec multi="1">9</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>9</rec>
+      </key_value>
+    </key>
+    <key key_type="control">
+      <image_label>
+        <rec shift="off" button="normal">B09_icon_shift.png</rec>
+        <rec shift="on" button="normal">B09_icon_shift_on.png</rec>
+        <rec shift="loc" button="normal">B09_icon_shift_on.png</rec>
+        <rec button="pressed">B09_icon_shift_press.png</rec>
+        <rec button="disabled">B09_icon_shift.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_02.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>Shift</rec>
+      </key_value>
+    </key>
+  </row>
+  <row x="8" sub_layout="URL">
+    <key>
+      <label>
+        <rec multi="0">&#x3142;&#x314D;</rec>
+        <rec multi="1">7</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>7</rec>
+      </key_value>
+    </key>
+    <key>
+      <label>
+        <rec multi="0">&#x3145;&#x314E;</rec>
+        <rec multi="1">8</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>8</rec>
+      </key_value>
+    </key>
+    <key>
+      <label>
+        <rec multi="0">&#x3148;&#x314A;</rec>
+        <rec multi="1">9</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>9</rec>
+      </key_value>
+    </key>
+    <key key_type="string">
+      <label>
+        <rec>www.</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_02.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_02.png</rec>
+      </background_image>
+    </key>
+  </row>
+  <row x="8" sub_layout="EMAIL">
+    <key>
+      <label>
+        <rec multi="0">&#x3142;&#x314D;</rec>
+        <rec multi="1">7</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>7</rec>
+      </key_value>
+    </key>
+    <key>
+      <label>
+        <rec multi="0">&#x3145;&#x314E;</rec>
+        <rec multi="1">8</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>8</rec>
+      </key_value>
+    </key>
+    <key>
+      <label>
+        <rec multi="0">&#x3148;&#x314A;</rec>
+        <rec multi="1">9</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>9</rec>
+      </key_value>
+    </key>
+    <key key_type="string">
+      <label>
+        <rec>.com</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_02.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_02.png</rec>
+      </background_image>
+    </key>
+  </row>
+  <row x="8" y="336">
+    <key key_type="modechange" label_type="3X4_123SYM">
+      <label>
+        <rec multi="0">123</rec>
+        <rec multi="1">Sym</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_02.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>SYM_3X4_1</rec>
+      </key_value>
+    </key>
+    <key>
+      <label>
+        <rec multi="0">&#x3147;&#x3141;</rec>
+        <rec multi="1">0</rec>
+      </label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_01.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_01.png</rec>
+      </background_image>
+      <key_value>
+        <rec>0</rec>
+      </key_value>
+    </key>
+    <key button_type="direction" key_type="control">
+      <image_label>
+        <rec button="normal">B09_icon_space.png</rec>
+        <rec button="pressed">B09_icon_space_press.png</rec>
+        <rec button="disabled">B09_icon_space_dim.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_02.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>Space</rec>
+      </key_value>
+    </key>
+    <key key_type="control" custom_id="Enter">
+      <image_label>
+        <rec button="normal">B09_icon_enter.png</rec>
+        <rec button="pressed">B09_icon_enter_press.png</rec>
+        <rec button="disabled">B09_icon_enter_disabled.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">button/B09_key_btn_02.png</rec>
+        <rec button="pressed">button/B09_key_btn_press.png</rec>
+        <rec button="disabled">button/B09_key_btn_02.png</rec>
+      </background_image>
+      <key_value>
+        <rec>Enter</rec>
+      </key_value>
+    </key>
+  </row>
+</layout>

@@ -1,0 +1,4 @@
+'Left Output Mixer IN2LN Switch':1:1
+'Right Output Mixer IN2RN Switch':1:1
+'Headphone Switch':2:1,1
+'Enable on Suspend':1:1

@@ -1,0 +1,561 @@
+Index: Source/WebKit2/ChangeLog
+===================================================================
+--- Source/WebKit2/ChangeLog	(revision 97599)
++++ Source/WebKit2/ChangeLog	(working copy)
+@@ -1,3 +1,43 @@
++2011-10-17  Keunsoon Lee  <keunsoon.lee@samsung.com>
++
++        [EFL][WK2] Add WKURLRequestEfl and WKURLResponseEfl
++        https://bugs.webkit.org/show_bug.cgi?id=70231
++        
++        These codes are only for EFL port, and will be imported to buildsystem when metabug for EFL port(61838) is complete.
++        
++        These codes can be used for WKPageDecidePolicyForResponseCallback on page policy callbacks.
++        The callback conveys WKURLResponseRef and WKURLRequestRef as parameter.
++        
++        By the way, EFL browser needs content type from response to decide correct policy.
++        Another information, cookie, is necessary with similar reason.
++        But, there is no way to obtain such information on WebKit2 main stream, except for WKURLRequestCopyURL().
++        
++        So, EFL port created those files to extract necessary information from WKURLResponseRef and WKURLRequestRef,
++        and not to desturb WebKit2 main stream.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * Shared/API/c/efl: Added.
++        * Shared/API/c/efl/WKURLRequestEfl.cpp: Added.
++        (WKURLRequestEflCopyCookies): extracting cookie information from WKURLRequestRef
++        * Shared/API/c/efl/WKURLRequestEfl.h: Added.
++        * Shared/API/c/efl/WKURLResponseEfl.cpp: Added.
++        (WKURLResponseEflCopyContentType): extracting content type (i.e. MIME type) from WKURLResponseRef
++        * Shared/API/c/efl/WKURLResponseEfl.h: Added.
++        * Shared/efl/WebCoreArgumentCodersEfl.cpp: encodeing and decoding for ResourceRequest/Response
++        (CoreIPC::::encode):
++        (CoreIPC::::decode):
++        * Shared/efl/WebURLRequestEfl.cpp: Added.
++        (WebKit::WebURLRequestEfl::WebURLRequestEfl):
++        (WebKit::WebURLRequestEfl::cookies): obtaining cookie information from ResourceRequest
++        * Shared/efl/WebURLRequestEfl.h: Added.
++        (WebKit::WebURLRequestEfl::create):
++        * Shared/efl/WebURLResponseEfl.cpp: Added.
++        (WebKit::WebURLResponseEfl::WebURLResponseEfl):
++        (WebKit::WebURLResponseEfl::contentType): obtaining content type (i.e. MIME type) from ResourceResponse
++        * Shared/efl/WebURLResponseEfl.h: Added.
++        (WebKit::WebURLResponseEfl::create):
++
+ 2011-10-17  Nayan Kumar K  <nayankk@motorola.com>
+ 
+         [WebKit2][gtk] Rename WEBKIT_POLICY_ERROR_CANNOT_SHOW_URL to WEBKIT_POLICY_ERROR_CANNOT_SHOW_URI
+Index: Source/WebKit2/Shared/API/c/efl/WKURLResponseEfl.h
+===================================================================
+--- Source/WebKit2/Shared/API/c/efl/WKURLResponseEfl.h	(revision 0)
++++ Source/WebKit2/Shared/API/c/efl/WKURLResponseEfl.h	(revision 0)
+@@ -0,0 +1,41 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in the
++ *    documentation and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
++ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
++ * BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++ * THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#ifndef WKURLResponseEfl_h
++#define WKURLResponseEfl_h
++
++#include <WebKit2/WKBase.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++WK_EXPORT WKStringRef WKURLResponseEflCopyContentType(WKURLResponseRef);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* WKURLResponseEfl_h */
+Index: Source/WebKit2/Shared/API/c/efl/WKURLRequestEfl.cpp
+===================================================================
+--- Source/WebKit2/Shared/API/c/efl/WKURLRequestEfl.cpp	(revision 0)
++++ Source/WebKit2/Shared/API/c/efl/WKURLRequestEfl.cpp	(revision 0)
+@@ -0,0 +1,42 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in the
++ *    documentation and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
++ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
++ * BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++ * THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#include "config.h"
++#include "WKURLRequestEfl.h"
++
++#include "WKAPICast.h"
++#include "WebURLRequestEfl.h"
++
++using namespace WebKit;
++
++WKStringRef WKURLRequestEflCopyCookies(WKURLRequestRef requestRef)
++{
++    RefPtr<WebURLRequestEfl> requestEfl = WebURLRequestEfl::create(toImpl(requestRef));
++
++    if (requestEfl->cookies().isEmpty())
++        return 0;
++
++    return toCopiedAPI(requestEfl->cookies());
++}
+Index: Source/WebKit2/Shared/API/c/efl/WKURLRequestEfl.h
+===================================================================
+--- Source/WebKit2/Shared/API/c/efl/WKURLRequestEfl.h	(revision 0)
++++ Source/WebKit2/Shared/API/c/efl/WKURLRequestEfl.h	(revision 0)
+@@ -0,0 +1,41 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in the
++ *    documentation and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
++ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
++ * BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++ * THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#ifndef WKURLRequestEfl_h
++#define WKURLRequestEfl_h
++
++#include <WebKit2/WKBase.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++WK_EXPORT WKStringRef WKURLRequestEflCopyCookies(WKURLRequestRef);
++
++#ifdef __cplusplus
++}
++#endif
++
++#endif /* WKURLRequestEfl_h */
+Index: Source/WebKit2/Shared/API/c/efl/WKURLResponseEfl.cpp
+===================================================================
+--- Source/WebKit2/Shared/API/c/efl/WKURLResponseEfl.cpp	(revision 0)
++++ Source/WebKit2/Shared/API/c/efl/WKURLResponseEfl.cpp	(revision 0)
+@@ -0,0 +1,38 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in the
++ *    documentation and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
++ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
++ * BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++ * THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#include "config.h"
++#include "WKURLResponseEfl.h"
++
++#include "WKAPICast.h"
++#include "WebURLResponseEfl.h"
++
++using namespace WebKit;
++
++WKStringRef WKURLResponseEflCopyContentType(WKURLResponseRef responseRef)
++{
++    RefPtr<WebURLResponseEfl> responseEfl = WebURLResponseEfl::create(toImpl(responseRef));
++    return toCopiedAPI(responseEfl->contentType());
++}
+Index: Source/WebKit2/Shared/efl/WebCoreArgumentCodersEfl.cpp
+===================================================================
+--- Source/WebKit2/Shared/efl/WebCoreArgumentCodersEfl.cpp	(revision 0)
++++ Source/WebKit2/Shared/efl/WebCoreArgumentCodersEfl.cpp	(revision 0)
+@@ -0,0 +1,112 @@
++/*
++ * Copyright (C) 2010 Apple Inc. All rights reserved.
++ * Copyright (C) 2011 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in the
++ *    documentation and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
++ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
++ * BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++ * THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#include "config.h"
++#include "WebCoreArgumentCoders.h"
++
++#include <WebCore/NotImplemented.h>
++#include <WebCore/ResourceError.h>
++#include <WebCore/ResourceRequest.h>
++#include <WebCore/ResourceResponse.h>
++#include <wtf/text/CString.h>
++
++using namespace WebCore;
++
++namespace CoreIPC {
++
++void ArgumentCoder<ResourceRequest>::encode(ArgumentEncoder* encoder, const ResourceRequest& resourceRequest)
++{
++    encoder->encode(resourceRequest.url().string());
++    encoder->encode(resourceRequest.httpHeaderField("Cookie"));
++}
++
++bool ArgumentCoder<ResourceRequest>::decode(ArgumentDecoder* decoder, ResourceRequest& resourceRequest)
++{
++    ResourceRequest request;
++
++    String url;
++    if (!decoder->decode(url))
++        return false;
++    request.setURL(KURL(KURL(), url));
++
++    String cookie;
++    if (!decoder->decode(cookie))
++        return false;
++    request.setHTTPHeaderField("Cookie", cookie);
++
++    resourceRequest = request;
++    return true;
++}
++
++void ArgumentCoder<ResourceResponse>::encode(ArgumentEncoder* encoder, const ResourceResponse& resourceResponse)
++{
++    encoder->encode(resourceResponse.mimeType());
++}
++
++bool ArgumentCoder<ResourceResponse>::decode(ArgumentDecoder* decoder, ResourceResponse& resourceResponse)
++{
++    ResourceResponse response;
++
++    String mimeType;
++    if (!decoder->decode(mimeType))
++        return false;
++    response.setMimeType(mimeType);
++
++    resourceResponse = response;
++    return true;
++}
++
++void ArgumentCoder<ResourceError>::encode(ArgumentEncoder* encoder, const ResourceError& resourceError)
++{
++    encoder->encode(resourceError.domain());
++    encoder->encode(resourceError.errorCode());
++    encoder->encode(resourceError.failingURL());
++    encoder->encode(resourceError.localizedDescription());
++}
++
++bool ArgumentCoder<ResourceError>::decode(ArgumentDecoder* decoder, ResourceError& resourceError)
++{
++    String domain;
++    if (!decoder->decode(domain))
++        return false;
++
++    int errorCode;
++    if (!decoder->decode(errorCode))
++        return false;
++
++    String failingURL;
++    if (!decoder->decode(failingURL))
++        return false;
++
++    String localizedDescription;
++    if (!decoder->decode(localizedDescription))
++        return false;
++
++    resourceError = ResourceError(domain, errorCode, failingURL, localizedDescription);
++    return true;
++}
++
++} // namespace CoreIPC
+Index: Source/WebKit2/Shared/efl/WebURLRequestEfl.cpp
+===================================================================
+--- Source/WebKit2/Shared/efl/WebURLRequestEfl.cpp	(revision 0)
++++ Source/WebKit2/Shared/efl/WebURLRequestEfl.cpp	(revision 0)
+@@ -0,0 +1,46 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in the
++ *    documentation and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
++ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
++ * BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++ * THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#include "config.h"
++#include "WebURLRequestEfl.h"
++
++using namespace WebCore;
++
++namespace WebKit {
++
++WebURLRequestEfl::WebURLRequestEfl(const WebURLRequest* request)
++    : m_request(request)
++{
++}
++
++const String WebURLRequestEfl::cookies() const
++{
++    if (!m_request)
++        return String();
++
++    return m_request->resourceRequest().httpHeaderField("Cookie");
++}
++
++} // namespace WebKit
+Index: Source/WebKit2/Shared/efl/WebURLRequestEfl.h
+===================================================================
+--- Source/WebKit2/Shared/efl/WebURLRequestEfl.h	(revision 0)
++++ Source/WebKit2/Shared/efl/WebURLRequestEfl.h	(revision 0)
+@@ -0,0 +1,52 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in the
++ *    documentation and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
++ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
++ * BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++ * THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#ifndef WebURLRequestEfl_h
++#define WebURLRequestEfl_h
++
++#include "WebURLRequest.h"
++#include <wtf/Forward.h>
++#include <wtf/RefCounted.h>
++
++namespace WebKit {
++
++class WebURLRequestEfl : public RefCounted<WebURLRequestEfl> {
++public:
++    static PassRefPtr<WebURLRequestEfl> create(const WebURLRequest* request)
++    {
++        return adoptRef(new WebURLRequestEfl(request));
++    }
++
++    const String cookies() const;
++
++private:
++    explicit WebURLRequestEfl(const WebURLRequest*);
++
++    const WebURLRequest* m_request;
++};
++
++} // namespace WebKit
++
++#endif // WebURLRequestEfl_h
+Index: Source/WebKit2/Shared/efl/WebURLResponseEfl.cpp
+===================================================================
+--- Source/WebKit2/Shared/efl/WebURLResponseEfl.cpp	(revision 0)
++++ Source/WebKit2/Shared/efl/WebURLResponseEfl.cpp	(revision 0)
+@@ -0,0 +1,44 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in the
++ *    documentation and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
++ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
++ * BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++ * THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#include "config.h"
++#include "WebURLResponseEfl.h"
++
++namespace WebKit {
++
++WebURLResponseEfl::WebURLResponseEfl(const WebURLResponse* response)
++    : m_response(response)
++{
++}
++
++const String& WebURLResponseEfl::contentType() const
++{
++    if (!m_response)
++        return String();
++
++    return m_response->resourceResponse().mimeType();
++}
++
++} // namespace WebKit
+Index: Source/WebKit2/Shared/efl/WebURLResponseEfl.h
+===================================================================
+--- Source/WebKit2/Shared/efl/WebURLResponseEfl.h	(revision 0)
++++ Source/WebKit2/Shared/efl/WebURLResponseEfl.h	(revision 0)
+@@ -0,0 +1,52 @@
++/*
++ * Copyright (C) 2011 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ * 1. Redistributions of source code must retain the above copyright
++ *    notice, this list of conditions and the following disclaimer.
++ * 2. Redistributions in binary form must reproduce the above copyright
++ *    notice, this list of conditions and the following disclaimer in the
++ *    documentation and/or other materials provided with the distribution.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
++ * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
++ * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
++ * BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR
++ * CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF
++ * SUBSTITUTE GOODS OR SERVICES; LOSS OF USE, DATA, OR PROFITS; OR BUSINESS
++ * INTERRUPTION) HOWEVER CAUSED AND ON ANY THEORY OF LIABILITY, WHETHER IN
++ * CONTRACT, STRICT LIABILITY, OR TORT (INCLUDING NEGLIGENCE OR OTHERWISE)
++ * ARISING IN ANY WAY OUT OF THE USE OF THIS SOFTWARE, EVEN IF ADVISED OF
++ * THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#ifndef WebURLResponseEfl_h
++#define WebURLResponseEfl_h
++
++#include "WebURLResponse.h"
++#include <wtf/Forward.h>
++#include <wtf/RefCounted.h>
++
++namespace WebKit {
++
++class WebURLResponseEfl : public RefCounted<WebURLResponseEfl> {
++public:
++    static PassRefPtr<WebURLResponseEfl> create(const WebURLResponse* response)
++    {
++        return adoptRef(new WebURLResponseEfl(response));
++    }
++
++    const String& contentType() const;
++
++private:
++    explicit WebURLResponseEfl(const WebURLResponse*);
++
++    const WebURLResponse* m_response;
++};
++
++} // namespace WebKit
++
++#endif // WebURLResponseEfl_h

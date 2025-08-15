@@ -1,0 +1,6 @@
+a4458f7fd46314ef6f0b18630c88289e  usr/bin/movi_format.sh
+4a45ea4adb16b5356f6b34eb53950800  usr/bin/restart
+159092ba614812b3881574209fa30bf2  usr/bin/sys_event
+8391f55d58f090247dc5752769c092c5  usr/bin/system_server
+b7f80f5a3280652e9bfb84dcaec07f6f  usr/share/doc/system-server-bin/changelog.Debian.gz
+b33bf9652a6c99da7f5391ad7819b5c5  usr/share/system-server/udev-rules/91-system-server.rules

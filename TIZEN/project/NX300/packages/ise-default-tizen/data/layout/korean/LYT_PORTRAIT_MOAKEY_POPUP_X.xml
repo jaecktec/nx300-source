@@ -1,0 +1,63 @@
+<?xml version="1.0"?>
+<layout direction="portrait" width="206" height="190" name="PORTRAIT_MOAKEY_POPUP_X" style="popup" magnifier="true" part_background="true" key_width="103" key_height="95">
+  <row>
+    <key button_type="relative_direction" use_magnifier="true" longkey_magnifier="true" extra_option="8-directions-return" multitouch_type="exclusive" modifier_decoration_id="moakeypopup" key_type="user">
+      <image_label>
+        <rec button="normal">../../korean/image/moa_popup_i_12_n.png</rec>
+        <rec button="pressed">../../korean/image/moa_popup_i_12_n_invert.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/moa_popup_01_n.png</rec>
+        <rec button="pressed">../../korean/image/moa_popup_01_p.png</rec>
+        <rec button="disabled">../../korean/image/moa_popup_01_n.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_Jx</rec>
+      </key_value>
+    </key>
+    <key button_type="drag" use_magnifier="true" longkey_magnifier="true" multitouch_type="exclusive" key_type="user">
+      <image_label>
+        <rec button="normal">../../korean/image/moa_popup_i_17_n.png</rec>
+        <rec button="pressed">../../korean/image/moa_popup_i_17_n_invert.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/moa_popup_02_n.png</rec>
+        <rec button="pressed">../../korean/image/moa_popup_02_p.png</rec>
+        <rec button="disabled">../../korean/image/moa_popup_02_n.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_M_yin</rec>
+      </key_value>
+    </key>
+  </row>
+  <row>
+    <key button_type="drag" use_magnifier="true" longkey_magnifier="true" multitouch_type="exclusive" key_type="user">
+      <image_label>
+        <rec button="normal">../../korean/image/moa_popup_i_15_n.png</rec>
+        <rec button="pressed">../../korean/image/moa_popup_i_15_n_invert.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/moa_popup_03_n.png</rec>
+        <rec button="pressed">../../korean/image/moa_popup_03_p.png</rec>
+        <rec button="disabled">../../korean/image/moa_popup_03_n.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_M_ji</rec>
+      </key_value>
+    </key>
+    <key button_type="drag" use_magnifier="true" longkey_magnifier="true" multitouch_type="exclusive" key_type="user">
+      <image_label>
+        <rec button="normal">../../korean/image/moa_popup_i_16_n.png</rec>
+        <rec button="pressed">../../korean/image/moa_popup_i_16_n_invert.png</rec>
+      </image_label>
+      <background_image>
+        <rec button="normal">../../korean/image/moa_popup_04_n.png</rec>
+        <rec button="pressed">../../korean/image/moa_popup_04_p.png</rec>
+        <rec button="disabled">../../korean/image/moa_popup_04_n.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_M_chun</rec>
+      </key_value>
+    </key>
+  </row>
+</layout>

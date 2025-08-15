@@ -1,0 +1,47 @@
+<?xml version="1.0"?>
+<layout direction="portrait" width="315" height="144" name="POPUP_MOEUM" style="popup_grab" label_type="QTY_DEFAULT">
+  <image_path>
+    <button_normal>../../korean/image/textinput_popup_bg4.png</button_normal>
+  </image_path>
+  <row x="0" y="0" key_width="105" key_height="112">
+    <key button_type="normal" key_type="user" popup_type="none" use_magnifier="true" longkey_magnifier="true" multitouch_type="exclusive">
+      <label>
+        <rec>&#x3163;</rec>
+      </label>
+      <popup_input_mode_record/>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_moa_button2_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_moa_button2_press.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_M_yin</rec>
+      </key_value>
+    </key>
+    <key button_type="normal" key_type="user" popup_type="none" use_magnifier="true" longkey_magnifier="true" multitouch_type="exclusive">
+      <label>
+        <rec>&#x318D;</rec>
+      </label>
+      <popup_input_mode_record/>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_moa_button2_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_moa_button2_press.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_M_chun</rec>
+      </key_value>
+    </key>
+    <key button_type="normal" key_type="user" popup_type="none" use_magnifier="true" longkey_magnifier="true" extra_option="4_directions" multitouch_type="exclusive">
+      <label>
+        <rec>&#x3161;</rec>
+      </label>
+      <popup_input_mode_record/>
+      <background_image>
+        <rec button="normal">../../korean/image/textinput_moa_button2_nml.png</rec>
+        <rec button="pressed">../../korean/image/textinput_moa_button2_press.png</rec>
+      </background_image>
+      <key_value>
+        <rec>MOA_M_ji</rec>
+      </key_value>
+    </key>
+  </row>
+</layout>

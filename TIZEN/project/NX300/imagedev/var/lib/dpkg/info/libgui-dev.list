@@ -1,0 +1,9 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libgui.pc
+/usr/include
+/usr/include/gui
+/usr/include/gui/CAPPGUIMultilangTest.h
+/usr/include/gui/osd_factory.h

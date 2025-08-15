@@ -1,0 +1,91 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index bbe2d0d..f0d48e8 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,15 @@
++2011-07-12  JungJik Lee  <jungjik.lee@samsung.com>
++
++        Reviewed by NOBODY (OOPS!).
++
++        [EFL] remove unused code in ewk_tile_model.c
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Remove unused code in ewk_tile_model.c. Dirty flag is not referenced anywhere.
++
++        * ewk/ewk_tiled_model.c:
++        (ewk_tile_unused_cache_clear):
++        (ewk_tile_unused_cache_flush):
++        (ewk_tile_unused_cache_tile_get):
++        (ewk_tile_unused_cache_tile_put):
++
+ 2011-03-12  Ryuan Choi  <ryuan.choi@samsung.com>
+ 
+         Unreviewed build fix.
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_model.c b/Source/WebKit/efl/ewk/ewk_tiled_model.c
+index 0992393..ab9ed5d 100755
+--- a/Source/WebKit/efl/ewk/ewk_tiled_model.c
++++ b/Source/WebKit/efl/ewk/ewk_tiled_model.c
+@@ -667,7 +667,6 @@ struct _Ewk_Tile_Unused_Cache {
+     Eina_List *free_list;
+     int references;
+     unsigned int frozen;
+-    Eina_Bool dirty:1;
+ };
+ 
+ static const size_t TILE_UNUSED_CACHE_ALLOCATE_INITIAL = 128;
+@@ -803,7 +802,6 @@ void ewk_tile_unused_cache_clear(Ewk_Tile_Unused_Cache *tuc)
+     }
+ 
+     tuc->entries.count = 0;
+-    tuc->dirty = EINA_FALSE;
+ }
+ 
+ /**
+@@ -941,8 +939,6 @@ size_t ewk_tile_unused_cache_flush(Ewk_Tile_Unused_Cache *tuc, size_t bytes)
+     if (bytes < 1)
+         return 0;
+ #endif
+-    if (tuc->dirty)
+-        tuc->dirty = EINA_FALSE;
+ 
+     done = 0;
+     while (done < bytes) {
+@@ -1017,20 +1013,6 @@ size_t ewk_tile_unused_cache_clear_amount(Ewk_Tile_Unused_Cache *tuc, size_t byt
+ #endif
+ 
+ /**
+- * Flag cache as dirty.
+- *
+- * If cache is dirty then next flush operations will have to recompute
+- * weight and sort again to find the best tiles to expire.
+- *
+- * One must call this function when tile properties that may change
+- * likeness of tile to be flushed change, like Tile::stats.
+- */
+-void ewk_tile_unused_cache_dirty(Ewk_Tile_Unused_Cache *tuc)
+-{
+-    tuc->dirty = EINA_TRUE;
+-}
+-
+-/**
+  * Freeze cache to not do maintenance tasks.
+  *
+  * Maintenance tasks optimize cache usage, but maybe we know we should
+@@ -1089,9 +1071,6 @@ Eina_Bool ewk_tile_unused_cache_tile_get(Ewk_Tile_Unused_Cache *tuc, Ewk_Tile *t
+     tuc->entries.count--;
+     tuc->memory.used -= sizeof(Ewk_Tile) + t->bytes;
+ #endif
+-    // TODO assume dirty for now, but may it's not,
+-    // if the item was at the beginning of the queue
+-    tuc->dirty = EINA_TRUE;
+ 
+     return EINA_TRUE;
+ }
+@@ -1131,7 +1110,6 @@ Eina_Bool ewk_tile_unused_cache_tile_put(Ewk_Tile_Unused_Cache *tuc, Ewk_Tile *t
+     tuc->entries.list = eina_inlist_append(tuc->entries.list, &t->cache);
+     tuc->entries.count++;
+     tuc->memory.used += sizeof(Ewk_Tile) + t->bytes;
+-    tuc->dirty = EINA_TRUE;
+ 
+     if (tuc->memory.used > tuc->memory.max)
+         ewk_tile_unused_cache_flush(tuc, tuc->memory.used - tuc->memory.max);

@@ -1,0 +1,4 @@
+cb8c28137c60767184001f90f3b90455  usr/include/devman/devman_haptic_plugin_intf.h
+dc16195b81595e3dfb292b4ecb49d310  usr/include/devman/devman_plugin_intf.h
+9f0244a152cef6d4601da217b070c270  usr/lib/pkgconfig/devman_plugin.pc
+2ea2fd6bd28b14d77116e92958b8e739  usr/share/doc/libdevman-plugin-dev/changelog.Debian.gz

@@ -1,0 +1,70 @@
+Source: alsa-scenario-scn-data-0-codec
+Section: embedded
+Priority: optional
+Maintainer: ChanWoo Choi <cw00.choi@samsung.com>, SangHee Lee <sh830.lee@samsung.com>, Seongho Jeong <sh33.jeong@samsung.com>, DeokIl Kim <deokil.kim@samsung.com>, Inbum Choi <inbum.choi@samsung.com>
+Uploaders: DeokIl Kim <deokil.kim@samsung.com>
+Build-Depends: debhelper (>= 5), autotools-dev
+Standards-Version: 3.7.2
+
+Package: alsa-scenario-scn-data-0-base
+Section: embedded
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Alsa Scenario Script Data
+Provides: alsa-scenario-scn-data-0
+
+Package: alsa-scenario-scn-data-0-wm8994
+Section: embedded
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Alsa Scenario Script Data for WM8994 codec
+Provides: alsa-scenario-scn-data-0
+
+Package: alsa-scenario-scn-data-0-mc1n2
+Section: embedded
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Alsa Scenario Script Data for MC1N2 codec
+Provides: alsa-scenario-scn-data-0
+
+Package: alsa-scenario-scn-data-0-levante
+Section: embedded
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Alsa Scenario Script Data for LEVANTE codec
+Provides: alsa-scenario-scn-data-0
+
+Package: alsa-scenario-scn-data-0-twl6040
+Section: embedded
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Alsa Scenario Script Data for TWL6040 codec
+Provides: alsa-scenario-scn-data-0
+
+Package: alsa-scenario-scn-data-0-brcm
+Section: embedded
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Alsa Scenario Script Data for BRCM codec
+Provides: alsa-scenario-scn-data-0
+
+Package: alsa-scenario-scn-data-0-wm1811
+Section: embedded
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Alsa Scenario Script Data for WM1811 codec
+Provides: alsa-scenario-scn-data-0
+
+Package: alsa-scenario-scn-data-0-msm
+Section: embedded
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Alsa Scenario Script Data for MSM codec
+Provides: alsa-scenario-scn-data-0
+
+Package: alsa-scenario-scn-data-0-msm7x27
+Section: embedded
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: Alsa Scenario Script Data for MSM7x27 codec
+Provides: alsa-scenario-scn-data-0

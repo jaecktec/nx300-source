@@ -1,0 +1,357 @@
+diff --git a/ChangeLog b/ChangeLog
+index 64da9a8..84fe31e 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,15 @@
++2011-11-15  Piotr Roguski  <p.roguski@samsung.com>
++
++        [EFL] DOM Bindings for EFL port - cmakefiles changes.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Added option for building WebKit EFL with DOM Bindings.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * Source/cmake/OptionsEfl.cmake:
++        * Source/cmakeconfig.h.cmake:
++
+ 2011-11-14  Tor Arne Vestbø  <tor.arne.vestbo@nokia.com>
+ 
+         [Qt] Move the QtWebKit module file to match the layout of Qt's mkspecs
+diff --git a/Source/WebKit/efl/CMakeListsCBindingsEfl.txt b/Source/WebKit/efl/CMakeListsCBindingsEfl.txt
+new file mode 100644
+index 0000000..3afbf35
+--- /dev/null
++++ b/Source/WebKit/efl/CMakeListsCBindingsEfl.txt
+@@ -0,0 +1,268 @@
++SET(WebKit_CBINDING_IDL_FILES
++  css/CSSRule.idl
++  css/CSSRuleList.idl
++  css/CSSStyleDeclaration.idl
++  css/CSSStyleSheet.idl
++  css/CSSValue.idl
++  css/MediaList.idl
++  css/MediaQueryList.idl
++  css/MediaQueryListListener.idl
++  css/StyleMedia.idl
++  css/StyleSheet.idl
++  css/StyleSheetList.idl
++  dom/Attr.idl
++  dom/CDATASection.idl
++  dom/CharacterData.idl
++  dom/Comment.idl
++  dom/DocumentFragment.idl
++  dom/Document.idl
++  dom/DocumentType.idl
++  dom/DOMImplementation.idl
++  dom/DOMStringList.idl
++  dom/DOMStringMap.idl
++  dom/Element.idl
++  dom/EntityReference.idl
++  dom/Event.idl
++  dom/EventListener.idl
++  dom/MessagePort.idl
++  dom/MouseEvent.idl
++  dom/NamedNodeMap.idl
++  dom/NodeFilter.idl
++  dom/Node.idl
++  dom/NodeIterator.idl
++  dom/NodeList.idl
++  dom/ProcessingInstruction.idl
++  dom/Range.idl
++  dom/Text.idl
++  dom/TreeWalker.idl
++  dom/UIEvent.idl
++  fileapi/Blob.idl
++  fileapi/File.idl
++  fileapi/FileList.idl
++  html/DOMSettableTokenList.idl
++  html/DOMTokenList.idl
++  html/HTMLAnchorElement.idl
++  html/HTMLAppletElement.idl
++  html/HTMLAreaElement.idl
++  html/HTMLAudioElement.idl
++  html/HTMLBaseElement.idl
++  html/HTMLBaseFontElement.idl
++  html/HTMLBodyElement.idl
++  html/HTMLBRElement.idl
++  html/HTMLButtonElement.idl
++  html/HTMLCanvasElement.idl
++  html/HTMLCollection.idl
++  html/HTMLDetailsElement.idl
++  html/HTMLDirectoryElement.idl
++  html/HTMLDivElement.idl
++  html/HTMLDListElement.idl
++  html/HTMLDocument.idl
++  html/HTMLElement.idl
++  html/HTMLEmbedElement.idl
++  html/HTMLFieldSetElement.idl
++  html/HTMLFontElement.idl
++  html/HTMLFormElement.idl
++  html/HTMLFrameElement.idl
++  html/HTMLFrameSetElement.idl
++  html/HTMLHeadElement.idl
++  html/HTMLHeadingElement.idl
++  html/HTMLHRElement.idl
++  html/HTMLHtmlElement.idl
++  html/HTMLIFrameElement.idl
++  html/HTMLImageElement.idl
++  html/HTMLInputElement.idl
++  html/HTMLIsIndexElement.idl
++  html/HTMLKeygenElement.idl
++  html/HTMLLabelElement.idl
++  html/HTMLLegendElement.idl
++  html/HTMLLIElement.idl
++  html/HTMLLinkElement.idl
++  html/HTMLMapElement.idl
++  html/HTMLMarqueeElement.idl
++  html/HTMLMenuElement.idl
++  html/HTMLMetaElement.idl
++  html/HTMLModElement.idl
++  html/HTMLObjectElement.idl
++  html/HTMLOListElement.idl
++  html/HTMLOptGroupElement.idl
++  html/HTMLOptionElement.idl
++  html/HTMLOptionsCollection.idl
++  html/HTMLParagraphElement.idl
++  html/HTMLParamElement.idl
++  html/HTMLPreElement.idl
++  html/HTMLQuoteElement.idl
++  html/HTMLScriptElement.idl
++  html/HTMLSelectElement.idl
++  html/HTMLStyleElement.idl
++  html/HTMLTableCaptionElement.idl
++  html/HTMLTableCellElement.idl
++  html/HTMLTableColElement.idl
++  html/HTMLTableElement.idl
++  html/HTMLTableRowElement.idl
++  html/HTMLTableSectionElement.idl
++  html/HTMLTextAreaElement.idl
++  html/HTMLTitleElement.idl
++  html/HTMLUListElement.idl
++  html/HTMLVideoElement.idl
++  html/MediaError.idl
++  html/TimeRanges.idl
++  html/ValidityState.idl
++  loader/appcache/DOMApplicationCache.idl
++  page/BarInfo.idl
++  page/Console.idl
++  page/DOMSelection.idl
++  page/DOMWindow.idl
++  page/History.idl
++  page/MemoryInfo.idl
++  page/Navigator.idl
++  page/Screen.idl
++  page/WebKitAnimation.idl
++  page/WebKitAnimationList.idl
++  page/WebKitPoint.idl
++  plugins/DOMMimeTypeArray.idl
++  plugins/DOMMimeType.idl
++  plugins/DOMPluginArray.idl
++  plugins/DOMPlugin.idl
++  storage/Storage.idl
++  xml/XPathExpression.idl
++  xml/XPathNSResolver.idl
++  xml/XPathResult.idl
++)
++
++SET(WebCore_IDL_INCLUDES
++    bindings/generic
++    bindings/js
++    css
++    dom
++    fileapi
++    html
++    html/canvas
++    inspector
++    loader/appcache
++    page
++    plugins
++    storage
++    svg
++    webaudio
++    workers
++    xml
++)
++
++SET(BINDING_PREFIX "DOMBinding")
++
++LIST(APPEND WebKit_INCLUDE_DIRECTORIES
++    "${WEBCORE_DIR}/bridge/c"
++    "${WEBCORE_DIR}/dom"
++    "${WEBCORE_DIR}/editing"
++    "${WEBCORE_DIR}/html"
++    "${WEBCORE_DIR}/html/parser"
++    "${WEBCORE_DIR}/loader"
++    "${WEBCORE_DIR}/loader/cache"
++    "${WEBCORE_DIR}/loader/appcache"
++    "${WEBCORE_DIR}/platform"
++    "${WEBCORE_DIR}/fileapi"
++    "${WEBCORE_DIR}/platform/image-decoders"
++    "${WEBCORE_DIR}/platform/network/soup"
++    "${WEBCORE_DIR}/platform/network/soup/cache"
++    "${WEBCORE_DIR}/platform/network/soup/cache/webkit"
++    "${WEBCORE_DIR}/platform/text"
++    "${WEBCORE_DIR}/rendering"
++    "${WEBCORE_DIR}/storage"
++    "${WEBCORE_DIR}/wml"
++    "${WEBCORE_DIR}/xml"
++    "${WEBKIT_DIR}/efl/ewk/ctbs/src"
++    "${JAVASCRIPTCORE_DIR}"
++    "${JAVASCRIPTCORE_DIR}/API"
++    "${JAVASCRIPTCORE_DIR}/wtf/text"
++    ${FMS-Util_INCLUDE_DIRS}
++    ${VConf_INCLUDE_DIRS}
++    ${CMAKE_SOURCE_DIR}
++)
++
++SET(IDL_INCLUDES "")
++FOREACH (_include ${WebCore_IDL_INCLUDES})
++    LIST(APPEND IDL_INCLUDES --include=${WEBCORE_DIR}/${_include})
++ENDFOREACH ()
++
++SET(SCRIPTS_BINDINGS
++    ${WEBCORE_DIR}/bindings/scripts/CodeGenerator.pm
++    ${WEBCORE_DIR}/bindings/scripts/IDLParser.pm
++    ${WEBCORE_DIR}/bindings/scripts/IDLStructure.pm
++    ${WEBCORE_DIR}/bindings/scripts/InFilesParser.pm
++)
++
++ADD_CUSTOM_COMMAND(
++    OUTPUT  ${DERIVED_SOURCES_DIR}/${BINDING_PREFIX}EventTargetPrivate.h
++    MAIN_DEPENDENCY "${WEBCORE_DIR}/bindings/efl/${BINDING_PREFIX}EventTargetPrivate.h"
++    COMMAND cp ${WEBCORE_DIR}/bindings/efl/${BINDING_PREFIX}EventTargetPrivate.h ${DERIVED_SOURCES_DIR}
++   VERBATIM)
++LIST(APPEND WebKit_SOURCES ${DERIVED_SOURCES_DIR}/${BINDING_PREFIX}EventTargetPrivate.h)
++SET( GEN_FILES
++    ${DERIVED_SOURCES_DIR}/${BINDING_PREFIX}EventTargetPrivate.h)
++
++ADD_CUSTOM_COMMAND(
++    OUTPUT  ${DERIVED_SOURCES_DIR}/${BINDING_PREFIX}StringPrivate.h
++    MAIN_DEPENDENCY "${WEBCORE_DIR}/bindings/efl/${BINDING_PREFIX}StringPrivate.h"
++    COMMAND cp ${WEBCORE_DIR}/bindings/efl/${BINDING_PREFIX}StringPrivate.h ${DERIVED_SOURCES_DIR}
++   VERBATIM)
++LIST(APPEND WebKit_SOURCES ${DERIVED_SOURCES_DIR}/${BINDING_PREFIX}StringPrivate.h)
++SET( GEN_FILES
++    ${DERIVED_SOURCES_DIR}/${BINDING_PREFIX}StringPrivate.h)
++
++SET( CUSTOM_BINDINGS_HEADERS
++    ${WEBCORE_DIR}/bindings/efl/${BINDING_PREFIX}Defines.h
++    ${WEBCORE_DIR}/bindings/efl/${BINDING_PREFIX}Object.h
++    ${WEBCORE_DIR}/bindings/efl/${BINDING_PREFIX}EventTarget.h
++    ${WEBCORE_DIR}/bindings/efl/${BINDING_PREFIX}String.h
++)
++
++FOREACH (_file ${CUSTOM_BINDINGS_HEADERS})
++    GET_FILENAME_COMPONENT (_name ${_file} NAME)
++    ADD_CUSTOM_COMMAND(
++        OUTPUT  ${DERIVED_SOURCES_DIR}/${_name}
++        MAIN_DEPENDENCY "${_file}"
++        COMMAND cp ${_file} ${DERIVED_SOURCES_DIR}/${_name}
++       VERBATIM)
++    LIST(APPEND WebKit_SOURCES ${DERIVED_SOURCES_DIR}/${_name})
++    LIST(APPEND WebDOM_HEADERS ${DERIVED_SOURCES_DIR}/${_name})
++    LIST(APPEND GEN_FILES ${DERIVED_SOURCES_DIR}/${_name})
++ENDFOREACH ()
++
++SET( CUSTOM_BINDINGS_SOURCES
++    ${WEBCORE_DIR}/bindings/efl/${BINDING_PREFIX}EventTarget.cpp
++    ${WEBCORE_DIR}/bindings/efl/${BINDING_PREFIX}EventListenerCustom.cpp
++    ${WEBCORE_DIR}/bindings/efl/${BINDING_PREFIX}NodeCustom.cpp
++    ${WEBCORE_DIR}/bindings/efl/${BINDING_PREFIX}String.cpp
++)
++
++FOREACH (_file ${CUSTOM_BINDINGS_SOURCES})
++    GET_FILENAME_COMPONENT (_name ${_file} NAME)
++    ADD_CUSTOM_COMMAND(
++        OUTPUT  ${DERIVED_SOURCES_DIR}/${_name}
++        MAIN_DEPENDENCY "${_file}"
++        COMMAND cp ${_file} ${DERIVED_SOURCES_DIR}/${_name}
++       VERBATIM)
++    LIST(APPEND WebKit_SOURCES ${DERIVED_SOURCES_DIR}/${_name})
++    LIST(APPEND GEN_FILES ${DERIVED_SOURCES_DIR}/${_name})
++ENDFOREACH ()
++
++FOREACH (_file ${WebKit_CBINDING_IDL_FILES})
++    GET_FILENAME_COMPONENT (_name ${_file} NAME_WE)
++    ADD_CUSTOM_COMMAND(
++        OUTPUT  ${DERIVED_SOURCES_DIR}/${BINDING_PREFIX}${_name}.cpp ${DERIVED_SOURCES_DIR}/${BINDING_PREFIX}${_name}.h ${DERIVED_SOURCES_DIR}/${BINDING_PREFIX}${_name}Private.h
++        MAIN_DEPENDENCY "${WEBCORE_DIR}/${_file}"
++        DEPENDS ${WEBCORE_DIR}/bindings/scripts/generate-bindings.pl ${SCRIPTS_BINDINGS} ${WEBCORE_DIR}/bindings/scripts/CodeGeneratorEFL.pm ${WEBCORE_DIR}/${_file}
++        COMMAND ${PERL_EXECUTABLE} -I${WEBCORE_DIR}/bindings/scripts ${WEBCORE_DIR}/bindings/scripts/generate-bindings.pl --defines a --generator EFL ${IDL_INCLUDES} --outputDir "${DERIVED_SOURCES_DIR}" --preprocessor "${CODE_GENERATOR_PREPROCESSOR}" ${WEBCORE_DIR}/${_file}
++       VERBATIM)
++    LIST(APPEND WebKit_SOURCES "${DERIVED_SOURCES_DIR}/${BINDING_PREFIX}${_name}.cpp")
++    LIST(APPEND GEN_FILES "${DERIVED_SOURCES_DIR}/${BINDING_PREFIX}${_name}.h")
++    LIST(APPEND WebDOM_HEADERS "${DERIVED_SOURCES_DIR}/${BINDING_PREFIX}${_name}.h")
++ENDFOREACH ()
++
++INSTALL(FILES ${WebDOM_HEADERS}
++        DESTINATION include/${WebKit_LIBRARY_NAME}-${PROJECT_VERSION_MAJOR})
+diff --git a/Source/WebKit/efl/CMakeListsEfl.txt b/Source/WebKit/efl/CMakeListsEfl.txt
+index 20d532a..1a811c4 100644
+--- a/Source/WebKit/efl/CMakeListsEfl.txt
++++ b/Source/WebKit/efl/CMakeListsEfl.txt
+@@ -20,6 +20,7 @@ LIST(APPEND WebKit_INCLUDE_DIRECTORIES
+     ${LIBXML2_INCLUDE_DIR}
+     ${LIBXSLT_INCLUDE_DIR}
+     ${SQLITE_INCLUDE_DIR}
++    ${DERIVED_SOURCES_DIR}
+ )
+ 
+ IF (ENABLE_SVG)
+@@ -256,6 +257,10 @@ IF (WTF_USE_SOUP)
+     LIST(APPEND EWebKit_HEADERS ${CMAKE_CURRENT_SOURCE_DIR}/efl/ewk/ewk_auth_soup.h)
+ ENDIF ()
+ 
++IF (ENABLE_CDOM_BINDINGS)
++    INCLUDE_IF_EXISTS(${WEBKIT_DIR}/${WEBKIT_PORT_DIR}/CMakeListsCBindingsEfl.txt)
++ENDIF()
++
+ INSTALL(FILES ${EWebKit_HEADERS}
+         DESTINATION include/${WebKit_LIBRARY_NAME}-${PROJECT_VERSION_MAJOR})
+ 
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 93c2695..bc9ab70 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,15 @@
++2011-11-15  Piotr Roguski  <p.roguski@samsung.com>
++
++        [EFL] DOM Bindings for EFL port - cmakefiles changes.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Changes in cmakefiles adding EFL port bindings generation.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * CMakeListsCBindingsEfl.txt: Added.
++        * CMakeListsEfl.txt:
++
+ 2011-11-14  Jongseok Yang  <js45.yang@samsung.com>
+ 
+         [EFL] Update ewk_frame_script_execute to return the result for JavaScript
+diff --git a/Source/cmake/OptionsEfl.cmake b/Source/cmake/OptionsEfl.cmake
+index 49c8eef..8535e7a 100644
+--- a/Source/cmake/OptionsEfl.cmake
++++ b/Source/cmake/OptionsEfl.cmake
+@@ -95,6 +95,8 @@ WEBKIT_FEATURE(ENABLE_VIDEO "Enable video" DEFAULT ON HTML)
+ WEBKIT_FEATURE(ENABLE_WEB_SOCKETS "Enable web sockets" DEFAULT ON)
+ WEBKIT_FEATURE(ENABLE_WORKERS "Enable workers" DEFAULT ON)
+ WEBKIT_FEATURE(ENABLE_XSLT "Enable XSLT" DEFAULT ON)
++WEBKIT_FEATURE(ENABLE_DFG_JIT "Enable DFG JIT" DEFAULT OFF)
++WEBKIT_FEATURE(ENABLE_CDOM_BINDINGS "C DOM Bindings" DEFAULT ON)
+ 
+ OPTION(ENABLE_ECORE_X "Enable Ecore_X specific usage (cursor, bell)" ON)
+ IF (ENABLE_ECORE_X)
+diff --git a/Source/cmakeconfig.h.cmake b/Source/cmakeconfig.h.cmake
+index 61d46a0..8e7b566 100644
+--- a/Source/cmakeconfig.h.cmake
++++ b/Source/cmakeconfig.h.cmake
+@@ -43,5 +43,7 @@
+ #cmakedefine01 ENABLE_WEB_SOCKETS
+ #cmakedefine01 ENABLE_WORKERS
+ #cmakedefine01 ENABLE_XSLT
++#cmakedefine01 ENABLE_DFG_JIT
++#cmakedefine01 ENABLE_CDOM_BINDINGS
+ 
+ #endif /* CMAKECONFIG_H */

@@ -1,0 +1,10 @@
+7628122c1f66b89e4e9a8c9eaffcee09  usr/include/mmf/SLP_MultimediaFW_PG.h
+d04335ca446ca7b9f7bab8d7021b7990  usr/include/mmf/mm.h
+0017ec3c450689290595c15c7ffe1e8b  usr/include/mmf/mm_error.h
+9da1445cc66b17d00cb67dd904897699  usr/include/mmf/mm_message.h
+b012a6a3b3a6f71ee93193e16bd32b9a  usr/include/mmf/mm_types.h
+7efe37860069af13e801e452d0328e6b  usr/lib/libmmfcommon.a
+54b4edf580b9919e8baf1ddd2810124a  usr/lib/libmmfcommon.la
+b6fdc3f1cf791ad5ff0193ad8de5aeab  usr/lib/pkgconfig/mm-common.pc
+67253c26989069902448283d96e46783  usr/share/doc/libmm-common-dev/changelog.Debian.gz
+39ef69d187e4ab6125193326e96c8305  usr/share/doc/libmm-common-dev/copyright

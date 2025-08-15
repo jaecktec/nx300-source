@@ -1,0 +1,4 @@
+86e207e17bb0f060774c8ddd3a6fb467  usr/include/X11/dri/xf86dri.h
+4f17c6bf2b99edd3256508b96c367e1c  usr/include/X11/dri/xf86driproto.h
+5a41f121da01ec61c9c2746292ee1783  usr/include/X11/dri/xf86dristr.h
+ff550f95b0e42e9c30d5af76124ebd75  usr/lib/pkgconfig/xf86driproto.pc

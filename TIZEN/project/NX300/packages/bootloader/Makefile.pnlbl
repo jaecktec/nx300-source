@@ -1,0 +1,151 @@
+
+ifneq ($(wildcard $(PRODUCT_TOP)/config/Makefile.archbsp),)
+include $(PRODUCT_TOP)/config/Makefile.archbsp
+endif
+include $(SOURCE_TOP)/Makefile.config
+
+TARGET	:= $(BUILD_TOP)/D4_PNLBL.bin
+ELFS	:= $(BUILD_TOP)/D4_PNLBL.elf
+LINKER	:= $(SOURCE_TOP)/D4_PNLBL.ld
+MAP	:= $(BUILD_TOP)/D4_PNLBL.map
+
+ASFLAGS := -g -mthumb-interwork -mcpu=cortex-a9 -I$(SOURCE_TOP)/bsp -D__ASSEMBLY__
+CCFLAGS := -Os -g -mno-thumb-interwork -mcpu=cortex-a9 -Wall
+CCFLAGS += -ffreestanding -nostdlib -fno-builtin -static
+CXFLAGS	:= -O1 -g -mno-thumb-interwork -mcpu=cortex-a9 -Wall
+CXFLAGS += -ffreestanding -nostdlib -fno-builtin -static
+DEFS	:= -DCONFIG_PNLBL
+DEFS	+= -DARM_700Mhz
+
+ifeq ($(prj),nx300)
+DEFS	+= -DCONFIG_PROJECT_NX300
+else ifeq ($(prj), nx2000)
+DEFS	+= -DCONFIG_PROJECT_NX2000
+else ifeq ($(prj), galaxynx)
+DEFS	+= -DCONFIG_PROJECT_GALAXYNX
+else
+DEFS	+= -DCONFIG_PROJECT_NX300
+endif
+
+ifeq ($(pmu),on)
+DEFS	+= -D_CONTROL_PMU_
+endif
+
+ifneq ($(DOT_CONFIG),)
+DEFS	+= -D_PDOT_CONFIG_
+endif
+
+LDFLAGS := -static -nostdlib -Map=$(MAP) -N -T $(LINKER)
+OBJCOPYFLAGS := -x -S --output-target binary 
+
+ifeq ($(T32),yes)
+	TARGET 	:= $(BUILD_TOP)/D4_PNLBL.t32.bin
+	DEFS	+= -DCONFIG_T32
+else ifeq ($(DEMO),yes)
+	TARGET  := $(BUILD_TOP)/D4_PNLBL.demo.bin
+	DEFS	+= -DCONFIG_FASTBOOT_TEST
+	DEFS	+= -DCONFIG_DEMO
+else ifeq ($(DEV),yes)
+	TARGET	:= $(BUILD_TOP)/D4_PNLBL.dev.bin
+	DEFS	+= -DCONFIG_FASTBOOT_TEST
+else
+	TARGET	:= $(BUILD_TOP)/D4_PNLBL.bin
+endif
+
+INCS	:= -I$(SOURCE_TOP)/bsp \
+	-I$(SOURCE_TOP) \
+	-I$(SOURCE_TOP)/drv/nand \
+	-I$(SOURCE_TOP)/drv/nand/inc \
+	-I$(SOURCE_TOP)/drv/boot \
+	-I$(SOURCE_TOP)/lib/lzo \
+	-I$(SOURCE_TOP)/drv/sdmmc \
+	-I$(SOURCE_TOP)/drv/sdmmc/synopmobstor \
+	-I$(SOURCE_TOP)/FatFs \
+	-I$(SOURCE_TOP)/bsp \
+	-I$(SOURCE_TOP)/usr
+
+ifneq ($(DOT_CONFIG),)
+INCS	+= -I$(PRODUCT_TOP)/build
+endif
+	
+ifneq ($(BSP_DIR),)
+INCS	+= -I$(BSP_DIR)
+endif
+
+
+OBJS	:= bsp/aeabi.o \
+	bsp/board_primitive_api.o \
+	bsp/cache.o \
+	bsp/startup.o \
+        drv/sdmmc/dwcmob_api.o \
+        drv/sdmmc/dwcmob_idma.o \
+        drv/sdmmc/mmc_cmd.o \
+        drv/sdmmc/sd_api.o \
+        drv/sdmmc/sd_cmd.o \
+        drv/sdmmc/sdmmc.o \
+        drv/gpio.o \
+        FatFs/diskio.o \
+        FatFs/tff.o \
+        bsp/vsprintf.o \
+	bsp/memory.o \
+	bsp/memcpy.o \
+	drv/nand/nfc.o \
+	drv/nand/PNL.o \
+	drv/boot/dev_init.o \
+	drv/boot/interrupts.o \
+	drv/boot/timer.o \
+	usr/Main.o \
+	usr/params.o \
+	usr/cmd_bootss.o \
+	usr/bootloader_shell.o \
+	usr/bootloader_shell_show.o \
+	usr/bootloader_shell_test.o \
+	usr/string_utils.o \
+	usr/version_information.o \
+	drv/boot/i2c.o \
+	drv/boot/wm8994.o \
+	drv/boot/delay.o \
+	usr/string_utils.o
+	
+
+OBJS_LIB := $(BUILD_TOP)/lib/lzo/lzo1x_decompress.o
+
+OBJS := $(patsubst %.o, $(BUILD_TOP)/%.o, $(OBJS))
+
+ifeq ($(crc32),on)
+
+INCS	+= -I$(SOURCE_TOP)/lib/crc
+
+OBJS	+= $(BUILD_TOP)/lib/crc/crc32.o
+
+DEFS	+= -DCONFIG_SNAPSHOT_CRC
+
+endif
+
+ifeq ($(guard_page),on)
+DEFS += -DCONFIG_USE_GUARD_PAGE
+endif
+
+.PHONY: all clean rebuild
+
+all: $(TARGET)
+
+rebuild: clean all
+
+clean:
+	@rm -f $(OBJS) $(OBJS_LIB) $(TARGET) $(ELFS) $(MAP)
+
+$(TARGET): $(ELFS)
+	$(OCP_BIN)
+
+$(ELFS): $(OBJS) $(OBJS_LIB)
+	$(LD_ELF)
+
+$(OBJS_LIB): $(SOURCE_TOP)/lib/lzo/lzo1x_decompress.c
+	$(GCC_OBJ)
+
+$(BUILD_TOP)/%.o: $(SOURCE_TOP)/%.c
+	$(GCC_OBJ)
+	
+$(BUILD_TOP)/%.o: $(SOURCE_TOP)/%.S
+	$(ASM_OBJ)

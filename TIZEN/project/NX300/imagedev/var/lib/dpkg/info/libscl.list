@@ -1,0 +1,10 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libscl
+/usr/share/doc/libscl/README
+/usr/share/doc/libscl/copyright
+/usr/share/doc/libscl/changelog.Debian.gz
+/usr/lib
+/usr/lib/libscl.so

@@ -1,0 +1,5 @@
+624fc346aee7702f24eb3c05375945e8  usr/include/mp-video-trim.h
+3e6bfaa1c6c02de6664b41cc35015db2  usr/include/siso_av_trimmer.h
+51751c01cc910081aa82675afc63352a  usr/include/siso_av_trimmer_api.h
+121458c1fbfd0d0f667925e69301f67a  usr/include/siso_av_ves_util.h
+23ae50144cfa1e11404ac58798217a54  usr/lib/pkgconfig/libvideo-player-ext-engine.pc

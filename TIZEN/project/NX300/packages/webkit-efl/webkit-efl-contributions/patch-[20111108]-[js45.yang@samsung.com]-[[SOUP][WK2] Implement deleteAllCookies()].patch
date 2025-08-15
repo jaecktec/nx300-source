@@ -1,0 +1,42 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 640af1a..f17d9ab 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,16 @@
++2011-11-08  Jongseok Yang  <js45.yang@samsung.com>
++
++        [SOUP][WK2] Implement deleteAllCookies()
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        deleteAllCookies function was inserted for WebKit2's WebCookieManager in r79722.
++        It's required to support WebKit2's WKCookieManagerDeleteAllCookies API.
++
++        * platform/network/soup/CookieJarSoup.cpp:
++        (WebCore::deleteAllCookies):
++
+ 2011-11-08  Nikolas Zimmermann  <nzimmermann@rim.com>
+ 
+         Not reviewed. Fix build, by removing an unused variable.
+diff --git a/Source/WebCore/platform/network/soup/CookieJarSoup.cpp b/Source/WebCore/platform/network/soup/CookieJarSoup.cpp
+index f73a616..cd7de73 100644
+--- a/Source/WebCore/platform/network/soup/CookieJarSoup.cpp
++++ b/Source/WebCore/platform/network/soup/CookieJarSoup.cpp
+@@ -134,7 +134,15 @@ void deleteCookiesForHostname(const String& hostname)
+ 
+ void deleteAllCookies()
+ {
+-    // FIXME: Not yet implemented
++    GSList* cookies;
++    GSList* item;
++    SoupCookieJar* cookieJar = WebCore::defaultCookieJar();
++
++    cookies = soup_cookie_jar_all_cookies(cookieJar);
++    for (item = cookies; item; item = item->next)
++        soup_cookie_jar_delete_cookie(cookieJar, (SoupCookie*)item->data);
++
++    soup_cookies_free(cookies);
+ }
+ 
+ }

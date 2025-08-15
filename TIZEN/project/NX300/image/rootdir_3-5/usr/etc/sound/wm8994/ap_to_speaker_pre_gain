@@ -1,0 +1,8 @@
+kcontrol "AIF1DAC1 Volume" = "96"
+kcontrol "AIF1 Boost Volume" = "3"
+kcontrol "DAC1 Volume" = "96"
+kcontrol "SPKL DAC1 Volume" = "1"
+kcontrol "SPKR DAC1 Volume" = "1"
+kcontrol "Speaker Mixer Volume" = "3"
+kcontrol "Speaker Volume" = "63"
+kcontrol "Speaker Boost Volume" = "7"

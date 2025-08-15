@@ -1,0 +1,29 @@
+diff --git a/Source/JavaScriptCore/wtf/Platform.h b/Source/JavaScriptCore/wtf/Platform.h
+index 3582da3e..4cf3116 100755
+--- a/Source/JavaScriptCore/wtf/Platform.h
++++ b/Source/JavaScriptCore/wtf/Platform.h
+@@ -168,7 +168,7 @@
+ #define ENABLE_TIZEN_VIEWPORT_ORIENTATION 1 /* Ryuan Choi : implement viewport orientation */
+ #define ENABLE_TIZEN_YOUTUBE_HD 1 /* Jaehun Lim : */
+ #define ENABLE_TIZEN_FOCUS_RING 1 /* Gyuyoung Kim, Grzegorz Czajkowski: tizen specific focus ring and to fill an area of focus ring */
+-#define ENABLE_TIZEN_CAIRO_SCALE_PATCH 1 /* This will be repalced with page scale */
++#define ENABLE_TIZEN_CAIRO_SCALE_PATCH 0 /* This will be repalced with page scale */
+ #define ENABLE_TIZEN_MEMORY_SQUEEZE 0 /* Sangseok Lim : to reduce memory footprint */
+ #define ENABLE_TIZEN_MEDIA_QUERY 1 /* Gyuyoung Kim : to support resolution spec in media query*/
+ #define ENABLE_TIZEN_CERTIFICATE_HANDLING 1 /* Krzysztof Czech : support for certificate callback function set by UI */ /* DongJae KIM : Enable Patch*/
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 6febe13..bb6fe75 100755
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -443,11 +443,9 @@ struct _Ewk_View_Private_Data {
+     Evas_Object* formWindow;
+     const char* frameName;
+ #endif
+-#if ENABLE(TIZEN_CAIRO_SCALE_PATCH)
+ #if ENABLE(TIZEN_WEBCORE_SELECTIVE_RENDERING)
+     Eina_Bool ignoreCairoScale;
+ #endif
+-#endif
+ #if ENABLE(TIZEN_WEBCORE_SELECTIVE_RENDERING)
+     Eina_Bool delaysHeavyTiles;
+ #endif

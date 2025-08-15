@@ -1,0 +1,51 @@
+diff --git a/CMakeLists.txt b/CMakeLists.txt
+index e95b39a..6e0f98b 100644
+--- a/CMakeLists.txt
++++ b/CMakeLists.txt
+@@ -11,20 +11,20 @@ ENDIF ()
+ # -----------------------------------------------------------------------------
+ # Default library type
+ # -----------------------------------------------------------------------------
+-SET(ENABLE_WEBCORE On)
++SET(ENABLE_WEBCORE ON)
+ 
+ IF (NOT ENABLE_WEBKIT AND NOT ENABLE_WEBKIT2)
+-    SET(ENABLE_WEBKIT On)
++    SET(ENABLE_WEBKIT ON)
+ ENDIF ()
+ 
+-SET(ENABLE_TOOLS On)
++SET(ENABLE_TOOLS ON)
+ 
+ OPTION(ONLY_BUILD_JAVASCRIPTCORE "only build JavaScriptCore")
+ IF (ONLY_BUILD_JAVASCRIPTCORE)
+-    SET(ENABLE_WEBCORE Off)
+-    SET(ENABLE_WEBKIT Off)
+-    SET(ENABLE_WEBKIT2 Off)
+-    SET(ENABLE_TOOLS Off)
++    SET(ENABLE_WEBCORE OFF)
++    SET(ENABLE_WEBKIT OFF)
++    SET(ENABLE_WEBKIT2 OFF)
++    SET(ENABLE_TOOLS OFF)
+ ENDIF ()
+ 
+ SET(JAVASCRIPTCORE_DIR "${CMAKE_SOURCE_DIR}/Source/JavaScriptCore")
+diff --git a/ChangeLog b/ChangeLog
+index 28ee8fa..a9915ba 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,14 @@
++2012-02-08  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [CMAKE] Change lowercase variable with uppercase's.
++        https://bugs.webkit.org/show_bug.cgi?id=xxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        CMake variable is only written by uppercase.
++
++        * CMakeLists.txt:
++
+ 2012-02-07  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [CMAKE] Use *bin* and *lib* directories for executable and libraries.

@@ -1,0 +1,7 @@
+ffb04e34d4d6dd35579874b90b12363a  usr/include/dri2/dri2.h
+82df84aad57c0b1dd11d6dcc28b741cd  usr/lib/libdri2.a
+32fccc79e4b37dc4f71ce82129f81645  usr/lib/libdri2.la
+f2a669dd6fc0cc4a2f1e1b74792e1426  usr/lib/pkgconfig/libdri2.pc
+d6326dced489786767818815d22679fc  usr/share/doc/libdri2-dev/changelog.Debian.gz
+4a4dd3598707603b3f76a2378a4504aa  usr/share/doc/libdri2-dev/changelog.gz
+5a11178eea84592924b38ec4afbf288e  usr/share/doc/libdri2-dev/copyright

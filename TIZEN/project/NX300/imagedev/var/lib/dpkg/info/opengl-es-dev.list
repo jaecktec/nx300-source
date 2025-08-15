@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/opengl-es-dev
+/usr/share/doc/opengl-es-dev/copyright
+/usr/share/doc/opengl-es-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/opengl-es-20.pc
+/usr/lib/pkgconfig/opengl-es-11.pc

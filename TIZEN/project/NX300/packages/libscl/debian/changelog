@@ -1,0 +1,37 @@
+libscl (0.1.0-5) unstable; urgency=low
+
+  *  Add log. when magnifier window hide, add move window for exception. 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Wed, 20 Feb 2013 22:20:45 +0900
+
+libscl (0.1.0-4) unstable; urgency=low
+
+  * move magnifier window 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Tue, 29 Jan 2013 23:43:25 +0900
+
+libscl (0.1.0-3) unstable; urgency=low
+
+  * remove comment(SHOW,HIDE,RESIZE,MOVE) 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Fri, 18 Jan 2013 20:35:40 +0900
+
+libscl (0.1.0-2) unstable; urgency=low
+
+  * Customize code for CSC NX300 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Wed, 09 Jan 2013 23:29:58 +0900
+
+libscl (0.1.0-1) unstable; urgency=low
+
+  * Renamed CSCLCore to CSCLUI and added new CSCLCore
+  * Git: slp/pkgs/l/libscl
+  * Tag: libscl_0.1.0-1
+
+ -- Ji-hoon Lee <dalton.lee@samsung.com>  Wed, 25 Apr 2012 16:08:04 +0900
+
+libscl (0.0.1-1) unstable; urgency=low
+
+  * Initial Release.
+
+ -- Ji-hoon Lee <dalton.lee@samsung.com>  Tue, 21 Feb 2012 11:15:39 +0900

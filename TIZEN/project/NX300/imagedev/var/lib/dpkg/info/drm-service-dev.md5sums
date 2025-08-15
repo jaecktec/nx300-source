@@ -1,0 +1,5 @@
+02ab850c8f20bf4334f994529fdcd415  usr/include/drm-service/drm-pr-mtp-types.h
+7e035a4d2f90ffea6b676a84ec64bc4c  usr/include/drm-service/drm-pr-mtp.h
+c390419465e71228d6e7be3b4a158ee9  usr/include/drm-service/drm-service-types.h
+237dec0aad22c2b2f59f61ef625680f9  usr/include/drm-service/drm-service.h
+dac9261be4a6b72edf45ff1d0a563f64  usr/lib/pkgconfig/drm-service.pc

@@ -1,0 +1,8 @@
+fa580b861e8c2787a41366cf221b0a15  usr/include/alg/BaseK.h
+177cc95c36cc14b1b39c8a3ba1176593  usr/include/alg/CDib_YCC.h
+03a48326e34aab42749c3593b9a5f96f  usr/include/alg/FloodFill.h
+ef45be1a1ccdb9ad864fd450c1aebea3  usr/include/alg/ImageSegment.h
+3866b89752fa5a59b9b4d9a78d4db68b  usr/include/alg/OT_Typedef.h
+e7277fbe2df517d8e75ebd2733eb3a21  usr/include/alg/ObjectTracking.h
+214496fdfccf020040dc4f876572c5f8  usr/include/alg/ObjectTracking_Segment.h
+931fa3a0b5e024299bcb1c6c944812ad  usr/lib/pkgconfig/di-alg-tracking.pc

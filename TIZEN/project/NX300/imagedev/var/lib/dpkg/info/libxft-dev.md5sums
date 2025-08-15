@@ -1,0 +1,5 @@
+bc82992ca3473f91ffe55643584ef3a5  usr/include/X11/Xft/Xft.h
+0acc042178c68b30be218b5a58377d36  usr/include/X11/Xft/XftCompat.h
+148e02c906b737f61df8e7060427bd96  usr/lib/libXft.a
+57fe0e9bb85f6925e396201aa7dc1cea  usr/lib/libXft.la
+7b3381074300151977f8d53aa1765f29  usr/lib/pkgconfig/xft.pc

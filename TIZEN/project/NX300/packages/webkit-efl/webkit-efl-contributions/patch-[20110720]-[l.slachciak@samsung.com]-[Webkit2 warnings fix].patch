@@ -1,0 +1,48 @@
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index 2588926..278e6b5 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,17 @@
++2011-07-20  Lukasz Slachciak  <l.slachciak@samsung.com>
++
++        Eliminate WebKit2 compilation warnings.
++        https://.........
++
++        Reviewed by NOBODY (OOPS!).
++
++        Eliminate compilator warnings for WebKit2 related to wrong type comparison.
++
++        * Platform/CoreIPC/ArgumentEncoder.cpp:
++        (CoreIPC::ArgumentEncoder::~ArgumentEncoder): Fixed int - size_t comparison.
++        * WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp:
++        (WebKit::WebFrameLoaderClient::createPlugin): Fixed int - size_t comparison.
++
+ 2011-07-19  Ryosuke Niwa  <rniwa@webkit.org>
+ 
+         Build fix after r91307.
+diff --git a/Source/WebKit2/Platform/CoreIPC/ArgumentEncoder.cpp b/Source/WebKit2/Platform/CoreIPC/ArgumentEncoder.cpp
+index 4d58c84..66f526e 100644
+--- a/Source/WebKit2/Platform/CoreIPC/ArgumentEncoder.cpp
++++ b/Source/WebKit2/Platform/CoreIPC/ArgumentEncoder.cpp
+@@ -54,7 +54,7 @@ ArgumentEncoder::~ArgumentEncoder()
+ #if !USE(UNIX_DOMAIN_SOCKETS)
+     // FIXME: We need to dispose of the attachments in cases of failure.
+ #else
+-    for (int i = 0; i < m_attachments.size(); ++i)
++    for (size_t i = 0; i < m_attachments.size(); ++i)
+         m_attachments[i].dispose();
+ #endif
+ }
+diff --git a/Source/WebKit2/WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp b/Source/WebKit2/WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp
+index 3017506..eb6573c 100644
+--- a/Source/WebKit2/WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp
++++ b/Source/WebKit2/WebProcess/WebCoreSupport/WebFrameLoaderClient.cpp
+@@ -1265,7 +1265,7 @@ PassRefPtr<Widget> WebFrameLoaderClient::createPlugin(const IntSize&, HTMLPlugIn
+         // Currently we don't support transparency and windowed mode.
+         // Inject wmode=opaque to make Flash work in these conditions.
+         size_t wmodeIndex = parameters.names.find("wmode");
+-        if (wmodeIndex == -1) {
++        if (wmodeIndex == notFound) {
+             parameters.names.append("wmode");
+             parameters.values.append("opaque");
+         } else if (equalIgnoringCase(parameters.values[wmodeIndex], "window"))

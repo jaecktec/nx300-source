@@ -1,0 +1,59 @@
+##
+## config/slp.camera.in
+##
+## History:
+##	2012/05/31 - [Hyeog Man Kwon] Created.
+##
+## Copyright (C) 2008-2010, Samsung Elec. Co. LTD
+##
+## All rights reserved. No Part of this file may be reproduced, stored
+## in a retrieval system, or transmitted, in any form, or by any means,
+## electronic, mechanical, photocopying, recording, or otherwise,
+## without the prior consent of Samsung Elec. Co. LTD
+##
+
+config CONFIG_INSTALL_APP
+	bool "App packages"
+	default y
+	help
+		This option will install app-related packages into ubi image.
+
+config CONFIG_INSTALL_WIFI_APP
+	bool "WiFi App packages"
+	depends (CONFIG_INSTALL_APP && CONFIG_INSTALL_WIFI)
+	default n
+	help
+		This option will install wifi app packages into ubi image.
+
+config CONFIG_INSTALL_CAP
+	bool "Capture packages"
+	default y
+	help
+		This option will install capture-related packages into ubi image.
+
+config CONFIG_INSTALL_EFL
+	bool "EFL packages"
+	default y
+	help
+		This option will install efl-related packages into ubi image.
+
+config CONFIG_INSTALL_MM
+	bool "Multimedia packages"
+	default y
+	help
+		This option will install multimedia-related packages into ubi image.
+
+config CONFIG_INSTALL_SYS
+	bool "System packages"
+	default y
+	help
+		This option will install system-related packages into ubi image.
+
+config CONFIG_INSTALL_X
+	bool "X packages"
+	default y
+	help
+		This option will install X-related packages into ubi image.
+
+
+

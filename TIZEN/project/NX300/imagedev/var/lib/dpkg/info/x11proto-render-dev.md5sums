@@ -1,0 +1,3 @@
+5f0a1486588e9bb8ba20b186b07b503a  usr/include/X11/extensions/render.h
+c83b68e2ede0cbde949b32ddbfdea228  usr/include/X11/extensions/renderproto.h
+9d0c45d675be26694ac7e47bc080d90c  usr/lib/pkgconfig/renderproto.pc

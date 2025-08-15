@@ -1,0 +1,15 @@
+'Enable Codec':1:1
+'DACMAIN SRC':1:5
+'DACVOICE SRC':1:3
+'DIGITAL MIXER Dir0 Switch':1:1
+'DIR#0 ATT Switch':2:1,1
+'DIR#0 Switch':2:1,1
+'Voice Playback Switch':2:1,1
+'Master Playback Switch':2:1,1
+'DAC Playback Switch':2:1,1
+'SPL DAC MIXMODE':1:0
+'SPR DAC MIXMODE':1:0
+'SPL MIXER Dac Switch':1:1
+'SPR MIXER Dac Switch':1:1
+'Speaker Playback Switch':2:1,1
+'Disable Codec':1:1

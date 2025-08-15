@@ -1,0 +1,140 @@
+#!/usr/bin/make -f
+# -*- makefile -*-
+# Sample debian/rules that uses debhelper.
+# This file was originally written by Joey Hess and Craig Small.
+# As a special exception, when this file is copied by dh-make into a
+# dh-make output file, you may use that output file without restriction.
+# This special exception was added by Craig Small in version 0.37 of dh-make.
+
+# Uncomment this to turn on verbose mode.
+#export DH_VERBOSE=1
+
+
+# These are used for cross-compiling and for saving the configure script
+# from having to guess our platform (since we know it already)
+
+DEB_HOST_GNU_TYPE   ?= $(shell dpkg-architecture -qDEB_HOST_GNU_TYPE)
+DEB_BUILD_GNU_TYPE  ?= $(shell dpkg-architecture -qDEB_BUILD_GNU_TYPE)
+
+ifneq (,$(findstring arm, $(SBOX_UNAME_MACHINE)))
+CFLAGS ?= -Wall -march=armv7-a
+CXXFLAGS ?= -march=armv7-a
+else
+CFLAGS ?= -Wall
+endif
+LDFLAGS ?= 
+PREFIX ?= /usr
+DATADIR ?= /opt
+
+ifneq (,$(findstring noopt,$(DEB_BUILD_OPTIONS)))
+	CFLAGS += -O0
+else
+	CFLAGS += -O2
+endif
+
+LDFLAGS += -Wl,--rpath=$(PREFIX)/lib -Wl,--as-needed
+
+NAME = "webkit-1.1.15.3"
+SOURCE = "webkit-1.1.15.3.tar.gz"
+DIRNAME = "webkit"
+
+BUILDDIR=build-obj
+
+JOBS=--jobs=8
+
+config.status: 
+	dh_testdir
+	# Add here commands to configure the package.
+#	tar -zxvf $(SOURCE)
+#	mv $(NAME) $(DIRNAME)
+#	patch -p1 -d $(DIRNAME) < ./debian/patches/patches-efl/01_webkit_efl_port.patch
+#	patch -p1 -d $(DIRNAME) < ./debian/patches/patches-efl/02_webkit_slp_lite_browser.patch
+	CFLAGS="$(CFLAGS)" LDFLAGS="$(LDFLAGS)" ./autogen.sh --prefix=$(PREFIX) --with-port=efl --enable-jit=no --enable-workers=yes icu_config=$(PREFIX)/bin/icu-config --enable-video=no --enable-fast-malloc=yes --with-http-backend=soup --enable-geolocation=yes --with-network-backend=Ethernet --enable-log=no --enable-mm-player=no --enable-wml=no --enable-shared-workers=yes --enable-fast-mobile-scrolling=yes --datadir=/opt/data
+
+
+build: build-stamp
+
+build-stamp:  config.status
+	dh_testdir
+
+	# Add here commands to compile the package.
+	$(MAKE) $(JOBS) -C $(BUILDDIR)
+	#docbook-to-man debian/ncurses.sgml > ncurses.1
+
+	for f in `find $(CURDIR)/debian/ -name "*.in"`; do \
+		cat $$f > $${f%.in}; \
+		sed -i -e "s#@PREFIX@#$(PREFIX)#g" $${f%.in}; \
+		sed -i -e "s#@DATADIR@#$(DATADIR)#g" $${f%.in}; \
+	done
+
+	touch $@
+
+clean:
+	dh_testdir
+	dh_testroot
+	rm -f build-stamp 
+
+	# Add here commands to clean up after the build process.
+	-$(MAKE) $(JOBS) -C $(BUILDDIR) distclean
+ifneq "$(wildcard /usr/share/misc/config.sub)" ""
+	cp -f /usr/share/misc/config.sub config.sub
+endif
+ifneq "$(wildcard /usr/share/misc/config.guess)" ""
+	cp -f /usr/share/misc/config.guess config.guess
+endif
+
+	for f in `find $(CURDIR)/debian/ -name "*.in"`; do \
+		rm -f $${f%.in}; \
+	done
+
+	dh_clean 
+
+install: build
+	dh_testdir
+	dh_testroot
+	dh_clean -k 
+	dh_installdirs
+
+	# Add here commands to install the package into debian/ncurses.
+	$(MAKE) $(JOBS) -C $(BUILDDIR) DESTDIR=$(CURDIR)/debian/tmp install
+	mkdir -p $(CURDIR)/debian/tmp$(PREFIX)/share/edje/
+	install -m 644 $(CURDIR)/WebKit/efl/DefaultTheme/default.edj $(CURDIR)/debian/tmp$(PREFIX)/share/edje/webkit.edj	# For apps using webkit; by youmin.ha@samsung.com
+
+
+# Build architecture-independent files here.
+binary-indep: build install
+# We have nothing to do by default.
+
+# Build architecture-dependent files here.
+binary-arch: build install
+	dh_testdir
+	dh_testroot
+	dh_installchangelogs 
+	dh_installdocs
+	dh_installexamples
+	dh_install --sourcedir=debian/tmp
+#	dh_installmenu
+#	dh_installdebconf	
+#	dh_installlogrotate
+#	dh_installemacsen
+#	dh_installpam
+#	dh_installmime
+#	dh_python
+#	dh_installinit
+#	dh_installcron
+#	dh_installinfo
+	dh_installman
+	dh_link
+	dh_strip --dbg-package=libwebkit-engine-dbg
+	dh_compress
+	dh_fixperms
+#	dh_perl
+	dh_makeshlibs
+	dh_installdeb
+	dh_shlibdeps
+	dh_gencontrol
+	dh_md5sums
+	dh_builddeb
+
+binary: binary-indep binary-arch
+.PHONY: build clean binary-indep binary-arch binary install 

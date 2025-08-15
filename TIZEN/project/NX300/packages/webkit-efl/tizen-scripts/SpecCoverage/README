@@ -1,0 +1,18 @@
+Plan
+
+I plan to contribute this directory as Tools/SpecCoverage.
+
+Dependencies
+
+~$ sudo apt-get install python-html5lib python-lxml
+
+~$ svn checkout http://pythonfutures.googlecode.com/svn/trunk googlecode/svn/pythonfutures
+~$ svn checkout http://pynarcissus.googlecode.com/svn/trunk googlecode/svn/pynarcissus
+~$ hg clone https://bitbucket.org/cthedot/cssutils bitbucket/cthedot/cssutils
+
+~$ mkdir python
+~$ ln -s googlecode/svn/pythonfutures/concurrent python
+~$ ln -s googlecode/svn/pynarcissus/jsparser.py python
+~$ ln -s bitbucket/cthedot/cssutils/src/encutils python
+~$ ln -s bitbucket/cthedot/cssutils/src/cssutils python
+~$ export PYTHONPATH=$HOME/python

@@ -1,0 +1,12 @@
+9ee455010892bdf666d56ba254ef06e5  usr/include/lua5.1/lauxlib.h
+4d005694d896524f5b8e62d4480de5bb  usr/include/lua5.1/lua.h
+9fac7d7bf2a86babec4b57d3904495c8  usr/include/lua5.1/lua.hpp
+4a887a86efd726ba60d89e2bc9f51731  usr/include/lua5.1/luaconf.h
+03b9f9c3f7a82bee2f7eab03315eae7d  usr/include/lua5.1/lualib.h
+3ffb1dd37528498ee2d29ebdc5ef45c0  usr/lib/liblua5.1.a
+3f4bb7ddd3e0f774e9f5b47e4a723086  usr/lib/liblua5.1.la
+f4dad587b0d757281d071ee372342df4  usr/lib/pkgconfig/lua5.1.pc
+7c6a419b4ae048ae5cbc3a10134316f9  usr/share/doc/liblua5.1-0-dev/README.Debian.gz
+c220af89733391d0931fd3d664547e85  usr/share/doc/liblua5.1-0-dev/buildinfo.gz
+e1506a3494cf2fedfdda8b906d9778be  usr/share/doc/liblua5.1-0-dev/changelog.Debian.gz
+76045bb8951629aaf9b6372e55a95c60  usr/share/doc/liblua5.1-0-dev/copyright

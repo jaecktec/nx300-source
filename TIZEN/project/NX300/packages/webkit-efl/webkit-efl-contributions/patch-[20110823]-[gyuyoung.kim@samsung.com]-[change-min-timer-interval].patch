@@ -1,0 +1,101 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 21ef11d..d2aaed0 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,25 @@
++2011-08-25  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Allow controlling minimum DOMTimer interval on a per-page basis
++        https://bugs.webkit.org/show_bug.cgi?id=xxxxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        Set default minimum DOMTimer interval to 4ms instead of 10ms. Because, 4ms is known
++        to better minimum value for performance. Mac, android, chromium and window ports already
++        use 4ms instead of 10ms.
++
++        It is desirable to be able to change the minimum DOMTimer interval on per-page basis
++        in order to avoid consuming excessive CPU and battery life on mobile devices. In addition,
++        other ports have already used this setting by means of Bug 54312.
++
++        * ewk/ewk_main.cpp:
++        (_ewk_init_body):
++        * ewk/ewk_view.cpp:
++        (ewk_view_setting_minimum_timer_interval_set):
++        (ewk_view_setting_default_timer_interval_get):
++        * ewk/ewk_view.h:
++
+ 2011-08-20  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
+ 
+         [EFL] Fix and update doxygen documentation for ewk_view.
+diff --git a/Source/WebKit/efl/ewk/ewk_main.cpp b/Source/WebKit/efl/ewk/ewk_main.cpp
+index eda573f..ab5567b 100644
+--- a/Source/WebKit/efl/ewk/ewk_main.cpp
++++ b/Source/WebKit/efl/ewk/ewk_main.cpp
+@@ -161,6 +161,7 @@ Eina_Bool _ewk_init_body(void)
+ 
+     WebCore::ScriptController::initializeThreading();
+     WebCore::InitializeLoggingChannelsIfNecessary();
++    WebCore::Settings::setDefaultMinDOMTimerInterval(0.004);
+ 
+     // Page cache capacity (in pages). Comment from Mac port:
+     // (Research indicates that value / page drops substantially after 3 pages.)
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 820b843..b535b45 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -2342,6 +2342,21 @@ Eina_Bool ewk_view_setting_local_storage_database_path_set(Evas_Object *o, const
+     return EINA_TRUE;
+ }
+ 
++Eina_Bool ewk_view_setting_minimum_timer_interval_set(Evas_Object *o, double interval)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
++    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
++    priv->page_settings->setMinDOMTimerInterval(interval);
++    return EINA_TRUE;
++}
++
++double ewk_view_setting_default_timer_interval_get(const Evas_Object *o)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
++    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
++    return priv->page_settings->defaultMinDOMTimerInterval();
++}
++
+ Ewk_View_Smart_Data *ewk_view_smart_data_get(const Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, 0);
+diff --git a/Source/WebKit/efl/ewk/ewk_view.h b/Source/WebKit/efl/ewk/ewk_view.h
+index 8c2baca..79c2c2e 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.h
++++ b/Source/WebKit/efl/ewk/ewk_view.h
+@@ -1871,6 +1871,28 @@ EAPI Eina_Bool    ewk_view_setting_enable_developer_extras_get(Evas_Object *o);
+ EAPI Eina_Bool    ewk_view_setting_enable_developer_extras_set(Evas_Object *o, Eina_Bool enable);
+ 
+ /**
++ * Sets the minimum interval for DOMTimers on current page.
++ *
++ * Currently, minimum interval value is 4ms by default. If less minimum interval value is set,
++ * DOMTimer allows less interval value. The more less interval value is set, DOMTimer performs
++ * registered callback function more frequently. It may cause to use more cpu resource.
++ *
++ * @param o view object to set the minimum interval
++ *
++ * @return @c EINA_TRUE on success or @c EINA_FALSE on failure
++ */
++EAPI Eina_Bool    ewk_view_setting_minimum_timer_interval_set(Evas_Object *o, double interval);
++
++/**
++ * Gets the default interval for DOMTimers on all pages.
++ *
++ * @param o view object to get the minimum interval
++ *
++ * @return default minimum interval for DOMTimers
++ */
++EAPI double       ewk_view_setting_default_timer_interval_get(const Evas_Object *o);
++
++/**
+  * Gets the internal data of @a o.
+  *
+  * This is similar to evas_object_smart_data_get(), but additionally does type checking.

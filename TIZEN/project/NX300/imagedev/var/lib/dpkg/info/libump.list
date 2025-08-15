@@ -1,0 +1,9 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libump
+/usr/share/doc/libump/copyright
+/usr/share/doc/libump/changelog.Debian.gz
+/usr/lib
+/usr/lib/libUMP.so

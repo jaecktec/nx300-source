@@ -1,0 +1,4 @@
+@DATADIR@/wm8994/*
+@DATADIR@/wm8994.conf
+@DATADIR@/mc1n2/*
+@DATADIR@/mc1n2.conf

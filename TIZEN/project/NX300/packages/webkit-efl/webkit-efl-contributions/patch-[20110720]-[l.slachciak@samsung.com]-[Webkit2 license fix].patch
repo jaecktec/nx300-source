@@ -1,0 +1,369 @@
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index 2588926..0426414 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,39 @@
++2011-07-20  Lukasz Slachciak  <l.slachciak@samsung.com>
++
++        BSD license update for Samsung contributed files to WebKit2.
++        https://........
++
++        Reviewed by NOBODY (OOPS!).
++
++        All new files added by Samsung to WebKit2 had incorrect company name in BSD license.
++        Mistake was made when copying license text from other files.
++
++        * Platform/gtk/LoggingGtk.cpp:
++        * Shared/efl/NativeWebKeyboardEventEfl.cpp:
++        * Shared/efl/NativeWebMouseEventEfl.cpp:
++        * Shared/efl/NativeWebWheelEventEfl.cpp:
++        * Shared/efl/WebEventFactory.cpp:
++        * Shared/efl/WebEventFactory.h:
++        * UIProcess/API/efl/PageClientImpl.cpp:
++        * UIProcess/API/efl/PageClientImpl.h:
++        * UIProcess/efl/TextCheckerEfl.cpp:
++        * UIProcess/efl/WebContextEfl.cpp:
++        * UIProcess/efl/WebInspectorEfl.cpp:
++        * UIProcess/efl/WebPageProxyEfl.cpp:
++        * UIProcess/efl/WebPreferencesEfl.cpp:
++        * WebProcess/Cookies/efl/WebCookieManagerEfl.cpp:
++        * WebProcess/InjectedBundle/efl/InjectedBundleEfl.cpp:
++        * WebProcess/WebCoreSupport/efl/WebContextMenuClientEfl.cpp:
++        * WebProcess/WebCoreSupport/efl/WebEditorClientEfl.cpp:
++        * WebProcess/WebCoreSupport/efl/WebErrorsEfl.cpp:
++        * WebProcess/WebCoreSupport/efl/WebFrameNetworkingContext.h:
++        * WebProcess/WebCoreSupport/efl/WebPopupMenuEfl.cpp:
++        * WebProcess/WebPage/efl/WebInspectorEfl.cpp:
++        * WebProcess/efl/WebProcessEfl.cpp:
++        * WebProcess/efl/WebProcessMainEfl.cpp:
++        * WebProcess/efl/WebProcessMainEfl.h:
++        * efl/MainEfl.cpp:
++
+ 2011-07-19  Ryosuke Niwa  <rniwa@webkit.org>
+ 
+         Build fix after r91307.
+diff --git a/Source/WebKit2/Platform/gtk/LoggingGtk.cpp b/Source/WebKit2/Platform/gtk/LoggingGtk.cpp
+index 8637c1e..48fd292 100644
+--- a/Source/WebKit2/Platform/gtk/LoggingGtk.cpp
++++ b/Source/WebKit2/Platform/gtk/LoggingGtk.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/Shared/efl/NativeWebKeyboardEventEfl.cpp b/Source/WebKit2/Shared/efl/NativeWebKeyboardEventEfl.cpp
+index 1ef02ba..9e97f43 100644
+--- a/Source/WebKit2/Shared/efl/NativeWebKeyboardEventEfl.cpp
++++ b/Source/WebKit2/Shared/efl/NativeWebKeyboardEventEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/Shared/efl/NativeWebMouseEventEfl.cpp b/Source/WebKit2/Shared/efl/NativeWebMouseEventEfl.cpp
+index 2a4d601..cbd5ced 100644
+--- a/Source/WebKit2/Shared/efl/NativeWebMouseEventEfl.cpp
++++ b/Source/WebKit2/Shared/efl/NativeWebMouseEventEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/Shared/efl/NativeWebWheelEventEfl.cpp b/Source/WebKit2/Shared/efl/NativeWebWheelEventEfl.cpp
+index 265d7d2..aa9bfbb 100644
+--- a/Source/WebKit2/Shared/efl/NativeWebWheelEventEfl.cpp
++++ b/Source/WebKit2/Shared/efl/NativeWebWheelEventEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/Shared/efl/WebEventFactory.cpp b/Source/WebKit2/Shared/efl/WebEventFactory.cpp
+index eecda74..4e42255 100644
+--- a/Source/WebKit2/Shared/efl/WebEventFactory.cpp
++++ b/Source/WebKit2/Shared/efl/WebEventFactory.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/Shared/efl/WebEventFactory.h b/Source/WebKit2/Shared/efl/WebEventFactory.h
+index f47a3ca..80859dc 100644
+--- a/Source/WebKit2/Shared/efl/WebEventFactory.h
++++ b/Source/WebKit2/Shared/efl/WebEventFactory.h
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/UIProcess/API/efl/PageClientImpl.cpp b/Source/WebKit2/UIProcess/API/efl/PageClientImpl.cpp
+index 769dcd6..8af4aa7 100644
+--- a/Source/WebKit2/UIProcess/API/efl/PageClientImpl.cpp
++++ b/Source/WebKit2/UIProcess/API/efl/PageClientImpl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/UIProcess/API/efl/PageClientImpl.h b/Source/WebKit2/UIProcess/API/efl/PageClientImpl.h
+index fe6b573..0f9cb5b 100644
+--- a/Source/WebKit2/UIProcess/API/efl/PageClientImpl.h
++++ b/Source/WebKit2/UIProcess/API/efl/PageClientImpl.h
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/UIProcess/efl/TextCheckerEfl.cpp b/Source/WebKit2/UIProcess/efl/TextCheckerEfl.cpp
+index 55e0d1a..b229026 100644
+--- a/Source/WebKit2/UIProcess/efl/TextCheckerEfl.cpp
++++ b/Source/WebKit2/UIProcess/efl/TextCheckerEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/UIProcess/efl/WebContextEfl.cpp b/Source/WebKit2/UIProcess/efl/WebContextEfl.cpp
+index ac77ef3..474e018 100644
+--- a/Source/WebKit2/UIProcess/efl/WebContextEfl.cpp
++++ b/Source/WebKit2/UIProcess/efl/WebContextEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/UIProcess/efl/WebInspectorEfl.cpp b/Source/WebKit2/UIProcess/efl/WebInspectorEfl.cpp
+index 932f083..58d4c70 100644
+--- a/Source/WebKit2/UIProcess/efl/WebInspectorEfl.cpp
++++ b/Source/WebKit2/UIProcess/efl/WebInspectorEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/UIProcess/efl/WebPageProxyEfl.cpp b/Source/WebKit2/UIProcess/efl/WebPageProxyEfl.cpp
+index ae314b8..42c13e0 100644
+--- a/Source/WebKit2/UIProcess/efl/WebPageProxyEfl.cpp
++++ b/Source/WebKit2/UIProcess/efl/WebPageProxyEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/UIProcess/efl/WebPreferencesEfl.cpp b/Source/WebKit2/UIProcess/efl/WebPreferencesEfl.cpp
+index b49ad29..79c51b4 100644
+--- a/Source/WebKit2/UIProcess/efl/WebPreferencesEfl.cpp
++++ b/Source/WebKit2/UIProcess/efl/WebPreferencesEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/WebProcess/Cookies/efl/WebCookieManagerEfl.cpp b/Source/WebKit2/WebProcess/Cookies/efl/WebCookieManagerEfl.cpp
+index f79c94c..6f5040c 100644
+--- a/Source/WebKit2/WebProcess/Cookies/efl/WebCookieManagerEfl.cpp
++++ b/Source/WebKit2/WebProcess/Cookies/efl/WebCookieManagerEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/WebProcess/InjectedBundle/efl/InjectedBundleEfl.cpp b/Source/WebKit2/WebProcess/InjectedBundle/efl/InjectedBundleEfl.cpp
+index 294ca06..c928398 100644
+--- a/Source/WebKit2/WebProcess/InjectedBundle/efl/InjectedBundleEfl.cpp
++++ b/Source/WebKit2/WebProcess/InjectedBundle/efl/InjectedBundleEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebContextMenuClientEfl.cpp b/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebContextMenuClientEfl.cpp
+index 62d7b84..5b86a4e 100644
+--- a/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebContextMenuClientEfl.cpp
++++ b/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebContextMenuClientEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebEditorClientEfl.cpp b/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebEditorClientEfl.cpp
+index 163ff20..3f35a6d 100644
+--- a/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebEditorClientEfl.cpp
++++ b/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebEditorClientEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebErrorsEfl.cpp b/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebErrorsEfl.cpp
+index bbe1bf8..be901ef 100644
+--- a/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebErrorsEfl.cpp
++++ b/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebErrorsEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebFrameNetworkingContext.h b/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebFrameNetworkingContext.h
+index 25e40ac..c8e810e 100644
+--- a/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebFrameNetworkingContext.h
++++ b/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebFrameNetworkingContext.h
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebPopupMenuEfl.cpp b/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebPopupMenuEfl.cpp
+index d1c3122..c33c459 100644
+--- a/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebPopupMenuEfl.cpp
++++ b/Source/WebKit2/WebProcess/WebCoreSupport/efl/WebPopupMenuEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/WebProcess/WebPage/efl/WebInspectorEfl.cpp b/Source/WebKit2/WebProcess/WebPage/efl/WebInspectorEfl.cpp
+index 755b426..62838a2 100644
+--- a/Source/WebKit2/WebProcess/WebPage/efl/WebInspectorEfl.cpp
++++ b/Source/WebKit2/WebProcess/WebPage/efl/WebInspectorEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/WebProcess/efl/WebProcessEfl.cpp b/Source/WebKit2/WebProcess/efl/WebProcessEfl.cpp
+index ce6926f..66b8217 100644
+--- a/Source/WebKit2/WebProcess/efl/WebProcessEfl.cpp
++++ b/Source/WebKit2/WebProcess/efl/WebProcessEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY MOTOROLA INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL MOTOROLA INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/WebProcess/efl/WebProcessMainEfl.cpp b/Source/WebKit2/WebProcess/efl/WebProcessMainEfl.cpp
+index ceb339e..01a86db 100644
+--- a/Source/WebKit2/WebProcess/efl/WebProcessMainEfl.cpp
++++ b/Source/WebKit2/WebProcess/efl/WebProcessMainEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/WebProcess/efl/WebProcessMainEfl.h b/Source/WebKit2/WebProcess/efl/WebProcessMainEfl.h
+index 34d4743..41dae92 100644
+--- a/Source/WebKit2/WebProcess/efl/WebProcessMainEfl.h
++++ b/Source/WebKit2/WebProcess/efl/WebProcessMainEfl.h
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS
+diff --git a/Source/WebKit2/efl/MainEfl.cpp b/Source/WebKit2/efl/MainEfl.cpp
+index c06203a..e22b32e 100644
+--- a/Source/WebKit2/efl/MainEfl.cpp
++++ b/Source/WebKit2/efl/MainEfl.cpp
+@@ -10,7 +10,7 @@
+  *    notice, this list of conditions and the following disclaimer in the
+  *    documentation and/or other materials provided with the distribution.
+  *
+- * THIS SOFTWARE IS PROVIDED BY APPLE INC. AND ITS CONTRIBUTORS ``AS IS''
++ * THIS SOFTWARE IS PROVIDED BY SAMSUNG ELECTRONICS AND ITS CONTRIBUTORS ``AS IS''
+  * AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO,
+  * THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR
+  * PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL APPLE INC. OR ITS CONTRIBUTORS

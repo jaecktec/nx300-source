@@ -1,0 +1,5 @@
+6870ababd6c7442db582704ae724f69a  usr/include/X11/extensions/XTest.h
+bf4307ca11adabd494cd8546def4efa7  usr/include/X11/extensions/record.h
+a6c45c3b2308055523afd464d053089b  usr/lib/libXtst.a
+8417c3a41fe0c35a22999fd95ff6fd21  usr/lib/libXtst.la
+c44fedd8f4648482b0ccf8aaa43e22ba  usr/lib/pkgconfig/xtst.pc

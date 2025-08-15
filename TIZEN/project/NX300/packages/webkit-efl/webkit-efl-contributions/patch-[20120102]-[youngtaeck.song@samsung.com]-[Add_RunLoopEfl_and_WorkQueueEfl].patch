@@ -1,0 +1,589 @@
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index 3019de3..c329970 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,59 @@
++2012-01-02  YoungTaeck Song  <youngtaeck.song@samsung.com>
++
++        [EFL][WK2] Add RunLoopEfl and WorkQueueEfl
++        https://bugs.webkit.org/show_bug.cgi?id=62777
++
++        Reviewed by NOBODY (OOPS!).
++
++        Add initial version RunLoopEfl and WorkQueueEfl for WebKit2 Efl.
++
++        * Platform/CoreIPC/Connection.h:
++        * Platform/CoreIPC/unix/ConnectionUnix.cpp:
++        (CoreIPC::Connection::open):
++        * Platform/PlatformProcessIdentifier.h:
++        * Platform/RunLoop.h:
++        * Platform/WorkQueue.h:
++        (WorkQueue::WorkItemEfl::WorkItemEfl):
++        (WorkQueue::WorkItemEfl::~WorkItemEfl):
++        (WorkQueue::WorkItemEfl::execute):
++        (WorkQueue::WorkItemEfl::queue):
++        (WorkQueue::FdWorkItem::FdWorkItem):
++        (WorkQueue::FdWorkItem::~FdWorkItem):
++        (WorkQueue::FdWorkItem::fd):
++        (WorkQueue::TimerWorkItem::TimerWorkItem):
++        (WorkQueue::TimerWorkItem::~TimerWorkItem):
++        (WorkQueue::TimerWorkItem::timerID):
++        * Platform/efl/RunLoopEfl.cpp: Added.
++        (RunLoop::RunLoop):
++        (RunLoop::~RunLoop):
++        (RunLoop::run):
++        (RunLoop::stop):
++        (RunLoop::wakeUpEvent):
++        (RunLoop::wakeUp):
++        (RunLoop::TimerBase::TimerBase):
++        (RunLoop::TimerBase::~TimerBase):
++        (RunLoop::TimerBase::timerFired):
++        (RunLoop::TimerBase::start):
++        (RunLoop::TimerBase::stop):
++        (RunLoop::TimerBase::isActive):
++        * Platform/efl/WorkQueueEfl.cpp: Added.
++        (WorkQueue::platformInitialize):
++        (WorkQueue::platformInvalidate):
++        (WorkQueue::performWork):
++        (WorkQueue::performFdWork):
++        (WorkQueue::sendMessageToThread):
++        (WorkQueue::workQueueThread):
++        (WorkQueue::registerFdEventHandler):
++        (WorkQueue::scheduleWorkAndWakeUp):
++        (WorkQueue::dispatch):
++        (WorkQueue::getNextTimerID):
++        (WorkQueue::timerFired):
++        (WorkQueue::dispatchAfterDelay):
++        (WorkQueue::exitHandler):
++        (WorkQueue::dispatchOnTermination):
++        * UIProcess/WebConnectionToWebProcess.cpp:
++        (WebKit::WebConnectionToWebProcess::WebConnectionToWebProcess):
++
+ 2012-01-01  Dan Bernstein  <mitz@apple.com>
+ 
+         EnvironmentUtilities::stripValuesEndingWithString enters an infinite loop if the search value
+diff --git a/Source/WebKit2/Platform/CoreIPC/Connection.h b/Source/WebKit2/Platform/CoreIPC/Connection.h
+index 60ead03..a302524 100644
+--- a/Source/WebKit2/Platform/CoreIPC/Connection.h
++++ b/Source/WebKit2/Platform/CoreIPC/Connection.h
+@@ -46,7 +46,7 @@
+ class QSocketNotifier;
+ #endif
+ 
+-#if PLATFORM(QT) || PLATFORM(GTK)
++#if PLATFORM(QT) || PLATFORM(GTK) || PLATFORM(EFL)
+ #include "PlatformProcessIdentifier.h"
+ #endif
+ 
+@@ -123,7 +123,7 @@ public:
+ 
+ #if OS(DARWIN)
+     void setShouldCloseConnectionOnMachExceptions();
+-#elif PLATFORM(QT)
++#elif PLATFORM(QT) || PLATFORM(EFL)
+     void setShouldCloseConnectionOnProcessTermination(WebKit::PlatformProcessIdentifier);
+ #endif
+ 
+diff --git a/Source/WebKit2/Platform/CoreIPC/unix/ConnectionUnix.cpp b/Source/WebKit2/Platform/CoreIPC/unix/ConnectionUnix.cpp
+index d54aff8..34ab309 100644
+--- a/Source/WebKit2/Platform/CoreIPC/unix/ConnectionUnix.cpp
++++ b/Source/WebKit2/Platform/CoreIPC/unix/ConnectionUnix.cpp
+@@ -423,6 +423,8 @@ bool Connection::open()
+ #elif PLATFORM(GTK)
+     m_connectionQueue.registerEventSourceHandler(m_socketDescriptor, (G_IO_HUP | G_IO_ERR), bind(&Connection::connectionDidClose, this));
+     m_connectionQueue.registerEventSourceHandler(m_socketDescriptor, G_IO_IN, bind(&Connection::readyReadHandler, this));
++#elif PLATFORM(EFL)
++    m_connectionQueue.registerFdEventHandler(m_socketDescriptor, bind(&Connection::readyReadHandler, this));
+ #endif
+ 
+     // Schedule a call to readyReadHandler. Data may have arrived before installation of the signal
+@@ -552,7 +554,7 @@ bool Connection::sendOutgoingMessage(MessageID messageID, PassOwnPtr<ArgumentEnc
+     return true;
+ }
+ 
+-#if PLATFORM(QT)
++#if PLATFORM(QT) || PLATFORM(EFL)
+ void Connection::setShouldCloseConnectionOnProcessTermination(WebKit::PlatformProcessIdentifier process)
+ {
+     m_connectionQueue.dispatchOnTermination(process, bind(&Connection::connectionDidClose, this));
+diff --git a/Source/WebKit2/Platform/PlatformProcessIdentifier.h b/Source/WebKit2/Platform/PlatformProcessIdentifier.h
+index 5022da7..9cafd32 100644
+--- a/Source/WebKit2/Platform/PlatformProcessIdentifier.h
++++ b/Source/WebKit2/Platform/PlatformProcessIdentifier.h
+@@ -46,6 +46,8 @@ typedef void* GPid;
+ typedef int GPid;
+ #endif
+ typedef GPid PlatformProcessIdentifier;
++#elif PLATFORM(EFL)
++typedef pid_t PlatformProcessIdentifier;
+ #endif
+ 
+ } // namespace WebKit 
+diff --git a/Source/WebKit2/Platform/RunLoop.h b/Source/WebKit2/Platform/RunLoop.h
+index d3682d2..bbf0bda 100644
+--- a/Source/WebKit2/Platform/RunLoop.h
++++ b/Source/WebKit2/Platform/RunLoop.h
+@@ -41,6 +41,8 @@ typedef struct _GSource GSource;
+ typedef struct _GMainLoop GMainLoop;
+ typedef struct _GMainContext GMainContext;
+ typedef int gboolean;
++#elif PLATFORM(EFL)
++#include <Ecore.h>
+ #endif
+ 
+ namespace CoreIPC {
+@@ -108,6 +110,10 @@ public:
+         void clearTimerSource();
+         GRefPtr<GSource> m_timerSource;
+         gboolean m_isRepeating;
++#elif PLATFORM(EFL)
++        static bool timerFired(void* data);
++        Ecore_Timer* m_timer;
++        bool m_isRepeating;
+ #endif
+     };
+ 
+@@ -167,6 +173,9 @@ public:
+ private:
+     GMainContext* m_runLoopContext;
+     GMainLoop* m_runLoopMain;
++#elif PLATFORM(EFL)
++    Ecore_Pipe* m_Pipe;
++    static void wakeUpEvent(void* data, void* buf, unsigned int size);
+ #endif
+ };
+ 
+diff --git a/Source/WebKit2/Platform/WorkQueue.h b/Source/WebKit2/Platform/WorkQueue.h
+index c0e5b33..1beda43 100644
+--- a/Source/WebKit2/Platform/WorkQueue.h
++++ b/Source/WebKit2/Platform/WorkQueue.h
+@@ -51,6 +51,9 @@ class QThread;
+ typedef struct _GMainContext GMainContext;
+ typedef struct _GMainLoop GMainLoop;
+ typedef gboolean (*GSourceFunc) (gpointer data);
++#elif PLATFORM(EFL)
++#include "PlatformProcessIdentifier.h"
++#include <Ecore.h>
+ #endif
+ 
+ namespace WTF {
+@@ -96,6 +99,9 @@ public:
+     void registerEventSourceHandler(int, int, const Function<void()>&);
+     void unregisterEventSourceHandler(int);
+     void dispatchOnTermination(WebKit::PlatformProcessIdentifier, const Function<void()>&);
++#elif PLATFORM(EFL)
++    void registerFdEventHandler(int, const Function<void()>&);
++    void dispatchOnTermination(WebKit::PlatformProcessIdentifier, const Function<void()>&);
+ #endif
+ 
+ private:
+@@ -183,6 +189,80 @@ private:
+     class EventSource;
+     HashMap<int, Vector<EventSource*> > m_eventSources;
+     typedef HashMap<int, Vector<EventSource*> >::iterator EventSourceIterator; 
++#elif PLATFORM(EFL)
++    class WorkItemEfl : public ThreadSafeRefCounted<WorkItemEfl> {
++    public:
++        WorkItemEfl(const Function<void()>& function, WorkQueue* queue)
++            : m_function(function)
++            , m_queue(queue)
++        {
++        }
++        ~WorkItemEfl() { }
++
++        void execute()
++        {
++            if (m_queue->m_isValid)
++                m_function();
++        }
++
++        WorkQueue* queue() const { return m_queue; }
++
++    private:
++        Function<void()> m_function;
++        WorkQueue* m_queue;
++    };
++
++    class FdWorkItem : public WorkItemEfl {
++    public:
++        FdWorkItem(int fd, const Function<void()>& function, WorkQueue* queue)
++            : WorkItemEfl(function, queue)
++            , m_fd(fd)
++        {
++        }
++        ~FdWorkItem() { }
++        int fd() const { return m_fd; }
++
++    private:
++        int m_fd;
++    };
++
++    class TimerWorkItem : public WorkItemEfl {
++    public:
++        TimerWorkItem(int timerID, const Function<void()>& function, WorkQueue* queue)
++            : WorkItemEfl(function, queue)
++            , m_timerID(timerID)
++        {
++        }
++        ~TimerWorkItem() { }
++        int timerID() const { return m_timerID; }
++
++    private:
++        int m_timerID;
++    };
++
++    fd_set m_fdSet;
++    int m_maxFd;
++    int m_readFromPipeFd;
++    int m_writeToPipeFd;
++    bool m_threadLoop;
++
++    Vector<RefPtr<WorkItemEfl> > m_workItemQueue;
++    Mutex m_workItemQueueLock;
++    Vector<RefPtr<FdWorkItem> > m_FdWorkItems;
++    Mutex m_FdWorkItemsLock;
++
++    Vector<Ecore_Timer*> m_timers;
++
++    static HashMap<WebKit::PlatformProcessIdentifier, RefPtr<WorkItemEfl> > m_termWorkItems;
++
++    void sendMessageToThread(const char*);
++    static void* workQueueThread(WorkQueue*);
++    void scheduleWorkAndWakeUp(PassRefPtr<WorkItemEfl>);
++    void performWork();
++    void performFdWork();
++    size_t getNextTimerID();
++    static bool timerFired(void*);
++    static bool exitHandler(void*, int, void*);
+ #endif
+ };
+ 
+diff --git a/Source/WebKit2/Platform/efl/RunLoopEfl.cpp b/Source/WebKit2/Platform/efl/RunLoopEfl.cpp
+new file mode 100644
+index 0000000..6c4fa32
+--- /dev/null
++++ b/Source/WebKit2/Platform/efl/RunLoopEfl.cpp
+@@ -0,0 +1,124 @@
++/*
++    Copyright (C) 2011 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++ */
++
++#include "config.h"
++#include "RunLoop.h"
++
++#include <Ecore.h>
++#include <Ecore_Evas.h>
++#include <Ecore_File.h>
++#include <Edje.h>
++#include <stdio.h>
++#include <unistd.h>
++
++#define WAKEUP_ECORE_PIPE_MESSAGE   "W"
++#define ECORE_PIPE_MESSAGE_SIZE     1
++
++RunLoop::RunLoop()
++{
++    if (!ecore_init())
++        ASSERT_NOT_REACHED();
++
++    if (!ecore_evas_init())
++        ASSERT_NOT_REACHED();
++
++    if (!ecore_file_init())
++        ASSERT_NOT_REACHED();
++
++    if (!edje_init())
++        ASSERT_NOT_REACHED();
++
++    m_Pipe = ecore_pipe_add(wakeUpEvent, this);
++}
++
++RunLoop::~RunLoop()
++{
++    ecore_pipe_del(m_Pipe);
++
++    edje_shutdown();
++    ecore_file_shutdown();
++    ecore_evas_shutdown();
++    ecore_shutdown();
++}
++
++void RunLoop::run()
++{
++    ecore_main_loop_begin();
++}
++
++void RunLoop::stop()
++{
++    ecore_main_loop_quit();
++}
++
++void RunLoop::wakeUpEvent(void* data, void* buf, unsigned int size)
++{
++    static_cast<RunLoop*>(data)->performWork();
++}
++
++void RunLoop::wakeUp()
++{
++    ecore_pipe_write(m_Pipe, WAKEUP_ECORE_PIPE_MESSAGE, ECORE_PIPE_MESSAGE_SIZE);
++}
++
++RunLoop::TimerBase::TimerBase(RunLoop* runLoop)
++    : m_timer(0)
++    , m_isRepeating(false)
++{
++}
++
++RunLoop::TimerBase::~TimerBase()
++{
++    stop();
++}
++
++bool RunLoop::TimerBase::timerFired(void* data)
++{
++    RunLoop::TimerBase* timer = static_cast<RunLoop::TimerBase*>(data);
++
++    timer->fired();
++
++    if (!timer->m_isRepeating) {
++        timer->m_timer = 0;
++        return false;
++    }
++
++    return true;
++}
++
++void RunLoop::TimerBase::start(double fireInterval, bool repeat)
++{
++    if (m_timer)
++        ecore_timer_del(m_timer);
++
++    m_isRepeating = repeat;
++    m_timer = ecore_timer_add(fireInterval, reinterpret_cast<Eina_Bool(*)(void*)>(timerFired), this);
++}
++
++void RunLoop::TimerBase::stop()
++{
++    if (m_timer)
++        ecore_timer_del(m_timer);
++    m_timer = 0;
++}
++
++bool RunLoop::TimerBase::isActive() const
++{
++    return (m_timer) ? true : false;
++}
+diff --git a/Source/WebKit2/Platform/efl/WorkQueueEfl.cpp b/Source/WebKit2/Platform/efl/WorkQueueEfl.cpp
+new file mode 100644
+index 0000000..71c0769
+--- /dev/null
++++ b/Source/WebKit2/Platform/efl/WorkQueueEfl.cpp
+@@ -0,0 +1,180 @@
++/*
++    Copyright (C) 2011 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++ */
++
++#include "config.h"
++#include "WorkQueue.h"
++
++#include <errno.h>
++#include <unistd.h>
++
++#define WAKEUP_THREAD_MESSAGE   "W"
++#define FINISH_THREAD_MESSAGE   "F"
++#define THREAD_MESSAGE_SIZE     1
++
++// WorkQueue
++void WorkQueue::platformInitialize(const char* name)
++{
++    int fds[2];
++    if (pipe(fds))
++        ASSERT_NOT_REACHED();
++    m_readFromPipeFd = fds[0];
++    m_writeToPipeFd = fds[1];
++    FD_ZERO(&m_fdSet);
++    FD_SET(m_readFromPipeFd, &m_fdSet);
++    m_maxFd = m_readFromPipeFd;
++
++    ecore_event_handler_add(ECORE_EXE_EVENT_DEL, reinterpret_cast<Eina_Bool(*)(void*, int, void*)>(exitHandler), 0);
++
++    m_threadLoop = true;
++    createThread(reinterpret_cast<WTF::ThreadFunction>(&WorkQueue::workQueueThread), this, name);
++}
++
++void WorkQueue::platformInvalidate()
++{
++    sendMessageToThread(FINISH_THREAD_MESSAGE);
++
++    for (size_t i = 0; i < m_timers.size(); ++i)
++        ecore_timer_del(m_timers[i]);
++}
++
++void WorkQueue::performWork()
++{
++    m_workItemQueueLock.lock();
++
++    while (!m_workItemQueue.isEmpty()) {
++        Vector<RefPtr<WorkItemEfl> > workItemQueue;
++        m_workItemQueue.swap(workItemQueue);
++
++        m_workItemQueueLock.unlock();
++        for (size_t i = 0; i < workItemQueue.size(); ++i)
++            workItemQueue[i]->execute();
++
++        m_workItemQueueLock.lock();
++    }
++
++    m_workItemQueueLock.unlock();
++}
++
++void WorkQueue::performFdWork()
++{
++    fd_set readFdSet = m_fdSet;
++
++    if (select(m_maxFd + 1, &readFdSet, 0, 0, 0) >= 0) {
++        if (FD_ISSET(m_readFromPipeFd, &readFdSet)) {
++            char readBuf[THREAD_MESSAGE_SIZE];
++            if (read(m_readFromPipeFd, readBuf, THREAD_MESSAGE_SIZE) == -1)
++                LOG_ERROR("Failed to read from WorkQueueThread pipe");
++            if (strncmp(readBuf, FINISH_THREAD_MESSAGE, THREAD_MESSAGE_SIZE) == 0)
++                m_threadLoop = false;
++        }
++
++        MutexLocker lock(m_FdWorkItemsLock);
++        for (size_t i = 0; i < m_FdWorkItems.size(); ++i) {
++            if (FD_ISSET(m_FdWorkItems[i]->fd(), &readFdSet))
++                m_FdWorkItems[i]->execute();
++        }
++    }
++}
++
++void WorkQueue::sendMessageToThread(const char* message)
++{
++    if (write(m_writeToPipeFd, message, THREAD_MESSAGE_SIZE) == -1)
++        LOG_ERROR("Failed to wake up WorkQueue Thread");
++}
++
++void* WorkQueue::workQueueThread(WorkQueue* workQueue)
++{
++    while (workQueue->m_threadLoop) {
++        workQueue->performWork();
++        workQueue->performFdWork();
++    }
++
++    close(workQueue->m_readFromPipeFd);
++    close(workQueue->m_writeToPipeFd);
++
++    return 0;
++}
++
++void WorkQueue::registerFdEventHandler(int fd, const Function<void()>& function)
++{
++    MutexLocker lock(m_FdWorkItemsLock);
++    for (size_t i = 0; i < m_FdWorkItems.size(); ++i)
++        if (m_FdWorkItems[i]->fd() != fd)
++            LOG_ERROR("%d is already registerd.", fd);
++
++    m_FdWorkItems.append(adoptRef(new FdWorkItem(fd, function, this)));
++
++    if (fd > m_maxFd)
++        m_maxFd = fd;
++    FD_SET(fd, &m_fdSet);
++}
++
++void WorkQueue::scheduleWorkAndWakeUp(PassRefPtr<WorkItemEfl> item)
++{
++    MutexLocker locker(m_workItemQueueLock);
++    m_workItemQueue.append(item);
++    sendMessageToThread(WAKEUP_THREAD_MESSAGE);
++}
++
++void WorkQueue::dispatch(const Function<void()>& function)
++{
++    scheduleWorkAndWakeUp(adoptRef(new WorkItemEfl(function, this)));
++}
++
++size_t WorkQueue::getNextTimerID()
++{
++    return m_timers.size();
++}
++
++bool WorkQueue::timerFired(void* data)
++{
++    TimerWorkItem* item = static_cast<TimerWorkItem*>(data);
++
++    item->queue()->scheduleWorkAndWakeUp(adoptRef(item));
++    item->queue()->m_timers.remove(item->timerID());
++
++    return false;
++}
++
++void WorkQueue::dispatchAfterDelay(const Function<void()>& function, double delay)
++{
++    size_t timerId = getNextTimerID();
++    m_timers[timerId] = ecore_timer_add(delay, reinterpret_cast<Eina_Bool(*)(void*)>(timerFired), new TimerWorkItem(timerId, function, this));
++}
++
++HashMap<WebKit::PlatformProcessIdentifier, RefPtr<WorkQueue::WorkItemEfl> > WorkQueue::m_termWorkItems;
++
++bool WorkQueue::exitHandler(void* data, int type, void* event)
++{
++    Ecore_Exe_Event_Del* ev = static_cast<Ecore_Exe_Event_Del*>(event);
++    WebKit::PlatformProcessIdentifier deadChildPid = static_cast<WebKit::PlatformProcessIdentifier>(ev->pid);
++
++    ASSERT_ARG(deadChildPid, m_termWorkItems.contains(deadChildPid));
++    RefPtr<WorkItemEfl> item = m_termWorkItems.take(deadChildPid);
++    if (item)
++        item->queue()->scheduleWorkAndWakeUp(item);
++
++    return false;
++}
++
++void WorkQueue::dispatchOnTermination(WebKit::PlatformProcessIdentifier process, const Function<void()>& function)
++{
++    ASSERT_ARG(process, !m_termWorkItems.contains(process));
++    m_termWorkItems.set(process, new WorkItemEfl(function, this));
++}
+diff --git a/Source/WebKit2/UIProcess/WebConnectionToWebProcess.cpp b/Source/WebKit2/UIProcess/WebConnectionToWebProcess.cpp
+index 18f74a9..e0daaa7 100644
+--- a/Source/WebKit2/UIProcess/WebConnectionToWebProcess.cpp
++++ b/Source/WebKit2/UIProcess/WebConnectionToWebProcess.cpp
+@@ -43,7 +43,7 @@ WebConnectionToWebProcess::WebConnectionToWebProcess(WebProcessProxy* process, C
+ {
+ #if OS(DARWIN)
+     m_connection->setShouldCloseConnectionOnMachExceptions();
+-#elif PLATFORM(QT)
++#elif PLATFORM(QT) || PLATFORM(EFL)
+     m_connection->setShouldCloseConnectionOnProcessTermination(process->processIdentifier());
+ #endif
+ 

@@ -1,0 +1,72 @@
+diff --git a/Source/WebKit2/CMakeListsEfl.txt b/Source/WebKit2/CMakeListsEfl.txt
+index 15bded9..c315a55 100644
+--- a/Source/WebKit2/CMakeListsEfl.txt
++++ b/Source/WebKit2/CMakeListsEfl.txt
+@@ -11,14 +11,20 @@ LIST(APPEND WebKit2_SOURCES
+     Platform/efl/ModuleEfl.cpp
+     Platform/efl/RunLoopEfl.cpp
+     Platform/efl/WorkQueueEfl.cpp
++    Platform/unix/SharedMemoryUnix.cpp
+ 
+-    Shared/API/c/cairo/WKGraphicsContextCairo.cpp
++    Platform/CoreIPC/unix/ConnectionUnix.cpp
++    Platform/CoreIPC/unix/AttachmentUnix.cpp
++
++    Shared/API/c/gtk/WKGraphicsContextGtk.cpp
+ 
+     Shared/cairo/LayerTreeContextCairo.cpp
+     Shared/cairo/ShareableBitmapCairo.cpp
+ 
+     Shared/efl/NativeWebKeyboardEventEfl.cpp
+     Shared/efl/NativeWebWheelEventEfl.cpp
++    Shared/efl/NativeWebMouseEventEfl.cpp
++    Shared/efl/WebEventFactory.cpp
+     Shared/efl/WebCoreArgumentCodersEfl.cpp
+ 
+     UIProcess/API/efl/PageClientImpl.cpp
+@@ -47,9 +53,7 @@ LIST(APPEND WebKit2_SOURCES
+     WebProcess/WebCoreSupport/efl/WebContextMenuClientEfl.cpp
+     WebProcess/WebCoreSupport/efl/WebEditorClientEfl.cpp
+     WebProcess/WebCoreSupport/efl/WebErrorsEfl.cpp
+-    WebProcess/WebCoreSupport/efl/WebEditorClientEfl.cpp
+     WebProcess/WebCoreSupport/efl/WebPopupMenuEfl.cpp
+-    WebProcess/WebCoreSupport/efl/WebErrorsEfl.cpp
+ 
+     WebProcess/WebPage/efl/WebInspectorEfl.cpp
+     WebProcess/WebPage/efl/WebPageEfl.cpp
+@@ -58,6 +62,8 @@ LIST(APPEND WebKit2_SOURCES
+ LIST(APPEND WebKit2_INCLUDE_DIRECTORIES
+     "${WEBCORE_DIR}/platform/efl"
+     "${WEBCORE_DIR}/platform/graphics/cairo"
++    "${WEBKIT2_DIR}/Shared/efl"
++    "${WEBKIT2_DIR}/UIProcess/API/efl/"
+     "${WEBKIT2_DIR}/WebProcess/efl"
+     "${WEBKIT2_DIR}/WebProcess/WebCoreSupport/efl"
+     ${Cairo_INCLUDE_DIRS}
+@@ -109,6 +115,7 @@ IF (WTF_USE_SOUP)
+         ${LIBSOUP24_INCLUDE_DIRS}
+     )
+     LIST(APPEND WebKit2_LIBRARIES ${LIBSOUP24_LIBRARIES})
++    LIST(APPEND WebKit2_SOURCES WebProcess/Downloads/soup/DownloadSoup.cpp)
+ 
+     ADD_CUSTOM_TARGET(forwarding-headerSoup
+         COMMAND ${PERL_EXECUTABLE} ${WEBKIT2_DIR}/Scripts/generate-forwarding-headers.pl ${WEBKIT2_DIR} ${DERIVED_SOURCES_WEBKIT2_DIR}/include soup
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index cf5557a..7e3536c 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,14 @@
++2011-10-04  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Added missing files and clean up in cmake build script
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Added missing files to build script, removed not existed or dubbled one
++
++        * CMakeListsEfl.txt:
++
+ 2011-10-03  Anders Carlsson  <andersca@apple.com>
+ 
+         Content area does not return to the correct position after rubberbanding

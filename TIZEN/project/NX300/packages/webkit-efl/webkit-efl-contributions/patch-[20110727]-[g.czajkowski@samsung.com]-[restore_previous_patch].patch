@@ -1,0 +1,55 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 7823595..cf45ba3 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,16 @@
++2011-07-27  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        Fix after r91815 - restore changes from r91659.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXXXX
++
++        Restore patch https://bugs.webkit.org/show_bug.cgi?id=64682 which
++        has been overwrititen by mistake.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_view.cpp:
++        (ewk_view_context_menu_forward_event):
++
+ 2011-07-26  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Fix pointer operator coding style in ewk_view.
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 61a7083..58122e2 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -1589,8 +1589,6 @@ Eina_Bool ewk_view_execute_editor_command(Evas_Object *o, const Ewk_Editor_Comma
+     }
+ }
+ 
+-#if ENABLE(CONTEXT_MENUS)
+-
+ /**
+  * Forwards a request of new Context Menu to WebCore.
+  *
+@@ -1601,6 +1599,7 @@ Eina_Bool ewk_view_execute_editor_command(Evas_Object *o, const Ewk_Editor_Comma
+  */
+ Eina_Bool ewk_view_context_menu_forward_event(Evas_Object *o, const Evas_Event_Mouse_Down *ev)
+ {
++#if ENABLE(CONTEXT_MENUS)
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+     EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+     Eina_Bool mouse_press_handled = EINA_FALSE;
+@@ -1629,9 +1628,10 @@ Eina_Bool ewk_view_context_menu_forward_event(Evas_Object *o, const Evas_Event_M
+     }
+ 
+     return EINA_TRUE;
+-}
+-
++#else
++    return EINA_FALSE;
+ #endif
++}
+ 
+ /**
+  * Get current load progress estimate from 0.0 to 1.0.

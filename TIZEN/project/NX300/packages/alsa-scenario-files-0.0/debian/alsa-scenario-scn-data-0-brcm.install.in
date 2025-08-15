@@ -1,0 +1,2 @@
+@DATADIR@/brcm/*
+@DATADIR@/brcm.conf

@@ -1,0 +1,18 @@
+#!/bin/sh
+if [ "${USER}" = "root" ]
+then
+   # Change file owner
+   chown root:root /usr/lib/libvconf.so.*
+   chown root:root /usr/bin/vconftool
+   chown root:root /opt/var/kdb/kdb_first_boot
+   # Add boot sequence script
+   ln -sf /etc/rc.d/init.d/vconf-init /etc/rc.d/rc3.d/S04vconf-init
+   ln -sf /etc/rc.d/init.d/vconf-init /etc/rc.d/rc4.d/S04vconf-init
+fi
+
+# Change File permissions
+#chmod 644 /usr/lib/libvconf.so.*
+#chmod 700 /usr/bin/vconftool
+chmod 644 /opt/var/kdb/kdb_first_boot
+mkdir -p /opt/var/gconf
+chmod 777 -R /opt/var/gconf

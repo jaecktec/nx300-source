@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "エラーページ"
+
+msgid "Web page temporarily not available"
+msgstr "Webページが一時的に利用できません。"
+
+msgid "Web page not available"
+msgstr "Webページを利用できません。"
+
+msgid "Failed to load frames"
+msgstr "フレームの読み込み失敗"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Webページ%sの取得中に以下のエラーが発生しました。"
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Webページを取得できません。（Webページが一時的にダウンしているか、新しいURLに移動しました)"
+
+msgid "The most likely cause is given below"
+msgstr "最も考えられる原因は以下のとおりです。"
+
+msgid "Network connection not established normally"
+msgstr "ネットワーク接続を正常に確立できませんでした。"
+
+msgid "Check Web page URL"
+msgstr "WebページのURLを確認してください。"
+
+msgid "Reload Web page later"
+msgstr "Webページを後で再読み込みしてください。"
+

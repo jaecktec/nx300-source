@@ -1,0 +1,7 @@
+kcontrol "Handsfree Playback Volume" = "22"
+kcontrol "Earphone Playback Volume" = "0"
+kcontrol "DL2 Media Playback Volume" = "110"
+kcontrol "DL2 Tones Playback Volume" = "110"
+kcontrol "DL2 Voice Playback Volume" = "110"
+kcontrol "DL2 Left Equalizer" = "1"
+kcontrol "DL2 Right Equalizer" = "1"

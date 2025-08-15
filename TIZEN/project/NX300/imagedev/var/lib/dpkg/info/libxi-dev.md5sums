@@ -1,0 +1,5 @@
+a7dc7ea9c803772113417b33d6521b73  usr/include/X11/extensions/XInput.h
+16accd04afbb0833368696c567989c17  usr/include/X11/extensions/XInput2.h
+94dba87f688fd0816c60a549675c4c5c  usr/lib/libXi.a
+ba04afe3a7cacfc23d9ff838f67c91aa  usr/lib/libXi.la
+3ce55dea142f1c73d45665ea1b684c30  usr/lib/pkgconfig/xi.pc

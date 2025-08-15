@@ -1,0 +1,104 @@
+<?xml version="1.0"?>
+<layout direction="landscape" width="290" height="252" name="POPUP_URL" style="popup">
+  <image_path>
+    <button_normal>textinput_popup_bg3.png</button_normal>
+  </image_path>
+  <row x="5" y="5" key_width="140" key_height="56">
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="5" y="5" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>.co.kr</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_moa_button2_nml.png</rec>
+        <rec button="pressed">textinput_moa_button2_press.png</rec>
+      </background_image>
+      <key_value>
+        <rec>.co.kr</rec>
+      </key_value>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="145" y="5" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>.or.kr</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_moa_button2_nml.png</rec>
+        <rec button="pressed">textinput_moa_button2_press.png</rec>
+      </background_image>
+      <key_value>
+        <rec>.or.kr</rec>
+      </key_value>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="5" y="61" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>.ac.kr</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_moa_button2_nml.png</rec>
+        <rec button="pressed">textinput_moa_button2_press.png</rec>
+      </background_image>
+      <key_value>
+        <rec>.ac.kr</rec>
+      </key_value>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="145" y="61" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>.go.kr</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_moa_button2_nml.png</rec>
+        <rec button="pressed">textinput_moa_button2_press.png</rec>
+      </background_image>
+      <key_value>
+        <rec>.go.kr</rec>
+      </key_value>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="5" y="117" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>.net</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_moa_button2_nml.png</rec>
+        <rec button="pressed">textinput_moa_button2_press.png</rec>
+      </background_image>
+      <key_value>
+        <rec>.net</rec>
+      </key_value>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="145" y="117" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>.org</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_moa_button2_nml.png</rec>
+        <rec button="pressed">textinput_moa_button2_press.png</rec>
+      </background_image>
+      <key_value>
+        <rec>.org</rec>
+      </key_value>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="5" y="173" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>.edu</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_moa_button2_nml.png</rec>
+        <rec button="pressed">textinput_moa_button2_press.png</rec>
+      </background_image>
+      <key_value>
+        <rec>.edu</rec>
+      </key_value>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="145" y="173" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>.gov</rec>
+      </label>
+      <background_image>
+        <rec button="normal">textinput_moa_button2_nml.png</rec>
+        <rec button="pressed">textinput_moa_button2_press.png</rec>
+      </background_image>
+      <key_value>
+        <rec>.gov</rec>
+      </key_value>
+    </key>
+  </row>
+</layout>

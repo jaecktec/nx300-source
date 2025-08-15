@@ -1,0 +1,770 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index d87e04c..5192f9b 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,67 @@
++2012-01-24  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Replace malloc/calloc/free to new/delete
++        https://bugs.webkit.org/show_bug.cgi?id=75848
++
++        Reviewed by NOBODY (OOPS!).
++
++        Replaced almost all malloc/calloc/free to new/delete operator and where it was possible smart pointers were also
++        used. I left few c memory allocation by intention.
++
++        * ewk/ewk_auth_soup.cpp:
++        (_Ewk_Auth_Data::session_authenticate):
++        (_Ewk_Auth_Data::free_auth_data):
++        * ewk/ewk_contextmenu.cpp:
++        (ewk_context_menu_unref):
++        (ewk_context_menu_item_new):
++        (ewk_context_menu_item_free):
++        (ewk_context_menu_new):
++        * ewk/ewk_cookies.cpp:
++        (ewk_cookies_get_all):
++        (ewk_cookies_cookie_free):
++        * ewk/ewk_frame.cpp:
++        (ewk_frame_hit_test_free):
++        (ewk_frame_hit_test_new):
++        * ewk/ewk_history.cpp:
++        (ewk_history_item_new_from_core):
++        (_ewk_history_item_free):
++        (ewk_history_new):
++        (ewk_history_free):
++        * ewk/ewk_tiled_backing_store.cpp:
++        (_ewk_tiled_backing_store_pre_render_request_add):
++        (_ewk_tiled_backing_store_pre_render_request_del):
++        (_ewk_tiled_backing_store_pre_render_request_flush):
++        (_ewk_tiled_backing_store_pre_render_request_clear):
++        (_ewk_tiled_backing_store_item_add):
++        (_ewk_tiled_backing_store_item_del):
++        * ewk/ewk_tiled_matrix.cpp:
++        (_ewk_tile_matrix_tile_free):
++        (ewk_tile_matrix_new):
++        (ewk_tile_matrix_zoom_level_set):
++        (ewk_tile_matrix_invalidate):
++        (ewk_tile_matrix_free):
++        * ewk/ewk_tiled_model.cpp:
++        (ewk_tile_new):
++        (ewk_tile_free):
++        (ewk_tile_unused_cache_new):
++        (_ewk_tile_unused_cache_free):
++        (ewk_tile_unused_cache_clear):
++        (ewk_tile_unused_cache_flush):
++        (ewk_tile_unused_cache_tile_get):
++        (ewk_tile_unused_cache_tile_put):
++        * ewk/ewk_tiled_private.h:
++        * ewk/ewk_view.cpp:
++        (_ewk_view_core_frame_new):
++        (_ewk_view_priv_new):
++        (_ewk_view_priv_del):
++        (ewk_view_core_page_get):
++        (ewk_view_popup_new):
++        (ewk_view_popup_destroy):
++        (EWKPrivate::corePage):
++        * ewk/ewk_window_features.cpp:
++        (ewk_window_features_unref):
++        (ewk_window_features_new_from_core):
++
+ 2012-01-17  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Use static const insted of #define macro.
+diff --git a/Source/WebKit/efl/ewk/ewk_auth_soup.cpp b/Source/WebKit/efl/ewk/ewk_auth_soup.cpp
+index 834dac7..d85427d 100644
+--- a/Source/WebKit/efl/ewk/ewk_auth_soup.cpp
++++ b/Source/WebKit/efl/ewk/ewk_auth_soup.cpp
+@@ -93,19 +93,13 @@ static void session_authenticate(SoupSession* session, SoupMessage* message, Sou
+     if (!ewk_auth_show_dialog_callback)
+         return;
+ 
+-    authenticationData = static_cast<Ewk_Auth_Data*>(calloc(1, sizeof(Ewk_Auth_Data)));
+-
+-    if (!authenticationData) {
+-        CRITICAL("could not allocate Ewk_Auth_Data");
+-        return;
+-    }
+-
+     soup_session_pause_message(session, message);
+     // We need to make sure the message sticks around when pausing it.
+     g_object_ref(message);
+     g_object_ref(session);
+     g_object_ref(auth);
+ 
++    authenticationData = new Ewk_Auth_Data;
+     authenticationData->message = message;
+     authenticationData->auth = auth;
+     authenticationData->session = session;
+@@ -122,7 +116,7 @@ static void free_auth_data(Ewk_Auth_Data* authData)
+     g_object_unref(authData->message);
+     g_object_unref(authData->session);
+     g_object_unref(authData->auth);
+-    free(authData);
++    delete authData;
+ }
+ 
+ static void attach(SoupSessionFeature* manager, SoupSession* session)
+diff --git a/Source/WebKit/efl/ewk/ewk_contextmenu.cpp b/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
+index d2b9f19..6dfe909 100644
+--- a/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
++++ b/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
+@@ -75,7 +75,7 @@ void ewk_context_menu_unref(Ewk_Context_Menu* menu)
+     EINA_LIST_FREE(menu->items, item)
+         ewk_context_menu_item_free(static_cast<Ewk_Context_Menu_Item*>(item));
+ 
+-    free(menu);
++    delete menu;
+ }
+ 
+ Eina_Bool ewk_context_menu_destroy(Ewk_Context_Menu* menu)
+@@ -101,10 +101,7 @@ Ewk_Context_Menu_Item* ewk_context_menu_item_new(Ewk_Context_Menu_Item_Type type
+                                                  Ewk_Context_Menu_Action action, Ewk_Context_Menu* submenu,
+                                                  const char* title, Eina_Bool checked, Eina_Bool enabled)
+ {
+-    Ewk_Context_Menu_Item* item = static_cast<Ewk_Context_Menu_Item*>(malloc(sizeof(*item)));
+-    if (!item)
+-        return 0;
+-
++    Ewk_Context_Menu_Item* item = new Ewk_Context_Menu_Item;
+     item->type = type;
+     item->action = action;
+     item->title = eina_stringshare_add(title);
+@@ -137,7 +134,7 @@ void ewk_context_menu_item_free(Ewk_Context_Menu_Item* item)
+     EINA_SAFETY_ON_NULL_RETURN(item);
+ 
+     eina_stringshare_del(item->title);
+-    free(item);
++    delete item;
+ }
+ 
+ Ewk_Context_Menu_Item_Type ewk_context_menu_item_type_get(const Ewk_Context_Menu_Item* item)
+@@ -226,11 +223,7 @@ Ewk_Context_Menu* ewk_context_menu_new(Evas_Object* view, WebCore::ContextMenuCo
+     EINA_SAFETY_ON_NULL_RETURN_VAL(view, 0);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(controller, 0);
+ 
+-    menu = static_cast<Ewk_Context_Menu*>(malloc(sizeof(*menu)));
+-    if (!menu) {
+-        CRITICAL("Could not allocate context menu memory.");
+-        return 0;
+-    }
++    menu = new Ewk_Context_Menu;
+ 
+     menu->__ref = 1;
+     menu->view = view;
+diff --git a/Source/WebKit/efl/ewk/ewk_cookies.cpp b/Source/WebKit/efl/ewk/ewk_cookies.cpp
+index 35e64ac..667b0f7 100644
+--- a/Source/WebKit/efl/ewk/ewk_cookies.cpp
++++ b/Source/WebKit/efl/ewk/ewk_cookies.cpp
+@@ -86,7 +86,7 @@ Eina_List* ewk_cookies_get_all(void)
+     list = soup_cookie_jar_all_cookies(cookieJar);
+     for (p = list; p; p = p->next) {
+         SoupCookie* cookie = static_cast<SoupCookie*>(p->data);
+-        Ewk_Cookie* ewkCookie = static_cast<Ewk_Cookie*>(malloc(sizeof(*ewkCookie)));
++        Ewk_Cookie* ewkCookie = new Ewk_Cookie;
+         ewkCookie->name = strdup(cookie->name);
+         ewkCookie->value = strdup(cookie->value);
+         ewkCookie->domain = strdup(cookie->domain);
+@@ -134,7 +134,7 @@ void ewk_cookies_cookie_free(Ewk_Cookie* cookie)
+     free(cookie->value);
+     free(cookie->domain);
+     free(cookie->path);
+-    free(cookie);
++    delete cookie;
+ #endif
+ }
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.cpp b/Source/WebKit/efl/ewk/ewk_frame.cpp
+index 961fa0b..c6c8708 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.cpp
++++ b/Source/WebKit/efl/ewk/ewk_frame.cpp
+@@ -658,7 +658,7 @@ void ewk_frame_hit_test_free(Ewk_Hit_Test* hitTest)
+     eina_stringshare_del(hitTest->link.title);
+     eina_stringshare_del(hitTest->image_uri);
+     eina_stringshare_del(hitTest->media_uri);
+-    free(hitTest);
++    delete hitTest;
+ }
+ 
+ Ewk_Hit_Test* ewk_frame_hit_test_new(const Evas_Object* ewkFrame, int x, int y)
+@@ -679,12 +679,7 @@ Ewk_Hit_Test* ewk_frame_hit_test_new(const Evas_Object* ewkFrame, int x, int y)
+     if (!result.innerNode())
+         return 0;
+ 
+-    Ewk_Hit_Test* hitTest = static_cast<Ewk_Hit_Test*>(calloc(1, sizeof(Ewk_Hit_Test)));
+-    if (!hitTest) {
+-        CRITICAL("Could not allocate memory for hit test.");
+-        return 0;
+-    }
+-
++    Ewk_Hit_Test* hitTest = new Ewk_Hit_Test;
+     hitTest->x = result.point().x();
+     hitTest->y = result.point().y();
+ #if 0
+diff --git a/Source/WebKit/efl/ewk/ewk_history.cpp b/Source/WebKit/efl/ewk/ewk_history.cpp
+index a398759..b44e7dd 100644
+--- a/Source/WebKit/efl/ewk/ewk_history.cpp
++++ b/Source/WebKit/efl/ewk/ewk_history.cpp
+@@ -241,11 +241,8 @@ Ewk_History_Item* ewk_history_item_new_from_core(WebCore::HistoryItem* core)
+         return 0;
+     }
+ 
+-    item = (Ewk_History_Item*)calloc(1, sizeof(Ewk_History_Item));
+-    if (!item) {
+-        CRITICAL("Could not allocate item memory.");
+-        return 0;
+-    }
++    item = new Ewk_History_Item;
++    memset(item, 0, sizeof(Ewk_History_Item));
+ 
+     core->ref();
+     item->core = core;
+@@ -265,7 +262,7 @@ Ewk_History_Item* ewk_history_item_new(const char* uri, const char* title)
+ static inline void _ewk_history_item_free(Ewk_History_Item* item, WebCore::HistoryItem* core)
+ {
+     core->deref();
+-    free(item);
++    delete item;
+ }
+ 
+ void ewk_history_item_free(Ewk_History_Item* item)
+@@ -399,12 +396,7 @@ Ewk_History* ewk_history_new(WebCore::BackForwardListImpl* core)
+     EINA_SAFETY_ON_NULL_RETURN_VAL(core, 0);
+     DBG("core=%p", core);
+ 
+-    history = static_cast<Ewk_History*>(malloc(sizeof(Ewk_History)));
+-    if (!history) {
+-        CRITICAL("Could not allocate history memory.");
+-        return 0;
+-    }
+-
++    history = new Ewk_History;
+     core->ref();
+     history->core = core;
+ 
+@@ -423,7 +415,7 @@ void ewk_history_free(Ewk_History* history)
+ {
+     DBG("history=%p", history);
+     history->core->deref();
+-    free(history);
++    delete history;
+ }
+ 
+ namespace EWKPrivate {
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
+index 4cdd72d..d3ae918 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
+@@ -248,11 +248,7 @@ static void _ewk_tiled_backing_store_tile_dissociate_all(Ewk_Tiled_Backing_Store
+ 
+ static inline Eina_Bool _ewk_tiled_backing_store_pre_render_request_add(Ewk_Tiled_Backing_Store_Data* priv, unsigned long column, unsigned long row, float zoom)
+ {
+-    Ewk_Tiled_Backing_Store_Pre_Render_Request* request;
+-
+-    request = static_cast<Ewk_Tiled_Backing_Store_Pre_Render_Request*>(malloc(sizeof(*request)));
+-    if (!request)
+-        return false;
++    Ewk_Tiled_Backing_Store_Pre_Render_Request* request = new Ewk_Tiled_Backing_Store_Pre_Render_Request;
+ 
+     priv->render.preRenderRequests = eina_inlist_append
+                                            (priv->render.preRenderRequests, EINA_INLIST_GET(request));
+@@ -268,7 +264,7 @@ static inline void _ewk_tiled_backing_store_pre_render_request_del(Ewk_Tiled_Bac
+ {
+     priv->render.preRenderRequests = eina_inlist_remove
+                                            (priv->render.preRenderRequests, EINA_INLIST_GET(request));
+-    free(request);
++    delete request;
+ }
+ 
+ static inline Ewk_Tiled_Backing_Store_Pre_Render_Request* _ewk_tiled_backing_store_pre_render_request_first(const Ewk_Tiled_Backing_Store_Data* priv)
+@@ -285,7 +281,7 @@ static void _ewk_tiled_backing_store_pre_render_request_flush(Ewk_Tiled_Backing_
+         Ewk_Tiled_Backing_Store_Pre_Render_Request* request;
+         request = _ewk_tiled_backing_store_pre_render_request_first(priv);
+         *preRenderList = eina_inlist_remove(*preRenderList, *preRenderList);
+-        free(request);
++        delete request;
+     }
+ }
+ 
+@@ -300,7 +296,7 @@ static void _ewk_tiled_backing_store_pre_render_request_clear(Ewk_Tiled_Backing_
+         tmp = iter->next;
+         *preRenderList = eina_inlist_remove(*preRenderList, iter);
+         iter = tmp;
+-        free(request);
++        delete request;
+     }
+ }
+ 
+@@ -470,31 +466,25 @@ end:
+ 
+ static Ewk_Tiled_Backing_Store_Item* _ewk_tiled_backing_store_item_add(Ewk_Tiled_Backing_Store_Data* priv, unsigned long column, unsigned long row)
+ {
+-    Ewk_Tiled_Backing_Store_Item* item;
+     Evas_Coord x, y, tileWidth, tileHeight;
+ 
+     DBG("ewkBackingStore%p", priv->self);
+ 
+-    item = static_cast<Ewk_Tiled_Backing_Store_Item*>(malloc(sizeof(*item)));
+-    if (!item)
+-        return 0;
+-
+     tileWidth = priv->view.tile.width;
+     tileHeight = priv->view.tile.height;
+     x = priv->view.offset.base.x + priv->view.x + tileWidth  *column;
+     y = priv->view.offset.base.y + priv->view.y + tileHeight  *row;
+ 
++    OwnPtr<Ewk_Tiled_Backing_Store_Item> item = adoptPtr(new Ewk_Tiled_Backing_Store_Item);
+     item->tile = 0;
+-
+     item->smooth_scale = priv->view.tile.zoomWeakSmoothScale;
+-    _ewk_tiled_backing_store_item_move(item, x, y);
+-    _ewk_tiled_backing_store_item_resize(item, tileWidth, tileHeight);
+-    if (!_ewk_tiled_backing_store_item_fill(priv, item, column, row)) {
+-        free(item);
++
++    _ewk_tiled_backing_store_item_move(item.get(), x, y);
++    _ewk_tiled_backing_store_item_resize(item.get(), tileWidth, tileHeight);
++    if (!_ewk_tiled_backing_store_item_fill(priv, item.get(), column, row))
+         return 0;
+-    }
+ 
+-    return item;
++    return item.leakPtr();
+ }
+ 
+ static void _ewk_tiled_backing_store_item_del(Ewk_Tiled_Backing_Store_Data* priv, Ewk_Tiled_Backing_Store_Item* item)
+@@ -504,7 +494,7 @@ static void _ewk_tiled_backing_store_item_del(Ewk_Tiled_Backing_Store_Data* priv
+         _ewk_tiled_backing_store_tile_dissociate(priv, item, last_used);
+     }
+ 
+-    free(item);
++    delete item;
+ }
+ 
+ static void _ewk_tiled_backing_store_item_smooth_scale_set(Ewk_Tiled_Backing_Store_Item* item, Eina_Bool smoothScale)
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+index ab06042..d53c7d4 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+@@ -25,6 +25,8 @@
+ #include "ewk_tiled_backing_store.h"
+ #include "ewk_tiled_private.h"
+ #include <Eina.h>
++#include <OwnPtr.h>
++#include <PassOwnPtr.h>
+ #include <errno.h>
+ #include <inttypes.h>
+ #include <math.h>
+@@ -170,7 +172,7 @@ static void _ewk_tile_matrix_tile_free(void* data, Ewk_Tile* tile)
+     if (!entry->count && entry->matrix != tileMatrix->matrix) {
+         eina_matrixsparse_free(entry->matrix);
+         tileMatrix->matrices = eina_inlist_remove(tileMatrix->matrices, EINA_INLIST_GET(entry));
+-        free(entry);
++        delete entry;
+     }
+ 
+     ewk_tile_free(tile);
+@@ -197,18 +199,16 @@ static void _ewk_tile_matrix_tile_free(void* data, Ewk_Tile* tile)
+  */
+ Ewk_Tile_Matrix* ewk_tile_matrix_new(Ewk_Tile_Unused_Cache* tileUnusedCache, unsigned long columns, unsigned long rows, float zoomLevel, Evas_Colorspace colorSpace, void (*renderCallback)(void* data, Ewk_Tile* tile, const Eina_Rectangle* update), const void* renderData)
+ {
+-    Ewk_Tile_Matrix* tileMatrix = static_cast<Ewk_Tile_Matrix*>(calloc(1, sizeof(Ewk_Tile_Matrix)));
+-    if (!tileMatrix)
+-        return 0;
++    OwnPtr<Ewk_Tile_Matrix> tileMatrix = WTF::adoptPtr(new Ewk_Tile_Matrix);
+ 
+-    tileMatrix->matrix = eina_matrixsparse_new(rows, columns, _ewk_tile_matrix_cell_free, tileMatrix);
++    tileMatrix->matrix = eina_matrixsparse_new(rows, columns, _ewk_tile_matrix_cell_free, tileMatrix.get());
+     if (!tileMatrix->matrix) {
+         ERR("could not create sparse matrix.");
+-        free(tileMatrix);
+         return 0;
+     }
+ 
+-    ewk_tile_matrix_zoom_level_set(tileMatrix, zoomLevel);
++    tileMatrix->matrices = 0;
++    ewk_tile_matrix_zoom_level_set(tileMatrix.get(), zoomLevel);
+ 
+     if (tileUnusedCache)
+         tileMatrix->tilieUnusedCache = ewk_tile_unused_cache_ref(tileUnusedCache);
+@@ -217,7 +217,6 @@ Ewk_Tile_Matrix* ewk_tile_matrix_new(Ewk_Tile_Unused_Cache* tileUnusedCache, uns
+         if (!tileMatrix->tilieUnusedCache) {
+             ERR("no cache of unused tile!");
+             eina_matrixsparse_free(tileMatrix->matrix);
+-            free(tileMatrix);
+             return 0;
+         }
+     }
+@@ -227,8 +226,16 @@ Ewk_Tile_Matrix* ewk_tile_matrix_new(Ewk_Tile_Unused_Cache* tileUnusedCache, uns
+     tileMatrix->render.data = (void*)renderData;
+     tileMatrix->tile.width = defaultTileWidth;
+     tileMatrix->tile.height = defaultTileHeigth;
++    tileMatrix->frozen = 0;
++    tileMatrix->updates = 0;
+ 
+-    return tileMatrix;
++#ifdef DEBUG_MEM_LEAKS
++    tileMatrix->stats.tiles.allocated = 0;
++    tileMatrix->stats.tiles.freed = 0;
++    tileMatrix->stats.bytes.allocated = 0;
++    tileMatrix->stats.bytes.freed = 0;
++#endif
++    return tileMatrix.leakPtr();
+ }
+ 
+ void ewk_tile_matrix_zoom_level_set(Ewk_Tile_Matrix* tileMatrix, float zoom)
+@@ -249,12 +256,14 @@ void ewk_tile_matrix_zoom_level_set(Ewk_Tile_Matrix* tileMatrix, float zoom)
+     }
+ 
+     if (!entry) {
+-        entry = static_cast<Ewk_Tile_Matrix_Entry*>(calloc(1, sizeof(Ewk_Tile_Matrix_Entry)));
+-        entry->zoom = zoom;
++        entry = new Ewk_Tile_Matrix_Entry;
++        memset(entry, 0, sizeof(Ewk_Tile_Matrix_Entry));
+         entry->matrix = eina_matrixsparse_new(rows, columns, _ewk_tile_matrix_cell_free, tileMatrix);
++        entry->count = 0;
++        entry->zoom = zoom;
+         if (!entry->matrix) {
+             ERR("could not create sparse matrix.");
+-            free(entry);
++            delete entry;
+             return;
+         }
+         tileMatrix->matrices = eina_inlist_prepend(tileMatrix->matrices, EINA_INLIST_GET(entry));
+@@ -277,7 +286,7 @@ void ewk_tile_matrix_invalidate(Ewk_Tile_Matrix* tileMatrix)
+         if (iterator->matrix != tileMatrix->matrix) {
+             eina_matrixsparse_free(iterator->matrix);
+             tileMatrix->matrices = eina_inlist_remove(tileMatrix->matrices, matrixList);
+-            free(iterator);
++            delete iterator;
+         }
+ 
+         matrixList = next;
+@@ -303,8 +312,8 @@ void ewk_tile_matrix_free(Ewk_Tile_Matrix* tileMatrix)
+     entry = EINA_INLIST_CONTAINER_GET(tileMatrix->matrices, Ewk_Tile_Matrix_Entry);
+     eina_matrixsparse_free(entry->matrix);
+     tileMatrix->matrices = eina_inlist_remove(tileMatrix->matrices, reinterpret_cast<Eina_Inlist*>(entry));
+-    free(entry);
+     tileMatrix->matrices = 0;
++    delete entry;
+ 
+     ewk_tile_unused_cache_thaw(tileMatrix->tilieUnusedCache);
+     ewk_tile_unused_cache_unref(tileMatrix->tilieUnusedCache);
+@@ -335,7 +344,7 @@ void ewk_tile_matrix_free(Ewk_Tile_Matrix* tileMatrix)
+             tileMatrix->stats.bytes.allocated, tileMatrix->stats.bytes.freed);
+ #endif
+ 
+-    free(tileMatrix);
++    delete tileMatrix;
+ }
+ 
+ /**
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_model.cpp b/Source/WebKit/efl/ewk/ewk_tiled_model.cpp
+index 84048cb..4185fb9 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_model.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_model.cpp
+@@ -186,10 +186,7 @@ Ewk_Tile* ewk_tile_new(Evas* evas, Evas_Coord width, Evas_Coord height, float zo
+ 
+     DBG("size: %dx%d (%d), zoom: %f, cspace=%d", width, height, area, (double)zoom, colorSpace);
+ 
+-    tile = static_cast<Ewk_Tile*>(malloc(sizeof(Ewk_Tile)));
+-    if (!tile)
+-        return 0;
+-
++    tile = new Ewk_Tile;
+     tile->image = evas_object_image_add(evas);
+ 
+     ecoreEvas = ecore_evas_ecore_evas_get(evas);
+@@ -238,7 +235,7 @@ void ewk_tile_free(Ewk_Tile* tile)
+         eina_tiler_free(tile->updates);
+ 
+     evas_object_del(tile->image);
+-    free(tile);
++    delete tile;
+ }
+ 
+ /**
+@@ -440,9 +437,8 @@ Ewk_Tile_Unused_Cache* ewk_tile_unused_cache_new(size_t max)
+ {
+     Ewk_Tile_Unused_Cache* tileUnusedCache;
+ 
+-    tileUnusedCache = static_cast<Ewk_Tile_Unused_Cache*>(calloc(1, sizeof(Ewk_Tile_Unused_Cache)));
+-    if (!tileUnusedCache)
+-        return 0;
++    tileUnusedCache = new Ewk_Tile_Unused_Cache;
++    memset(tileUnusedCache, 0, sizeof(Ewk_Tile_Unused_Cache));
+ 
+     DBG("tileUnusedCache=%p", tileUnusedCache);
+     tileUnusedCache->memory.max = max;
+@@ -492,7 +488,7 @@ static void _ewk_tile_unused_cache_free(Ewk_Tile_Unused_Cache* tileUnusedCache)
+         tileUnusedCache->memory.max, tileUnusedCache->memory.used);
+ 
+     ewk_tile_unused_cache_clear(tileUnusedCache);
+-    free(tileUnusedCache);
++    delete tileUnusedCache;
+ }
+ 
+ /**
+@@ -512,7 +508,7 @@ void ewk_tile_unused_cache_clear(Ewk_Tile_Unused_Cache* tileUnusedCache)
+     EINA_LIST_FREE(tileUnusedCache->entries.list, item) {
+         Ewk_Tile_Unused_Cache_Entry* itr = static_cast<Ewk_Tile_Unused_Cache_Entry*>(item);
+         itr->tile_free.callback(itr->tile_free.data, itr->tile);
+-        free(itr);
++        delete itr;
+     }
+ 
+     tileUnusedCache->memory.used = 0;
+@@ -605,7 +601,7 @@ size_t ewk_tile_unused_cache_flush(Ewk_Tile_Unused_Cache* tileUnusedCache, size_
+         done += ewk_tile_memory_size_get(itr->tile);
+         itr->tile_free.callback(itr->tile_free.data, itr->tile);
+         tileUnusedCache->entries.list = eina_list_remove_list(tileUnusedCache->entries.list, list);
+-        free(itr);
++        delete itr;
+         count++;
+     }
+ 
+@@ -670,28 +666,23 @@ void ewk_tile_unused_cache_thaw(Ewk_Tile_Unused_Cache* tileUnusedCache)
+  */
+ Eina_Bool ewk_tile_unused_cache_tile_get(Ewk_Tile_Unused_Cache* tileUnusedCache, Ewk_Tile* tile)
+ {
+-    Eina_List* foundEntry, *iterateEntry;
+-
++    Eina_List* iterateEntry;
+     void* item;
+-    foundEntry = 0;
++
+     EINA_LIST_FOREACH(tileUnusedCache->entries.list, iterateEntry, item) {
+         Ewk_Tile_Unused_Cache_Entry* entry = static_cast<Ewk_Tile_Unused_Cache_Entry*>(item);
+         if (entry->tile == tile) {
+-            foundEntry = iterateEntry;
+-            break;
++            tileUnusedCache->entries.count--;
++            tileUnusedCache->memory.used -= ewk_tile_memory_size_get(tile);
++            tileUnusedCache->entries.list = eina_list_remove_list(tileUnusedCache->entries.list, iterateEntry);
++            delete entry;
++
++            return true;
+         }
+     }
+-    if (!foundEntry) {
+-        ERR("tile %p not found in cache %p", tile, tileUnusedCache);
+-        return false;
+-    }
+ 
+-    tileUnusedCache->entries.count--;
+-    tileUnusedCache->memory.used -= ewk_tile_memory_size_get(tile);
+-    tileUnusedCache->entries.list = eina_list_remove_list(tileUnusedCache->entries.list, foundEntry);
+-    free(item);
+-
+-    return true;
++    ERR("tile %p not found in cache %p", tile, tileUnusedCache);
++    return false;
+ }
+ 
+ /**
+@@ -725,9 +716,7 @@ Eina_Bool ewk_tile_unused_cache_tile_put(Ewk_Tile_Unused_Cache* tileUnusedCache,
+         return false;
+     }
+ 
+-    unusedCacheEntry = static_cast<Ewk_Tile_Unused_Cache_Entry*>(malloc(sizeof(Ewk_Tile_Unused_Cache_Entry)));
+-    if (!unusedCacheEntry)
+-        return false;
++    unusedCacheEntry = new Ewk_Tile_Unused_Cache_Entry;
+ 
+     tileUnusedCache->entries.list = eina_list_append(tileUnusedCache->entries.list, unusedCacheEntry);
+     if (eina_error_get()) {
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_private.h b/Source/WebKit/efl/ewk/ewk_tiled_private.h
+index 94896c4..8a15aa2 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_private.h
++++ b/Source/WebKit/efl/ewk/ewk_tiled_private.h
+@@ -29,34 +29,4 @@ extern int _ewk_tiled_log_dom;
+ #define WRN(...) EINA_LOG_DOM_WARN(_ewk_tiled_log_dom, __VA_ARGS__)
+ #define INF(...) EINA_LOG_DOM_INFO(_ewk_tiled_log_dom, __VA_ARGS__)
+ #define DBG(...) EINA_LOG_DOM_DBG(_ewk_tiled_log_dom, __VA_ARGS__)
+-#define OOM(op, size) CRITICAL("could not %s %zd bytes: %s", op, size, strerror(errno))
+-#define MALLOC_OR_OOM_RET(ptr, size, ...)       \
+-    do {                                        \
+-        ptr = malloc(size);                     \
+-        if (!ptr && (size) > 0) {               \
+-            OOM("malloc", (size));              \
+-            return __VA_ARGS__;                 \
+-        }                                       \
+-    } while (0)
+-
+-#define CALLOC_OR_OOM_RET(ptr, size, ...)       \
+-    do {                                        \
+-        ptr = calloc(1, size);                  \
+-        if (!ptr && (size) > 0) {               \
+-            OOM("calloc", (size));              \
+-            return __VA_ARGS__;                 \
+-        }                                       \
+-    } while (0)
+-
+-#define REALLOC_OR_OOM_RET(ptr, size, ...)      \
+-    do {                                        \
+-        void* __tmp_ptr;                        \
+-        __tmp_ptr = realloc(ptr, size);         \
+-        if (!__tmp_ptr && (size) > 0) {         \
+-            OOM("realloc", (size));             \
+-            return __VA_ARGS__;                 \
+-        }                                       \
+-        ptr = __tmp_ptr;                        \
+-    } while (0)
+-
+ #endif // ewk_tiled_private_h
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index f3385bd..5e3ccfa 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -127,7 +127,7 @@ static const Evas_Smart_Cb_Description _ewk_view_callback_names[] = {
+  * @internal
+  */
+ struct _Ewk_View_Private_Data {
+-    WebCore::Page* page;
++    OwnPtr<WebCore::Page> page;
+     WebCore::Settings* pageSettings;
+     WebCore::Frame* mainFrame;
+     WebCore::ViewportArguments viewportArguments;
+@@ -588,15 +588,15 @@ static WTF::PassRefPtr<WebCore::Frame> _ewk_view_core_frame_new(Ewk_View_Smart_D
+     }
+     frameLoaderClient->setCustomUserAgent(String::fromUTF8(priv->settings.userAgent));
+ 
+-    return WebCore::Frame::create(priv->page, owner, frameLoaderClient);
++    return WebCore::Frame::create(priv->page.get(), owner, frameLoaderClient);
+ }
+ 
+ static Evas_Smart_Class _parent_sc = EVAS_SMART_CLASS_INIT_NULL;
+ 
+ static Ewk_View_Private_Data* _ewk_view_priv_new(Ewk_View_Smart_Data* smartData)
+ {
+-    Ewk_View_Private_Data* priv =
+-        static_cast<Ewk_View_Private_Data*>(calloc(1, sizeof(Ewk_View_Private_Data)));
++    OwnPtr<Ewk_View_Private_Data> priv = adoptPtr(new Ewk_View_Private_Data);
++    memset(priv.get(), 0, sizeof(Ewk_View_Private_Data));
+     AtomicString string;
+     WebCore::KURL url;
+ 
+@@ -614,16 +614,16 @@ static Ewk_View_Private_Data* _ewk_view_priv_new(Ewk_View_Smart_Data* smartData)
+     pageClients.deviceMotionClient = new WebCore::DeviceMotionClientEfl;
+     pageClients.deviceOrientationClient = new WebCore::DeviceOrientationClientEfl;
+ #endif
+-    priv->page = new WebCore::Page(pageClients);
++    priv->page = adoptPtr(new WebCore::Page(pageClients));
+     if (!priv->page) {
+         CRITICAL("Could not create WebKit Page");
+-        goto error_page;
++        return 0;
+     }
+ 
+     priv->pageSettings = priv->page->settings();
+     if (!priv->pageSettings) {
+         CRITICAL("Could not get page settings.");
+-        goto error_settings;
++        return 0;
+     }
+ 
+     priv->viewportArguments.width = WebCore::ViewportArguments::ValueAuto;
+@@ -707,28 +707,19 @@ static Ewk_View_Private_Data* _ewk_view_priv_new(Ewk_View_Smart_Data* smartData)
+ 
+     priv->settings.domTimerInterval = priv->pageSettings->defaultMinDOMTimerInterval();
+ 
+-    priv->mainFrame = _ewk_view_core_frame_new(smartData, priv, 0).get();
++    priv->mainFrame = _ewk_view_core_frame_new(smartData, priv.get(), 0).get();
+     if (!priv->mainFrame) {
+         CRITICAL("Could not create main frame.");
+-        goto error_main_frame;
++        return 0;
+     }
+ 
+     priv->history = ewk_history_new(static_cast<WebCore::BackForwardListImpl*>(priv->page->backForwardList()));
+     if (!priv->history) {
+         CRITICAL("Could not create history instance for view.");
+-        goto error_history;
++        return 0;
+     }
+ 
+-    return priv;
+-
+-error_history:
+-    // delete priv->main_frame; /* do not delete priv->main_frame */
+-error_main_frame:
+-error_settings:
+-    delete priv->page;
+-error_page:
+-    free(priv);
+-    return 0;
++    return priv.leakPtr();
+ }
+ 
+ static void _ewk_view_priv_del(Ewk_View_Private_Data* priv)
+@@ -758,8 +749,7 @@ static void _ewk_view_priv_del(Ewk_View_Private_Data* priv)
+ 
+     ewk_history_free(priv->history);
+ 
+-    delete priv->page;
+-    free(priv);
++    delete priv;
+ }
+ 
+ static void _ewk_view_smart_add(Evas_Object* ewkView)
+@@ -3387,7 +3377,7 @@ WebCore::Page* ewk_view_core_page_get(const Evas_Object* ewkView)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData, 0);
+     EWK_VIEW_PRIV_GET_OR_RETURN(smartData, priv, 0);
+-    return priv->page;
++    return priv->page.get();
+ }
+ 
+ /**
+@@ -3466,7 +3456,7 @@ void ewk_view_popup_new(Evas_Object* ewkView, WebCore::PopupMenuClient* client,
+     // populate items
+     const int size = client->listSize();
+     for (int i = 0; i < size; ++i) {
+-        Ewk_Menu_Item* item = static_cast<Ewk_Menu_Item*>(malloc(sizeof(*item)));
++        Ewk_Menu_Item* item = new Ewk_Menu_Item;
+         if (client->itemIsSeparator(i))
+             item->type = EWK_MENU_SEPARATOR;
+         else if (client->itemIsLabel(i))
+@@ -3500,7 +3490,7 @@ Eina_Bool ewk_view_popup_destroy(Evas_Object* ewkView)
+     EINA_LIST_FREE(priv->popup.menu.items, itemv) {
+         Ewk_Menu_Item* item = static_cast<Ewk_Menu_Item*>(itemv);
+         eina_stringshare_del(item->text);
+-        free(item);
++        delete item;
+     }
+     priv->popup.menuClient->popupDidHide();
+     priv->popup.menuClient = 0;
+@@ -3922,7 +3912,7 @@ WebCore::Page *corePage(const Evas_Object *ewkView)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData, 0);
+     EWK_VIEW_PRIV_GET_OR_RETURN(smartData, priv, 0);
+-    return priv->page;
++    return priv->page.get();
+ }
+ 
+ } // namespace EWKPrivate
+diff --git a/Source/WebKit/efl/ewk/ewk_window_features.cpp b/Source/WebKit/efl/ewk/ewk_window_features.cpp
+index 982c7fa..6181bda 100644
+--- a/Source/WebKit/efl/ewk/ewk_window_features.cpp
++++ b/Source/WebKit/efl/ewk/ewk_window_features.cpp
+@@ -45,7 +45,7 @@ void ewk_window_features_unref(Ewk_Window_Features* windowFeatures)
+ 
+     delete windowFeatures->core;
+     windowFeatures->core = 0;
+-    free(windowFeatures);
++    delete windowFeatures;
+ }
+ 
+ void ewk_window_features_ref(Ewk_Window_Features* windowFeatures)
+@@ -109,11 +109,7 @@ void ewk_window_features_int_property_get(const Ewk_Window_Features* windowFeatu
+  */
+ Ewk_Window_Features* ewk_window_features_new_from_core(const WebCore::WindowFeatures* core)
+ {
+-    Ewk_Window_Features* window_features = static_cast<Ewk_Window_Features*>(malloc(sizeof(*window_features)));
+-    if (!window_features) {
+-        CRITICAL("Could not allocate Ewk_Window_Features.");
+-        return 0;
+-    }
++    Ewk_Window_Features* window_features = new Ewk_Window_Features;
+ 
+     if (core)
+         window_features->core = new WebCore::WindowFeatures(*core);

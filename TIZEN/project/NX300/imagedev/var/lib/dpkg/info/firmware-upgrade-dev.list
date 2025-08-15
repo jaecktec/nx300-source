@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/firmware-upgrade.pc
+/usr/include
+/usr/include/firmware
+/usr/include/firmware/fw_upgrade_info.h
+/usr/include/firmware/fw_upgrade.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/firmware-upgrade-dev
+/usr/share/doc/firmware-upgrade-dev/changelog

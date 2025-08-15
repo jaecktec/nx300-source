@@ -1,0 +1,9 @@
+'IN2L PGA IN2LN Switch':1:1
+'IN2R PGA IN2RN Switch':1:1
+'MIXINL IN2L Switch':1:1
+'MIXINR IN2R Switch':1:1
+'IN2L Switch':1:1
+'IN2R Switch':1:1
+'AIF1ADC1L Mixer ADC/DMIC Switch':1:1
+'AIF1ADC1R Mixer ADC/DMIC Switch':1:1
+'Enable on Suspend':1:1

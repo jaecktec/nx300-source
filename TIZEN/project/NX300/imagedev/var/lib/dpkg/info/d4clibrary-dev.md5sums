@@ -1,0 +1,10 @@
+f52f7fd5db3d561fa88a9d1793d949b6  usr/include/drime4/d4c/d4c_af_type.h
+9b1ac05c51fd9a9bafdab873952d66c7  usr/include/drime4/d4c/d4c_api.h
+9823711125e8b05143a8807a7edf5230  usr/include/drime4/d4c/d4c_common_type.h
+77219893e9bc397e726afaa7235d6712  usr/include/drime4/d4c/d4c_dpc_type.h
+9ca94cfa09c6ee77c8a5e6388693728f  usr/include/drime4/d4c/d4c_efs_type.h
+e706249706290d20aadef327fc96f951  usr/include/drime4/d4c/d4c_mipi_type.h
+58bdda9cabf8fdfe24ace30d00875128  usr/include/drime4/d4c/d4c_pnr_type.h
+19c26b7cb5c2046f84afa1b33cec0aa8  usr/include/drime4/d4c/d4c_ssif_type.h
+644192ae8865218bdd90d57e34722252  usr/include/drime4/d4c/d4c_top_type.h
+74ca1fed7757eb0362399a43a9062dee  usr/lib/pkgconfig/d4clibrary.pc

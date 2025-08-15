@@ -1,0 +1,3 @@
+#pdp0
+ACTION=="add", KERNEL=="pdp0", RUN+="/usr/sbin/pdp0_up.sh"
+ACTION=="remove", KERNEL=="pdp0", RUN+="/usr/sbin/pdp0_down.sh"

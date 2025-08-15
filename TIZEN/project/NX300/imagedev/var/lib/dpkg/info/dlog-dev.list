@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/bin
+/usr/include
+/usr/include/dlog
+/usr/include/dlog/dlog.h
+/usr/sbin
+/usr/share
+/usr/share/doc
+/usr/share/doc/dlog-dev
+/usr/share/doc/dlog-dev/copyright
+/usr/share/doc/dlog-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/libdlog.la
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/dlog.pc

@@ -1,0 +1,12 @@
+8a96828bd2c5a1bfbeddce945c90c999  usr/include/media-service/audio-svc-error.h
+b73417aa8189037e3aaecf7734f2da5e  usr/include/media-service/audio-svc-types.h
+d53c2fb225f93563a3e266c319e8de14  usr/include/media-service/audio-svc.h
+1637e75ae273233ac2cfa899cae110a9  usr/include/media-service/media-svc-error.h
+1547b1368c5b4bb05a4e4f6fd8a11e84  usr/include/media-service/media-svc-types.h
+9783a44e320a1ec179e93dd5c41c0b3b  usr/include/media-service/media-svc.h
+3c7e58caf030a2a645f73cef19b5f6f0  usr/include/media-service/visual-svc-error.h
+1c2ae0d3f9aa868f5fe87af316acf873  usr/include/media-service/visual-svc-types.h
+c66ca61be6a4ac1a153de42c93d8ae82  usr/include/media-service/visual-svc.h
+9c0e693e09f273c4a7f536c24e92c02a  usr/lib/pkgconfig/libmedia-service.pc
+f32e653e522a1b343b32b861516fbc8e  usr/share/doc/libmedia-service-dev/changelog.gz
+dd0437bb0eb82f1c54b7b0c365584a4b  usr/share/doc/libmedia-service-dev/copyright

@@ -1,0 +1,8 @@
+'DAC1L Mixer AIF1.1 Switch':1:1
+'DAC1R Mixer AIF1.1 Switch':1:1
+'DAC1 Switch':2:1,1
+'Left Output Mixer DAC Switch':1:1
+'Right Output Mixer DAC Switch':1:1
+'Earpiece Mixer Left Output Switch':1:1
+'Earpiece Mixer Right Output Switch':1:1
+'Earpiece Switch':1:1

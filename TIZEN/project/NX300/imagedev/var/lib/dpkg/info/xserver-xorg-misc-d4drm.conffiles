@@ -1,0 +1,3 @@
+/etc/rc.d/init.d/xresources
+/etc/rc.d/init.d/xserver
+/etc/profile.d/Xorg.sh

@@ -1,0 +1,8 @@
+if [ -f /opt/var/drm/drm_first_boot.flg ]; then
+    echo "DRM initialize"
+    /usr/bin/drm_initialize &
+else
+    /usr/bin/drm_first_initialize
+    touch /opt/var/drm/drm_first_boot.flg
+fi
+

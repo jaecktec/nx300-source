@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/sys-mmap-manager-dbg
+/usr/share/doc/sys-mmap-manager-dbg/changelog.gz
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libsys-mmap-manager.so

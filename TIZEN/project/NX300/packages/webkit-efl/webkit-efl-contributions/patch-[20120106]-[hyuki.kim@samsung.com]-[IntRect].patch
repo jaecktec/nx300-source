@@ -1,0 +1,143 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 51775e5..f5b395b 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,21 @@
++2012-01-09  KwangHyuk Kim  <hyuki.kim@samsung.com>
++
++        [EFL] Add IntRect(const Eina_Rectangle*) constructor.
++        https://bugs.webkit.org/show_bug.cgi?id=75695
++
++        Reviewed by NOBODY (OOPS!).
++
++        For the simple assignment from Eina_Rectagle to IntRect,
++        IntRect(const Eina_Rectangle*) is added.
++        In addtion, parameter and variable name 'r' in IntRectEfl.cpp is replaced with full name string.
++
++        No new tests : just add EFL specific IntRect constructor.
++
++        * platform/graphics/IntRect.h:
++        * platform/graphics/efl/IntRectEfl.cpp:
++        (WebCore::IntRect::IntRect):
++        (WebCore::IntRect::operator Eina_Rectangle):
++
+ 2012-01-09  Sheriff Bot  <webkit.review.bot@gmail.com>
+ 
+         Unreviewed, rolling out r104507.
+diff --git a/Source/WebCore/platform/graphics/IntRect.h b/Source/WebCore/platform/graphics/IntRect.h
+index 2e2ff0b..199175f 100644
+--- a/Source/WebCore/platform/graphics/IntRect.h
++++ b/Source/WebCore/platform/graphics/IntRect.h
+@@ -189,6 +189,7 @@ public:
+ #endif
+ #elif PLATFORM(EFL)
+     explicit IntRect(const Eina_Rectangle&);
++    explicit IntRect(const Eina_Rectangle*);
+     operator Eina_Rectangle() const;
+ #endif
+ 
+diff --git a/Source/WebCore/platform/graphics/efl/IntRectEfl.cpp b/Source/WebCore/platform/graphics/efl/IntRectEfl.cpp
+index 0c92f63..a2b1f07 100644
+--- a/Source/WebCore/platform/graphics/efl/IntRectEfl.cpp
++++ b/Source/WebCore/platform/graphics/efl/IntRectEfl.cpp
+@@ -25,16 +25,22 @@
+ 
+ namespace WebCore {
+ 
+-IntRect::IntRect(const Eina_Rectangle& r)
+-    : m_location(IntPoint(r.x, r.y))
+-    , m_size(r.w, r.h)
++IntRect::IntRect(const Eina_Rectangle& rect)
++    : m_location(IntPoint(rect.x, rect.y))
++    , m_size(rect.w, rect.h)
++{
++}
++
++IntRect::IntRect(const Eina_Rectangle* rect)
++    : m_location(IntPoint(rect->x, rect->y))
++    , m_size(rect->w, rect->h)
+ {
+ }
+ 
+ IntRect::operator Eina_Rectangle() const
+ {
+-    Eina_Rectangle r = {x(), y(), width(), height()};
+-    return r;
++    Eina_Rectangle rect = {x(), y(), width(), height()};
++    return rect;
+ }
+ 
+ }
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index ffe7a10..98749b0 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,19 @@
++2012-01-09  KwangHyuk Kim  <hyuki.kim@samsung.com>
++
++        [EFL] Add IntRect(const Eina_Rectangle*) constructor.
++        https://bugs.webkit.org/show_bug.cgi?id=75695
++
++        Reviewed by NOBODY (OOPS!).
++
++        Modify some API's implementation to let it directly pass Eina_Rectangle into IntRect.
++
++        * ewk/ewk_view.cpp:
++        (ewk_view_paint_context_clip):
++        (ewk_view_paint_context_paint):
++        (ewk_view_paint_context_paint_contents):
++        (ewk_view_paint):
++        (ewk_view_paint_contents):
++
+ 2012-01-06  JungJik Lee  <jungjik.lee@samsung.com>
+ 
+         [EFL] Add new pre-rendering code.
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 53a2d0a..4bdb2b3 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -2613,7 +2613,7 @@ void ewk_view_paint_context_clip(Ewk_View_Paint_Context* context, const Eina_Rec
+ {
+     EINA_SAFETY_ON_NULL_RETURN(context);
+     EINA_SAFETY_ON_NULL_RETURN(area);
+-    context->graphicContext->clip(WebCore::IntRect(area->x, area->y, area->w, area->h));
++    context->graphicContext->clip(WebCore::IntRect(area));
+ }
+ 
+ void ewk_view_paint_context_paint(Ewk_View_Paint_Context* context, const Eina_Rectangle* area)
+@@ -2621,7 +2621,7 @@ void ewk_view_paint_context_paint(Ewk_View_Paint_Context* context, const Eina_Re
+     EINA_SAFETY_ON_NULL_RETURN(context);
+     EINA_SAFETY_ON_NULL_RETURN(area);
+ 
+-    WebCore::IntRect rect(area->x, area->y, area->w, area->h);
++    WebCore::IntRect rect(area);
+ 
+     if (context->view->isTransparent())
+         context->graphicContext->clearRect(rect);
+@@ -2633,7 +2633,7 @@ void ewk_view_paint_context_paint_contents(Ewk_View_Paint_Context* context, cons
+     EINA_SAFETY_ON_NULL_RETURN(context);
+     EINA_SAFETY_ON_NULL_RETURN(area);
+ 
+-    WebCore::IntRect rect(area->x, area->y, area->w, area->h);
++    WebCore::IntRect rect(area);
+ 
+     if (context->view->isTransparent())
+         context->graphicContext->clearRect(rect);
+@@ -2666,7 +2666,7 @@ Eina_Bool ewk_view_paint(Ewk_View_Private_Data* priv, cairo_t* cr, const Eina_Re
+     if (view->needsLayout())
+         view->forceLayout();
+     WebCore::GraphicsContext graphicsContext(cr);
+-    WebCore::IntRect rect(area->x, area->y, area->w, area->h);
++    WebCore::IntRect rect(area);
+ 
+     cairo_save(cr);
+     graphicsContext.save();
+@@ -2689,7 +2689,7 @@ Eina_Bool ewk_view_paint_contents(Ewk_View_Private_Data* priv, cairo_t* cr, cons
+     EINA_SAFETY_ON_NULL_RETURN_VAL(view, false);
+ 
+     WebCore::GraphicsContext graphicsContext(cr);
+-    WebCore::IntRect rect(area->x, area->y, area->w, area->h);
++    WebCore::IntRect rect(area);
+ 
+     cairo_save(cr);
+     graphicsContext.save();

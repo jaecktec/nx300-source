@@ -1,0 +1,58 @@
+##
+## config/bsp.in
+##
+## History:
+##    2012/05/15 - [Seungchul Jeon] created file
+##
+##
+
+choice
+	prompt "BSP"
+	help
+		Select the BSP of the target.
+
+#
+# D4-Based
+#
+config CONFIG_BSP_NX300_TEST
+	bool "NX300 test board"
+	help
+		Select NX300 test board.
+		
+config CONFIG_BSP_DRIME4_EVK
+	bool "D4 evaluation kit board"
+	help
+		Select D4 EVK board.
+		
+
+endchoice
+
+choice
+	prompt "SLP board type"
+	help
+		Select the board type for SLP.
+
+#
+# D4-Based
+#
+config CONFIG_SLP_BOARD_NX300
+	bool "NX300 SLP board"
+	help
+		Select NX300 SLP board.
+
+config CONFIG_SLP_BOARD_GALAXYNX
+	bool "GALAXYNX SLP board"
+	help
+		Select GALAXYNX SLP board.
+		
+config CONFIG_SLP_BOARD_NX2000
+	bool "NX2000 SLP board"
+	help
+		Select NX2000 SLP board.
+		
+config CONFIG_SLP_BOARD_NX_MINIF1
+	bool "NX MINI F1 SLP board"
+	help
+		Select NX MINI F1 board.
+endchoice
+

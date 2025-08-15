@@ -1,0 +1,116 @@
+# German translations for elementary package
+# German messages for elementary.
+# Copyright (C) 2011 Enlightenment development team
+# This file is distributed under the same license as the elementary package.
+# Fabian Nowak <timystery@arcor.de>, 2011.
+#
+#: src/lib/elm_config.c:2034
+msgid ""
+msgstr ""
+"Project-Id-Version: elementary 0.7.0.57309\n"
+"Report-Msgid-Bugs-To: enlightenment-devel@lists.sourceforge.net\n"
+"POT-Creation-Date: 2012-08-01 17:38+0900\n"
+"PO-Revision-Date: 2011-02-25 20:22+0100\n"
+"Last-Translator: Fabian Nowak <timystery@arcor.de>\n"
+"Language-Team: German\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#: src/lib/elc_fileselector.c:854
+msgid "Up"
+msgstr "Aufwärts"
+
+#: src/lib/elc_fileselector.c:869
+msgid "Home"
+msgstr "Persönlicher Ordner"
+
+#: src/lib/elc_fileselector.c:1077 src/lib/elm_entry.c:1478
+msgid "Cancel"
+msgstr "Abbrechen"
+
+#: src/lib/elc_fileselector.c:1087
+msgid "OK"
+msgstr "OK"
+
+#: src/lib/elm_button.c:85
+msgid "Clicked"
+msgstr ""
+
+#: src/lib/elm_button.c:283 src/lib/elm_check.c:241 src/lib/elm_radio.c:287
+#: src/lib/elm_toolbar.c:895
+msgid "State: Disabled"
+msgstr ""
+
+#: src/lib/elm_button.c:307
+msgid "Button"
+msgstr ""
+
+#: src/lib/elm_calendar.c:195
+msgid "%B %Y"
+msgstr ""
+
+#: src/lib/elm_check.c:88 src/lib/elm_check.c:91 src/lib/elm_check.c:254
+#: src/lib/elm_radio.c:130 src/lib/elm_radio.c:288
+msgid "State: On"
+msgstr ""
+
+#: src/lib/elm_check.c:101 src/lib/elm_check.c:104 src/lib/elm_check.c:266
+#: src/lib/elm_radio.c:290
+msgid "State: Off"
+msgstr ""
+
+#: src/lib/elm_check.c:250 src/lib/elm_check.c:263
+msgid "State"
+msgstr ""
+
+#: src/lib/elm_check.c:330
+msgid "Check"
+msgstr ""
+
+#: src/lib/elm_config.c:2050
+msgid "default:LTR"
+msgstr "Standard: LTR"
+
+#: src/lib/elm_entry.c:1472
+msgid "Copy"
+msgstr "Kopieren"
+
+#: src/lib/elm_entry.c:1475
+msgid "Cut"
+msgstr "Ausschneiden"
+
+#: src/lib/elm_entry.c:1489
+msgid "Select"
+msgstr "Auswählen"
+
+#: src/lib/elm_entry.c:1495
+msgid "Paste"
+msgstr "Einfügen"
+
+#: src/lib/elm_radio.c:317
+msgid "Radio"
+msgstr ""
+
+#: src/lib/elm_toolbar.c:811
+#, fuzzy
+msgid "Selected"
+msgstr "Auswählen"
+
+#: src/lib/elm_toolbar.c:893
+msgid "Separator"
+msgstr ""
+
+#: src/lib/elm_toolbar.c:897
+msgid "State: Selected"
+msgstr ""
+
+#: src/lib/elm_toolbar.c:899
+msgid "Has menu"
+msgstr ""
+
+#: src/lib/elm_toolbar.c:963
+msgid "Tool Item"
+msgstr ""

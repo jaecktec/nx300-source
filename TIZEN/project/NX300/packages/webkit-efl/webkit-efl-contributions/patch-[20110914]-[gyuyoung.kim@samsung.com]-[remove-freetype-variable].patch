@@ -1,0 +1,33 @@
+diff --git a/ChangeLog b/ChangeLog
+index 3e2ec03..91cee32 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,14 @@
++2011-09-13  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [CMAKE] Remove wrong setting variable in FindPango.cmake
++        https://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        Change Freetype setting variables with Pango setting variables in FindPango.cmake.
++
++        * Source/cmake/FindPango.cmake:
++
+ 2011-09-13  Eric Seidel  <eric@webkit.org>
+ 
+         Remove ENABLE_SVG_FOREIGN_OBJECT as it is a required part of HTML5
+diff --git a/Source/cmake/FindPango.cmake b/Source/cmake/FindPango.cmake
+index c71f041..7729ae1 100644
+--- a/Source/cmake/FindPango.cmake
++++ b/Source/cmake/FindPango.cmake
+@@ -40,7 +40,7 @@ find_library(Pango_Cairo_LIBRARY
+ 
+ # Set the include dir variables and the libraries and let libfind_process do the rest.
+ # NOTE: Singular variables for this library, plural for libraries this this lib depends on.
+-set(Pango_PROCESS_INCLUDES Pango_INCLUDE_DIR Freetype_INCLUDE_DIRS)
+-set(Pango_PROCESS_LIBS Pango_LIBRARY Freetype_LIBRARIES)
++set(Pango_PROCESS_INCLUDES Pango_INCLUDE_DIR Pango_INCLIDE_DIRS)
++set(Pango_PROCESS_LIBS Pango_LIBRARY Pango_LIBRARIES)
+ libfind_process(Pango)
+ 

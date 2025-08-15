@@ -1,0 +1,88 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index dd94c85..72da219 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,17 @@
++2012-02-01  JungJik Lee  <jungjik.lee@samsung.com>
++
++        [EFL] Define to prevent a single backing-store application from calling the tiled view function.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        The define prevents an application using single backing store from calling tiled cache function.
++        The tiled APIs opened to outer should check the view type before being called.
++
++        * ewk/ewk_view_tiled.cpp:
++        (ewk_view_tiled_unused_cache_get):
++        (ewk_view_tiled_unused_cache_set):
++
+ 2012-01-31  Ryuan Choi  <ryuan.choi@samsung.com>
+ 
+         [EFL] Add basic DRT/Efl implementation to support viewport test.
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index bbff734..b4a8dd9 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -62,6 +62,13 @@ struct _Ewk_JS_Object {
+ const char ewkViewTiledName[] = "Ewk_View_Tiled";
+ const char ewkViewSingleName[] = "Ewk_View_Single";
+ 
++// Define to prevent an application using different view type from calling the function.
++#define EWK_VIEW_TYPE_CHECK_OR_RETURN(ewkView, viewName, ...) \
++    if (!evas_object_smart_type_check(ewkView, viewName)) { \
++        INF("ewkView isn't an instance of %s", viewName); \
++        return __VA_ARGS__; \
++    }
++
+ // forward declarations
+ namespace WebCore {
+ struct PopupMenuClient;
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 853b342..72cde67 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -266,12 +266,6 @@ struct _Ewk_View_Private_Data {
+         return __VA_ARGS__;                                     \
+     }
+ 
+-#define EWK_VIEW_TILED_TYPE_CHECK_OR_RETURN(ewkView, ...) \
+-    if (!evas_object_smart_type_check(ewkView, ewkViewTiledName)) { \
+-        INF("object isn't an instance of %s", ewkViewTiledName); \
+-        return __VA_ARGS__; \
+-    }
+-
+ static void _ewk_view_smart_changed(Ewk_View_Smart_Data* smartData)
+ {
+     if (smartData->changed.any)
+@@ -3215,7 +3209,7 @@ void ewk_view_add_console_message(Evas_Object* ewkView, const char* message, uns
+  */
+ void ewk_view_frame_view_creation_notify(Evas_Object* ewkView)
+ {
+-    EWK_VIEW_TILED_TYPE_CHECK_OR_RETURN(ewkView);
++    EWK_VIEW_TYPE_CHECK_OR_RETURN(ewkView, ewkViewTiledName);
+     EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData);
+     ewk_frame_paint_full_set(smartData->main_frame, true);
+ }
+diff --git a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+index e5b8263..66e2cb4 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+@@ -392,6 +392,8 @@ Evas_Object* ewk_view_tiled_add(Evas* canvas)
+ 
+ Ewk_Tile_Unused_Cache* ewk_view_tiled_unused_cache_get(const Evas_Object* ewkView)
+ {
++    EWK_VIEW_TYPE_CHECK_OR_RETURN(ewkView, ewkViewTiledName, 0);
++
+     Ewk_View_Smart_Data* sd = ewk_view_smart_data_get(ewkView);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(sd, 0);
+     return ewk_tiled_backing_store_tile_unused_cache_get(sd->backing_store);
+@@ -399,6 +401,8 @@ Ewk_Tile_Unused_Cache* ewk_view_tiled_unused_cache_get(const Evas_Object* ewkVie
+ 
+ void ewk_view_tiled_unused_cache_set(Evas_Object* ewkView, Ewk_Tile_Unused_Cache* cache)
+ {
++    EWK_VIEW_TYPE_CHECK_OR_RETURN(ewkView, ewkViewTiledName);
++
+     Ewk_View_Smart_Data* sd = ewk_view_smart_data_get(ewkView);
+     EINA_SAFETY_ON_NULL_RETURN(sd);
+     ewk_tiled_backing_store_tile_unused_cache_set(sd->backing_store, cache);

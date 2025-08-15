@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Fejlside"
+
+msgid "Web page temporarily not available"
+msgstr "Webside midlertidigt ikke tilgængelig"
+
+msgid "Web page not available"
+msgstr "Webside ej tilgængelig"
+
+msgid "Failed to load frames"
+msgstr "Kunne ikke indlæse rammer"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Ved hentning af webside %s, opstod følgende fejl."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Kan ikke hente webside. (Webside kan være nede midlertidigt eller kan være flyttet til en ny URL)"
+
+msgid "The most likely cause is given below"
+msgstr "Den mest sandsynlige årsag findes herunder"
+
+msgid "Network connection not established normally"
+msgstr "Netværksforbindelse ikke etableret normalt"
+
+msgid "Check Web page URL"
+msgstr "Kontroller websidens URL"
+
+msgid "Reload Web page later"
+msgstr "Genindlæs webside senere"
+

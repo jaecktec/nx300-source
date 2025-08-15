@@ -1,0 +1,13 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include/libstrobe
+
+Name: libstrobe
+Description: strobe interface
+Version: 1.0.1
+Libs: -L${libdir} -lstrobe
+Libs.private: -ldl  
+Cflags: -I${includedir}

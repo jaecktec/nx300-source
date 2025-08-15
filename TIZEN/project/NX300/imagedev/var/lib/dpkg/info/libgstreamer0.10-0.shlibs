@@ -1,0 +1,6 @@
+libgstreamer-0.10 0 libgstreamer0.10-0
+libgstdataprotocol-0.10 0 libgstreamer0.10-0
+libgstnet-0.10 0 libgstreamer0.10-0
+libgstcheck-0.10 0 libgstreamer0.10-0
+libgstbase-0.10 0 libgstreamer0.10-0
+libgstcontroller-0.10 0 libgstreamer0.10-0

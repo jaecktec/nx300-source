@@ -1,0 +1,54 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index a6949f5..1cd93aa 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,18 @@
++2011-09-29  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL] Use EINA_SAFETY_ON_NULL_RETURN_VAL for NULL checks instead of EINA_SAFETY_ON_FALSE_RETURN_VAL.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Replaces EINA_SAFETY_ON_FALSE_RETURN_VAL by EINA_SAFETY_ON_NULL_RETURN_VAL for NULL checks in compliance with
++        WebKit-EFL functions.
++
++        * ewk/ewk_frame.cpp:
++        (ewk_frame_contents_set):
++        (ewk_frame_contents_alternate_set):
++        (ewk_frame_script_execute):
++
+ 2011-09-28  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
+ 
+         [EFL] Allow to skip count parameter in ewk_view_repaints_get and ewk_view_scroll_requests_get.
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.cpp b/Source/WebKit/efl/ewk/ewk_frame.cpp
+index 3cf9c98..f8017a6 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.cpp
++++ b/Source/WebKit/efl/ewk/ewk_frame.cpp
+@@ -413,7 +413,7 @@ static Eina_Bool _ewk_frame_contents_set_internal(Ewk_Frame_Smart_Data* sd, cons
+ Eina_Bool ewk_frame_contents_set(Evas_Object* o, const char* contents, size_t contents_size, const char* mime_type, const char* encoding, const char* base_uri)
+ {
+     EWK_FRAME_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+-    EINA_SAFETY_ON_FALSE_RETURN_VAL(sd->frame, EINA_FALSE);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame, EINA_FALSE);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(contents, EINA_FALSE);
+     return _ewk_frame_contents_set_internal
+                (sd, contents, contents_size, mime_type, encoding, base_uri, 0);
+@@ -422,7 +422,7 @@ Eina_Bool ewk_frame_contents_set(Evas_Object* o, const char* contents, size_t co
+ Eina_Bool ewk_frame_contents_alternate_set(Evas_Object* o, const char* contents, size_t contents_size, const char* mime_type, const char* encoding, const char* base_uri, const char* unreachable_uri)
+ {
+     EWK_FRAME_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+-    EINA_SAFETY_ON_FALSE_RETURN_VAL(sd->frame, EINA_FALSE);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame, EINA_FALSE);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(contents, EINA_FALSE);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(unreachable_uri, EINA_FALSE);
+     return _ewk_frame_contents_set_internal
+@@ -433,7 +433,7 @@ Eina_Bool ewk_frame_contents_alternate_set(Evas_Object* o, const char* contents,
+ Eina_Bool ewk_frame_script_execute(Evas_Object* o, const char* script)
+ {
+     EWK_FRAME_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+-    EINA_SAFETY_ON_FALSE_RETURN_VAL(sd->frame, EINA_FALSE);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame, EINA_FALSE);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(script, EINA_FALSE);
+     sd->frame->script()->executeScript(WTF::String::fromUTF8(script), true);
+     return EINA_TRUE;

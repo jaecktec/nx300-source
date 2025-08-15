@@ -1,0 +1,25 @@
+#!/bin/sh
+
+echo Checking webkit style...
+gittop=$(git rev-parse --show-toplevel)
+
+if [ -f $gittop"/WebKitTools/Scripts/check-webkit-style" ] # for webkit master
+then
+cwspath=$gittop"/WebKitTools/Scripts/check-webkit-style"
+elif [ -f $gittop"/Tools/Scripts/check-webkit-style" ] # for webkit upversion
+then
+cwspath=$gittop"/Tools/Scripts/check-webkit-style"
+else
+echo ERROR: Cannot find check-webkit-style script
+fi
+
+if [ "$cwspath" != "" ]; then
+$cwspath -g HEAD
+fi
+
+echo Checking trailing whitespaces...
+git diff --check HEAD^ HEAD
+
+if [ $? -eq 0 ]; then
+echo OK
+fi

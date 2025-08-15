@@ -1,0 +1,272 @@
+diff --git a/LayoutTests/fast/viewport/viewport-orientation-expected.txt b/LayoutTests/fast/viewport/viewport-orientation-expected.txt
+new file mode 100644
+index 0000000..d5ba43e
+--- /dev/null
++++ b/LayoutTests/fast/viewport/viewport-orientation-expected.txt
+@@ -0,0 +1,2 @@
++viewport orientation changed to landscape
++
+diff --git a/LayoutTests/fast/viewport/viewport-orientation.html b/LayoutTests/fast/viewport/viewport-orientation.html
+new file mode 100644
+index 0000000..fa16d7c
+--- /dev/null
++++ b/LayoutTests/fast/viewport/viewport-orientation.html
+@@ -0,0 +1,11 @@
++<head>
++    <title>Viewport Meta with "orientation=landscape".</title>
++    <meta name="viewport" content="orientation=landscape">
++    <script>
++        function test() {
++            if (window.layoutTestController)
++                layoutTestController.dumpAsText();
++        }
++    </script>
++</head>
++<body onload="test();">
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 11b8590..158ce8e 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,23 @@
++2011-12-13  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        Support orientation attribute of viewport meta tag.
++
++        Reviewed by NOBODY (OOPS!).
++
++        Orientation attribute of viewport enables web pages to request whether to
++        lock orientation of contents.
++        This is optional attribute of the spec: http://www.w3.org/TR/2011/WD-css-device-adapt-20110
++        915/#orientation
++
++        Test: fast/viewport/viewport-orientation.html
++
++        * dom/ViewportArguments.cpp:
++        (WebCore::findOrientationValue):
++        (WebCore::setViewportFeature):
++        * dom/ViewportArguments.h:
++        (WebCore::ViewportArguments::ViewportArguments):
++        (WebCore::ViewportArguments::operator==):
++
+ 2011-12-13  Robin Dunn  <robin@alldunn.com>
+ 
+         Don't make the bitmap transparent when using theme drawing
+diff --git a/Source/WebCore/dom/ViewportArguments.cpp b/Source/WebCore/dom/ViewportArguments.cpp
+index 939ac5c..2d3ce44 100644
+--- a/Source/WebCore/dom/ViewportArguments.cpp
++++ b/Source/WebCore/dom/ViewportArguments.cpp
+@@ -283,6 +283,16 @@ static float findScaleValue(const String& keyString, const String& valueString,
+     return value;
+ }
+ 
++static ViewportOrientation findOrientationValue(const String& keyString, const String& valueString, Document* document)
++{
++    if (equalIgnoringCase(valueString, "portrait"))
++        return ViewportOrientationPortrait;
++    if (equalIgnoringCase(valueString, "landscape"))
++        return ViewportOrientationLandscape;
++
++    return ViewportOrientationAuto;
++}
++
+ static float findUserScalableValue(const String& keyString, const String& valueString, Document* document)
+ {
+     // yes and no are used as keywords.
+@@ -349,6 +359,8 @@ void setViewportFeature(const String& keyString, const String& valueString, Docu
+         arguments->minimumScale = findScaleValue(keyString, valueString, document);
+     else if (keyString == "maximum-scale")
+         arguments->maximumScale = findScaleValue(keyString, valueString, document);
++    else if (keyString == "orientation")
++        arguments->orientation = findOrientationValue(keyString, valueString, document);
+     else if (keyString == "user-scalable")
+         arguments->userScalable = findUserScalableValue(keyString, valueString, document);
+     else if (keyString == "target-densitydpi")
+diff --git a/Source/WebCore/dom/ViewportArguments.h b/Source/WebCore/dom/ViewportArguments.h
+index 59b41de..c451044 100644
+--- a/Source/WebCore/dom/ViewportArguments.h
++++ b/Source/WebCore/dom/ViewportArguments.h
+@@ -42,6 +42,12 @@ enum ViewportErrorCode {
+     TargetDensityDpiTooSmallOrLargeError
+ };
+ 
++enum ViewportOrientation {
++    ViewportOrientationAuto,
++    ViewportOrientationPortrait,
++    ViewportOrientationLandscape
++};
++
+ struct ViewportAttributes {
+     IntSize layoutSize;
+ 
+@@ -81,6 +87,7 @@ struct ViewportArguments {
+         , height(ValueAuto)
+         , targetDensityDpi(ValueAuto)
+         , userScalable(ValueAuto)
++        , orientation(ViewportOrientationAuto)
+     {
+     }
+ 
+@@ -91,6 +98,7 @@ struct ViewportArguments {
+     float height;
+     float targetDensityDpi;
+     float userScalable;
++    ViewportOrientation orientation;
+ 
+     bool operator==(const ViewportArguments& other) const
+     {
+@@ -102,7 +110,8 @@ struct ViewportArguments {
+             && width == other.width
+             && height == other.height
+             && targetDensityDpi == other.targetDensityDpi
+-            && userScalable == other.userScalable;
++            && userScalable == other.userScalable
++            && orientation == other.orientation;
+     }
+ };
+ 
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index a5fb809..bcfcf90 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,16 @@
++2011-12-13  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        Support orientation attribute of viewport meta tag.
++
++        Reviewed by NOBODY (OOPS!).
++
++        Add signal which reports that viewport orientation was changed.
++
++        * WebCoreSupport/AssertMatchingEnums.cpp: check newly added eunm values.
++        * ewk/ewk_view.cpp:
++        (ewk_view_viewport_attributes_set):
++        * ewk/ewk_view.h:
++
+ 2011-12-12  Raphael Kubo da Costa  <kubo@profusion.mobi>
+ 
+         [EFL] Add API to query the validity of a frame's SSL certificate.
+diff --git a/Source/WebKit/efl/WebCoreSupport/AssertMatchingEnums.cpp b/Source/WebKit/efl/WebCoreSupport/AssertMatchingEnums.cpp
+index 6dc86d9..27b42a3 100644
+--- a/Source/WebKit/efl/WebCoreSupport/AssertMatchingEnums.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/AssertMatchingEnums.cpp
+@@ -24,6 +24,7 @@
+ #include "config.h"
+ 
+ #include "Page.h"
++#include "ViewportArguments.h"
+ #include "VisibleSelection.h"
+ #include "ewk_frame.h"
+ #include "ewk_view.h"
+@@ -61,6 +62,10 @@ COMPILE_ASSERT_MATCHING_ENUM(EWK_TOUCH_POINT_CANCELLED, PlatformTouchPoint::Touc
+ COMPILE_ASSERT_MATCHING_ENUM(EWK_TOUCH_POINT_END, PlatformTouchPoint::TouchStateEnd);
+ #endif
+ 
++COMPILE_ASSERT_MATCHING_ENUM(EWK_VIEWPORT_ORIENTATION_AUTO, ViewportOrientationAuto);
++COMPILE_ASSERT_MATCHING_ENUM(EWK_VIEWPORT_ORIENTATION_PORTRAIT, ViewportOrientationPortrait);
++COMPILE_ASSERT_MATCHING_ENUM(EWK_VIEWPORT_ORIENTATION_LANDSCAPE, ViewportOrientationLandscape);
++
+ COMPILE_ASSERT_MATCHING_ENUM(EWK_VIEW_MODE_INVALID, Page::ViewModeInvalid);
+ COMPILE_ASSERT_MATCHING_ENUM(EWK_VIEW_MODE_WINDOWED, Page::ViewModeWindowed);
+ COMPILE_ASSERT_MATCHING_ENUM(EWK_VIEW_MODE_FLOATING, Page::ViewModeFloating);
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 9cc2b93..f692185 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -3529,6 +3529,11 @@ void ewk_view_viewport_attributes_set(Evas_Object* ewkView, const WebCore::Viewp
+     EWK_VIEW_SD_GET(ewkView, smartData);
+     EWK_VIEW_PRIV_GET(smartData, priv);
+ 
++    if (priv->viewportArguments.orientation != arguments.orientation) {
++        Ewk_Viewport_Orientation orientation = static_cast<Ewk_Viewport_Orientation>(arguments.orientation);
++        evas_object_smart_callback_call(ewkView, "viewport,orientation,changed",
++                &orientation);
++    }
+     priv->viewportArguments = arguments;
+     evas_object_smart_callback_call(ewkView, "viewport,changed", 0);
+ }
+diff --git a/Source/WebKit/efl/ewk/ewk_view.h b/Source/WebKit/efl/ewk/ewk_view.h
+index ec5665c..9983cf0 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.h
++++ b/Source/WebKit/efl/ewk/ewk_view.h
+@@ -329,6 +329,15 @@ enum _Ewk_View_Mode {
+ /// Creates a type name for @a _Ewk_View_Mode.
+ typedef enum _Ewk_View_Mode Ewk_View_Mode;
+ 
++/// Defines the orientation of viewport.
++enum _Ewk_Viewport_Orientation {
++    EWK_VIEWPORT_ORIENTATION_AUTO,
++    EWK_VIEWPORT_ORIENTATION_PORTRAIT,
++    EWK_VIEWPORT_ORIENTATION_LANDSCAPE
++};
++/// Creates a type name for @a _Ewk_Viewport_Orientation.
++typedef enum _Ewk_Viewport_Orientation Ewk_Viewport_Orientation;
++
+ /// Defines the font families.
+ enum _Ewk_Font_Family {
+     EWK_FONT_FAMILY_STANDARD = 0,
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index 49b31ff..e685a16 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,16 @@
++2011-12-13  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        Support orientation attribute of viewport meta tag.
++
++        Reviewed by NOBODY (OOPS!).
++
++        Check viewport,orientation,changed to test viewport orientation attribute.
++
++        * DumpRenderTree/efl/DumpRenderTreeChrome.cpp:
++        (DumpRenderTreeChrome::createView):
++        (DumpRenderTreeChrome::onViewportOrientationChanged):
++        * DumpRenderTree/efl/DumpRenderTreeChrome.h:
++
+ 2011-12-13  Robin Dunn  <robin@alldunn.com>
+ 
+         [wx] Add a URL argument to wxWebView constructor.
+diff --git a/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp b/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp
+index ce7a00d..38b6e62 100644
+--- a/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp
++++ b/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp
+@@ -92,6 +92,7 @@ Evas_Object* DumpRenderTreeChrome::createView() const
+     evas_object_smart_callback_add(view, "window,object,cleared", onWindowObjectCleared, m_gcController.get());
+     evas_object_smart_callback_add(view, "statusbar,text,set", onStatusbarTextSet, 0);
+     evas_object_smart_callback_add(view, "load,document,finished", onDocumentLoadFinished, 0);
++    evas_object_smart_callback_add(view, "viewport,orientation,changed", onViewportOrientationChanged, 0);
+ 
+     return view;
+ }
+@@ -280,3 +281,19 @@ void DumpRenderTreeChrome::onDocumentLoadFinished(void*, Evas_Object*, void* eve
+             printf("%s - has %u onunload handler(s)\n", frameName.utf8().data(), pendingFrameUnloadEvents);
+     }
+ }
++
++void DumpRenderTreeChrome::onViewportOrientationChanged(void*, Evas_Object*, void* eventInfo)
++{
++    Ewk_Viewport_Orientation* orientation = static_cast<Ewk_Viewport_Orientation*>(eventInfo);
++    switch (*orientation) {
++    case EWK_VIEWPORT_ORIENTATION_AUTO:
++        printf("viewport orientation changed to auto\n");
++        break;
++    case EWK_VIEWPORT_ORIENTATION_PORTRAIT:
++        printf("viewport orientation changed to portrait\n");
++        break;
++    case EWK_VIEWPORT_ORIENTATION_LANDSCAPE:
++        printf("viewport orientation changed to landscape\n");
++        break;
++    }
++}
+diff --git a/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.h b/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.h
+index 4ea9918..4ef938e 100644
+--- a/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.h
++++ b/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.h
+@@ -75,6 +75,8 @@ private:
+     static void onTitleChanged(void*, Evas_Object*, void*);
+ 
+     static void onDocumentLoadFinished(void*, Evas_Object*, void*);
++
++    static void onViewportOrientationChanged(void*, Evas_Object*, void*);
+ };
+ 
+ #endif // DumpRenderTreeChrome_h

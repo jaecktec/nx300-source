@@ -1,0 +1,158 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 993df73..a92e686 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,20 @@
++2011-07-05  Michal Pakula vel Rutka  <m.pakula@samsung.com>
++
++        [EFL] ewk_frame_hit_test_new enchancement
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Replaces structure 'flags' with enum 'context' containing more hit test
++        result types and adds new char* fields to Ewk_Hit_Test structure:
++        image_uri and media_uri.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_frame.cpp:
++        (ewk_frame_hit_test_free):
++        (ewk_frame_hit_test_new):
++        * ewk/ewk_frame.h:
++
+ 2011-06-29  Kangil Han  <kangil.han@samsung.com>
+ 
+         Reviewed by Kenneth Rohde Christiansen.
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.cpp b/Source/WebKit/efl/ewk/ewk_frame.cpp
+index 85834cd..d8dd9f7 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.cpp
++++ b/Source/WebKit/efl/ewk/ewk_frame.cpp
+@@ -982,6 +982,8 @@ void ewk_frame_hit_test_free(Ewk_Hit_Test* hit_test)
+     eina_stringshare_del(hit_test->link.text);
+     eina_stringshare_del(hit_test->link.url);
+     eina_stringshare_del(hit_test->link.title);
++    eina_stringshare_del(hit_test->image_uri);
++    eina_stringshare_del(hit_test->media_uri);
+     free(hit_test);
+ }
+ 
+@@ -1046,9 +1048,23 @@ Ewk_Hit_Test* ewk_frame_hit_test_new(const Evas_Object* o, int x, int y)
+     hit_test->link.url = eina_stringshare_add(result.absoluteLinkURL().string().utf8().data());
+     hit_test->link.title = eina_stringshare_add(result.titleDisplayString().utf8().data());
+     hit_test->link.target_frame = kit(result.targetFrame());
+-
+-    hit_test->flags.editable = result.isContentEditable();
+-    hit_test->flags.selected = result.isSelected();
++    hit_test->image_uri = eina_stringshare_add(result.absoluteImageURL().string().utf8().data());
++    hit_test->media_uri = eina_stringshare_add(result.absoluteMediaURL().string().utf8().data());
++
++    int context = EWK_HIT_TEST_RESULT_CONTEXT_DOCUMENT;
++
++    if (!result.absoluteLinkURL().isEmpty())
++        context |= EWK_HIT_TEST_RESULT_CONTEXT_LINK;
++    if (!result.absoluteImageURL().isEmpty())
++        context |= EWK_HIT_TEST_RESULT_CONTEXT_IMAGE;
++    if (!result.absoluteMediaURL().isEmpty())
++        context |= EWK_HIT_TEST_RESULT_CONTEXT_MEDIA;
++    if (result.isSelected())
++        context |= EWK_HIT_TEST_RESULT_CONTEXT_SELECTION;
++    if (result.isContentEditable())
++        context |= EWK_HIT_TEST_RESULT_CONTEXT_EDITABLE;
++
++    hit_test->context = (Ewk_Hit_Test_Result_Context) context;
+ 
+     return hit_test;
+ }
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.h b/Source/WebKit/efl/ewk/ewk_frame.h
+index d67443c..158ec6d 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.h
++++ b/Source/WebKit/efl/ewk/ewk_frame.h
+@@ -104,6 +104,16 @@ struct _Ewk_Frame_Resource_Request {
+     const unsigned long identifier; /**< identifier of resource, can not be changed */
+ };
+ 
++/// Enum containing hit test data types
++typedef enum {
++    EWK_HIT_TEST_RESULT_CONTEXT_DOCUMENT = 1 << 1,
++    EWK_HIT_TEST_RESULT_CONTEXT_LINK = 1 << 2,
++    EWK_HIT_TEST_RESULT_CONTEXT_IMAGE = 1 << 3,
++    EWK_HIT_TEST_RESULT_CONTEXT_MEDIA = 1 << 4,
++    EWK_HIT_TEST_RESULT_CONTEXT_SELECTION = 1 << 5,
++    EWK_HIT_TEST_RESULT_CONTEXT_EDITABLE = 1 << 6
++} Ewk_Hit_Test_Result_Context;
++
+ /// Creates a type name for _Ewk_Hit_Test.
+ typedef struct _Ewk_Hit_Test Ewk_Hit_Test;
+ /// Structure used to report hit test result.
+@@ -122,10 +132,10 @@ struct _Ewk_Hit_Test {
+         const char *title; /**< the title of link */
+         Evas_Object *target_frame;
+     } link;
+-    struct {
+-        Eina_Bool editable:1; /**< @c EINA_TRUE if element is editable, @c EINA_FALSE if not */
+-        Eina_Bool selected:1; /**< @c EINA_TRUE if element is selected, @c EINA_FALSE if not */
+-    } flags;
++    const char *image_uri;
++    const char *media_uri;
++
++    Ewk_Hit_Test_Result_Context context;
+ };
+ 
+ /// Represents actions of touch events.
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index ebc8fc8..121ac18 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,17 @@
++2011-07-05  Michal Pakula vel Rutka  <m.pakula@samsung.com>
++
++        [EFL] ewk_frame_hit_test_new enchancement
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Apply changes done in ewk_frame_hit_test_new in EWebLauncher:
++        Replacing Ewk_Hit_Test_Result_Context structure 'flags'
++        in hit test output to by enum 'context'.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * EWebLauncher/main.c:
++        (on_key_down):
++
+ 2011-07-04  Gavin Barraclough  <barraclough@apple.com>
+ 
+         Reviewed by Sam Weinig.
+diff --git a/Tools/EWebLauncher/main.c b/Tools/EWebLauncher/main.c
+index d3bb5a1..5b81bd1 100644
+--- a/Tools/EWebLauncher/main.c
++++ b/Tools/EWebLauncher/main.c
+@@ -553,11 +553,12 @@ on_key_down(void *data, Evas *e, Evas_Object *obj, void *event_info)
+                    "    url='%s'\n"
+                    "    title='%s'\n"
+                    "    target frame=%p (%s)\n"
+-                   "  }\n"
+-                   "  flags {\n"
+-                   "    editable=%hhu\n"
+-                   "    selected=%hhu\n"
+-                   "  }\n",
++                   "context:\n"
++                   "%s"
++                   "%s"
++                   "%s"
++                   "%s"
++                   "%s\n",
+                    x, y,
+                    ht->x, ht->y,
+                    ht->bounding_box.x, ht->bounding_box.y, ht->bounding_box.w, ht->bounding_box.h,
+@@ -568,8 +569,11 @@ on_key_down(void *data, Evas *e, Evas_Object *obj, void *event_info)
+                    ht->link.url,
+                    ht->link.title,
+                    ht->link.target_frame, evas_object_name_get(ht->link.target_frame),
+-                   ht->flags.editable,
+-                   ht->flags.selected);
++                   ht->context & EWK_HIT_TEST_RESULT_CONTEXT_LINK ? "  LINK\n": "",
++                   ht->context & EWK_HIT_TEST_RESULT_CONTEXT_IMAGE ? "  IMAGE\n": "",
++                   ht->context & EWK_HIT_TEST_RESULT_CONTEXT_MEDIA ? "   MEDIA\n": "",
++                   ht->context & EWK_HIT_TEST_RESULT_CONTEXT_SELECTION ? "  SELECTION\n": "",
++                   ht->context & EWK_HIT_TEST_RESULT_CONTEXT_EDITABLE ? "  EDITABLE": "");
+             ewk_frame_hit_test_free(ht);
+         }
+ 

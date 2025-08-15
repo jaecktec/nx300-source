@@ -1,0 +1,13 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${prefix}/lib
+includedir=${prefix}/include/devman
+
+Name: devman_haptic
+Description: SAMSUNG Linux platform motor devman_haptic library
+Version: 0.1
+Requires: 
+Libs: -L${libdir} -ldevman
+Cflags: -I${includedir}

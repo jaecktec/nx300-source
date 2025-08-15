@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Chybová stránka"
+
+msgid "Web page temporarily not available"
+msgstr "Webová stránka dočasně není k dispozici"
+
+msgid "Web page not available"
+msgstr "Webová stránka není k dispozici"
+
+msgid "Failed to load frames"
+msgstr "Rámce se nepodařilo načíst"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Při načítání webové stránky %s došlo k následující chybě."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Webovou stránku se nepodařilo načíst. (Webová stránka může být dočasně vypnutá nebo byla přesunuta na novou adresu URL.)"
+
+msgid "The most likely cause is given below"
+msgstr "Nejčastější příčina je uvedena níže"
+
+msgid "Network connection not established normally"
+msgstr "Síťové připojení nebylo normálně navázáno"
+
+msgid "Check Web page URL"
+msgstr "Zkontrolujte adresu URL webové stránky"
+
+msgid "Reload Web page later"
+msgstr "Načtěte webovou stránku znovu později"
+

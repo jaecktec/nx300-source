@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/include
+/usr/include/fontconfig
+/usr/include/fontconfig/fontconfig.h
+/usr/include/fontconfig/fcprivate.h
+/usr/include/fontconfig/fcfreetype.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libfontconfig1-dev
+/usr/share/doc/libfontconfig1-dev/copyright
+/usr/share/doc/libfontconfig1-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/fontconfig.pc
+/usr/lib/libfontconfig.a

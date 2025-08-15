@@ -1,0 +1,11 @@
+Source: wpa-supplicant-qualcomm
+Section: net
+Priority: extra
+Maintainer: donghyeon.kim <donghyeon.kim@samsung.com>
+Build-Depends: debhelper (>= 8.0.0), logutil, logutil-dev, libnl2, libnl2-dev, libssl1.0.0, libssl-dev, libdbus-1-0, libdbus-1-dev
+
+Package: wpa-supplicant-qualcomm
+Section: net
+Architecture: armel
+Depends: logutil, libnl2, libssl1.0.0, libdbus-1-0
+Description: wpa_supplicant is a WPA Supplicant for Linux, BSD, Mac OS X, and Windows with support for WPA and WPA2 (IEEE 802.11i / RSN)

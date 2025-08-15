@@ -1,0 +1,4 @@
+libmmfile_formats 0 libmm-fileinfo
+libmmffile 0 libmm-fileinfo
+libmmfile_codecs 0 libmm-fileinfo
+libmmfile_utils 0 libmm-fileinfo

@@ -1,0 +1,500 @@
+diff --git a/Source/WebKit/efl/CMakeListsEfl.txt b/Source/WebKit/efl/CMakeListsEfl.txt
+index c5ef656..0f916fa 100644
+--- a/Source/WebKit/efl/CMakeListsEfl.txt
++++ b/Source/WebKit/efl/CMakeListsEfl.txt
+@@ -88,6 +88,7 @@ LIST(APPEND WebKit_SOURCES
+     efl/ewk/ewk_tiled_model.cpp
+     efl/ewk/ewk_util.cpp
+     efl/ewk/ewk_view.cpp
++    efl/ewk/ewk_viewport_attributes.cpp
+     efl/ewk/ewk_view_single.cpp
+     efl/ewk/ewk_view_tiled.cpp
+     efl/ewk/ewk_window_features.cpp
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index d5d4b59..2e07716 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,29 @@
++2012-01-03  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Move viewport functions to new files.
++        https://bugs.webkit.org/show_bug.cgi?id=75424
++
++        Reviewed by NOBODY (OOPS!).
++
++        Too many functions are implemented to ewk_view.cpp. So, independent features need to
++        be moved to new files. This patch moves APIs and internal function for viewport meta tag
++        to new files.
++
++        * CMakeListsEfl.txt:
++        * WebCoreSupport/ChromeClientEfl.cpp:
++        (WebCore::ChromeClientEfl::dispatchViewportPropertiesDidChange):
++        * ewk/ewk_private.h:
++        * ewk/ewk_view.cpp:
++        (_ewk_view_priv_new):
++        (ewk_view_viewport_attributes_get):
++        * ewk/ewk_view.h:
++        * ewk/ewk_viewport_attributes.cpp: Added.
++        (_ewk_view_viewport_attributes_compute):
++        (ewk_viewport_attributes_changed):
++        (ewk_viewport_attributes_new):
++        * ewk/ewk_viewport_attributes.h: Added.
++        * ewk/ewk_viewport_attributes_private.h: Added.
++
+ 2012-01-02  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Remove whitespace/declaration style exception
+diff --git a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
+index a25f9d0..8050456 100644
+--- a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
+@@ -51,6 +51,7 @@
+ #include "ViewportArguments.h"
+ #include "WindowFeatures.h"
+ #include "ewk_private.h"
++#include "ewk_viewport_attributes_private.h"
+ #include <Ecore_Evas.h>
+ #include <Evas.h>
+ #include <wtf/text/CString.h>
+@@ -531,7 +532,7 @@ void ChromeClientEfl::loadIconForFiles(const Vector<String>&, FileIconLoader*)
+ 
+ void ChromeClientEfl::dispatchViewportPropertiesDidChange(const ViewportArguments& arguments) const
+ {
+-    ewk_view_viewport_attributes_set(m_view, arguments);
++    ewk_viewport_attributes_changed(ewk_view_viewport_attributes_get(m_view));
+ }
+ 
+ bool ChromeClientEfl::selectItemWritingDirectionIsNatural()
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index a5307f0..e80d23e 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -35,6 +35,7 @@
+ #include "ewk_history.h"
+ #include "ewk_js.h"
+ #include "ewk_view.h"
++#include "ewk_viewport_attributes_private.h"
+ #include <Evas.h>
+ #include <wtf/PassRefPtr.h>
+ #include <wtf/Vector.h>
+@@ -139,7 +140,6 @@ WTF::PassRefPtr<WebCore::Frame> ewk_view_frame_create(Evas_Object* ewkView, Evas
+ WTF::PassRefPtr<WebCore::Widget> ewk_view_plugin_create(Evas_Object* ewkView, Evas_Object* frame, const WebCore::IntSize& pluginSize, WebCore::HTMLPlugInElement* element, const WebCore::KURL& url, const WTF::Vector<WTF::String>& paramNames, const WTF::Vector<WTF::String>& paramValues, const WTF::String& mimeType, bool loadManually);
+ 
+ void ewk_view_popup_new(Evas_Object* ewkView, WebCore::PopupMenuClient* client, int selected, const WebCore::IntRect& rect);
+-void ewk_view_viewport_attributes_set(Evas_Object* ewkView, const WebCore::ViewportArguments& arguments);
+ 
+ void ewk_view_download_request(Evas_Object* ewkView, Ewk_Download* download);
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 28e9f0b..18ef62d 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -30,7 +30,6 @@
+ #include "DocumentLoader.h"
+ #include "DragClientEfl.h"
+ #include "EditorClientEfl.h"
+-#include "EflScreenUtilities.h"
+ #include "EventHandler.h"
+ #include "FocusController.h"
+ #include "FrameLoaderClientEfl.h"
+@@ -53,6 +52,7 @@
+ #include "c_instance.h"
+ #include "ewk_logging.h"
+ #include "ewk_private.h"
++#include "ewk_viewport_attributes_private.h"
+ #include <Ecore.h>
+ #include <Eina.h>
+ #include <Evas.h>
+@@ -129,8 +129,8 @@ struct _Ewk_View_Private_Data {
+     WebCore::Page* page;
+     WebCore::Settings* pageSettings;
+     WebCore::Frame* mainFrame;
+-    WebCore::ViewportArguments viewportArguments;
+     Ewk_History* history;
++    Ewk_Viewport_Private_Data* viewportAttributes;
+     struct {
+         Ewk_Menu menu;
+         WebCore::PopupMenuClient* menuClient;
+@@ -626,13 +626,7 @@ static Ewk_View_Private_Data* _ewk_view_priv_new(Ewk_View_Smart_Data* smartData)
+         goto error_settings;
+     }
+ 
+-    priv->viewportArguments.width = WebCore::ViewportArguments::ValueAuto;
+-    priv->viewportArguments.height = WebCore::ViewportArguments::ValueAuto;
+-    priv->viewportArguments.initialScale = WebCore::ViewportArguments::ValueAuto;
+-    priv->viewportArguments.minimumScale = WebCore::ViewportArguments::ValueAuto;
+-    priv->viewportArguments.maximumScale = WebCore::ViewportArguments::ValueAuto;
+-    priv->viewportArguments.targetDensityDpi = WebCore::ViewportArguments::ValueAuto;
+-    priv->viewportArguments.userScalable = true;
++    priv->viewportAttributes = ewk_viewport_attributes_new(smartData->self);
+ 
+     priv->pageSettings->setLoadsImagesAutomatically(true);
+     priv->pageSettings->setDefaultTextEncodingName("iso-8859-1");
+@@ -1082,21 +1076,6 @@ static void _ewk_view_zoom_animation_start(Ewk_View_Smart_Data* smartData)
+                                        (_ewk_view_zoom_animator_cb, smartData);
+ }
+ 
+-static WebCore::ViewportAttributes _ewk_view_viewport_attributes_compute(const Ewk_View_Private_Data* priv)
+-{
+-    int desktopWidth = 980;
+-    int deviceDPI = WebCore::getDPI();
+-
+-    WebCore::IntRect availableRect = enclosingIntRect(priv->page->chrome()->client()->pageRect());
+-    WebCore::IntRect deviceRect = enclosingIntRect(priv->page->chrome()->client()->windowRect());
+-
+-    WebCore::ViewportAttributes attributes = WebCore::computeViewportAttributes(priv->viewportArguments, desktopWidth, deviceRect.width(), deviceRect.height(), deviceDPI, availableRect.size());
+-    WebCore::restrictMinimumScaleFactorToViewportSize(attributes, availableRect.size());
+-    WebCore::restrictScaleFactorToInitialScaleIfNotUserScalable(attributes);
+-
+-    return attributes;
+-}
+-
+ static Eina_Bool _ewk_view_smart_disable_render(Ewk_View_Smart_Data* smartData)
+ {
+     WRN("not supported by engine. smartData=%p", smartData);
+@@ -3533,44 +3512,6 @@ void ewk_view_js_window_object_clear(Evas_Object* ewkView, Evas_Object* frame)
+     evas_object_smart_callback_call(ewkView, "js,windowobject,clear", frame);
+ }
+ 
+-/**
+- * @internal
+- * Reports the viewport has changed.
+- *
+- * @param arguments viewport argument.
+- *
+- * Emits signal: "viewport,changed" with no parameters.
+- */
+-void ewk_view_viewport_attributes_set(Evas_Object* ewkView, const WebCore::ViewportArguments& arguments)
+-{
+-    EWK_VIEW_SD_GET(ewkView, smartData);
+-    EWK_VIEW_PRIV_GET(smartData, priv);
+-
+-    priv->viewportArguments = arguments;
+-    evas_object_smart_callback_call(ewkView, "viewport,changed", 0);
+-}
+-
+-void ewk_view_viewport_attributes_get(const Evas_Object* ewkView, int* width, int* height, float* initScale, float* maxScale, float* minScale, float* devicePixelRatio, Eina_Bool* userScalable)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData);
+-    EWK_VIEW_PRIV_GET_OR_RETURN(smartData, priv);
+-    WebCore::ViewportAttributes attributes = _ewk_view_viewport_attributes_compute(priv);
+-
+-    if (width)
+-        *width = attributes.layoutSize.width();
+-    if (height)
+-        *height = attributes.layoutSize.height();
+-    if (initScale)
+-        *initScale = attributes.initialScale;
+-    if (maxScale)
+-        *maxScale = attributes.maximumScale;
+-    if (minScale)
+-        *minScale = attributes.minimumScale;
+-    if (devicePixelRatio)
+-        *devicePixelRatio = attributes.devicePixelRatio;
+-    if (userScalable)
+-        *userScalable = static_cast<bool>(attributes.userScalable);
+-}
+ 
+ Eina_Bool ewk_view_zoom_range_set(Evas_Object* ewkView, float minScale, float maxScale)
+ {
+@@ -3875,6 +3816,22 @@ void ewk_view_mixed_content_run_set(Evas_Object* ewkView, bool hasRun)
+         evas_object_smart_callback_call(ewkView, "mixedcontent,run", 0);
+ }
+ 
++/**
++ * @internal
++ * Gets viewport attributes from private data of view object.
++ *
++ * @param ewkView view.
++ *
++ * @return viewport attributes data.
++ */
++Ewk_Viewport_Private_Data* ewk_view_viewport_attributes_get(Evas_Object* ewkView)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData, 0);
++    EWK_VIEW_PRIV_GET_OR_RETURN(smartData, priv, 0);
++
++    return priv->viewportAttributes;
++}
++
+ Eina_Bool ewk_view_visibility_state_set(Evas_Object* ewkView, Ewk_Page_Visibility_State pageVisibilityState, Eina_Bool initialState)
+ {
+ #if ENABLE(PAGE_VISIBILITY_API)
+diff --git a/Source/WebKit/efl/ewk/ewk_view.h b/Source/WebKit/efl/ewk/ewk_view.h
+index d1c65eb..721448f 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.h
++++ b/Source/WebKit/efl/ewk/ewk_view.h
+@@ -80,7 +80,6 @@
+  *  - "tooltip,text,set", const char*: sets tooltip text and displays if it is currently hidden.
+  *  - "uri,changed", const char*: uri of the main frame was changed.
+  *  - "view,resized", void: view object's size was changed.
+- *  - "viewport,changed", void: reports that viewport was changed.
+  *  - "zoom,animated,end", void: requested animated zoom is finished.
+  */
+ 
+@@ -2121,22 +2120,6 @@ EAPI Eina_Bool ewk_view_paint(Ewk_View_Private_Data *priv, cairo_t *cr, const Ei
+  */
+ EAPI Eina_Bool ewk_view_paint_contents(Ewk_View_Private_Data *priv, cairo_t *cr, const Eina_Rectangle *area);
+ 
+-/**
+- * Gets the attributes of the viewport meta tag.
+- *
+- * Properties are returned in the respective pointers. Passing @c 0 to any of
+- * these pointers will make that property to not be returned.
+- *
+- * @param o view object to get the viewport attributes
+- * @param w the pointer to store the width of the viewport
+- * @param h the pointer to store the height of the viewport
+- * @param init_scale the pointer to store the initial scale value
+- * @param max_scale the pointer to store the maximum scale value
+- * @param min_scale the pointer to store the minimum scale value
+- * @param device_pixel_ratio the pointer to store the device pixel ratio value
+- * @param user_scalable the pointer to store if user can scale viewport
+- */
+-EAPI void ewk_view_viewport_attributes_get(const Evas_Object *o, int *w, int *h, float *init_scale, float *max_scale, float *min_scale, float *device_pixel_ratio , Eina_Bool *user_scalable);
+ 
+ /**
+  * Sets the zoom range.
+diff --git a/Source/WebKit/efl/ewk/ewk_viewport_attributes.cpp b/Source/WebKit/efl/ewk/ewk_viewport_attributes.cpp
+new file mode 100644
+index 0000000..d80d5d9
+--- /dev/null
++++ b/Source/WebKit/efl/ewk/ewk_viewport_attributes.cpp
+@@ -0,0 +1,141 @@
++/*
++    Copyright (C) 2012 Samsung Electronics.
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++*/
++
++#include "config.h"
++#include "ewk_viewport_attributes.h"
++
++#include "Chrome.h"
++#include "ChromeClientEfl.h"
++#include "EflScreenUtilities.h"
++#include "FloatRect.h"
++#include "Frame.h"
++#include "Page.h"
++#include "ewk_logging.h"
++#include "ewk_private.h"
++#include <Evas.h>
++
++/**
++ * \struct  _Ewk_Viewport_Attributes
++ * @brief   Contains the viewport attributes data.
++ */
++struct _Ewk_Viewport_Attributes {
++    float width;
++    float height;
++    float initialScale;
++    float minimumScale;
++    float maximumScale;
++    float devicePixelRatio;
++    float userScalable;
++};
++
++/**
++ * @brief Viewport private data that is used internally by EFL WebKit
++ * and should never be modified from outside.
++ *
++ * @internal
++ */
++struct _Ewk_Viewport_Private_Data {
++    Evas_Object* ewkView;
++    WebCore::ViewportArguments arguments;
++};
++
++static Ewk_Viewport_Attributes _ewk_view_viewport_attributes_compute(const Ewk_Viewport_Private_Data* priv)
++{
++    int desktopWidth = 980;
++    int deviceDPI = WebCore::getDPI();
++
++    WebCore::Page* page = EWKPrivate::corePage(priv->ewkView);
++
++    WebCore::IntRect availableRect = WebCore::enclosingIntRect(page->chrome()->client()->pageRect());
++    WebCore::IntRect deviceRect = WebCore::enclosingIntRect(page->chrome()->client()->windowRect());
++
++    WebCore::ViewportArguments arguments = page->mainFrame()->document()->viewportArguments();
++    WebCore::ViewportAttributes attributes = WebCore::computeViewportAttributes(arguments,
++                                                                                desktopWidth,
++                                                                                deviceRect.width(),
++                                                                                deviceRect.height(),
++                                                                                deviceDPI,
++                                                                                availableRect.size());
++
++    WebCore::restrictMinimumScaleFactorToViewportSize(attributes, availableRect.size());
++    WebCore::restrictScaleFactorToInitialScaleIfNotUserScalable(attributes);
++
++    Ewk_Viewport_Attributes ewkAttributes;
++    ewkAttributes.width = attributes.layoutSize.width();
++    ewkAttributes.height = attributes.layoutSize.height();
++    ewkAttributes.initialScale = attributes.initialScale;
++    ewkAttributes.minimumScale = attributes.minimumScale;
++    ewkAttributes.maximumScale = attributes.maximumScale;
++    ewkAttributes.devicePixelRatio = attributes.devicePixelRatio;
++    ewkAttributes.userScalable = attributes.userScalable;
++
++    return ewkAttributes;
++}
++
++/**
++ * @internal
++ * Reports the viewport has changed.
++ *
++ * @param arguments viewport argument.
++ *
++ * Emits signal: "viewport,changed" with Ewk_Viewport_Attributes parameters.
++ */
++void ewk_viewport_attributes_changed(Ewk_Viewport_Private_Data* priv)
++{
++    Ewk_Viewport_Attributes attributes = _ewk_view_viewport_attributes_compute(priv);
++    DBG("computed viewport attribute: width:%f, height:%f, initialScale:%f, minimumScale:%f,"
++        "maximumScale:%f, devicePixelRatio:%f, userScalable:%d", attributes.width, attributes.height,
++        attributes.initialScale, attributes.minimumScale, attributes.maximumScale, attributes.devicePixelRatio,
++        static_cast<bool>(attributes.userScalable));
++
++    evas_object_smart_callback_call(priv->ewkView, "viewport,changed", &attributes);
++}
++
++/**
++ * @internal
++ * Creates private data for viewport attributes.
++ *
++ * @param ewkView view object.
++ *
++ * @return private data for viewport attributes.
++ */
++Ewk_Viewport_Private_Data* ewk_viewport_attributes_new(Evas_Object* ewkView)
++{
++    if (!ewkView)
++        return 0;
++
++    Ewk_Viewport_Private_Data* priv =
++        static_cast<Ewk_Viewport_Private_Data*>(calloc(1, sizeof(Ewk_Viewport_Private_Data)));
++
++    if (!priv) {
++        CRITICAL("could not allocate Ewk_Viewport_Private_Data");
++        return 0;
++    }
++
++    priv->ewkView = ewkView;
++    priv->arguments.width = WebCore::ViewportArguments::ValueAuto;
++    priv->arguments.height = WebCore::ViewportArguments::ValueAuto;
++    priv->arguments.initialScale = WebCore::ViewportArguments::ValueAuto;
++    priv->arguments.minimumScale = WebCore::ViewportArguments::ValueAuto;
++    priv->arguments.maximumScale = WebCore::ViewportArguments::ValueAuto;
++    priv->arguments.targetDensityDpi = WebCore::ViewportArguments::ValueAuto;
++    priv->arguments.userScalable = true;
++
++    return priv;
++}
+diff --git a/Source/WebKit/efl/ewk/ewk_viewport_attributes.h b/Source/WebKit/efl/ewk/ewk_viewport_attributes.h
+new file mode 100644
+index 0000000..d8d5589
+--- /dev/null
++++ b/Source/WebKit/efl/ewk/ewk_viewport_attributes.h
+@@ -0,0 +1,44 @@
++/*
++    Copyright (C) 2012 Samsung Electronics.
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++*/
++
++#ifndef ewk_viewport_attributes_h
++#define ewk_viewport_attributes_h
++
++#include <Eina.h>
++#include <Evas.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/**
++ * @file    ewk_viewport_attributes.h
++ * @brief   Viewport Meta Tag information.
++ *
++ * The following signals (see evas_object_smart_callback_add()) are emitted:
++ *  - "viewport,changed", Ewk_Viewport_Attributes: reports that viewport was changed.
++ */
++
++/// Creates a type name for @a _Ewk_Viewport_Attributes.
++typedef struct _Ewk_Viewport_Attributes Ewk_Viewport_Attributes;
++
++#ifdef __cplusplus
++}
++#endif
++#endif // ewk_viewport_arguments.h
+diff --git a/Source/WebKit/efl/ewk/ewk_viewport_attributes_private.h b/Source/WebKit/efl/ewk/ewk_viewport_attributes_private.h
+new file mode 100644
+index 0000000..e99cd91
+--- /dev/null
++++ b/Source/WebKit/efl/ewk/ewk_viewport_attributes_private.h
+@@ -0,0 +1,40 @@
++/*
++    Copyright (C) 2012 Samsung Electronics.
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++*/
++
++#ifndef ewk_viewport_attributes_private_h
++#define ewk_viewport_attributes_private_h
++
++#include <Evas.h>
++
++#ifdef __cplusplus
++extern "C" {
++#endif
++
++/// Creates a type name for @a _Ewk_View_Smart_Data.
++typedef struct _Ewk_Viewport_Private_Data Ewk_Viewport_Private_Data;
++
++Ewk_Viewport_Private_Data* ewk_view_viewport_attributes_get(Evas_Object* ewkView);
++
++void ewk_viewport_attributes_changed(Ewk_Viewport_Private_Data* priv);
++Ewk_Viewport_Private_Data* ewk_viewport_attributes_new(Evas_Object* ewkView);
++
++#ifdef __cplusplus
++}
++#endif
++#endif // ewk_viewport_attributes_private_h

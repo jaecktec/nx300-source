@@ -1,0 +1,66 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index ff1b62b..6dc9d47 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,17 @@
++2011-07-20  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL] Added NULL cheking in ewk_window_features_new_from_core and ewk_view_window_create.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXX
++
++        Added NULL checking to prevent crash while allocating a new memory when a new window is created.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_view.cpp:
++        (ewk_view_window_create):
++        * ewk/ewk_window_features.cpp:
++        (ewk_window_features_new_from_core):
++
+ 2011-07-19  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Add ewk_network.cpp|h files.
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 38e6c61..29c736a 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -3673,7 +3673,7 @@ void ewk_view_restore_state(Evas_Object* o, Evas_Object* frame)
+  * NULL, it will be created a window with default features.
+  *
+  * @return New view, in case smart class implements the creation of new windows;
+- * else, current view @param o.
++ * else, current view @param o or @c 0 on failure.
+  *
+  * @see ewk_window_features_ref().
+  */
+@@ -3685,6 +3685,9 @@ Evas_Object* ewk_view_window_create(Evas_Object* o, Eina_Bool javascript, const
+         return o;
+ 
+     Ewk_Window_Features* window_features = ewk_window_features_new_from_core(coreFeatures);
++    if (!window_features)
++        return 0;
++
+     Evas_Object* view = sd->api->window_create(sd, javascript, window_features);
+     ewk_window_features_unref(window_features);
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_window_features.cpp b/Source/WebKit/efl/ewk/ewk_window_features.cpp
+index abce4b6..e5535e5 100644
+--- a/Source/WebKit/efl/ewk/ewk_window_features.cpp
++++ b/Source/WebKit/efl/ewk/ewk_window_features.cpp
+@@ -150,11 +150,15 @@ void ewk_window_features_int_property_get(Ewk_Window_Features* window_features,
+  *
+  * @param core if not @c 0 a new WebCore::WindowFeatures is allocated copying core features and
+  * it is embedded inside the Ewk_Window_Features whose ref count is initialized, if core is @c 0 a new one is created with the default features.
+- * @returns a new allocated the Ewk_Window_Features object
++ * @return a new allocated the Ewk_Window_Features object on sucess or @c 0 on failure
+  */
+ Ewk_Window_Features* ewk_window_features_new_from_core(const WebCore::WindowFeatures* core)
+ {
+     Ewk_Window_Features* window_features = static_cast<Ewk_Window_Features*>(malloc(sizeof(*window_features)));
++    if (!window_features) {
++        CRITICAL("could not allocate Ewk_Window_Features");
++        return 0;
++    }
+ 
+     if (core)
+         window_features->core = new WebCore::WindowFeatures(*core);

@@ -1,0 +1,1 @@
+/usr/bin/enlightenment _EGL_X11_USE_FBDEV_FOR_FLIP=TRUE _EGL_X11_SWAP_INTERVAL=1

@@ -1,0 +1,30 @@
+#MMC 
+ACTION=="add", KERNEL=="mmcblk[0-9]", SUBSYSTEM=="block", RUN+="/usr/bin/sys_event mmcblk_add"
+ACTION=="remove", KERNEL=="mmcblk[0-9]", SUBSYSTEM=="block", RUN+="/usr/bin/sys_event mmcblk_remove"
+
+#Process Monitor
+#ACTION=="change" SUBSYSTEM=="pmon", RUN+="/usr/bin/restart"
+
+#Jack
+ACTION=="change"	DEVPATH=="/devices/platform/jack",	ENV{CHGDET}=="usb"		RUN+="/usr/bin/sys_event device_usb_chgdet"
+ACTION=="change"	DEVPATH=="/devices/platform/jack",	ENV{CHGDET}=="charger"	RUN+="/usr/bin/sys_event device_ta_chgdet"
+ACTION=="change"	DEVPATH=="/devices/platform/jack",	ENV{CHGDET}=="earjack"	RUN+="/usr/bin/sys_event device_earjack_chgdet"
+ACTION=="change"	DEVPATH=="/devices/platform/jack",	ENV{CHGDET}=="earkey"	RUN+="/usr/bin/sys_event device_earkey_chgdet"
+ACTION=="change"	DEVPATH=="/devices/platform/jack",	ENV{CHGDET}=="tvout"	RUN+="/usr/bin/sys_event device_tvout_chgdet"
+ACTION=="change"	DEVPATH=="/devices/platform/jack",	ENV{CHGDET}=="hdmi"		RUN+="/usr/bin/sys_event device_hdmi_chgdet"
+ACTION=="change"	DEVPATH=="/devices/platform/jack",	ENV{CHGDET}=="cdrom"	RUN+="/usr/bin/start_composite.sh"
+ACTION=="change"	DEVPATH=="/devices/platform/jack",	ENV{CHGDET}=="cradle"	RUN+="/usr/bin/sys_event device_cradle_chgdet"
+
+#USB Host Device
+ACTION=="change",	SUBSYSTEM=="host_notify",	ENV{STATE}=="ADD",			RUN+="/usr/bin/vconftool set -t int memory/Device/usbhost/status 1"
+ACTION=="change",	SUBSYSTEM=="host_notify",	ENV{STATE}=="REMOVE",		RUN+="/usr/bin/vconftool set -t int memory/Device/usbhost/status 0"
+ACTION=="change",	SUBSYSTEM=="host_notify",	ENV{STATE}=="OVERCURRENT",	RUN+="/usr/bin/vconftool set -t int memory/Device/usbhost/status 2"
+
+#USB Storage
+ACTION=="add",		KERNEL=="sd[a-z]",		SUBSYSTEM=="block",	RUN+="/usr/bin/vconftool set -t string memory/Device/usbhost/added_storage_uevent %N"
+ACTION=="add",		KERNEL=="sd[a-z][0-9]",	SUBSYSTEM=="block",	RUN+="/usr/bin/vconftool set -t string memory/Device/usbhost/added_storage_uevent %N"
+ACTION=="remove",	KERNEL=="sd[a-z]",		SUBSYSTEM=="block",	RUN+="/usr/bin/vconftool set -t string memory/Device/usbhost/removed_storage_uevent $name"
+ACTION=="remove",	KERNEL=="sd[a-z][0-9]",	SUBSYSTEM=="block",	RUN+="/usr/bin/vconftool set -t string memory/Device/usbhost/removed_storage_uevent $name"
+
+#charge
+ACTION=="change" DEVPATH=="/devices/platform/charger-manager.0" RUN+="/usr/bin/sys_event device_charge_chgdet"

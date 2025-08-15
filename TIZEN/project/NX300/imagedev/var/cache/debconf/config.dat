@@ -1,0 +1,66 @@
+Name: debconf-apt-progress/info
+Template: debconf-apt-progress/info
+Owners: debconf
+
+Name: debconf-apt-progress/media-change
+Template: debconf-apt-progress/media-change
+Owners: debconf
+
+Name: debconf-apt-progress/preparing
+Template: debconf-apt-progress/preparing
+Owners: debconf
+
+Name: debconf-apt-progress/title
+Template: debconf-apt-progress/title
+Owners: debconf
+
+Name: debconf/frontend
+Template: debconf/frontend
+Value: Dialog
+Owners: debconf
+
+Name: debconf/priority
+Template: debconf/priority
+Value: high
+Owners: debconf
+
+Name: glibc/disable-screensaver
+Template: glibc/disable-screensaver
+Owners: libc6
+
+Name: glibc/restart-failed
+Template: glibc/restart-failed
+Owners: libc6
+
+Name: glibc/restart-services
+Template: glibc/restart-services
+Owners: libc6
+
+Name: glibc/upgrade
+Template: glibc/upgrade
+Owners: libc6
+
+Name: sysv-rc/convert-legacy
+Template: sysv-rc/convert-legacy
+Owners: sysv-rc
+
+Name: sysv-rc/unable-to-convert
+Template: sysv-rc/unable-to-convert
+Owners: sysv-rc
+
+Name: udev/new_kernel_needed
+Template: udev/new_kernel_needed
+Owners: udev
+
+Name: udev/reboot_needed
+Template: udev/reboot_needed
+Owners: udev
+
+Name: udev/sysfs_deprecated_incompatibility
+Template: udev/sysfs_deprecated_incompatibility
+Owners: udev
+
+Name: udev/title/upgrade
+Template: udev/title/upgrade
+Owners: udev
+

@@ -1,0 +1,11 @@
+#!/bin/sh
+
+if [ ${USER} = "root" ]
+then
+	if [ -f /usr/lib/bufmgr/libdrm_slp_default.so ]; then
+	    rm -rf /usr/lib/bufmgr/libdrm_slp_default.so
+	fi
+
+	cd /usr/lib/bufmgr
+	ln -s libdrm_slp_gem.so libdrm_slp_default.so
+fi

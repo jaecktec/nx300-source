@@ -1,0 +1,4 @@
+#!/bin/sh
+rm -rf @PREFIX@/share/isf/ise/ise-default-tizen/image/480x800/tizen-black
+rm -rf @PREFIX@/share/isf/ise/ise-default-tizen/image/480x800/tizen-black-hd
+rm -rf @PREFIX@/share/isf/ise/ise-default-tizen/layout/720x1280

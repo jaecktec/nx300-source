@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=com.wolfd.DBusNetwork
+Exec=/usr/sbin/wolfd
+User=root

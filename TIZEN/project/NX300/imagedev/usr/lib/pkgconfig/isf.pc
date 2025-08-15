@@ -1,0 +1,15 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+localedir=/usr/share/locale
+datadir=${prefix}/share
+sysconfdir=${prefix}/etc
+
+
+Name: ISF
+Description: Input Service Framework
+Version: 2.3.5225
+Requires: 
+Libs: -L${libdir} -lscim-1.0
+Cflags: -I${includedir}/scim-1.0

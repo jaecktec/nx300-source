@@ -1,0 +1,8 @@
+'Enable Codec':1:1
+'DIT2 SRC':1:5
+'DIGITAL MIXER Dir1 Switch':1:1
+'DIR#1 ATT Switch':2:1,1
+'DIR#1 Switch':2:1,1
+'DIT#2 Capture Switch':2:1,1
+'Enable on Suspend':1:1
+'Disable Codec':1:1

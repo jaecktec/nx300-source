@@ -1,0 +1,135 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index d87e04c..4544656 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,21 @@
++2012-01-26  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Added new ewk_cookies_all_free function and removed ewk_cookies_cookie_free function from public API.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Due to that there is no need to create Ewk_Cookie object directly (or event modify it) there is not need to have
++        ewk_cookies_cookie_free function in public API. Insted of ewk_cookies_cookie_free function there is a need to
++        have ewk_cookies_all_free to delete allocated list by ewk_cookies_get_all function. The API looks more useful
++        after refactoring.
++
++        * ewk/ewk_cookies.cpp:
++        (_ewk_cookies_cookie_free): Renamed ewk_cookies_cookie_free to _ewk_cookies_cookie_free and made it static.
++        (ewk_cookies_all_free): Added a new function.
++        (ewk_cookies_cookie_del): Minor refactoring.
++        * ewk/ewk_cookies.h: Added ewk_cookies_free_all function and remove ewk_cookies_cookie_free function.
++
+ 2012-01-17  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Use static const insted of #define macro.
+diff --git a/Source/WebKit/efl/ewk/ewk_cookies.cpp b/Source/WebKit/efl/ewk/ewk_cookies.cpp
+index 35e64ac..dcadcb4 100644
+--- a/Source/WebKit/efl/ewk/ewk_cookies.cpp
++++ b/Source/WebKit/efl/ewk/ewk_cookies.cpp
+@@ -32,6 +32,18 @@
+ #include <libsoup/soup.h>
+ #endif
+ 
++#if USE(SOUP)
++static void _ewk_cookies_cookie_free(Ewk_Cookie* cookie)
++{
++    EINA_SAFETY_ON_NULL_RETURN(cookie);
++    free(cookie->name);
++    free(cookie->value);
++    free(cookie->domain);
++    free(cookie->path);
++    free(cookie);
++}
++#endif
++
+ Eina_Bool ewk_cookies_file_set(const char* filename)
+ {
+ #if USE(SOUP)
+@@ -102,6 +114,17 @@ Eina_List* ewk_cookies_get_all(void)
+     return result;
+ }
+ 
++void ewk_cookies_all_free(Eina_List* cookies)
++{
++#if USE(SOUP)
++    EINA_SAFETY_ON_NULL_RETURN(cookies);
++
++    void* item;
++    EINA_LIST_FREE(cookies, item)
++        _ewk_cookies_cookie_free(static_cast<Ewk_Cookie*>(item));
++#endif
++}
++
+ void ewk_cookies_cookie_del(Ewk_Cookie* cookie)
+ {
+ #if USE(SOUP)
+@@ -109,8 +132,7 @@ void ewk_cookies_cookie_del(Ewk_Cookie* cookie)
+     GSList* list;
+     GSList* p;
+     SoupCookieJar* cookieJar = WebCore::defaultCookieJar();
+-    SoupCookie* cookie1 = soup_cookie_new(
+-        cookie->name, cookie->value, cookie->domain, cookie->path, -1);
++    SoupCookie* cookie1 = soup_cookie_new(cookie->name, cookie->value, cookie->domain, cookie->path, -1);
+ 
+     list = soup_cookie_jar_all_cookies(cookieJar);
+     for (p = list; p; p = p->next) {
+@@ -126,18 +148,6 @@ void ewk_cookies_cookie_del(Ewk_Cookie* cookie)
+ #endif
+ }
+ 
+-void ewk_cookies_cookie_free(Ewk_Cookie* cookie)
+-{
+-#if USE(SOUP)
+-    EINA_SAFETY_ON_NULL_RETURN(cookie);
+-    free(cookie->name);
+-    free(cookie->value);
+-    free(cookie->domain);
+-    free(cookie->path);
+-    free(cookie);
+-#endif
+-}
+-
+ void ewk_cookies_policy_set(Ewk_Cookie_Policy cookiePolicy)
+ {
+ #if USE(SOUP)
+diff --git a/Source/WebKit/efl/ewk/ewk_cookies.h b/Source/WebKit/efl/ewk/ewk_cookies.h
+index acd1559..3f5aac0 100644
+--- a/Source/WebKit/efl/ewk/ewk_cookies.h
++++ b/Source/WebKit/efl/ewk/ewk_cookies.h
+@@ -93,11 +93,20 @@ EAPI void               ewk_cookies_clear(void);
+ /**
+  * Returns a list of cookies in the cookie jar.
+  *
++ * Note this list should be freed by @c ewk_cookie_list_all_free function.
++ *
+  * @return an @c Eina_List with all the cookies in the cookie jar
+  */
+ EAPI Eina_List*         ewk_cookies_get_all(void);
+ 
+ /**
++ * Frees the memory used by list of cookies.
++ *
++ * @param an @c Eina_List with Ewk_Cookie objects that will be freed
++ */
++EAPI void               ewk_cookies_all_free(Eina_List *cookies);
++
++/**
+  * Deletes a cookie from the cookie jar.
+  *
+  * Note that the fields name, value, domain and path are used to match this
+@@ -108,13 +117,6 @@ EAPI Eina_List*         ewk_cookies_get_all(void);
+ EAPI void               ewk_cookies_cookie_del(Ewk_Cookie *cookie);
+ 
+ /**
+- * Frees the memory used by a cookie.
+- *
+- * @param cookie the Ewk_Cookie struct that will be freed
+- */
+-EAPI void               ewk_cookies_cookie_free(Ewk_Cookie *cookie);
+-
+-/**
+  * Sets accept policy for the cookies.
+  *
+  * @param p the acceptance policy

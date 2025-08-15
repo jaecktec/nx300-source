@@ -1,0 +1,6 @@
+f4c559ca2d48efedf2aefa8252e88a22  usr/include/X11/extensions/Xv.h
+0aaf3bfef2fe5813f43403ee001b4be0  usr/include/X11/extensions/XvMC.h
+79489a4955728f4c0638b260e2ecee23  usr/include/X11/extensions/XvMCproto.h
+a4ea9e8624e0ba53e5ca61d0b09d458f  usr/include/X11/extensions/Xvproto.h
+f1d74375741194689c42b7272d3b6579  usr/include/X11/extensions/vldXvMC.h
+bab70efe6adf9a4f8c70b9e62d11d96b  usr/lib/pkgconfig/videoproto.pc

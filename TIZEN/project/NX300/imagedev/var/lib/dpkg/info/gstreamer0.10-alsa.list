@@ -1,0 +1,10 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/gstreamer0.10-alsa
+/usr/share/doc/gstreamer0.10-alsa/changelog.Debian.gz
+/usr/lib
+/usr/lib/gstreamer-0.10
+/usr/lib/gstreamer-0.10/libgstalsa.so
+/usr/lib/gstreamer-0.10/libgstalsa.la

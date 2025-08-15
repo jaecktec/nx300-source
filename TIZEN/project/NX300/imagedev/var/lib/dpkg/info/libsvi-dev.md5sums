@@ -1,0 +1,6 @@
+904a23738c53382da6a08c607394368b  usr/include/svi/SLP_SVI_PG.h
+67d97d0112ef8415e2c0faa1828ac1f4  usr/include/svi/svi-ids.h
+f8a01f8f1090b38e4e43fbaa54e90a66  usr/include/svi/svi.h
+5ffb1695d3a81b75f24c33c2ba4d2a38  usr/lib/pkgconfig/svi.pc
+edf6f46b6cb9c7a8092d9a8d2f6c9a7c  usr/share/doc/libsvi-dev/CMakeLists.txt
+570c023effba02c2780598a09e1da10a  usr/share/doc/libsvi-dev/changelog.Debian.gz

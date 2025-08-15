@@ -1,0 +1,117 @@
+diff --git a/ChangeLog b/ChangeLog
+index 8b6122a..d877095 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,21 @@
++2012-02-19  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [CMAKE] Check gstreamer minimum required version.
++        https://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        To enable video requires over 0.10.30 version of GStreamer. This patch
++        checks whether GStreamer version is over 0.10.30.
++
++        * Source/cmake/FindGStreamer-App.cmake:
++        * Source/cmake/FindGStreamer-Base.cmake:
++        * Source/cmake/FindGStreamer-Interfaces.cmake:
++        * Source/cmake/FindGStreamer-Pbutils.cmake:
++        * Source/cmake/FindGStreamer-Plugins-Base.cmake:
++        * Source/cmake/FindGStreamer-Video.cmake:
++        * Source/cmake/FindGStreamer.cmake:
++
+ 2012-02-19  Gustavo Noronha Silva  <gns@gnome.org>
+ 
+         [GTK] Remove unused GSettings stuff
+diff --git a/Source/cmake/FindGStreamer-App.cmake b/Source/cmake/FindGStreamer-App.cmake
+index 0b7ce9b..f865f44 100644
+--- a/Source/cmake/FindGStreamer-App.cmake
++++ b/Source/cmake/FindGStreamer-App.cmake
+@@ -12,7 +12,7 @@ libfind_package(GStreamer-App GStreamer)
+ libfind_package(GStreamer-App GStreamer-Base)
+ 
+ # Use pkg-config to get hints about paths
+-libfind_pkg_check_modules(GStreamer-App_PKGCONF gstreamer-app-0.10)
++libfind_pkg_check_modules(GStreamer-App_PKGCONF gstreamer-app-0.10>=0.10.30)
+ 
+ # Include dir
+ find_path(GStreamer-App_INCLUDE_DIR
+diff --git a/Source/cmake/FindGStreamer-Base.cmake b/Source/cmake/FindGStreamer-Base.cmake
+index d4681a9..4e04b0c 100644
+--- a/Source/cmake/FindGStreamer-Base.cmake
++++ b/Source/cmake/FindGStreamer-Base.cmake
+@@ -11,7 +11,7 @@ include(LibFindMacros)
+ libfind_package(GStreamer-Base GStreamer)
+ 
+ # Use pkg-config to get hints about paths
+-libfind_pkg_check_modules(GStreamer-Base_PKGCONF gstreamer-base-0.10)
++libfind_pkg_check_modules(GStreamer-Base_PKGCONF gstreamer-base-0.10>=0.10.30)
+ 
+ # Include dir
+ find_path(GStreamer-Base_INCLUDE_DIR
+diff --git a/Source/cmake/FindGStreamer-Interfaces.cmake b/Source/cmake/FindGStreamer-Interfaces.cmake
+index 1c7e3e73..7959c66 100644
+--- a/Source/cmake/FindGStreamer-Interfaces.cmake
++++ b/Source/cmake/FindGStreamer-Interfaces.cmake
+@@ -11,7 +11,7 @@ include(LibFindMacros)
+ libfind_package(GStreamer-Interfaces GStreamer)
+ 
+ # Use pkg-config to get hints about paths
+-libfind_pkg_check_modules(GStreamer-Interfaces_PKGCONF gstreamer-interfaces-0.10)
++libfind_pkg_check_modules(GStreamer-Interfaces_PKGCONF gstreamer-interfaces-0.10>=0.10.30)
+ 
+ # Include dir
+ find_path(GStreamer-Interfaces_INCLUDE_DIR
+diff --git a/Source/cmake/FindGStreamer-Pbutils.cmake b/Source/cmake/FindGStreamer-Pbutils.cmake
+index 1208077..a1246c8 100644
+--- a/Source/cmake/FindGStreamer-Pbutils.cmake
++++ b/Source/cmake/FindGStreamer-Pbutils.cmake
+@@ -11,7 +11,7 @@ include(LibFindMacros)
+ libfind_package(GStreamer-Pbutils GStreamer)
+ 
+ # Use pkg-config to get hints about paths
+-libfind_pkg_check_modules(GStreamer-Pbutils_PKGCONF gstreamer-pbutils-0.10)
++libfind_pkg_check_modules(GStreamer-Pbutils_PKGCONF gstreamer-pbutils-0.10>=0.10.30)
+ 
+ # Include dir
+ find_path(GStreamer-Pbutils_INCLUDE_DIR
+diff --git a/Source/cmake/FindGStreamer-Plugins-Base.cmake b/Source/cmake/FindGStreamer-Plugins-Base.cmake
+index e4c77be..ee41bb9 100644
+--- a/Source/cmake/FindGStreamer-Plugins-Base.cmake
++++ b/Source/cmake/FindGStreamer-Plugins-Base.cmake
+@@ -11,7 +11,7 @@ include(LibFindMacros)
+ libfind_package(GStreamer-Plugins-Base GStreamer)
+ 
+ # Use pkg-config to get hints about paths
+-libfind_pkg_check_modules(GStreamer-Plugins-Base_PKGCONF gstreamer-plugins-base-0.10)
++libfind_pkg_check_modules(GStreamer-Plugins-Base_PKGCONF gstreamer-plugins-base-0.10>=0.10.30)
+ 
+ # Include dir
+ find_path(GStreamer-Plugins-Base_INCLUDE_DIR
+diff --git a/Source/cmake/FindGStreamer-Video.cmake b/Source/cmake/FindGStreamer-Video.cmake
+index b1228f6..64748d2 100644
+--- a/Source/cmake/FindGStreamer-Video.cmake
++++ b/Source/cmake/FindGStreamer-Video.cmake
+@@ -12,7 +12,7 @@ libfind_package(GStreamer-Video GStreamer)
+ libfind_package(GStreamer-Video GStreamer-Base)
+ 
+ # Use pkg-config to get hints about paths
+-libfind_pkg_check_modules(GStreamer-Video_PKGCONF gstreamer-video-0.10)
++libfind_pkg_check_modules(GStreamer-Video_PKGCONF gstreamer-video-0.10>=0.10.30)
+ 
+ # Include dir
+ find_path(GStreamer-Video_INCLUDE_DIR
+diff --git a/Source/cmake/FindGStreamer.cmake b/Source/cmake/FindGStreamer.cmake
+index 7fe8364..dbfe45b 100644
+--- a/Source/cmake/FindGStreamer.cmake
++++ b/Source/cmake/FindGStreamer.cmake
+@@ -8,7 +8,7 @@
+ include(LibFindMacros)
+ 
+ # Use pkg-config to get hints about paths
+-libfind_pkg_check_modules(GStreamer_PKGCONF gstreamer-0.10)
++libfind_pkg_check_modules(GStreamer_PKGCONF gstreamer-0.10>=0.10.30)
+ 
+ # Include dir
+ find_path(GStreamer_INCLUDE_DIR

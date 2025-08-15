@@ -1,0 +1,5 @@
+kcontrol "Voice" = "1"
+kcontrol "handset_call_rx" = "1"
+kcontrol "handset_call_tx" = "1"
+kcontrol "VoiceMute" = "1"
+kcontrol "Voice Call" = "1"

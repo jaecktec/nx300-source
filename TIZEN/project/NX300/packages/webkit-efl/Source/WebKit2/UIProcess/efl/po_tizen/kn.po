@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "ದೋಷ ಪುಟ"
+
+msgid "Web page temporarily not available"
+msgstr "ವೆಬ್ ಪುಟ ತಾತ್ಕಾಲಿಕವಾಗಿ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Web page not available"
+msgstr "ವೆಬ್ ಪುಟ ಲಭ್ಯವಿಲ್ಲ"
+
+msgid "Failed to load frames"
+msgstr "ಫ್ರೇಮ್‌ಗಳನ್ನು ಲೋಡ್ ಮಾಡಲು ವಿಫಲವಾಗಿದೆ"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "ವೆಬ್ ಪುಟ %s ಹಿಂಪಡೆಯುತ್ತಿರುವಾಗ, ಕೆಳಗಿನ ದೋಷ ಸಂಭವಿಸಿದೆ."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "ವೆಬ್ ಪುಟ ಹಿಂಪಡೆಯಲು ಅಸಮರ್ಥ. (ವೆಬ್ ಪುಟ ತಾತ್ಕಾಲಿಕವಾಗಿ ಕೆಲಸ ಮಾಡದಿರಬಹುದು ಅಥವಾ ಹೊಸ URL ಗೆ ಕದಲಿರಬಹುದು)"
+
+msgid "The most likely cause is given below"
+msgstr "ಹೆಚ್ಚು ಸಂಭವನೀಯವಾಗಿ ಕೆಳಗೆ ಕಾರಣವನ್ನು ಕೊಟ್ಟಿದೆ"
+
+msgid "Network connection not established normally"
+msgstr "ನೆಟ್‌ವರ್ಕ್ ಸಂಪರ್ಕವನ್ನು ಸಾಮಾನ್ಯವಾಗಿ ಸ್ಥಾಪಿಸಿಲ್ಲ"
+
+msgid "Check Web page URL"
+msgstr "ವೆಬ್ ಪುಟ URL ಪರೀಕ್ಷಿಸಿ"
+
+msgid "Reload Web page later"
+msgstr "ನಂತರ ವೆಬ್ ಪುಟವನ್ನು ಪುನಃ ಲೋಡ್ ಮಾಡಿ"
+

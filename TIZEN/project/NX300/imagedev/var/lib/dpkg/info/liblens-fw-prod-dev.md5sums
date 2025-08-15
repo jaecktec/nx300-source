@@ -1,0 +1,13 @@
+2fd54b8f993d4074631523776480e87b  usr/include/lens-fw-prod/CLensInfoAppLayer.h
+656c43088f36d3f3451410a4e20aa502  usr/include/lens-fw-prod/CLensInterface.h
+7d00d8767b2dea3df83244ff4cf48f26  usr/include/lens-fw-prod/LensBootSystemConnection.h
+cd094640623f2b63ba12d490b7682259  usr/include/lens-fw-prod/LensCodeSet.h
+c0b65fa78525656efda521a373dd6a8f  usr/include/lens-fw-prod/LensDataTable.h
+ec489dc41e60a99e15065fd78b18b042  usr/include/lens-fw-prod/LensDriveControl.h
+cf409e3f8e61d92d5397ab59cfe823cd  usr/include/lens-fw-prod/LensErrors.h
+b51ea600b26a5175779006009cdf8a92  usr/include/lens-fw-prod/LensInfoControl.h
+a6090e302b9257949529cdaf4e77a934  usr/include/lens-fw-prod/LensNotifier.h
+8225d3324b369938c178e266225542b7  usr/include/lens-fw-prod/LensServiceCallbackId.h
+35475050fad3d193fcb5a84cd7de216e  usr/include/lens-fw-prod/LensUIControl.h
+5b94effccfc10e15a4f791413102c8a9  usr/include/lens-fw-prod/LensVersion.h
+0c559ce0e069c5337874b006ab276ec6  usr/lib/pkgconfig/liblens-fw-prod.pc

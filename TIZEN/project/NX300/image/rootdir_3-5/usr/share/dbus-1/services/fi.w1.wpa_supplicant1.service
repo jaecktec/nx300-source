@@ -1,0 +1,4 @@
+[D-BUS Service]
+Name=fi.w1.wpa_supplicant1
+User=root
+#Exec=/usr/sbin/wpa_supplicant -Dnl80211 -iwlan0 -c/data/misc/wifi/wpa_supplicant.conf -u -B -P/var/run/station_wpa_supplicant.pid

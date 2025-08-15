@@ -1,0 +1,4 @@
+#preexec configuration
+##usage##
+#[type]: [preexec so path], [preexec symbol name]
+oap: /usr/lib/user-prepare.so, do_pre_exec

@@ -1,0 +1,72 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index f9135f0..6671444 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,19 @@
++2011-09-26  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Remove *void* parameter in internal functions
++        https://bugs.webkit.org/show_bug.cgi?id=68867
++
++        Reviewed by NOBODY (OOPS!).
++
++        As a step to let ewk be compliant with webkit coding style,
++        we need to remove *void* parameter in internal functions.
++
++        * ewk/ewk_private.h:
++        * ewk/ewk_settings.cpp:
++        (ewk_settings_default_user_agent_get):
++        * ewk/ewk_util.cpp:
++        (ewk_util_dpi_get):
++
+ 2011-09-26  Raphael Kubo da Costa  <kubo@profusion.mobi>
+ 
+         [CMake] Remove FindFreetype.cmake
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index e19b248..be6a671 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -145,7 +145,7 @@ bool ewk_view_focus_can_cycle(Evas_Object *o, Ewk_Focus_Direction direction);
+ void ewk_view_js_window_object_clear(Evas_Object* o, Evas_Object* frame);
+ #endif
+ 
+-int ewk_util_dpi_get(void);
++int ewk_util_dpi_get();
+ void ewk_util_javascript_gc_collect();
+ void ewk_util_javascript_gc_alternate_thread_collect(Eina_Bool waitUntilDone);
+ unsigned ewk_util_javascript_gc_object_count_get();
+@@ -217,7 +217,7 @@ void ewk_view_contents_size_changed(Evas_Object* o, Evas_Coord w, Evas_Coord h);
+ 
+ WebCore::FloatRect ewk_view_page_rect_get(const Evas_Object* o);
+ 
+-const char* ewk_settings_default_user_agent_get(void);
++const char* ewk_settings_default_user_agent_get();
+ 
+ void ewk_frame_editor_client_contents_changed(Evas_Object* o);
+ void ewk_frame_editor_client_selection_changed(Evas_Object* o);
+diff --git a/Source/WebKit/efl/ewk/ewk_settings.cpp b/Source/WebKit/efl/ewk/ewk_settings.cpp
+index eae3dba..99c8e64 100644
+--- a/Source/WebKit/efl/ewk/ewk_settings.cpp
++++ b/Source/WebKit/efl/ewk/ewk_settings.cpp
+@@ -244,7 +244,7 @@ void ewk_settings_repaint_throttling_set(double deferred_repaint_delay, double i
+  *
+  * @return a pointer to an eina_stringshare containing the user agent string
+  */
+-const char* ewk_settings_default_user_agent_get(void)
++const char* ewk_settings_default_user_agent_get()
+ {
+     WTF::String ua_version = makeString(String::number(WEBKIT_USER_AGENT_MAJOR_VERSION), '.', String::number(WEBKIT_USER_AGENT_MINOR_VERSION), '+');
+     WTF::String static_ua = makeString("Mozilla/5.0 (", _ewk_settings_webkit_platform_get(), "; ", _ewk_settings_webkit_os_version_get(), ") AppleWebKit/", ua_version) + makeString(" (KHTML, like Gecko) Version/5.0 Safari/", ua_version);
+diff --git a/Source/WebKit/efl/ewk/ewk_util.cpp b/Source/WebKit/efl/ewk/ewk_util.cpp
+index 69fe6f0..b7c9ff3 100644
+--- a/Source/WebKit/efl/ewk/ewk_util.cpp
++++ b/Source/WebKit/efl/ewk/ewk_util.cpp
+@@ -163,7 +163,7 @@ unsigned ewk_util_worker_thread_count()
+  *
+  * @return device's dpi value.
+  */
+-int ewk_util_dpi_get(void)
++int ewk_util_dpi_get()
+ {
+ #ifdef HAVE_ECORE_X
+     return ecore_x_dpi_get();

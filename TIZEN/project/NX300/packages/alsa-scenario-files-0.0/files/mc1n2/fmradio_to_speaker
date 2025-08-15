@@ -1,0 +1,17 @@
+'Enable Codec':1:1
+'Line 1 Playback Switch':2:1,1
+'Line 1 Playback Volume':2:31,31
+'Line 2 Playback Switch':2:1,1
+'Line 2 Playback Volume':2:31,31
+'Line Bypass Playback Switch':2:1,1
+'Line Bypass Playback Volume':2:20,20
+'SPL LINE MIXMODE':1:0
+'SPR LINE MIXMODE':1:0
+'SPL MIXER Line Switch':1:1
+'SPR MIXER Line Switch':1:1
+'Speaker Playback Switch':2:1,1
+'Master Playback Volume':2:80,80
+'DAC Playback Volume':2:70,70
+'Voice Playback Volume':2:70,70
+'Enable on Suspend':1:1
+'Disable Codec':1:1

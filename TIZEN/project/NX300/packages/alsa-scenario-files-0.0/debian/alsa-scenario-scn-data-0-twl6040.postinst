@@ -1,0 +1,12 @@
+#!/bin/sh
+BASE_PATH=/usr/etc/sound
+CODEC=twl6040
+
+/bin/chmod 644 $BASE_PATH/$CODEC/*
+/bin/chmod 644 $BASE_PATH/$CODEC.conf
+
+/bin/chown -R 0:6822 $BASE_PATH/$CODEC
+/bin/chown 0:6822 $BASE_PATH/$CODEC.conf
+
+/bin/ln -s $BASE_PATH/$CODEC $BASE_PATH/default
+/bin/ln -s $BASE_PATH/$CODEC.conf $BASE_PATH/default.conf

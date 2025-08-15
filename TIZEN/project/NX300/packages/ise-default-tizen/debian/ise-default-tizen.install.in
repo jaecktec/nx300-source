@@ -1,0 +1,4 @@
+usr/lib/scim-1.0/1.4.0/Helper/*.help
+usr/lib/scim-1.0/1.4.0/Helper/*.so
+usr/lib/scim-1.0/1.4.0/SetupUI/*.so
+usr/share/*

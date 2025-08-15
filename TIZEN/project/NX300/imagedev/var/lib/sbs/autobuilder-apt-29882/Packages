@@ -1,0 +1,12 @@
+Package: sbs-dummy-dep
+Version: 1.0
+Architecture: all
+Maintainer: Karol Lewandowski <k.lewandowsk@samsung.com>
+Depends: libasound2-dev, libdi-aac-dev, libmmf-internal-dev
+Filename: ./dummy-dep.deb
+Size: 634
+MD5sum: 42ca732704063fe28bcfd1ce444adcb6
+SHA1: 2fa578e184d2d128c635f6a40bd3f46110ef33d2
+SHA256: 6d787033ccd5ac8aa42b064fdea096e28e03cd4889168ac5ae3f5164d98c7b68
+Description: Dummy package created to satisfy build dependencies
+

@@ -1,0 +1,147 @@
+<?xml version="1.0"?>
+<input_mode_table>
+  <mode name="ENGLISH_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_ENGLISH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_ENGLISH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="FRENCH_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_FRENCH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_FRENCH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SPANISH_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_SPANISH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_SPANISH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="ITALIAN_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_ITALIAN.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_ITALIAN.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="PORTUGUESE_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_PORTUGUESE.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_PORTUGUESE.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="GERMAN_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_GERMAN.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_GERMAN.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="KOREAN_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_KOREAN.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_KOREAN.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="ARABIC_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_ARABIC.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_ARABIC.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="FARSI_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_FARSI.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_FARSI.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="URDU_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_URDU.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_URDU.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="HEBREW_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_HEBREW.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_HEBREW.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="CHINESE_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_CHINESE.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_CHINESE.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="RUSSIAN_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_RUSSIAN.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_RUSSIAN.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SYM_QTY_1">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_SYM_1.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SYM_QTY_2">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_SYM_2.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_SYM_2.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="PHONE_3X4">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_TELEPHONE.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="IPv6_3X4_123">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_IPv6_123.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="IPv6_3X4_ABC">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_IPv6_ABC.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="NUMONLY_3X4">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_NUMONLY.xml</portrait>
+      <landscape>LYT_LANDSCAPE_3X4_NUMONLY.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MONTH_3X4">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_MONTH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_3X4_NUM.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="PUNCTUATION_POPUP" dim_window="true">
+    <layouts>
+      <portrait>LYT_PUNCTUATION_POPUP.xml</portrait>
+      <landscape>LYT_PUNCTUATION_POPUP.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MM_POPUP" dim_window="true">
+    <layouts>
+      <portrait>LYT_MM_POPUP_6.xml</portrait>
+      <landscape>LYT_MM_POPUP_6.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="CANGJIE_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_CANGJIE.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_CANGJIE.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="ZHUYIN_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_ZHUYIN.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_ZHUYIN.xml</landscape>
+    </layouts>
+  </mode>
+</input_mode_table>

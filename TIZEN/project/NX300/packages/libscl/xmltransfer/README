@@ -1,0 +1,4 @@
+1. cp ISE/res to res/include
+2. According res/include/mcfresource.h, edit trans_res.h to fit the new res
+3. check if structs have changed
+	1) if structs have changed, you must edit the src file of this struct to generate new xml file

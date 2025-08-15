@@ -1,0 +1,37 @@
+#!/bin/sh
+
+DISPLAY=":0"
+XORG_CONF=" -config /opt/etc/X11/xorg.conf -configdir /opt/etc/X11/xorg.conf.d -logverbose 0 "
+OTHER_OPTIONS="-logfile /dev/null -ac -noreset -r +accessx 0 -nolisten tcp "
+
+if [ ! -e /opt/etc/X11/xorg.conf.d ]; then
+	ln -s /opt/etc/X11/xorg.conf.d.default /opt/etc/X11/xorg.conf.d
+fi
+
+if [ -e ~/.xinitrc ]; then
+	XINITRC=~/.xinitrc
+else
+	XINITRC=/usr/etc/X11/xinitrc
+fi
+
+XSERVER_OPTIONS=" ${DISPLAY} ${OTHER_OPTIONS} ${XORG_CONF} "
+
+if [ "$1" = "--gdb" ]; then
+#	if [ -x /usr/bin/pvrsrvinit ]; then         
+#		pvrsrvinit start                    
+#	fi
+	gdb --args Xorg ${XSERVER_OPTIONS}
+else    
+	if [ "$1" = "--only" ]; then
+#		if [ -x /usr/bin/pvrsrvinit ]; then
+#			pvrsrvinit start
+#		fi
+
+		Xorg ${XSERVER_OPTIONS} &
+		sleep 2
+		udevadm trigger --subsystem-match=input
+	else
+		xinit ${XINITRC} -- /usr/bin/Xorg ${XSERVER_OPTIONS} &
+	fi
+fi    
+

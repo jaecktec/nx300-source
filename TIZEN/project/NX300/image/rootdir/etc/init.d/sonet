@@ -1,0 +1,4 @@
+#!/bin/sh
+dlogutil -v threadtime -f /var/log/libnetwork.log -r 1000 -n 10 network &
+dlogutil -v threadtime -f /var/log/sonet.log -r 1000 -n 10 SONET &
+/usr/bin/sonet &

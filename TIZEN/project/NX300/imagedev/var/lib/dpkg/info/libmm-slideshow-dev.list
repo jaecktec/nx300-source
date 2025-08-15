@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libmm-slideshow.pc
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-slideshow-dev
+/usr/share/doc/libmm-slideshow-dev/changelog.gz
+/usr/include
+/usr/include/libmm-slideshow
+/usr/include/libmm-slideshow/mm_slideshow_type.h
+/usr/include/libmm-slideshow/mm_slideshow_interface.h

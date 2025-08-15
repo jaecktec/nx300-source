@@ -1,0 +1,4 @@
+c04fac045fc5177343b0e80bef8e0240  usr/include/X11/extensions/xf86vm.h
+faa4088b33949f46f2f440a9242c2186  usr/include/X11/extensions/xf86vmproto.h
+71270b39fd56b53bb933048f99b9e776  usr/include/X11/extensions/xf86vmstr.h
+2b7b032970f1a4dbbcb66c08aaa16c86  usr/lib/pkgconfig/xf86vidmodeproto.pc

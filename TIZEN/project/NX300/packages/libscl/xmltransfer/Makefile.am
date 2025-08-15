@@ -1,0 +1,3 @@
+MAINTAINERCLEANFILES	= Makefile.in
+CLEANFILES		= *.bak
+SUBDIRS = src

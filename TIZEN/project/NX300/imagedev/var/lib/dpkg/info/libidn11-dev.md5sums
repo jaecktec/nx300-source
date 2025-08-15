@@ -1,0 +1,17 @@
+b2e5d31e502cdcfbf65e1f0a67fc25ef  usr/include/idn-free.h
+f7b74074ced7df2f4792c55542f1ff4f  usr/include/idn-int.h
+6941686d516ffacef9334cc7f3f87c96  usr/include/idna.h
+59c738be2c9c1ac812a3d6bfb0eec403  usr/include/pr29.h
+26c46ec58371f99855acdb5b04328908  usr/include/punycode.h
+661ffb40ad9c843c5e97f9dfe7fa1c17  usr/include/stringprep.h
+262e4dc8bde15678b55205b0f8c5b0db  usr/include/tld.h
+9d4808002c50e61cd361c525fdf984b7  usr/lib/libidn.a
+072035843828401f9961755889523671  usr/lib/pkgconfig/libidn.pc
+55c00cea09b11759576ca8aec5cfd810  usr/share/doc/libidn11-dev/changelog.Debian.gz
+82f09543e4896f440acb7830211ca6ea  usr/share/doc/libidn11-dev/changelog.gz
+be6aa986eb63eb46ce548efd27b38a68  usr/share/doc/libidn11-dev/examples/README
+8afd6bc9cd05543ca0dd499030c9084b  usr/share/doc/libidn11-dev/examples/example.c
+9d825d2cf2e8f79908ddebb8ed813eb9  usr/share/doc/libidn11-dev/examples/example2.c.gz
+58af009d81c358e56af3eab69ca4b1b5  usr/share/doc/libidn11-dev/examples/example3.c
+eca8f5381efe233f9daddc0e01f0d813  usr/share/doc/libidn11-dev/examples/example4.c
+796b7435f382caa0fd14916a2334aaa2  usr/share/doc/libidn11-dev/examples/example5.c

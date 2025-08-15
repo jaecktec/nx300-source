@@ -1,0 +1,4 @@
+8cfb2bfe7cb7515018a2b67f80c18d88  usr/include/X11/Xdmcp.h
+c18992b04fff204a562b522581757ec8  usr/lib/libXdmcp.a
+aa2f211321319f4e3cdb22063983f335  usr/lib/libXdmcp.la
+755836959ea813b3a155cd204e72fcd3  usr/lib/pkgconfig/xdmcp.pc

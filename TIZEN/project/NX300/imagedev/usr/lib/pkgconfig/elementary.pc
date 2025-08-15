@@ -1,0 +1,12 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: elementary
+Description: Mobile device touchscreen widget library
+Requires.private: ethumb_client efreet >= 1.2.0 efreet-mime >= 1.2.0 efreet-trash >= 1.2.0 edbus >= 1.2.0 ecore-fb >= 1.2.0 ecore-x >= 1.2.0 ecore-con >= 1.2.0 ecore-imf >= 1.2.0 edje >= 1.2.0 ecore-file >= 1.2.0 ecore-evas >= 1.2.0 ecore >= 1.2.0 evas >= 1.2.0 eet >= 1.6.0 eina >= 1.2.0 
+Version: 1.0.99.0
+Libs: -L${libdir} -lelementary -lm -pthread -leet -levas -lrt -lecore -leina -lecore_evas -lecore_file -ledje    -lefreet -lefreet_mime -lefreet_trash   -ledbus -ldbus-1 -lpthread -lrt   -lethumb_client     -lecore_imf   -lecore_con  
+Libs.private: -ldl -lm -pthread -leet -levas -lrt -lecore -leina -lecore_evas -lecore_file -ledje    -lefreet -lefreet_mime -lefreet_trash   -ledbus -ldbus-1 -lpthread -lrt   -lethumb_client     -lecore_imf   -lecore_con  
+Cflags: -I${includedir}/elementary-1 -I/usr/include/eina-1 -I/usr/include/eina-1/eina -I/usr/include/eet-1 -I/usr/include/evas-1 -I/usr/include/pixman-1 -I/usr/include/harfbuzz -I/usr/include/fribidi -I//usr/include -I/usr/include/freetype2 -I/usr/include/ecore-1 -I/usr/include/glib-2.0 -I/usr/lib/glib-2.0/include -I/usr/include/edje-1 -I/usr/include/lua5.1 -I/usr/include/embryo-1    -I/usr/include/efreet-1 -I/usr/include/ecore-1 -I/usr/include/eina-1 -I/usr/include/eina-1/eina -I/usr/include/eet-1 -I/usr/include/glib-2.0 -I/usr/lib/glib-2.0/include   -I/usr/include/e_dbus-1 -I/usr/include/dbus-1.0 -I/usr/lib/dbus-1.0/include -I/usr/include/ecore-1 -I/usr/include/eina-1 -I/usr/include/eina-1/eina -I/usr/include/glib-2.0 -I/usr/lib/glib-2.0/include   -I/usr/include/ethumb-1     -I/usr/include/ecore-1 -I/usr/include/eina-1 -I/usr/include/eina-1/eina -I/usr/include/glib-2.0 -I/usr/lib/glib-2.0/include   -I/usr/include/ecore-1 -I/usr/include/eina-1 -I/usr/include/eina-1/eina -I/usr/include/glib-2.0 -I/usr/lib/glib-2.0/include  

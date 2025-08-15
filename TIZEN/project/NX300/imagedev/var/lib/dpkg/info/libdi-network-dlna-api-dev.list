@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/di-network-dlna-api.pc
+/usr/include
+/usr/include/dlna-api
+/usr/include/dlna-api/Dlna.h
+/usr/include/dlna-api/Dlna_response.h
+/usr/include/dlna-api/Dlna_RVF_interface.h
+/usr/include/dlna-api/tcpExample.h
+/usr/include/dlna-api/Dlna_interface.h
+/usr/include/dlna-api/Dlna_SelectivePush.h
+/usr/include/dlna-api/Dlna_RVF_Features.h

@@ -1,0 +1,108 @@
+<?xml version="1.0"?>
+<layout direction="landscape" width="454" height="212" name="POPUP_EMOTICON" style="popup">
+  <image_path>
+    <button_normal>textinput_popup_bg2.png</button_normal>
+  </image_path>
+  <row x="5" y="5" key_width="88" key_height="100">
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="5" y="5" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>:-[</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_bg_Popup.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">04_B09_key_btn_press.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="95" y="5" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>o:-)</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_bg_Popup.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">04_B09_key_btn_press.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="183" y="5" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>:-\</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_bg_Popup.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">04_B09_key_btn_press.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="271" y="5" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>:'(</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_bg_Popup.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">04_B09_key_btn_press.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="361" y="5" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>:-D</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_bg_Popup.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">04_B09_key_btn_press.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="5" y="107" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>:-)</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_bg_Popup.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">04_B09_key_btn_press.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="95" y="107" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>;-)</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_bg_Popup.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">04_B09_key_btn_press.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="183" y="107" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>:-(</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_bg_Popup.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">04_B09_key_btn_press.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="271" y="107" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>:-P</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_bg_Popup.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">04_B09_key_btn_press.png</rec>
+      </background_image>
+    </key>
+    <key key_type="string" use_magnifier="true" longkey_magnifier="true" x="359" y="107" label_type="PUNCTUATION_POPUP">
+      <label>
+        <rec>:-O</rec>
+      </label>
+      <background_image>
+        <rec button="normal">B09_bg_Popup.png</rec>
+        <rec button="pressed">B09_key_btn_press.png</rec>
+        <rec button="disabled">04_B09_key_btn_press.png</rec>
+      </background_image>
+    </key>
+  </row>
+</layout>

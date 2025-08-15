@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${prefix}/lib
+includedir=${prefix}/include/firmware
+
+Name: firmware-upgrade
+Description: SLP Firmware Upgrade Package
+Version: $VERSION
+Libs: -L${libdir} -lfirmware-upgrade
+Libs.private: 
+Cflags: -I${includedir}
+

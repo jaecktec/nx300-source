@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include/libwifi-sns
+
+Name: libwifi-sns
+Description: Photo upload and wifi package
+Requires: libasl logutil libmm-photo libfilelistmanagement libssl
+Version: 1.0.0
+Libs: -L${libdir} -lwifi-sns
+
+Cflags: -I${includedir}

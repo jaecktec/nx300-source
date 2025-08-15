@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Shafin kuskure"
+
+msgid "Web page temporarily not available"
+msgstr "Babu Shafin yanar gizo na wucin gadi"
+
+msgid "Web page not available"
+msgstr "Ba shafin yanar gizo"
+
+msgid "Failed to load frames"
+msgstr "An kasa loda firam-firam"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "A yayin dawo da Shafin yanar gizo %s, kuskuren da yake tafe ya auku."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "An gagara dawo da Shafin yanar gizo. (Ƙila an ɗan tsayar da Shafin yanar gizo na wucin-gadi ko an matsar da shi zuwa wani sabon URL)"
+
+msgid "The most likely cause is given below"
+msgstr "An bayar da abin da ake ganin ya haddasa a ƙasa"
+
+msgid "Network connection not established normally"
+msgstr "Ba a ƙaddamar da haɗin hanyar sadarwa daidai ba"
+
+msgid "Check Web page URL"
+msgstr "Bincika URL na Shafin yanar gizo"
+
+msgid "Reload Web page later"
+msgstr "Sake loda Shafin yanar gizo daga baya"
+

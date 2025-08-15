@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${prefix}/lib
+includedir=${prefix}/include/hdmi_cec
+
+Name: libhdmi-cec
+Description: HDMI CEC package
+Version: $VERSION
+Libs: -L${libdir} -lhdmi-cec
+Libs.private: 
+Cflags: -I${includedir}
+

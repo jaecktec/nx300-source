@@ -1,0 +1,14 @@
+dd106d3cd641bb9782d631512ba55c13  usr/lib/engines/lib4758cca.so
+5d57cbc5dbe5286f974123ae7f70061b  usr/lib/engines/libaep.so
+ae251a116a6433064bf4cc98291c85ba  usr/lib/engines/libatalla.so
+3d59c292123f4e7ccd3372821330d078  usr/lib/engines/libcapi.so
+8c017380bdcb0fca528c52eba2f4df53  usr/lib/engines/libchil.so
+fbbf64613a53e032e5808a0b5f75f465  usr/lib/engines/libcswift.so
+b62630b9de368ad6bdedc7b50df884b8  usr/lib/engines/libgmp.so
+f73c01e882da8e5a227a81ebf2c580a9  usr/lib/engines/libgost.so
+15d6604eb6f2092d5d49ca0587e6d5f7  usr/lib/engines/libnuron.so
+6a22748f2f76633f932d97b5187ed101  usr/lib/engines/libpadlock.so
+c36b6a8d263d9c4d236d7302c3b252cf  usr/lib/engines/libsureware.so
+0c74432b6ef5ebc17f14229aed653edf  usr/lib/engines/libubsec.so
+5142d592b48b6ff2cec37fe702a63722  usr/lib/libcrypto.so.1.0.0
+a1add3becdf55957be5b5d99b1f42c14  usr/lib/libssl.so.1.0.0

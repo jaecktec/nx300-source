@@ -1,0 +1,5 @@
+2e6bf46d66e8f55c8c1105f8a3c51dd1  usr/include/libdcm/CFLFileListDB.h
+30d232d8643183d14dbb6bef22cb610d  usr/include/libdcm/SLPDCM.h
+4c61a7ece905f99f72bb9041931fe148  usr/include/libdcm/dcm.h
+e7969b4362edc0887b18b874cafda24d  usr/lib/pkgconfig/libDCM.pc
+31e26f8fd2d5ec522723f51f0049b975  usr/share/doc/libdcm-dev/changelog.Debian.gz

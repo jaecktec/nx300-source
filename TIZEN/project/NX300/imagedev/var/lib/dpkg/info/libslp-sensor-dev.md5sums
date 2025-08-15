@@ -1,0 +1,14 @@
+c349213ed64b3503473ea914ebb4fba9  usr/include/sensor/sensor.h
+8fe7fa2f4dcefadc796e3dafdb68bc67  usr/include/sensor/sensor_accel.h
+fc245c44829db0d70f53181ba01dbd06  usr/include/sensor/sensor_barometer.h
+ac751a9b9315cd9d5635cb1908e8f1bb  usr/include/sensor/sensor_fusion.h
+a878606f0646b617467be417747e3ceb  usr/include/sensor/sensor_geomag.h
+29f1ed681001d58224fd2be05d93d750  usr/include/sensor/sensor_gyro.h
+2f4ffd04bed921e6c20ff79f21471cc6  usr/include/sensor/sensor_light.h
+1c443b82ce82ff72507eb1bbc08891c9  usr/include/sensor/sensor_motion.h
+61803965fb5e2ada1c6b02a334cba9af  usr/include/sensor/sensor_proxi.h
+7b9bcf981c6fba4df56bd41e158da0c4  usr/include/sensor/sensor_thermometer.h
+dd31ce357f5d003e0252a75bd8244d10  usr/lib/pkgconfig/sensor.pc
+67120f4af4ba27076762a1218c2f8148  usr/share/doc/libslp-sensor-dev/CMakeLists.txt
+e925bb0592e19b0db7ab82f6a3629551  usr/share/doc/libslp-sensor-dev/buildinfo.gz
+5c8e8c15cab0fd2988d18c11ce56dc49  usr/share/doc/libslp-sensor-dev/changelog.Debian.gz

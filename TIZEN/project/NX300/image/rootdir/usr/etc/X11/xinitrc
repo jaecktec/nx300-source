@@ -1,0 +1,63 @@
+#!/bin/sh
+
+/usr/bin/scim -d&
+
+#if [ ! -e /etc/.hib_capturing ]; then
+#/usr/bin/system_server &
+#fi
+
+/usr/bin/isf-panel-efl &
+
+
+# Link .e
+if [ ! -d ${HOME}/.e ]; then
+	ln -s /opt/home/root/.e ${HOME}/.e
+fi
+
+
+udevadm trigger --subsystem-match=input
+
+#multitouch command line for 3 fingers
+if [ -x /usr/bin/multitouchctl ]; then
+	/usr/bin/multitouchctl 3
+fi
+
+# Remapping the keycodes to our key-symbols
+if [ -x /usr/bin/xmodmap ]; then
+	if [ -e ~/.Xmodmap ]; then
+		xmodmap ~/.Xmodmap
+	else
+		xmodmap /opt/etc/X11/Xmodmap
+	fi
+fi
+
+
+xset r off &
+
+if ! [ -e /tmp/alaunch ]; then
+	/etc/rc.d/init.d/launchpad_run
+fi
+
+if [ "$HIB" != "a" ]; then
+    if [ -e /inited ]; then
+        ubiattach -p /dev/mtd6 -d 1
+        if [ $? -ne 0 ]
+        then
+            echo "[E] Error in ubi attach !!"
+            exit
+        else
+            echo "[S] ubi attach passed "
+        fi
+        mount -t ubifs /dev/ubi1_0 /mnt/ubi1/
+        if [ $? -ne 0 ]
+        then
+            echo "[E] Error in mount ubi volume !!"
+            exit
+        else
+            echo "[S] mount ubi volume passed "
+        fi
+    fi
+
+fi
+/usr/bin/enlightenment_start -profile samsung -i-really-know-what-i-am-doing-and-accept-full-responsibility-for-it
+

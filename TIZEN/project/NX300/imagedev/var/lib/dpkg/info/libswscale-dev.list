@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/include
+/usr/include/libswscale
+/usr/include/libswscale/swscale.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libswscale-dev
+/usr/share/doc/libswscale-dev/copyright
+/usr/share/doc/libswscale-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libswscale.pc

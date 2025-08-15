@@ -1,0 +1,5 @@
+'Mic Capture Switch':1:0
+'BTHeadset Swtich':1:0
+'Earpiece Playback Switch':1:0
+'Headset Playback Switch':2:0,0
+'Speaker Playback Swtich':2,0,0

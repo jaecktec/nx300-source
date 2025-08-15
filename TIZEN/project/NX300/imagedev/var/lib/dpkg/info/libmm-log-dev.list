@@ -1,0 +1,10 @@
+/.
+/usr
+/usr/include
+/usr/include/mm_log
+/usr/include/mm_log/mm_log.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-log-dev
+/usr/share/doc/libmm-log-dev/copyright
+/usr/share/doc/libmm-log-dev/changelog.Debian.gz

@@ -1,0 +1,222 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index d8d15b6..a7739cd 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,19 @@
++2011-07-15  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [EFL] Introduce AssertMatchcingEnums.cpp.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Remove switch statement which convert EWK_TOUCH_PointType enum values to
++        WebCore::PlatformTouchPoint::State enum values.
++        Newly added AssertMatchingEnums.cpp assure that they are equal.
++
++        Reviewed by NOBODY (OOPS!).
++
++        No new tests because no change in functionality.
++
++        * platform/efl/PlatformTouchEventEfl.cpp:
++        (WebCore::PlatformTouchEvent::PlatformTouchEvent):
++
+ 2011-07-15  Jon Honeycutt  <jhoneycutt@apple.com>
+ 
+         Build fix. Unreviewed.
+diff --git a/Source/WebCore/platform/efl/PlatformTouchEventEfl.cpp b/Source/WebCore/platform/efl/PlatformTouchEventEfl.cpp
+index 80dfe6f..d82dd63 100644
+--- a/Source/WebCore/platform/efl/PlatformTouchEventEfl.cpp
++++ b/Source/WebCore/platform/efl/PlatformTouchEventEfl.cpp
+@@ -47,23 +47,7 @@ PlatformTouchEvent::PlatformTouchEvent(Eina_List* points, const IntPoint pos, To
+         Ewk_Touch_Point* p = static_cast<Ewk_Touch_Point*>(point);
+         IntPoint pnt = IntPoint(p->x - pos.x(), p->y - pos.y());
+ 
+-        PlatformTouchPoint::State state = PlatformTouchPoint::TouchPressed;
+-        switch (p->state) {
+-        case EWK_TOUCH_POINT_PRESSED:
+-            state = PlatformTouchPoint::TouchPressed;
+-            break;
+-        case EWK_TOUCH_POINT_RELEASED:
+-            state = PlatformTouchPoint::TouchReleased;
+-            break;
+-        case EWK_TOUCH_POINT_MOVED:
+-            state = PlatformTouchPoint::TouchMoved;
+-            break;
+-        case EWK_TOUCH_POINT_CANCELLED:
+-            state = PlatformTouchPoint::TouchCancelled;
+-            break;
+-        }
+-
+-        m_touchPoints.append(PlatformTouchPoint(p->id, pnt, state));
++        m_touchPoints.append(PlatformTouchPoint(p->id, pnt, static_cast<PlatformTouchPoint::State>(p->state)));
+     }
+ 
+     // FIXME: We don't support metaState for now.
+diff --git a/Source/WebKit/efl/CMakeListsEfl.txt b/Source/WebKit/efl/CMakeListsEfl.txt
+index 5a879ca..11e68b3 100644
+--- a/Source/WebKit/efl/CMakeListsEfl.txt
++++ b/Source/WebKit/efl/CMakeListsEfl.txt
+@@ -49,6 +49,7 @@ IF (WTF_USE_PANGO)
+ ENDIF ()
+ 
+ LIST(APPEND WebKit_SOURCES
++    efl/WebCoreSupport/AssertMatchingEnums.cpp
+     efl/WebCoreSupport/ChromeClientEfl.cpp
+     efl/WebCoreSupport/DeviceOrientationClientEfl.cpp
+     efl/WebCoreSupport/DeviceMotionClientEfl.cpp
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 83a57d5..67fb646 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,21 @@
++2011-07-15  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [EFL] Introduce AssertMatchcingEnums.cpp.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Add AssertMatchingEnums.cpp to assert that various WebKit API enum values
++        match to WebCore defined enum values.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * CMakeListsEfl.txt: add AssertMathingEnums.cpp.
++        * WebCoreSupport/AssertMatchingEnums.cpp: Added.
++        * ewk/ewk_frame.cpp:
++        (ewk_frame_feed_touch_event): remove switch statement which convert WebKit
++        API enum value to WebCore defined enum value.
++        (ewk_frame_text_selection_type_get): Ditto.
++        * ewk/ewk_frame.h: fix order of enum values.
++
+ 2011-07-15  Dan Bernstein  <mitz@apple.com>
+ 
+         REGRESSION: Mouse cursor doesn’t hide when full screen video HUD hides
+diff --git a/Source/WebKit/efl/WebCoreSupport/AssertMatchingEnums.cpp b/Source/WebKit/efl/WebCoreSupport/AssertMatchingEnums.cpp
+new file mode 100644
+index 0000000..828633e
+--- /dev/null
++++ b/Source/WebKit/efl/WebCoreSupport/AssertMatchingEnums.cpp
+@@ -0,0 +1,51 @@
++/*
++ *  Copyright (C) 2011 Samsung Electronics.
++ *
++ *  This library is free software; you can redistribute it and/or
++ *  modify it under the terms of the GNU Lesser General Public
++ *  License as published by the Free Software Foundation; either
++ *  version 2 of the License, or (at your option) any later version.
++ *
++ *  This library is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ *  Lesser General Public License for more details.
++ *
++ *  You should have received a copy of the GNU Lesser General Public
++ *  License along with this library; if not, write to the Free Software
++ *  Foundation, Inc., 51 Franklin Street, Fifth Floor, Boston, MA  02110-1301  USA
++ */
++
++// Use this file to assert that various WebKit API enum values continue
++// matching WebCore defined enum values.
++
++#include "config.h"
++
++#include "VisibleSelection.h"
++#include "ewk_frame.h"
++
++#if ENABLE(TOUCH_EVENTS)
++#include "PlatformTouchEvent.h"
++#include "PlatformTouchPoint.h"
++#endif
++
++#define COMPILE_ASSERT_MATCHING_ENUM(webkit_name, webcore_name) \
++    COMPILE_ASSERT(int(webkit_name) == int(WebCore::webcore_name), mismatching_enums)
++
++#if ENABLE(TOUCH_EVENTS)
++COMPILE_ASSERT_MATCHING_ENUM(EWK_TOUCH_START, TouchStart);
++COMPILE_ASSERT_MATCHING_ENUM(EWK_TOUCH_END, TouchEnd);
++COMPILE_ASSERT_MATCHING_ENUM(EWK_TOUCH_MOVE, TouchMove);
++COMPILE_ASSERT_MATCHING_ENUM(EWK_TOUCH_CANCEL, TouchCancel);
++
++COMPILE_ASSERT_MATCHING_ENUM(EWK_TOUCH_POINT_RELEASED, PlatformTouchPoint::TouchReleased);
++COMPILE_ASSERT_MATCHING_ENUM(EWK_TOUCH_POINT_PRESSED, PlatformTouchPoint::TouchPressed);
++COMPILE_ASSERT_MATCHING_ENUM(EWK_TOUCH_POINT_MOVED, PlatformTouchPoint::TouchMoved);
++COMPILE_ASSERT_MATCHING_ENUM(EWK_TOUCH_POINT_STATIONARY, PlatformTouchPoint::TouchStationary);
++COMPILE_ASSERT_MATCHING_ENUM(EWK_TOUCH_POINT_CANCELLED, PlatformTouchPoint::TouchCancelled);
++COMPILE_ASSERT_MATCHING_ENUM(EWK_TOUCH_POINT_END, PlatformTouchPoint::TouchStateEnd);
++#endif
++
++COMPILE_ASSERT_MATCHING_ENUM(EWK_TEXT_SELECTION_NONE, VisibleSelection::NoSelection);
++COMPILE_ASSERT_MATCHING_ENUM(EWK_TEXT_SELECTION_CARET, VisibleSelection::CaretSelection);
++COMPILE_ASSERT_MATCHING_ENUM(EWK_TEXT_SELECTION_RANGE, VisibleSelection::RangeSelection);
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.cpp b/Source/WebKit/efl/ewk/ewk_frame.cpp
+index 85834cd..93e7598 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.cpp
++++ b/Source/WebKit/efl/ewk/ewk_frame.cpp
+@@ -1392,25 +1392,7 @@ Eina_Bool ewk_frame_feed_touch_event(Evas_Object* o, Ewk_Touch_Event_Type action
+     Evas_Coord x, y;
+     evas_object_geometry_get(sd->view, &x, &y, 0, 0);
+ 
+-    WebCore::TouchEventType type = WebCore::TouchStart;
+-    switch (action) {
+-    case EWK_TOUCH_START:
+-        type = WebCore::TouchStart;
+-        break;
+-    case EWK_TOUCH_END:
+-        type = WebCore::TouchEnd;
+-        break;
+-    case EWK_TOUCH_MOVE:
+-        type = WebCore::TouchMove;
+-        break;
+-    case EWK_TOUCH_CANCEL:
+-        type = WebCore::TouchCancel;
+-        break;
+-    default:
+-        return EINA_FALSE;
+-    }
+-
+-    WebCore::PlatformTouchEvent te(points, WebCore::IntPoint(x, y), type, metaState);
++    WebCore::PlatformTouchEvent te(points, WebCore::IntPoint(x, y), static_cast<WebCore::TouchEventType>(action), metaState);
+     ret = sd->frame->eventHandler()->handleTouchEvent(te);
+ #endif
+     return ret;
+@@ -1540,14 +1522,7 @@ Ewk_Text_Selection_Type ewk_frame_text_selection_type_get(Evas_Object *o)
+     if (!controller)
+         return EWK_TEXT_SELECTION_NONE;
+ 
+-    switch (controller->selectionType()) {
+-    case WebCore::VisibleSelection::CaretSelection:
+-        return EWK_TEXT_SELECTION_CARET;
+-    case WebCore::VisibleSelection::RangeSelection:
+-        return EWK_TEXT_SELECTION_RANGE;
+-    default:
+-        return EWK_TEXT_SELECTION_NONE;
+-    }
++    return static_cast<Ewk_Text_Selection_Type>(controller->selectionType());
+ }
+ 
+ /* internal methods ****************************************************/
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.h b/Source/WebKit/efl/ewk/ewk_frame.h
+index d67443c..17980fd 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.h
++++ b/Source/WebKit/efl/ewk/ewk_frame.h
+@@ -131,17 +131,19 @@ struct _Ewk_Hit_Test {
+ /// Represents actions of touch events.
+ typedef enum {
+     EWK_TOUCH_START,
+-    EWK_TOUCH_END,
+     EWK_TOUCH_MOVE,
++    EWK_TOUCH_END,
+     EWK_TOUCH_CANCEL
+ } Ewk_Touch_Event_Type;
+ 
+ /// Represents states of touch events.
+ typedef enum {
+-    EWK_TOUCH_POINT_PRESSED,
+     EWK_TOUCH_POINT_RELEASED,
++    EWK_TOUCH_POINT_PRESSED,
+     EWK_TOUCH_POINT_MOVED,
+-    EWK_TOUCH_POINT_CANCELLED
++    EWK_TOUCH_POINT_STATIONARY,
++    EWK_TOUCH_POINT_CANCELLED,
++    EWK_TOUCH_POINT_END
+ } Ewk_Touch_Point_Type;
+ 
+ /// Creates a type name for _Ewk_Touch_Point.

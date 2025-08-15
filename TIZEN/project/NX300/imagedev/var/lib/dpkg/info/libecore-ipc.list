@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libecore-ipc
+/usr/share/doc/libecore-ipc/README
+/usr/share/doc/libecore-ipc/buildinfo.gz
+/usr/share/doc/libecore-ipc/NEWS.gz
+/usr/share/doc/libecore-ipc/copyright
+/usr/share/doc/libecore-ipc/AUTHORS
+/usr/share/doc/libecore-ipc/changelog.gz
+/usr/lib
+/usr/lib/libecore_ipc.so.1.2.0
+/usr/lib/libecore_ipc.so.1

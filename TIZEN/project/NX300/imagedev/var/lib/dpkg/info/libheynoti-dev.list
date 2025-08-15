@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/include
+/usr/include/heynoti
+/usr/include/heynoti/SLP_Heynoti_PG.h
+/usr/include/heynoti/heynoti.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libheynoti-dev
+/usr/share/doc/libheynoti-dev/CMakeLists.txt
+/usr/share/doc/libheynoti-dev/changelog.Debian.gz
+/usr/sbin
+/usr/bin
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/heynoti.pc
+/usr/lib/libheynoti.so

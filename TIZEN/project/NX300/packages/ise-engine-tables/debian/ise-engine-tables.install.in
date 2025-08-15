@@ -1,0 +1,5 @@
+usr/bin/*
+usr/lib/scim-1.0/1.4.0/IMEngine/*
+usr/share/locale/*
+usr/share/man/*
+usr/share/scim/icons/table.png

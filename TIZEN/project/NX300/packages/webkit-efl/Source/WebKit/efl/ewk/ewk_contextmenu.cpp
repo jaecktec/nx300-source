@@ -1,0 +1,491 @@
+/*
+    Copyright (C) 2010 ProFUSION embedded systems
+    Copyright (C) 2010 Samsung Electronics
+
+    This library is free software; you can redistribute it and/or
+    modify it under the terms of the GNU Library General Public
+    License as published by the Free Software Foundation; either
+    version 2 of the License, or (at your option) any later version.
+
+    This library is distributed in the hope that it will be useful,
+    but WITHOUT ANY WARRANTY; without even the implied warranty of
+    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+    Library General Public License for more details.
+
+    You should have received a copy of the GNU Library General Public License
+    along with this library; see the file COPYING.LIB.  If not, write to
+    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+    Boston, MA 02110-1301, USA.
+*/
+
+#include "config.h"
+#include "ewk_contextmenu.h"
+
+#include "ContextMenu.h"
+#include "ContextMenuController.h"
+#include "ContextMenuItem.h"
+#include "EWebKit.h"
+#include "ewk_private.h"
+#include <Eina.h>
+#include <eina_safety_checks.h>
+#include <wtf/text/CString.h>
+
+#if ENABLE(TIZEN_INSTALL_CONTENT)
+#include "ContextMenuClient.h"
+#include "HTMLImageElement.h"
+#include "InstallContentClientEfl.h"
+#endif
+
+#if ENABLE(TIZEN_WEBKIT_PASTEBOARD)
+#include "Pasteboard.h"
+#include <Elementary.h>
+#endif
+
+/**
+ * \struct  _Ewk_Context_Menu
+ * @brief   Contains the context menu data.
+ */
+struct _Ewk_Context_Menu {
+    unsigned int __ref; /**< the reference count of the object */
+#if ENABLE(CONTEXT_MENUS)
+    WebCore::ContextMenuController* controller; /**< the WebCore's object which is responsible for the context menu */
+#endif
+    Evas_Object* view; /**< the view object */
+
+    Eina_List* items; /**< the list of items */
+};
+
+/**
+ * \struct  _Ewk_Context_Menu_Item
+ * @brief   Represents one item of the context menu object.
+ */
+struct _Ewk_Context_Menu_Item {
+    Ewk_Context_Menu_Item_Type type; /**< contains the type of the item */
+    Ewk_Context_Menu_Action action; /**< contains the action of the item */
+
+    const char* title; /**< contains the title of the item */
+    Ewk_Context_Menu* submenu; /**< contains the pointer to the submenu of the item */
+#if ENABLE(TIZEN_CONTEXT_MENU) /* Restore ContextMenuClientEfl */
+    /// contains the pointer to the parent menu of the item
+    Ewk_Context_Menu* parentmenu;
+#endif
+
+    bool checked : 1;
+    bool enabled : 1;
+};
+
+#if ENABLE(TIZEN_WEBKIT_PASTEBOARD)
+static Eina_Bool
+_paste_data_cb(void* callbackData, Evas_Object* ewkView, Elm_Selection_Data* selectionData)
+{
+    if (!selectionData || selectionData->len <= 0 || !callbackData)
+        return EINA_FALSE;
+
+    String pasteData = String::fromUTF8(static_cast<const char*>(selectionData->data));
+    Ewk_Context_Menu* menu = static_cast<Ewk_Context_Menu*>(callbackData);
+
+    if (selectionData->format == ELM_SEL_FORMAT_TEXT) {
+        WebCore::ContextMenuAction action = WebCore::ContextMenuItemTagPaste;
+        WebCore::ContextMenuItemType type = WebCore::ActionType;
+
+        WebCore::ContextMenuItem core(type, action, WTF::String());
+
+        WebCore::Pasteboard::generalPasteboard()->setDataWithType(pasteData, WebCore::Pasteboard::PlainText);
+        // TEXT selection type is either only type we requested or a last one, so we call contextMenuItemSelected here.
+        menu->controller->contextMenuItemSelected(&core);
+    } else {
+        if (selectionData->format == ELM_SEL_FORMAT_HTML) {
+            // For HTML selection type first we fill Markup data and then request for TEXT selection type as PlainText may be needed
+            // when Pasteboard cannot create a fragment using Markup data. Then Pasteboard tries to utilize plain text data.
+            WebCore::Pasteboard::generalPasteboard()->setDataWithType(pasteData, WebCore::Pasteboard::Markup);
+            elm_cnp_selection_get(elm_object_parent_widget_get(menu->view), ELM_SEL_TYPE_CLIPBOARD,
+                    static_cast<Elm_Sel_Format>(ELM_SEL_FORMAT_TEXT), _paste_data_cb, menu);
+        } else if (selectionData->format == ELM_SEL_FORMAT_IMAGE)
+            // For IMAGE selection type we do not need TEXT selection type data.
+            ewk_view_paste_image(menu->view, static_cast<const char*>(selectionData->data));
+    }
+
+    return EINA_TRUE;
+}
+#endif
+
+void ewk_context_menu_ref(Ewk_Context_Menu* menu)
+{
+    EINA_SAFETY_ON_NULL_RETURN(menu);
+    menu->__ref++;
+}
+
+void ewk_context_menu_unref(Ewk_Context_Menu* menu)
+{
+    EINA_SAFETY_ON_NULL_RETURN(menu);
+    void* item;
+
+    if (--menu->__ref)
+        return;
+
+    EINA_LIST_FREE(menu->items, item)
+        ewk_context_menu_item_free(static_cast<Ewk_Context_Menu_Item*>(item));
+
+    free(menu);
+}
+
+Eina_Bool ewk_context_menu_destroy(Ewk_Context_Menu* menu)
+{
+#if ENABLE(CONTEXT_MENUS)
+    EINA_SAFETY_ON_NULL_RETURN_VAL(menu, false);
+    EINA_SAFETY_ON_NULL_RETURN_VAL(menu->controller, false);
+    menu->controller->clearContextMenu();
+    return true;
+#else
+    return false;
+#endif
+}
+
+const Eina_List* ewk_context_menu_item_list_get(const Ewk_Context_Menu* menu)
+{
+    EINA_SAFETY_ON_NULL_RETURN_VAL(menu, 0);
+
+    return menu->items;
+}
+
+Ewk_Context_Menu_Item* ewk_context_menu_item_new(Ewk_Context_Menu_Item_Type type,
+                                                 Ewk_Context_Menu_Action action, Ewk_Context_Menu* submenu,
+#if ENABLE(TIZEN_CONTEXT_MENU)
+                                                 Ewk_Context_Menu* parentmenu,
+#endif
+                                                 const char* title, Eina_Bool checked, Eina_Bool enabled)
+{
+    Ewk_Context_Menu_Item* item = static_cast<Ewk_Context_Menu_Item*>(malloc(sizeof(*item)));
+    if (!item)
+        return 0;
+
+    item->type = type;
+    item->action = action;
+    item->title = eina_stringshare_add(title);
+    item->submenu = submenu;
+#if ENABLE(TIZEN_CONTEXT_MENU)
+    item->parentmenu=parentmenu;
+#endif
+    item->checked = checked;
+    item->enabled = enabled;
+
+    return item;
+}
+
+Eina_Bool ewk_context_menu_item_select(Ewk_Context_Menu* menu, Ewk_Context_Menu_Item* item)
+{
+#if ENABLE(CONTEXT_MENUS)
+    EINA_SAFETY_ON_NULL_RETURN_VAL(menu, false);
+    EINA_SAFETY_ON_NULL_RETURN_VAL(item, false);
+    WebCore::ContextMenuAction action = static_cast<WebCore::ContextMenuAction>(item->action);
+    WebCore::ContextMenuItemType type = static_cast<WebCore::ContextMenuItemType>(item->type);
+
+#if ENABLE(TIZEN_WEBKIT_PASTEBOARD)
+    if (action == WebCore::ContextMenuItemTagPaste) {
+        WebCore::Pasteboard::generalPasteboard()->setDataWithType("", WebCore::Pasteboard::PlainText);
+        WebCore::Pasteboard::generalPasteboard()->setDataWithType("", WebCore::Pasteboard::Markup);
+
+        WebCore::Frame* frame = ewk_frame_core_get(ewk_view_frame_focused_get(menu->view));
+        // Paste can be performed only in focused editable areas.
+        if (frame && frame->selection()) {
+            if (frame->selection()->isContentRichlyEditable()) {
+                // For richly editable input fields first we call for data HTML or IMAGE selection type
+                // then in callback function we call for TEXT selection type.
+                elm_cnp_selection_get(elm_object_parent_widget_get(menu->view), ELM_SEL_TYPE_CLIPBOARD,
+                        static_cast<Elm_Sel_Format>(ELM_SEL_FORMAT_HTML | ELM_SEL_FORMAT_IMAGE), _paste_data_cb, menu);
+            } else
+                // For plain text input fields we call only for TEXT selection type.
+                elm_cnp_selection_get(elm_object_parent_widget_get(menu->view), ELM_SEL_TYPE_CLIPBOARD,
+                        static_cast<Elm_Sel_Format>(ELM_SEL_FORMAT_TEXT), _paste_data_cb, menu);
+        }
+
+        return true;
+    }
+#endif
+
+    // Don't care about title and submenu as they're not used after this point.
+    WebCore::ContextMenuItem core(type, action, WTF::String());
+    menu->controller->contextMenuItemSelected(&core);
+    return true;
+#else
+    return false;
+#endif
+}
+
+void ewk_context_menu_item_free(Ewk_Context_Menu_Item* item)
+{
+    EINA_SAFETY_ON_NULL_RETURN(item);
+
+    eina_stringshare_del(item->title);
+    free(item);
+}
+
+Ewk_Context_Menu_Item_Type ewk_context_menu_item_type_get(const Ewk_Context_Menu_Item* item)
+{
+    EINA_SAFETY_ON_NULL_RETURN_VAL(item, EWK_ACTION_TYPE);
+    return item->type;
+}
+
+Eina_Bool ewk_context_menu_item_type_set(Ewk_Context_Menu_Item* item, Ewk_Context_Menu_Item_Type type)
+{
+    EINA_SAFETY_ON_NULL_RETURN_VAL(item, false);
+    item->type = type;
+    return true;
+}
+
+Ewk_Context_Menu_Action ewk_context_menu_item_action_get(const Ewk_Context_Menu_Item* item)
+{
+    EINA_SAFETY_ON_NULL_RETURN_VAL(item, EWK_CONTEXT_MENU_ITEM_TAG_NO_ACTION);
+    return item->action;
+}
+
+Eina_Bool ewk_context_menu_item_action_set(Ewk_Context_Menu_Item* item, Ewk_Context_Menu_Action action)
+{
+    EINA_SAFETY_ON_NULL_RETURN_VAL(item, false);
+    item->action = action;
+    return true;
+}
+
+const char* ewk_context_menu_item_title_get(const Ewk_Context_Menu_Item* item)
+{
+    EINA_SAFETY_ON_NULL_RETURN_VAL(item, 0);
+    return item->title;
+}
+
+const char* ewk_context_menu_item_title_set(Ewk_Context_Menu_Item* item, const char* title)
+{
+    EINA_SAFETY_ON_NULL_RETURN_VAL(item, 0);
+    eina_stringshare_replace(&item->title, title);
+    return item->title;
+}
+
+Eina_Bool ewk_context_menu_item_checked_get(const Ewk_Context_Menu_Item* item)
+{
+    EINA_SAFETY_ON_NULL_RETURN_VAL(item, false);
+    return item->checked;
+}
+
+Eina_Bool ewk_context_menu_item_checked_set(Ewk_Context_Menu_Item* item, Eina_Bool checked)
+{
+    EINA_SAFETY_ON_NULL_RETURN_VAL(item, false);
+    item->checked = checked;
+    return true;
+}
+
+Eina_Bool ewk_context_menu_item_enabled_get(const Ewk_Context_Menu_Item* item)
+{
+    EINA_SAFETY_ON_NULL_RETURN_VAL(item, false);
+    return item->enabled;
+}
+
+Eina_Bool ewk_context_menu_item_enabled_set(Ewk_Context_Menu_Item* item, Eina_Bool enabled)
+{
+    EINA_SAFETY_ON_NULL_RETURN_VAL(item, false);
+    item->enabled = enabled;
+    return true;
+}
+
+/**
+ * Gets the parent menu of the item object.
+ *
+ * @param o the item of the context menu to get the parent menu
+ * @return the parent context menu of the item or @c 0 if error occured
+ */
+Ewk_Context_Menu* ewk_context_menu_item_parent_get(Ewk_Context_Menu_Item* o)
+{
+#if ENABLE(TIZEN_CONTEXT_MENU)
+    EINA_SAFETY_ON_NULL_RETURN_VAL(o, EINA_FALSE);
+    return o->parentmenu;
+#else
+    return 0;
+#endif
+}
+
+int ewk_context_menu_cached_image_save(Ewk_Context_Menu* menu, const char* imageName)
+{
+#if ENABLE(TIZEN_INSTALL_CONTENT)
+    EINA_SAFETY_ON_NULL_RETURN_VAL(menu, 0);
+    WebCore::Page* page = EWKPrivate::corePage(menu->view);
+    WebCore::InstallContentClient* installContentClient = page->installContentClient();
+    int result = installContentClient->saveImage(imageName);
+    installContentClient->setHTMLImageElement(0);
+    installContentClient->removeImageFromTempDir(imageName);
+    return result;
+#else
+   LOG_ERROR("TIZEN_INSTALL_CONTENT is disabled. \n");
+#endif
+}
+
+
+/* internal methods ****************************************************/
+
+#if ENABLE(CONTEXT_MENUS)
+/**
+ * @internal
+ *
+ * Creates an empty context menu on view.
+ *
+ * @param view the view object
+ * @param controller the WebCore's context menu controller
+ * @return newly allocated the context menu on success or @c 0 on errors
+ *
+ * @note emits a signal "contextmenu,new"
+ */
+Ewk_Context_Menu* ewk_context_menu_new(Evas_Object* view, WebCore::ContextMenuController* controller)
+{
+    Ewk_Context_Menu* menu;
+    EINA_SAFETY_ON_NULL_RETURN_VAL(view, 0);
+    EINA_SAFETY_ON_NULL_RETURN_VAL(controller, 0);
+
+    menu = static_cast<Ewk_Context_Menu*>(malloc(sizeof(*menu)));
+    if (!menu) {
+        CRITICAL("Could not allocate context menu memory.");
+        return 0;
+    }
+
+    menu->__ref = 1;
+    menu->view = view;
+    menu->controller = controller;
+    menu->items = 0;
+    evas_object_smart_callback_call(menu->view, "contextmenu,new", menu);
+
+    return menu;
+}
+
+/**
+ * @internal
+ *
+ * Frees the context menu.
+ *
+ * @param menu the view object
+ * @return @c true on success, or @c false on failure
+ *
+ * @note emits a signal "contextmenu,free"
+ *
+ * @see ewk_context_menu_unref
+ * @see ewk_context_menu_destroy
+ */
+bool ewk_context_menu_free(Ewk_Context_Menu* menu)
+{
+    EINA_SAFETY_ON_NULL_RETURN_VAL(menu, false);
+    evas_object_smart_callback_call(menu->view, "contextmenu,free", menu);
+    ewk_context_menu_unref(menu);
+    return true;
+}
+
+/**
+ * @internal
+ *
+ * Appends the WebCore's item to the context menu object.
+ *
+ * @param menu the context menu object
+ * @param core the WebCore's context menu item that will be added to the context menu
+ * @note emits a signal "contextmenu,item,appended"
+ *
+ * @see ewk_context_menu_item_new
+ */
+void ewk_context_menu_item_append(Ewk_Context_Menu* menu, WebCore::ContextMenuItem& core)
+{
+    Ewk_Context_Menu_Item_Type type = static_cast<Ewk_Context_Menu_Item_Type>(core.type());
+    Ewk_Context_Menu_Action action = static_cast<Ewk_Context_Menu_Action>(core.action());
+#if ENABLE(TIZEN_CONTEXT_MENU)
+    Ewk_Context_Menu* submenu = static_cast<Ewk_Context_Menu*>(core.platformSubMenu());
+
+    Ewk_Context_Menu_Item* menu_item = ewk_context_menu_item_new
+                                           (type, action, submenu, menu, core.title().utf8().data(), core.checked(),
+                                           core.enabled());
+#else
+    Ewk_Context_Menu_Item *menu_item = ewk_context_menu_item_new
+                                           (type, action, 0, core.title().utf8().data(), core.checked(),
+                                           core.enabled());
+#endif
+    EINA_SAFETY_ON_NULL_RETURN(menu_item);
+
+    menu->items = eina_list_append(menu->items, menu_item);
+    evas_object_smart_callback_call(menu->view, "contextmenu,item,appended", menu);
+}
+
+/**
+ * @internal
+ *
+ * Emits a signal with the items of the context menu.
+ *
+ * @param menu the context menu object
+ * @return the same context menu object that was given through parameter
+ *
+ * @note emits a signal "contextmenu,customize"
+ *
+ * @see ewk_context_menu_item_list_get
+ */
+Ewk_Context_Menu* ewk_context_menu_customize(Ewk_Context_Menu* menu)
+{
+    EINA_SAFETY_ON_NULL_RETURN_VAL(menu, 0);
+
+    evas_object_smart_callback_call(menu->view, "contextmenu,customize", menu->items);
+    return menu;
+}
+
+/**
+ * @internal
+ *
+ * Emits a signal "contextmenu,show"
+ *
+ * @param menu the context menu object
+ */
+void ewk_context_menu_show(Ewk_Context_Menu* menu)
+{
+    EINA_SAFETY_ON_NULL_RETURN(menu);
+
+    evas_object_smart_callback_call(menu->view, "contextmenu,show", menu);
+}
+
+#if ENABLE(TIZEN_INSTALL_CONTENT)
+/**
+ * @internal
+ * Requests to save image to user with new name.
+ *
+ * @param o View.
+ * @param fileName
+ *
+ * Emits signal: "load,started" on main frame with no parameters.
+ */
+void ewk_context_menu_image_save_as_set(Ewk_Context_Menu* o, const char* image_name)
+{
+    EINA_SAFETY_ON_NULL_RETURN(o);
+    evas_object_smart_callback_call(o->view, "contextmenu,save,as", (void*)image_name);
+}
+
+/**
+ * @internal
+ * Send image path which is saved to temp directory.
+ *
+ * @param o View.
+ * @param file_path saved file full path
+ * @param Ewk_SendVia data
+ *
+ * Emits signal: "contextmenu,sendvia,email" on main frame with file path
+ */
+void ewk_context_menu_image_send_via_email_set(Ewk_Context_Menu* o, const char* file_path)
+{
+    EINA_SAFETY_ON_NULL_RETURN(o);
+    evas_object_smart_callback_call(o->view, "contextmenu,sendvia,email", (void*)file_path);
+}
+
+/**
+ * @internal
+ * Send image data which is saved to temp directory.
+ *
+ * @param o View.
+ * @param file_path saved file full path
+ * @param Ewk_SendVia data
+ *
+ * Emits signal: "context,sendvia,message" on main frame with file path.
+ */
+void ewk_context_menu_image_send_via_message_set(Ewk_Context_Menu* o, const char* file_path)
+{
+    EINA_SAFETY_ON_NULL_RETURN(o);
+    evas_object_smart_callback_call(o->view, "contextmenu,sendvia,message", (void*)file_path);
+}
+#endif
+
+#endif

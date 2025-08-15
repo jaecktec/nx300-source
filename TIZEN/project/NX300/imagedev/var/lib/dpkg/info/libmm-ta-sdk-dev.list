@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-ta-sdk-dev
+/usr/share/doc/libmm-ta-sdk-dev/copyright
+/usr/share/doc/libmm-ta-sdk-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/libmm_ta.la
+/usr/lib/libmm_ta.a
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/mm-ta.pc

@@ -1,0 +1,5 @@
+6c331de058b32139f1943d03bf48dbfa  usr/include/devman/SLP_devman_PG.h
+ef619dc5d4024317465d0a26ef67e81b  usr/include/devman/devman.h
+d812b6326697b8f8084156b1be307195  usr/lib/pkgconfig/devman.pc
+df0ed6a2aa6785a785e99ab25fec2891  usr/share/doc/libdevman-dev/CMakeLists.txt
+2ea2fd6bd28b14d77116e92958b8e739  usr/share/doc/libdevman-dev/changelog.Debian.gz

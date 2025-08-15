@@ -1,0 +1,10 @@
+/.
+/usr
+/usr/share
+/usr/share/lintian
+/usr/share/lintian/overrides
+/usr/share/lintian/overrides/libcurl3
+/usr/lib
+/usr/lib/libcurl.so.4.2.0
+/usr/lib/libcurl.so.3
+/usr/lib/libcurl.so.4

@@ -1,0 +1,3 @@
+kcontrol "AIF2DAC Volume" = "96"
+kcontrol "DAC2 Volume" = "96"
+kcontrol "AIF2ADC Volume" = "119"

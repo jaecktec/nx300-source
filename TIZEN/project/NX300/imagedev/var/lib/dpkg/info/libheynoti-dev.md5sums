@@ -1,0 +1,5 @@
+27960aa754a52a4440e6bf39eb61432f  usr/include/heynoti/SLP_Heynoti_PG.h
+af1890760a7ceb867c0f07379dd8ec9d  usr/include/heynoti/heynoti.h
+81e4ed3874382de25e13a33388d19ac5  usr/lib/pkgconfig/heynoti.pc
+0fee93368bf6e18b14e04b8136143111  usr/share/doc/libheynoti-dev/CMakeLists.txt
+36a70a2cc5506be09260cbb883f0b203  usr/share/doc/libheynoti-dev/changelog.Debian.gz

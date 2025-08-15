@@ -1,0 +1,91 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 7a0bd26..4391d53 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,21 @@
++2012-01-13  Eunsol Park  <eunsol47.park@samsung.com>
++
++        [EFL] Defines the names for initializing ewk_view_smart_class
++        https://bugs.webkit.org/show_bug.cgi?id=00000
++
++        Reviewed by NOBODY (OOPS!).
++
++        Two strings of tiled view name were defined differently,
++        so it should be changed, and the defines make user not confusing.
++
++        * ewk/ewk_private.h:
++        * ewk/ewk_view.cpp:
++        * ewk/ewk_view_single.cpp:
++        (_ewk_view_single_smart_class_new):
++        * ewk/ewk_view_tiled.cpp:
++        (ewk_view_tiled_smart_set):
++        (_ewk_view_tiled_smart_class_new):
++
+ 2012-01-12  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
+ 
+         [EFL] Move macro checking to functions' definition in ewk_js.cpp.
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index 2025941..5e7c1d6 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -47,6 +47,10 @@ extern "C" {
+ #define EWK_TYPE_CHECK 1
+ #define EWK_ARGB_BYTES_SIZE 4
+ 
++// Defines the names for initializing ewk_view_smart_class
++#define EWK_VIEW_TILED_NAME    "Ewk_View_Tiled"
++#define EWK_VIEW_SINGLE_NAME    "Ewk_View_Single"
++
+ #if ENABLE(NETSCAPE_PLUGIN_API)
+ #define EWK_JS_OBJECT_MAGIC 0x696969
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 7fdbc11..f799f18 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -266,8 +266,8 @@ struct _Ewk_View_Private_Data {
+     }
+ 
+ #define EWK_VIEW_TILED_TYPE_CHECK_OR_RETURN(ewkView, ...) \
+-    if (!evas_object_smart_type_check(ewkView, "Ewk_View_Tiled")) { \
+-        INF("object is not a instance of Ewk_View_Tiled"); \
++    if (!evas_object_smart_type_check(ewkView, EWK_VIEW_TILED_NAME)) { \
++        INF("object is not a instance of EWK_VIEW_TILED_NAME"); \
+         return __VA_ARGS__; \
+     }
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_view_single.cpp b/Source/WebKit/efl/ewk/ewk_view_single.cpp
+index ed72633..7e22c09 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_single.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_single.cpp
+@@ -396,7 +396,7 @@ Eina_Bool ewk_view_single_smart_set(Ewk_View_Smart_Class* api)
+ 
+ static inline Evas_Smart* _ewk_view_single_smart_class_new(void)
+ {
+-    static Ewk_View_Smart_Class api = EWK_VIEW_SMART_CLASS_INIT_NAME_VERSION("Ewk_View_Single");
++    static Ewk_View_Smart_Class api = EWK_VIEW_SMART_CLASS_INIT_NAME_VERSION(EWK_VIEW_SINGLE_NAME);
+     static Evas_Smart* smart = 0;
+ 
+     if (EINA_UNLIKELY(!smart)) {
+diff --git a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+index 3101c12..3f9712e 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+@@ -347,7 +347,7 @@ Eina_Bool ewk_view_tiled_smart_set(Ewk_View_Smart_Class* api)
+         return false;
+ 
+     if (EINA_UNLIKELY(!_parent_sc.sc.add)) {
+-        _parent_sc.sc.name =  "Ewk_View_Tiled";
++        _parent_sc.sc.name =  EWK_VIEW_TILED_NAME;
+         ewk_view_base_smart_set(&_parent_sc);
+         api->sc.parent = reinterpret_cast<Evas_Smart_Class*>(&_parent_sc);
+     }
+@@ -374,7 +374,7 @@ Eina_Bool ewk_view_tiled_smart_set(Ewk_View_Smart_Class* api)
+ 
+ static inline Evas_Smart* _ewk_view_tiled_smart_class_new(void)
+ {
+-    static Ewk_View_Smart_Class api = EWK_VIEW_SMART_CLASS_INIT_NAME_VERSION("EWK_View_Tiled");
++    static Ewk_View_Smart_Class api = EWK_VIEW_SMART_CLASS_INIT_NAME_VERSION(EWK_VIEW_TILED_NAME);
+     static Evas_Smart* smart = 0;
+ 
+     if (EINA_UNLIKELY(!smart)) {

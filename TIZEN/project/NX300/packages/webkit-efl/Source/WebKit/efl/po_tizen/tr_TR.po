@@ -1,0 +1,3 @@
+msgid "ERROR_OCCURRED_WHILE_LOADING"
+msgstr "Web sayfasını yüklerken hata oluştu. Daha sonra tekrar deneyin ya da bağlantının doğru ayarlandığından emin olun."
+

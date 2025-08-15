@@ -1,0 +1,110 @@
+== WebKit-r97578 ==
+ 1. Rev : r97578 (Safari-535.6.2)
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.11.18
+ 4. LOC
+  - C++ : 000 lines
+  - C/C++ Headers : 000 lines
+  - C : 000 lines
+  - JavaScript : 000 lines
+  - Total : 000 lines
+
+== WebKit-r93951 ==
+ 1. Rev : r93951 (Safari-535.2.0)
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.09.01
+ 4. LOC
+  - C++ : 000 lines
+  - C/C++ Headers : 000 lines
+  - C : 000 lines
+  - JavaScript : 000 lines
+  - Total : 000 lines
+
+== WebKit-r90964 ==
+ 1. Rev : r90964 (Safari-535.1.0)
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.07.13
+ 4. LOC
+  - C++ : 000 lines
+  - C/C++ Headers : 000 lines
+  - C : 000 lines
+  - JavaScript : 000 lines
+  - Total : 000 lines
+
+== WebKit-r80988 ==
+ 1. Rev : r80988 (Safari-534.24)
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.03.14
+ 4. LOC
+  - C++ : 1,164,261 lines
+  - C/C++ Headers : 864,025 lines
+  - C : 23,929 lines
+  - JavaScript : 492,045 lines
+  - Total : 3,206,578 lines
+
+== WebKit-r71288 ==
+1. Rev : r71288 (Safari-534.11.2)
+2. WebKitEFL Ver : 0.1.0
+3. Source Release Date : 2010.11.01
+4. Loc
+ - C++ : 803,987 lines
+ - C/C++ Headers : 285,188 lines
+ - C : 31,257 lines
+ - JavaScript : 444,902 lines
+ - Total : 3,109,397 lines
+
+== WebKit-r64377 ==
+1. Rev : r64377 (Safari-534.4)
+2. WebKitGtk Ver : 1.3.3
+3. WebKitEFL Ver : 0.1.0
+4. Source Release Date : 2010.07.30
+5. Loc
+ - C++ : 710,869 lines
+ - C/C++ Headers : 233,385 lines
+ - C : 16,769 lines
+ - JavaScript : 424,430 lines
+ - Total : 2,896,212 lines
+
+== WebKit-r59150 ==
+1. Rev : r59150
+2. WebKitGtk Ver : 1.1.90
+2. Source Release Date : 2010.05.11
+3. Loc
+ - C++ : 655,951 lines
+ - C/C++ Headers : 214,958 lines 
+ - C : 20,244 lines
+ - JavaScript : 391,308 lines
+ - Total : 2,648,500 lines
+
+== WebKit-r57178 ==
+1. Rev : r57178
+2. WebKitGtk Ver : 1.1.90
+3. Source Release Date : 2010.04.06
+4. Loc
+ - C++ : 517,752 lines
+ - C/C++ Headers : 177,678 lines
+ - C : 15,250 lines
+ - JavaScript : 384,552 lines
+ - Total : 1,828,847 lines
+
+== WebKit-r56073 ==
+1. Rev : r56073
+2. WebKitGtk Ver : 1.1.23
+3. Source Release Date : 2010.03.16 
+4. LOC
+ - C++ : 507,848 lines
+ - C/C++ Headers : 172,870 lines
+ - C : 15,139 lines
+ - JavaScript : 384,041 lines
+ - Total : 1,798,983 lines
+
+== WebKit-r54651 ==
+1. Rev : r54651
+2. WebKitGtk Ver : 1.1.21
+3. Source Release Date : 2010.02.11
+4. LOC
+ - C++ : 497,573 lines
+ - C/C++ Header : 170,041 lines
+ - C : 17,934 lines
+ - JavaScript : 353,581 lines
+ - Total : 1,727,270 lines

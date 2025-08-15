@@ -1,0 +1,177 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index e865405..bbc0260 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,18 @@
++2011-08-08  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Sort signal comments by alphabetical order.
++        http://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        Signals caused by ewk still are listed without any specific rule.
++        It sure isn't a nice thing to understand the signal list. So, this patch
++        lists signals by alphabetical order.
++
++        * ewk/ewk_contextmenu.h:
++        * ewk/ewk_frame.h:
++        * ewk/ewk_view.h:
++
+ 2011-08-05  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
+ 
+         [EFL] Move API documentation of ewk files to the headers
+diff --git a/Source/WebKit/efl/ewk/ewk_contextmenu.h b/Source/WebKit/efl/ewk/ewk_contextmenu.h
+index 8b9dce8..cf0e9b7 100644
+--- a/Source/WebKit/efl/ewk/ewk_contextmenu.h
++++ b/Source/WebKit/efl/ewk/ewk_contextmenu.h
+@@ -24,13 +24,13 @@
+  *
+  * The following signals (see evas_object_smart_callback_add()) are emitted:
+  *
+- *  - "contextmenu,new", Ewk_Context_Menu *: a new context menu was created
+- *    and it gives the context menu as an argument.
++ *  - "contextmenu,customize", Eina_List *: customize context menu is taken
++ *    and it gives a list with items of context menu as an argument.
+  *  - "contextmenu,free", Ewk_Context_Menu *: a context menu is freed.
+  *  - "contextmenu,item,appended", Ewk_Context_Menu *: a new item was added to
+  *    the context menu.
+- *  - "contextmenu,customize", Eina_List *: customize context menu is taken
+- *    and it gives a list with items of context menu as an argument.
++ *  - "contextmenu,new", Ewk_Context_Menu *: a new context menu was created
++ *    and it gives the context menu as an argument.
+  *  - "contextmenu,show", Ewk_Context_Menu *: a context menu is shown.
+  */
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.h b/Source/WebKit/efl/ewk/ewk_frame.h
+index 5ac6dac..0e55e7b 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.h
++++ b/Source/WebKit/efl/ewk/ewk_frame.h
+@@ -35,31 +35,31 @@
+  *
+  * The following signals (see evas_object_smart_callback_add()) are emitted:
+  *
+- *  - "title,changed", const char*: title of the main frame was changed.
+- *  - "uri,changed", const char*: uri of the main frame was changed.
++ *  - "contents,size,changed", Evas_Coord[2]: reports contents size
++ *     were changed due new layout, script actions or any other events.
++ *  - "editorclient,contents,changed", void: reports that editor client's
++ *    contents were changed
+  *  - "load,document,finished", void: frame finished loading the document.
++ *  - "load,error", const Ewk_Frame_Load_Error*: reports load failed
++ *    and it gives a pointer to structure defining the error as an argument.
++ *  - "load,finished", const Ewk_Frame_Load_Error*: reports load
++ *    finished and it gives @c NULL on success or pointer to
++ *    structure defining the error.
++ *  - "load,firstlayout,finished", void: frame finished first layout.
+  *  - "load,nonemptylayout,finished", void: frame finished first
+  *    non-empty layout.
+- *  - "load,started", void: frame started loading the document.
+  *  - "load,progress", double*: load progress is changed (overall value
+  *    from 0.0 to 1.0, connect to individual frames for fine grained).
+- *  - "load,finished", const Ewk_Frame_Load_Error*: reports load
+- *    finished and it gives @c NULL on success or pointer to
+- *    structure defining the error.
+  *  - "load,provisional", void: frame started provisional load.
+- *  - "load,firstlayout,finished", void: frame finished first layout.
+- *  - "load,error", const Ewk_Frame_Load_Error*: reports load failed
+- *    and it gives a pointer to structure defining the error as an argument.
+- *  - "contents,size,changed", Evas_Coord[2]: reports contents size
+- *     were changed due new layout, script actions or any other events.
++ *  - "load,started", void: frame started loading the document.
+  *  - "navigation,first", void: first navigation was occurred.
+  *  - "resource,request,new", Ewk_Frame_Resource_Request*: reports that
+  *    there's a new resource request.
+  *  - "resource,request,willsend", Ewk_Frame_Resource_Request*: a resource will
+  *    be requested.
+  *  - "state,save", void: frame's state will be saved as a history item.
+- *  - "editorclient,contents,changed", void: reports that editor client's
+- *    contents were changed
++ *  - "title,changed", const char*: title of the main frame was changed.
++ *  - "uri,changed", const char*: uri of the main frame was changed.
+  */
+ 
+ #ifndef ewk_frame_h
+diff --git a/Source/WebKit/efl/ewk/ewk_view.h b/Source/WebKit/efl/ewk/ewk_view.h
+index afe9105..0ccbf38 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.h
++++ b/Source/WebKit/efl/ewk/ewk_view.h
+@@ -47,51 +47,51 @@ extern "C" {
+  *
+  * The following signals (see evas_object_smart_callback_add()) are emitted:
+  *
+- *  - "ready", void: page is fully loaded.
+- *  - "title,changed", const char*: title of the main frame was changed.
+- *  - "uri,changed", const char*: uri of the main frame was changed.
+- *  - "load,started", void: frame started loading the document.
+- *  - "load,progress", double*: load progress is changed (overall value
+- *    from 0.0 to 1.0, connect to individual frames for fine grained).
++ *  - "download,request", Ewk_Download: reports a download is being requested
++ *  - "editorclient,contents,changed", void: reports to the view that editor
++ *    client's contents were changed
++ *  - "frame,created", Evas_Object*: a new frame is created.
++ *  - "icon,received", void: main frame received an icon.
++ *  - "inputmethod,changed", Eina_Bool: reports that input method was changed and
++ *    it gives a boolean value whether it's enabled or not as an argument.
++ *  - "link,hover,in", const char *link[2]: reports mouse is over a link.
++ *    It gives the url in link[0] and link's title in link[1] as an argument.
++ *  - "link,hover,out", void: reports mouse moved out from a link.
++ *  - "load,error", const Ewk_Frame_Load_Error*: reports load failed
+  *  - "load,finished", const Ewk_Frame_Load_Error*: reports load
+  *    finished and it gives @c NULL on success or pointer to
+  *    structure defining the error.
+- *  - "load,provisional", void: view started provisional load.
+- *  - "load,error", const Ewk_Frame_Load_Error*: reports load failed
++ *  - "load,newwindow,show", void: reports that a new window was created and can be shown.
+  *    and it gives a pointer to structure defining the error as an argument.
+- *  - "frame,created", Evas_Object*: a new frame is created.
+- *  - "zoom,animated,end", void: requested animated zoom is finished.
+- *  - "menubar,visible,set", Eina_Bool: sets menubar visibility.
++ *  - "load,progress", double*: load progress is changed (overall value
++ *    from 0.0 to 1.0, connect to individual frames for fine grained).
++ *  - "load,provisional", void: view started provisional load.
++ *  - "load,started", void: frame started loading the document.
+  *  - "menubar,visible,get", Eina_Bool *: expects a @c EINA_TRUE if menubar is
+  *    visible; @c EINA_FALSE, otherwise.
+- *  - "scrollbars,visible,set", Eina_Bool: sets scrollbars visibility.
++ *  - "menubar,visible,set", Eina_Bool: sets menubar visibility.
++ *  - "ready", void: page is fully loaded.
+  *  - "scrollbars,visible,get", Eina_Bool *: expects a @c EINA_TRUE if scrollbars
+  *    are visible; @c EINA_FALSE, otherwise.
+- *  - "statusbar,visible,set", Eina_Bool: sets statusbar visibility.
++ *  - "scrollbars,visible,set", Eina_Bool: sets scrollbars visibility.
++ *  - "statusbar,text,set", const char *: sets statusbar text.
+  *  - "statusbar,visible,get", Eina_Bool *: expects a @c EINA_TRUE if statusbar is
+  *    visible; @c EINA_FALSE, otherwise.
+- *  - "statusbar,text,set", const char *: sets statusbar text.
+- *  - "toolbars,visible,set", Eina_Bool: sets toolbar visibility.
++ *  - "statusbar,visible,set", Eina_Bool: sets statusbar visibility.
++ *  - "title,changed", const char*: title of the main frame was changed.
+  *  - "toolbars,visible,get", Eina_Bool *: expects a @c EINA_TRUE if toolbar
+  *    is visible; @c EINA_FALSE, otherwise.
+- *  - "link,hover,in", const char *link[2]: reports mouse is over a link.
+- *    It gives the url in link[0] and link's title in link[1] as an argument.
+- *  - "link,hover,out", void: reports mouse moved out from a link.
++ *  - "toolbars,visible,set", Eina_Bool: sets toolbar visibility.
+  *  - "popup,create", Ewk_Menu: reports that a new menu was created.
+  *  - "popup,willdeleted", Ewk_Menu: reports that a previously created menu
+  *    will be deleted.
+- *  - "download,request", Ewk_Download: reports a download is being requested
+- *  - "icon,received", void: main frame received an icon.
+- *  - "viewport,changed", void: reports that viewport was changed.
+- *  - "inputmethod,changed", Eina_Bool: reports that input method was changed and
+- *    it gives a boolean value whether it's enabled or not as an argument.
+- *  - "view,resized", void: view object's size was changed.
+- *  - "load,newwindow,show", void: reports that a new window was created and can be shown.
+  *  - "restore", Evas_Object *: reports that view should be restored to default conditions
+  *    and it gives a frame that originated restore as an argument.
+  *  - "tooltip,text,set", const char*: sets tooltip text and displays if it is currently hidden.
+- *  - "editorclient,contents,changed", void: reports to the view that editor
+- *    client's contents were changed
++ *  - "uri,changed", const char*: uri of the main frame was changed.
++ *  - "view,resized", void: view object's size was changed.
++ *  - "viewport,changed", void: reports that viewport was changed.
++ *  - "zoom,animated,end", void: requested animated zoom is finished.
+  */
+ 
+ typedef struct _Ewk_View_Smart_Data Ewk_View_Smart_Data;

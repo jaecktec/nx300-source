@@ -1,0 +1,8 @@
+Name=Usb-setting
+Type=Application
+Exec=/usr/bin/usb_setting
+Comment=Usb setting application
+NoDisplay=true
+X-TIZEN-Removable=false
+X-TIZEN-TaskManage=false
+Version=0.1.0-0

@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/include
+/usr/include/slp-shell-command
+/usr/include/slp-shell-command/shell_interface.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/slp-shell-command-dev
+/usr/share/doc/slp-shell-command-dev/changelog
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/slp-shell-command.pc

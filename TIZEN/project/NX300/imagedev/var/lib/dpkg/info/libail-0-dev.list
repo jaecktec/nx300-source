@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/include
+/usr/include/ail.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libail-0-dev
+/usr/share/doc/libail-0-dev/changelog.gz
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/ail.pc
+/usr/lib/libail.so

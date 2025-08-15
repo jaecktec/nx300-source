@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-utility
+/usr/share/doc/libmm-utility/copyright
+/usr/share/doc/libmm-utility/changelog.Debian.gz
+/usr/lib
+/usr/lib/libmmutil_movie.so.0.0.0
+/usr/lib/libmmutil_jpeg.so.0.0.0
+/usr/lib/libmmutil_imgp.so.0.0.0
+/usr/lib/libmmutil_imgp.so.0
+/usr/lib/libmmutil_jpeg.so
+/usr/lib/libmmutil_imgp.so
+/usr/lib/libmmutil_jpeg.so.0
+/usr/lib/libmmutil_movie.so.0
+/usr/lib/libmmutil_movie.so

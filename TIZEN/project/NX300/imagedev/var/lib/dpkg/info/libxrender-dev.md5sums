@@ -1,0 +1,5 @@
+1afb9284e73a749d9c73baed4e7b607d  usr/include/X11/extensions/Xrender.h
+2ee93da60fe1916a7d570f8faed61da9  usr/lib/libXrender.a
+d7837f503d507fb8426b69b10b59bab0  usr/lib/libXrender.la
+9637d95c59f885dc30f0f29eda4e0432  usr/lib/pkgconfig/xrender.pc
+13bdc7c8a2d46afd52381381ef5dc5ad  usr/share/doc/libxrender-dev/libXrender.txt.gz

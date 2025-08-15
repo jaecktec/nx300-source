@@ -1,0 +1,6 @@
+TIZEN/project/NX300/image/rootfs.ubifs filter=lfs diff=lfs merge=lfs -text
+TIZEN/project/NX300/binary/platform.img filter=lfs diff=lfs merge=lfs -text
+.devcontainer/arm-2009q1-203-arm-none-linux-gnueabi-i686-pc-linux-gnu.tar.bz2 filter=lfs diff=lfs merge=lfs -text
+.devcontainer/build_installguide_nx300.tar.gz filter=lfs diff=lfs merge=lfs -text
+TIZEN/project/NX300/binary/vmlinux filter=lfs diff=lfs merge=lfs -text
+TIZEN/project/NX300/image/platform.img filter=lfs diff=lfs merge=lfs -text

@@ -1,0 +1,6 @@
+ec31a2c5ed74dbf813c2586e2b8f2072  usr/lib/xorg/modules/drivers/d4drm_drv.la
+6c6e23254541fa686bdcbe89a0a1cf9d  usr/lib/xorg/modules/drivers/d4drm_drv.so
+3b1b2e1bb7ed751dd4edf0f446404852  usr/share/doc/xserver-xorg-video-d4drm/changelog.Debian.gz
+66dc8d425527b37a57b3be60cc367553  usr/share/doc/xserver-xorg-video-d4drm/changelog.gz
+667708955c3bb4927eb9ad93adb3032d  usr/share/doc/xserver-xorg-video-d4drm/copyright
+273f593890b0127d3521cbcbecdff5f6  usr/share/man/man4/d4drm.4.gz

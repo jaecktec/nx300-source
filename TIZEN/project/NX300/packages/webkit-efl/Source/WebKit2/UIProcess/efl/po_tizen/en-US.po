@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Error page"
+
+msgid "Web page temporarily not available"
+msgstr "Web page temporarily not available"
+
+msgid "Web page not available"
+msgstr "Web page not available"
+
+msgid "Failed to load frames"
+msgstr "Failed to load frames"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "While retrieving Web page %s, the following error occurred."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+
+msgid "The most likely cause is given below"
+msgstr "The most likely cause is given below"
+
+msgid "Network connection not established normally"
+msgstr "Network connection not established normally"
+
+msgid "Check Web page URL"
+msgstr "Check Web page URL"
+
+msgid "Reload Web page later"
+msgstr "Reload Web page later"
+

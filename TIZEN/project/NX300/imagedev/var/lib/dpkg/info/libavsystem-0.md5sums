@@ -1,0 +1,8 @@
+9bc957c603be41f6d6939942025f202d  usr/bin/NX300_sound_initializer
+394add0be0ea261ce85d2711d88cec19  usr/bin/avsys_audio_test
+951489c0495ccb46492036c65d3f41da  usr/bin/avsys_volume_dump
+10c6d4e90ad41618c6cf21ba389f3489  usr/bin/sound_initializer
+a29d0984395d47f0a8e42f618fe5be74  usr/lib/libavsysaudio.so.0.0.1
+908e81a5a4dcff80d37d6041192f3c13  usr/share/doc/libavsystem-0/buildinfo.gz
+2fef6210ed9b44a659fe7089447570e9  usr/share/doc/libavsystem-0/changelog.Debian.gz
+39ef69d187e4ab6125193326e96c8305  usr/share/doc/libavsystem-0/copyright

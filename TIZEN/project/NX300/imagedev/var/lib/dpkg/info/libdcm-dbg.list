@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libDCM.so
+/usr/share
+/usr/share/doc
+/usr/share/doc/libdcm-dbg
+/usr/share/doc/libdcm-dbg/changelog.Debian.gz

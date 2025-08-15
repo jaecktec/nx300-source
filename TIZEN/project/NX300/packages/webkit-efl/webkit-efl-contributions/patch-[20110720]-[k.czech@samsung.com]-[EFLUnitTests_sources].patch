@@ -1,0 +1,552 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index ff1b62b..44e7ed4 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,45 @@
++2011-07-21  Krzysztof Czech  <k.czech@samsung.com>
++
++        Implementation of Unit Tests framework for the WebKit-Efl port.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Unit Tests for the WebKit-Efl port are based on the gtest library.
++        There's also been added a simple framework for running tests that require instance of a webview
++        and example of unit tests
++
++        Reviewed by NOBODY (OOPS!).
++
++        * tests/default_test_page.html: Added.
++        * tests/src/EFLTestsRun.cpp: Added.
++        (main):
++        * tests/src/EwkEditableTests.cpp: Added.
++        (editableSetTestCallback):
++        (TEST):
++        * tests/src/EwkUriTests.cpp: Added.
++        (ewkUriSetTestCallback):
++        (TEST):
++        * tests/src/UnitTestLauncher/EFLTestLauncher.cpp: Added.
++        (EFLUnitTests::EFLTestLauncher::init):
++        (EFLUnitTests::EFLTestLauncher::startTest):
++        (EFLUnitTests::EFLTestLauncher::endTest):
++        (EFLUnitTests::EFLTestLauncher::createTest):
++        (EFLUnitTests::EFLTestLauncher::runTest):
++        * tests/src/UnitTestLauncher/EFLTestLauncher.h: Added.
++        * tests/src/UnitTestLauncher/EFLTestView.cpp: Added.
++        (EFLUnitTests::EFLTestEcoreEvas::EFLTestEcoreEvas):
++        (EFLUnitTests::EFLTestEcoreEvas::~EFLTestEcoreEvas):
++        (EFLUnitTests::EFLTestEcoreEvas::getEvas):
++        (EFLUnitTests::EFLTestEcoreEvas::show):
++        (EFLUnitTests::EFLTestView::EFLTestView):
++        (EFLUnitTests::EFLTestView::~EFLTestView):
++        (EFLUnitTests::EFLTestView::init):
++        (EFLUnitTests::EFLTestView::show):
++        (EFLUnitTests::EFLTestView::getMainFrame):
++        (EFLUnitTests::EFLTestView::getEvas):
++        (EFLUnitTests::EFLTestView::bindEvents):
++        * tests/src/UnitTestLauncher/EFLTestView.h: Added.
++        (EFLUnitTests::EFLTestView::getWebView):
++
+ 2011-07-19  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Add ewk_network.cpp|h files.
+diff --git a/Source/WebKit/efl/tests/default_test_page.html b/Source/WebKit/efl/tests/default_test_page.html
+new file mode 100644
+index 0000000..edd81e7
+--- /dev/null
++++ b/Source/WebKit/efl/tests/default_test_page.html
+@@ -0,0 +1,6 @@
++<HTML>
++<BODY>
++<H2 align="center">EFL Unit Tests</H2>
++<H2 align="center">Default Testing Web Page</H2>
++</BODY>
++</HTML>
+diff --git a/Source/WebKit/efl/tests/src/EFLTestsRun.cpp b/Source/WebKit/efl/tests/src/EFLTestsRun.cpp
+new file mode 100644
+index 0000000..9acc815
+--- /dev/null
++++ b/Source/WebKit/efl/tests/src/EFLTestsRun.cpp
+@@ -0,0 +1,24 @@
++/*
++    Copyright (C) 2011 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Lesser General Public
++    License as published by the Free Software Foundation; either
++    version 2.1 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
++    Lesser General Public License for more details.
++
++    You should have received a copy of the GNU Lesser General Public License
++    along with this library; if not, write to the Free Software Foundation,
++    Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
++*/
++#include <gtest/gtest.h>
++
++int main(int argc, char** argv)
++{
++    ::testing::InitGoogleTest(&argc, argv);
++    return RUN_ALL_TESTS();
++}
+diff --git a/Source/WebKit/efl/tests/src/EwkEditableTests.cpp b/Source/WebKit/efl/tests/src/EwkEditableTests.cpp
+new file mode 100644
+index 0000000..d2007c6
+--- /dev/null
++++ b/Source/WebKit/efl/tests/src/EwkEditableTests.cpp
+@@ -0,0 +1,34 @@
++/*
++    Copyright (C) 2011 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Lesser General Public
++    License as published by the Free Software Foundation; either
++    version 2.1 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
++    Lesser General Public License for more details.
++
++    You should have received a copy of the GNU Lesser General Public License
++    along with this library; if not, write to the Free Software Foundation,
++    Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
++*/
++#include "EFLTestLauncher.h"
++#include "EWebKit.h"
++#include <gtest/gtest.h>
++
++using namespace EFLUnitTests;
++
++void editableSetTestCallback(void* eventInfo, Evas_Object* o, void* data)
++{
++    EXPECT_EQ(true, ewk_view_editable_set(o, EINA_FALSE));
++    EXPECT_EQ(EINA_FALSE, ewk_view_editable_get(o));
++    END_TEST();
++}
++
++TEST(EwkEditableTests, EditableSetTest)
++{
++    RUN_TEST(editableSetTestCallback, "load,finished", 0);
++}
+diff --git a/Source/WebKit/efl/tests/src/EwkUriTests.cpp b/Source/WebKit/efl/tests/src/EwkUriTests.cpp
+new file mode 100644
+index 0000000..842e78b
+--- /dev/null
++++ b/Source/WebKit/efl/tests/src/EwkUriTests.cpp
+@@ -0,0 +1,33 @@
++/*
++    Copyright (C) 2011 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Lesser General Public
++    License as published by the Free Software Foundation; either
++    version 2.1 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
++    Lesser General Public License for more details.
++
++    You should have received a copy of the GNU Lesser General Public License
++    along with this library; if not, write to the Free Software Foundation,
++    Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
++*/
++#include "EFLTestLauncher.h"
++#include "EWebKit.h"
++#include <gtest/gtest.h>
++
++using namespace EFLUnitTests;
++
++void ewkUriSetTestCallback(void* eventInfo, Evas_Object* o, void* data)
++{
++    EXPECT_STREQ("http://www.webkit.org/", ewk_view_uri_get(o));
++    END_TEST();
++}
++
++TEST(EwkUriTests, EwkUriSetTest)
++{
++    RUN_TEST("http://www.webkit.org", ewkUriSetTestCallback, "load,finished", 0);
++}
+diff --git a/Source/WebKit/efl/tests/src/UnitTestLauncher/EFLTestLauncher.cpp b/Source/WebKit/efl/tests/src/UnitTestLauncher/EFLTestLauncher.cpp
+new file mode 100644
+index 0000000..716f29d
+--- /dev/null
++++ b/Source/WebKit/efl/tests/src/UnitTestLauncher/EFLTestLauncher.cpp
+@@ -0,0 +1,75 @@
++/*
++    Copyright (C) 2011 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Lesser General Public
++    License as published by the Free Software Foundation; either
++    version 2.1 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
++    Lesser General Public License for more details.
++
++    You should have received a copy of the GNU Lesser General Public License
++    along with this library; if not, write to the Free Software Foundation,
++    Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
++*/
++#include "EFLTestLauncher.h"
++
++#include "EFLTestView.h"
++#include "EWebKit.h"
++
++#include <Ecore.h>
++#include <Edje.h>
++#include <Eina.h>
++
++namespace EFLUnitTests {
++
++void EFLTestLauncher::init()
++{
++    if (!ecore_evas_init())
++        return;
++
++    if (!edje_init()) {
++        ecore_evas_shutdown();
++        return;
++    }
++    ewk_init();
++}
++
++void EFLTestLauncher::startTest()
++{
++    ecore_main_loop_begin();
++}
++
++void EFLTestLauncher::endTest()
++{
++    ecore_main_loop_quit();
++}
++
++void EFLTestLauncher::createTest(const char* url, void (*event_callback)(void*, Evas_Object*, void*), const char* event_name, void* event_data)
++{
++    EFL_INIT();
++
++    EFLTestEcoreEvas evas;
++    evas.show();
++
++    EFLTestView view(evas.getEvas(), url);
++    view.bindEvents(event_callback, event_name, event_data);
++    view.show();
++
++    START_TEST();
++}
++
++void EFLTestLauncher::runTest(void (*event_callback)(void*, Evas_Object*, void*), const char* event_name, void* event_data)
++{
++    createTest(EFLTestView::defaultTestPage, event_callback, event_name, event_data);
++}
++
++void EFLTestLauncher::runTest(const char* url, void (*event_callback)(void*, Evas_Object*, void*), const char* event_name, void* event_data)
++{
++    createTest(url, event_callback, event_name, event_data);
++}
++
++}
+diff --git a/Source/WebKit/efl/tests/src/UnitTestLauncher/EFLTestLauncher.h b/Source/WebKit/efl/tests/src/UnitTestLauncher/EFLTestLauncher.h
+new file mode 100644
+index 0000000..168d8bc
+--- /dev/null
++++ b/Source/WebKit/efl/tests/src/UnitTestLauncher/EFLTestLauncher.h
+@@ -0,0 +1,58 @@
++/*
++    Copyright (C) 2011 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Lesser General Public
++    License as published by the Free Software Foundation; either
++    version 2.1 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
++    Lesser General Public License for more details.
++
++    You should have received a copy of the GNU Lesser General Public License
++    along with this library; if not, write to the Free Software Foundation,
++    Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
++*/
++#ifndef EFLTestLauncher_h
++#define EFLTestLauncher_h
++
++#include <Evas.h>
++
++#define RUN_TEST(args...)   \
++    do {    \
++        EFLTestLauncher::runTest(args); \
++    } while (0)
++
++#define START_TEST()    \
++    do {    \
++        EFLTestLauncher::startTest();   \
++    } while (0)
++
++#define END_TEST()    \
++    do {    \
++        EFLTestLauncher::endTest(); \
++    } while (0)
++
++#define EFL_INIT()  \
++    do {    \
++        EFLTestLauncher::init();    \
++    } while (0)
++
++namespace EFLUnitTests {
++
++class EFLTestLauncher {
++    static void createTest(const char* url, void (*event_callback)(void*, Evas_Object*, void*), const char* event_name, void* event_data);
++public:
++    static void init();
++    static void startTest();
++    static void endTest();
++
++    static void runTest(const char* url, void (*event_callback)(void*, Evas_Object*, void*), const char* event_name, void* event_data);
++    static void runTest(void (*event_callback)(void*, Evas_Object*, void*), const char* event_name, void* event_data);
++};
++
++}
++
++#endif
+diff --git a/Source/WebKit/efl/tests/src/UnitTestLauncher/EFLTestView.cpp b/Source/WebKit/efl/tests/src/UnitTestLauncher/EFLTestView.cpp
+new file mode 100644
+index 0000000..9d61921
+--- /dev/null
++++ b/Source/WebKit/efl/tests/src/UnitTestLauncher/EFLTestView.cpp
+@@ -0,0 +1,147 @@
++/*
++    Copyright (C) 2011 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Lesser General Public
++    License as published by the Free Software Foundation; either
++    version 2.1 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
++    Lesser General Public License for more details.
++
++    You should have received a copy of the GNU Lesser General Public License
++    along with this library; if not, write to the Free Software Foundation,
++    Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
++*/
++#include "EFLTestView.h"
++
++#include "EWebKit.h"
++
++#include <Ecore.h>
++#include <Ecore_File.h>
++#include <Edje.h>
++#include <Eina.h>
++
++namespace EFLUnitTests {
++
++const char* EFLTestView::defaultThemePath = DATA_DIR"/default.edj";
++const char* EFLTestView::defaultTestPage ="file://"DEFAULT_TEST_PAGE_DIR"/default_test_page.html";
++
++EFLTestEcoreEvas::EFLTestEcoreEvas()
++    : m_ecore_evas(0)
++{
++    m_ecore_evas = ecore_evas_new(0, 0, 0, defaultViewportWidth, defaultViewportHeight, 0);
++}
++
++EFLTestEcoreEvas::EFLTestEcoreEvas(const char *engine_name, int viewport_x, int viewport_y, int viewport_w, int viewport_h, const char *extra_options)
++    : m_ecore_evas(0)
++{
++    m_ecore_evas = ecore_evas_new(engine_name, viewport_x, viewport_y, viewport_w, viewport_h, extra_options);
++}
++
++EFLTestEcoreEvas::~EFLTestEcoreEvas()
++{
++    if (m_ecore_evas)
++        ecore_evas_free(m_ecore_evas);
++}
++
++Evas* EFLTestEcoreEvas::getEvas()
++{
++    if (m_ecore_evas)
++        return ecore_evas_get(m_ecore_evas);
++    return 0;
++}
++
++void EFLTestEcoreEvas::show()
++{
++    if (m_ecore_evas)
++        ecore_evas_show(m_ecore_evas);
++}
++
++EFLTestView::EFLTestView(Evas* evas)
++    : m_webView(0)
++    , m_width(defaultViewWidth)
++    , m_height(defaultViewHeight)
++{
++    init(evas, defaultViewType, defaultTestPage);
++}
++
++EFLTestView::EFLTestView(Evas *evas, const char* url)
++    : m_webView(0)
++    , m_width(defaultViewWidth)
++    , m_height(defaultViewHeight)
++{
++    init(evas, defaultViewType, url);
++}
++
++EFLTestView::EFLTestView(Evas *evas, EwkViewType type, const char* url)
++    : m_webView(0)
++    , m_width(defaultViewWidth)
++    , m_height(defaultViewHeight)
++{
++    init(evas, type, url);
++}
++
++EFLTestView::EFLTestView(Evas *evas, EwkViewType type, const char* url, int width, int height)
++    : m_webView(0)
++{
++    init(evas, type, url);
++}
++
++EFLTestView::~EFLTestView()
++{
++    if (m_webView)
++        evas_object_del(m_webView);
++}
++
++void EFLTestView::init(Evas* evas, EwkViewType type, const char* url)
++{
++    switch (type) {
++    case SingleView:
++        m_webView = ewk_view_single_add(evas);
++        break;
++
++    case TiledView:
++        m_webView = ewk_view_tiled_add(evas);
++        break;
++    }
++
++    if (!m_webView)
++        return;
++
++    ewk_view_theme_set(m_webView, defaultThemePath);
++    ewk_view_uri_set(m_webView, url);
++}
++
++void EFLTestView::show()
++{
++    if (!m_webView)
++        return;
++    evas_object_resize(m_webView, m_width, m_height);
++    evas_object_show(m_webView);
++    evas_object_focus_set(m_webView, EINA_TRUE);
++}
++
++Evas_Object* EFLTestView::getMainFrame()
++{
++    if (m_webView)
++        return ewk_view_frame_main_get(m_webView);
++    return 0;
++}
++
++Evas* EFLTestView::getEvas()
++{
++    if (m_webView)
++        return evas_object_evas_get(m_webView);
++    return 0;
++}
++
++void EFLTestView::bindEvents(void (*callback)(void*, Evas_Object*, void*), const char* eventName, void* ptr)
++{
++    if (m_webView)
++        evas_object_smart_callback_add(m_webView, eventName, callback, ptr);
++}
++
++}
+diff --git a/Source/WebKit/efl/tests/src/UnitTestLauncher/EFLTestView.h b/Source/WebKit/efl/tests/src/UnitTestLauncher/EFLTestView.h
+new file mode 100644
+index 0000000..35cde50
+--- /dev/null
++++ b/Source/WebKit/efl/tests/src/UnitTestLauncher/EFLTestView.h
+@@ -0,0 +1,77 @@
++/*
++    Copyright (C) 2011 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Lesser General Public
++    License as published by the Free Software Foundation; either
++    version 2.1 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE. See the GNU
++    Lesser General Public License for more details.
++
++    You should have received a copy of the GNU Lesser General Public License
++    along with this library; if not, write to the Free Software Foundation,
++    Inc., 59 Temple Place, Suite 330, Boston, MA 02111-1307 USA
++*/
++#ifndef EFLTestView_h
++#define EFLTestView_h
++
++#include <Ecore_Evas.h>
++#include <Evas.h>
++
++namespace EFLUnitTests {
++
++class EFLTestEcoreEvas {
++public:
++    EFLTestEcoreEvas();
++    EFLTestEcoreEvas(const char *engine_name, int viewport_x, int viewport_y, int viewport_w, int viewport_h, const char *extra_options);
++    ~EFLTestEcoreEvas();
++
++    Evas* getEvas();
++    void show();
++
++private:
++    static const int defaultViewportWidth  = 480;
++    static const int defaultViewportHeight = 800;
++
++    Ecore_Evas *m_ecore_evas;
++};
++
++class EFLTestView {
++public:
++    enum EwkViewType {
++        SingleView = 0,
++        TiledView,
++    };
++    static const char* defaultTestPage;
++
++    EFLTestView(Evas*);
++    EFLTestView(Evas*, const char* url);
++    EFLTestView(Evas*, EwkViewType, const char* url);
++    EFLTestView(Evas*, EwkViewType, const char* url, int width, int height);
++
++    virtual ~EFLTestView();
++
++    Evas_Object* getWebView() { return m_webView; }
++    Evas_Object* getMainFrame();
++    Evas* getEvas();
++    void show();
++
++    void bindEvents(void (*callback)(void*, Evas_Object*, void*), const char* eventName, void* ptr);
++protected:
++    void init(Evas*, EwkViewType, const char* url);
++private:
++    static const int defaultViewWidth  = 480;
++    static const int defaultViewHeight = 800;
++    static const EwkViewType defaultViewType = TiledView;
++    static const char* defaultThemePath;
++
++    int m_width, m_height;
++    Evas_Object* m_webView;
++};
++
++}
++
++#endif

@@ -1,0 +1,7 @@
+cb75e2b661496df1682988d25578a14e  usr/include/libmm-displayer/C3DState.h
+26d214d6af8601fd9d4f2b5989900cbc  usr/include/libmm-displayer/DisplayerFactory.h
+b35f7eb6b77d1c895bb7975d054bcf3c  usr/include/libmm-displayer/IDisplay.h
+5d3eace48363d11692da7bc4fb8fab44  usr/include/libmm-displayer/IGrpDisplay.h
+e39f745d7f9df091a3fe0ea511a4a3fc  usr/include/libmm-displayer/TestSetup.h
+d1823be1a7c82bf4a043940ade049eed  usr/lib/pkgconfig/libmm-displayer.pc
+2a5ce6cd20321011d6a1130a7bd27fa5  usr/share/doc/libmm-displayer-dev/changelog.gz

@@ -1,0 +1,429 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index fe99c83..3caa6bb 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,24 @@
++2012-01-24  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Replace c style memory menagment to c++ style inside ewk_js.cpp file.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_js.cpp:
++        (_ewk_js_property_get):
++        (_ewk_js_property_set):
++        (_ewk_js_property_remove):
++        (_ewk_js_properties_enumerate):
++        (_ewk_js_method_invoke): Fixed memory leak related to args variable.
++        (ewk_js_class_new):
++        (ewk_js_class_free):
++        (_ewk_js_npobject_to_object):
++        (_ewk_js_npvariant_to_variant):
++        (ewk_js_object_new):
++        (ewk_js_object_free):
++        (ewk_js_object_invoke):
++        (ewk_js_variant_free):
++
+ 2012-01-22  Tomasz Morawski  <t.morawski@samsung.com>
+ 
+ 		[EFL] Refactor ewk_js file.
+diff --git a/Source/WebKit/efl/ewk/ewk_js.cpp b/Source/WebKit/efl/ewk/ewk_js.cpp
+index 8f5846b..cddfcfb 100644
+--- a/Source/WebKit/efl/ewk/ewk_js.cpp
++++ b/Source/WebKit/efl/ewk/ewk_js.cpp
+@@ -27,6 +27,8 @@
+ #include "ewk_private.h"
+ #include "npruntime.h"
+ #include "npruntime_impl.h"
++#include <RefPtr.h>
++#include <OwnPtr.h>
+ #include <string.h>
+ 
+ #define EINA_MAGIC_CHECK_OR_RETURN(o, ...) \
+@@ -106,9 +108,6 @@ static bool _ewk_js_property_has(NPObject* npObject, NPIdentifier name)
+ static bool _ewk_js_property_get(NPObject* npObject, NPIdentifier name, NPVariant* result)
+ {
+     Ewk_JS_Object* object = reinterpret_cast<Ewk_JS_Object*>(npObject);
+-    Ewk_JS_Variant* value;
+-    Ewk_JS_Property* prop;
+-    bool fail = false;
+ 
+     EINA_SAFETY_ON_NULL_RETURN_VAL(npObject, false);
+     EINA_MAGIC_CHECK_OR_RETURN(object, false);
+@@ -118,39 +117,29 @@ static bool _ewk_js_property_get(NPObject* npObject, NPIdentifier name, NPVarian
+         return false;
+     }
+ 
+-    value = static_cast<Ewk_JS_Variant*>(malloc(sizeof(Ewk_JS_Variant)));
+-    if (!value) {
+-        ERR("Could not allocate memory for ewk_js_variant");
+-        return false;
+-    }
++    OwnPtr<Ewk_JS_Variant> value = adoptPtr(new Ewk_JS_Variant);
+ 
+-    prop = static_cast<Ewk_JS_Property*>(eina_hash_find(object->cls->properties, name));
++    Ewk_JS_Property* prop = static_cast<Ewk_JS_Property*>(eina_hash_find(object->cls->properties, name));
+     if (prop && prop->get) { // Class has property and property has getter.
+-        fail = prop->get(object, prop->name, value);
+-        if (!fail)
+-            fail = _ewk_js_variant_to_npvariant(value, result);
++        if (!prop->get(object, prop->name, value.get()))
++            return _ewk_js_variant_to_npvariant(value.get(), result);
+     } else if (object->cls->default_prop.get) { // Default getter exists.
+-        fail = object->cls->default_prop.get(object, prop->name, value);
+-        if (!fail)
+-            fail = _ewk_js_variant_to_npvariant(value, result);
++        if (!object->cls->default_prop.get(object, prop->name, value.get()))
++            return _ewk_js_variant_to_npvariant(value.get(), result);
+     } else { // Fallback to objects hash map.
+         char* prop_name = _NPN_UTF8FromIdentifier(name);
+-        free(value);
+-        value = static_cast<Ewk_JS_Variant*>(eina_hash_find(object->properties, prop_name));
++        Ewk_JS_Variant* newValue = static_cast<Ewk_JS_Variant*>(eina_hash_find(object->properties, prop_name));
+         free(prop_name);
+-        if (value)
+-            return _ewk_js_variant_to_npvariant(value, result);
++        if (newValue)
++            return _ewk_js_variant_to_npvariant(newValue, result);
+     }
+ 
+-    free(value);
+-    return fail;
++    return false;
+ }
+ 
+ static bool _ewk_js_property_set(NPObject* npObject, NPIdentifier name, const NPVariant* npValue)
+ {
+     Ewk_JS_Object* object = reinterpret_cast<Ewk_JS_Object*>(npObject);
+-    Ewk_JS_Variant* value;
+-    Ewk_JS_Property* prop;
+     bool fail = false;
+ 
+     EINA_SAFETY_ON_NULL_RETURN_VAL(npObject, false);
+@@ -158,25 +147,19 @@ static bool _ewk_js_property_set(NPObject* npObject, NPIdentifier name, const NP
+ 
+     if (!_NPN_IdentifierIsString(name)) {
+         ERR("int NPIdentifier is not supported.");
+-        return fail;
+-    }
+-
+-    value = static_cast<Ewk_JS_Variant*>(malloc(sizeof(Ewk_JS_Variant)));
+-    if (!value) {
+-        ERR("Could not allocate memory for ewk_js_variant");
+         return false;
+     }
+ 
++    Ewk_JS_Variant* value = new Ewk_JS_Variant;
+     _ewk_js_npvariant_to_variant(value, npValue);
+     char* prop_name = _NPN_UTF8FromIdentifier(name);
+-    prop = static_cast<Ewk_JS_Property*>(eina_hash_find(object->cls->properties, prop_name));
++    Ewk_JS_Property* prop = static_cast<Ewk_JS_Property*>(eina_hash_find(object->cls->properties, prop_name));
+     if (prop && prop->set)
+         fail = prop->set(object, prop->name, value); // Class has property and property has setter.
+     else if (object->cls->default_prop.set)
+         fail = object->cls->default_prop.set(object, prop_name, value); // Default getter exists.
+     else { // Fallback to objects hash map.
+-        void* old = eina_hash_set(object->properties, prop_name, value);
+-        free(old);
++        delete static_cast<Ewk_JS_Variant*>(eina_hash_set(object->properties, prop_name, value));
+         fail = true;
+     }
+ 
+@@ -187,7 +170,6 @@ static bool _ewk_js_property_set(NPObject* npObject, NPIdentifier name, const NP
+ static bool _ewk_js_property_remove(NPObject* npObject, NPIdentifier name)
+ {
+     Ewk_JS_Object* object = reinterpret_cast<Ewk_JS_Object*>(npObject);
+-    Ewk_JS_Property* prop;
+     bool fail = false;
+ 
+     EINA_SAFETY_ON_NULL_RETURN_VAL(npObject, false);
+@@ -195,11 +177,11 @@ static bool _ewk_js_property_remove(NPObject* npObject, NPIdentifier name)
+ 
+     if (!_NPN_IdentifierIsString(name)) {
+         ERR("int NPIdentifier is not supported.");
+-        return fail;
++        return false;
+     }
+ 
+     char* prop_name = _NPN_UTF8FromIdentifier(name);
+-    prop = static_cast<Ewk_JS_Property*>(eina_hash_find(object->cls->properties, prop_name));
++    Ewk_JS_Property* prop = static_cast<Ewk_JS_Property*>(eina_hash_find(object->cls->properties, prop_name));
+     if (prop && prop->del)
+         fail = prop->del(object, prop->name); // Class has property and property has getter.
+     else if (object->cls->default_prop.del)
+@@ -232,11 +214,7 @@ static bool _ewk_js_properties_enumerate(NPObject* npObject, NPIdentifier** valu
+     EINA_MAGIC_CHECK_OR_RETURN(object, false);
+ 
+     *count = eina_hash_population(object->properties);
+-    *value = static_cast<NPIdentifier*>(malloc(sizeof(NPIdentifier) * *count));
+-    if (!*value) {
+-        ERR("Could not allocate memory for NPIdentifier");
+-        return false;
+-    }
++    *value = new NPIdentifier[*count];
+ 
+     it = eina_hash_iterator_key_new(object->properties);
+     EINA_ITERATOR_FOREACH(it, key)
+@@ -263,9 +241,6 @@ static bool _ewk_js_method_has(NPObject* npObject, NPIdentifier name)
+ static bool _ewk_js_method_invoke(NPObject* npObject, NPIdentifier name, const NPVariant* npArgs, uint32_t npArgCount, NPVariant* result)
+ {
+     Ewk_JS_Object* object = reinterpret_cast<Ewk_JS_Object*>(npObject);
+-    Ewk_JS_Method* method;
+-    Ewk_JS_Variant* args;
+-    Ewk_JS_Variant* ret_val;
+ 
+     EINA_SAFETY_ON_NULL_RETURN_VAL(npObject, false);
+     EINA_MAGIC_CHECK_OR_RETURN(object, false);
+@@ -275,21 +250,17 @@ static bool _ewk_js_method_invoke(NPObject* npObject, NPIdentifier name, const N
+         return false;
+     }
+ 
+-    method = static_cast<Ewk_JS_Method*>(eina_hash_find(object->cls->methods, name));
++    Ewk_JS_Method* method = static_cast<Ewk_JS_Method*>(eina_hash_find(object->cls->methods, name));
+     if (!method)
+         return false;
+ 
+-    args = static_cast<Ewk_JS_Variant*>(malloc(sizeof(Ewk_JS_Variant)  *npArgCount));
+-    if (!args) {
+-        ERR("Could not allocate memory for ewk_js_variant");
+-        return false;
+-    }
++    OwnArrayPtr<Ewk_JS_Variant> args = adoptArrayPtr(new Ewk_JS_Variant[npArgCount]);
+ 
+     for (uint32_t i = 0; i < npArgCount; i++)
+         _ewk_js_npvariant_to_variant(&args[i], &npArgs[i]);
+-    ret_val = method->invoke(object, args, npArgCount);
+-    _ewk_js_variant_to_npvariant(ret_val, result);
+ 
++    Ewk_JS_Variant* ret_val = method->invoke(object, args.get(), npArgCount);
++    _ewk_js_variant_to_npvariant(ret_val, result);
+     ewk_js_variant_free(ret_val);
+ 
+     return true;
+@@ -330,16 +301,9 @@ static Eina_Bool _ewk_js_npobject_property_del(Ewk_JS_Object* jsObject, const ch
+  */
+ Ewk_JS_Class* ewk_js_class_new(const Ewk_JS_Class_Meta* jsMetaClass)
+ {
+-    Ewk_JS_Class* cls;
+-
+     EINA_SAFETY_ON_NULL_RETURN_VAL(jsMetaClass, 0);
+ 
+-    cls = static_cast<Ewk_JS_Class*>(malloc(sizeof(Ewk_JS_Class)));
+-    if (!cls) {
+-        ERR("Could not allocate memory for ewk_js_class");
+-        return 0;
+-    }
+-
++    Ewk_JS_Class* cls = new Ewk_JS_Class;
+     cls->meta = jsMetaClass;
+     cls->default_prop = cls->meta->default_prop;
+ 
+@@ -370,7 +334,7 @@ void ewk_js_class_free(Ewk_JS_Class* jsClass)
+     EINA_SAFETY_ON_NULL_RETURN(jsClass);
+     eina_hash_free(jsClass->methods);
+     eina_hash_free(jsClass->properties);
+-    free(jsClass);
++    delete jsClass;
+ }
+ 
+ static NPClass _EWK_NPCLASS = {
+@@ -394,7 +358,6 @@ static Ewk_JS_Object* _ewk_js_npobject_to_object(NPObject* npObject)
+     NPIdentifier* values;
+     uint32_t np_props_count;
+     Ewk_JS_Class* cls;
+-    Ewk_JS_Object* object;
+     Eina_Iterator* it;
+     Ewk_JS_Property* prop;
+     JavaScriptObject* jso;
+@@ -405,45 +368,34 @@ static Ewk_JS_Object* _ewk_js_npobject_to_object(NPObject* npObject)
+     if (!_NPN_Enumerate(0, npObject, &values, &np_props_count))
+         return 0;
+ 
+-    cls = static_cast<Ewk_JS_Class*>(malloc(sizeof(Ewk_JS_Class)));
+-    if (!cls) {
+-        ERR("Could not allocate memory for ewk_js_class");
+-        return 0;
+-    }
+-
++    cls = new Ewk_JS_Class;
+     cls->meta = 0;
++
+     Ewk_JS_Default def = {
+         _ewk_js_npobject_property_set,
+         _ewk_js_npobject_property_get,
+         _ewk_js_npobject_property_del
+     };
++
+     cls->default_prop = def;
+     cls->methods = eina_hash_pointer_new(0);
+     cls->properties = eina_hash_pointer_new(reinterpret_cast<Eina_Free_Cb>(_ewk_js_property_free));
+     for (uint32_t i = 0; i < np_props_count; i++) {
+         if (_NPN_HasProperty(0, npObject, values[i])) {
+-            NPVariant var;
+-            Ewk_JS_Property* prop = static_cast<Ewk_JS_Property*>(calloc(sizeof(Ewk_JS_Property), 1));
+-            if (!prop) {
+-                ERR("Could not allocate memory for ewk_js_property");
+-                goto error;
+-            }
++            Ewk_JS_Property* prop = new Ewk_JS_Property;
++            memset(prop, 0, sizeof(Ewk_JS_Property));
+ 
++            NPVariant var;
+             _NPN_GetProperty(0, npObject, values[i], &var);
+             _ewk_js_npvariant_to_variant(&(prop->value), &var);
+             prop->name = _NPN_UTF8FromIdentifier(values[i]);
+             eina_hash_add(cls->properties, values[i], prop);
+         }
+     }
++    delete []values;
+ 
+     // Can't use ewk_js_object_new(cls) because it expects cls->meta to exist.
+-    object = static_cast<Ewk_JS_Object*>(malloc(sizeof(Ewk_JS_Object)));
+-    if (!object) {
+-        ERR("Could not allocate memory for ewk_js_object");
+-        goto error;
+-    }
+-
+-    free(values);
++    Ewk_JS_Object* object = new Ewk_JS_Object;
+     EINA_MAGIC_SET(object, EWK_JS_OBJECT_MAGIC);
+     object->name = 0;
+     object->cls = cls;
+@@ -473,11 +425,6 @@ static Ewk_JS_Object* _ewk_js_npobject_to_object(NPObject* npObject)
+     object->base = *reinterpret_cast<JavaScriptObject*>(npObject);
+ 
+     return object;
+-
+-error:
+-    ewk_js_class_free(cls);
+-    free(values);
+-    return 0;
+ }
+ 
+ static Eina_Bool _ewk_js_npvariant_to_variant(Ewk_JS_Variant* data, const NPVariant* result)
+@@ -504,7 +451,7 @@ static Eina_Bool _ewk_js_npvariant_to_variant(Ewk_JS_Variant* data, const NPVari
+         break;
+     case NPVariantType_String:
+         sz = NPVARIANT_TO_STRING(*result).UTF8Length;
+-        data->value.s = static_cast<char*>(malloc(sizeof(char) * (sz + 1)));
++        data->value.s = new char[sz + 1];
+         if (!data->value.s)
+             return false;
+         memcpy(data->value.s, NPVARIANT_TO_STRING(*result).UTF8Characters, sz);
+@@ -534,11 +481,7 @@ Ewk_JS_Object* ewk_js_object_new(const Ewk_JS_Class_Meta* jsMetaClass)
+ 
+     EINA_SAFETY_ON_NULL_RETURN_VAL(jsMetaClass, 0);
+ 
+-    object = static_cast<Ewk_JS_Object*>(malloc(sizeof(Ewk_JS_Object)));
+-    if (!object) {
+-        ERR("Could not allocate memory for ewk_js_object");
+-        return 0;
+-    }
++    object = new Ewk_JS_Object;
+ 
+     EINA_MAGIC_SET(object, EWK_JS_OBJECT_MAGIC);
+     object->cls = ewk_js_class_new(jsMetaClass);
+@@ -554,22 +497,21 @@ Ewk_JS_Object* ewk_js_object_new(const Ewk_JS_Class_Meta* jsMetaClass)
+     for (int i = 0; object->cls->meta->properties && object->cls->meta->properties[i].name; i++) {
+         Ewk_JS_Property prop = object->cls->meta->properties[i];
+         const char* key = object->cls->meta->properties[i].name;
+-        Ewk_JS_Variant* value = static_cast<Ewk_JS_Variant*>(malloc(sizeof(Ewk_JS_Variant)));
+-        if (!value) {
+-            ERR("Could not allocate memory for ewk_js_variant");
+-            goto error;
+-        }
++        Ewk_JS_Variant* value = new Ewk_JS_Variant;
+         if (prop.get)
+             prop.get(object, key, value);
+         else {
+             value->type = prop.value.type;
++            int sz = 0;
+             switch (value->type) {
+             case EWK_JS_VARIANT_VOID:
+             case EWK_JS_VARIANT_NULL:
+                 value->value.o = 0;
+                 break;
+             case EWK_JS_VARIANT_STRING:
+-                value->value.s = strdup(prop.value.value.s);
++                sz = strlen(prop.value.value.s);
++                value->value.s = new char[sz];
++                memcpy(value->value.s, prop.value.value.s, sz);
+                 break;
+             case EWK_JS_VARIANT_BOOL:
+                 value->value.b = prop.value.value.b;
+@@ -591,10 +533,6 @@ Ewk_JS_Object* ewk_js_object_new(const Ewk_JS_Class_Meta* jsMetaClass)
+     object->base.object.referenceCount = 1;
+     object->base.object._class = &_EWK_NPCLASS;
+     return object;
+-
+-error:
+-    ewk_js_object_free(object);
+-    return 0;
+ #else
+     return 0;
+ #endif
+@@ -615,7 +553,7 @@ void ewk_js_object_free(Ewk_JS_Object* jsObject)
+     EINA_MAGIC_SET(jsObject, EINA_MAGIC_NONE);
+ 
+     if (script_obj)
+-        free(jsObject);
++        delete jsObject;
+ #endif
+ }
+ 
+@@ -655,34 +593,28 @@ const char* ewk_js_object_name_get(const Ewk_JS_Object* jsObject)
+ Eina_Bool ewk_js_object_invoke(Ewk_JS_Object* jsObject, Ewk_JS_Variant* args, int argCount, Ewk_JS_Variant* result)
+ {
+ #if ENABLE(NETSCAPE_PLUGIN_API)
+-    NPVariant* np_args;
+     NPVariant np_result;
+-    bool fail = false;
+ 
+     EINA_MAGIC_CHECK_OR_RETURN(jsObject, false);
+     if (ewk_js_object_type_get(jsObject) != EWK_JS_OBJECT_FUNCTION)
+         return false;
++
+     if (argCount)
+         EINA_SAFETY_ON_NULL_RETURN_VAL(args, false);
+ 
+-    np_args = static_cast<NPVariant*>(malloc(sizeof(NPVariant)  *argCount));
+-    if (!np_args) {
+-        ERR("Could not allocate memory to method arguments");
+-        return false;
+-    }
++    OwnArrayPtr<NPVariant> np_args = adoptArrayPtr(new NPVariant[argCount]);
+ 
+     for (int i = 0; i < argCount; i++)
+         if (!_ewk_js_variant_to_npvariant(&args[i], &np_args[i]))
+-            goto end;
++            return false;
++
++    if (!_NPN_InvokeDefault(0, reinterpret_cast<NPObject*>(jsObject), np_args.get(), argCount, &np_result))
++        return false;
+ 
+-    if (!(fail = _NPN_InvokeDefault(0, reinterpret_cast<NPObject*>(jsObject), np_args, argCount, &np_result)))
+-        goto end;
+     if (result)
+-        fail = _ewk_js_npvariant_to_variant(result, &np_result);
++        return _ewk_js_npvariant_to_variant(result, &np_result);
+ 
+-end:
+-    free(np_args);
+-    return fail;
++    return false;
+ #else
+     return false;
+ #endif
+@@ -715,10 +647,10 @@ void ewk_js_variant_free(Ewk_JS_Variant* jsVariant)
+ #if ENABLE(NETSCAPE_PLUGIN_API)
+     EINA_SAFETY_ON_NULL_RETURN(jsVariant);
+     if (jsVariant->type == EWK_JS_VARIANT_STRING)
+-        free(jsVariant->value.s);
++        delete []jsVariant->value.s;
+     else if (jsVariant->type == EWK_JS_VARIANT_OBJECT)
+         ewk_js_object_free(jsVariant->value.o);
+-    free(jsVariant);
++    delete jsVariant;
+ #endif
+ }
+ 

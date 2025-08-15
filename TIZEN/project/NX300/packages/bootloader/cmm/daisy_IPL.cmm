@@ -1,0 +1,103 @@
+;=================================
+;이곳은 icd와 target을 붙이는 작업
+;=================================
+RESet
+ReInit:
+local &FirstMem &MemOrg
+&MemOrg=0xDEADBEEF
+
+;WINCLEAR
+
+SYSTEM.RESET
+SYSTEM.OPTION.RESBREAK	OFF
+SYSTEM.OPTION.ENRESET	ON
+SYStem.CPU CORTEXA9
+SYStem.JC 20mhz
+
+system.MULTICORE MEMORYACCESSPORT 0
+system.MULTICORE DEBUGACCESSPORT 1
+;system.MULTICORE COREBASE 0x8000a000
+system.MULTICORE COREBASE 0x80018000
+;system.MULTICORE JTAGACCESSPORT 2
+
+wait 0.5s
+wait 0.5s
+sys.up
+wait 0.5s
+
+d.load "../../bootloader/D4_IPL.elf"
+wait 0.1s
+
+y.spath.reset
+y.spath.setrecursedir ../../bootloader
+;do source.cmm
+
+R.S pc 0x0
+
+;b.s ResetHandler
+b.s Main
+b.s CopyImage_PNL2DDR
+
+data.list
+mode
+
+
+;go
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

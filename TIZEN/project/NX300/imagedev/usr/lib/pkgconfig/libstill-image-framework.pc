@@ -1,0 +1,13 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include/libstill-image-framework
+
+Name: libstill-image-framework
+Description: Still image framework package
+Version: 1.0.1
+Libs: -L${libdir} -lstill-image-framework
+Libs.private: -ldl  
+Cflags: -I${includedir}

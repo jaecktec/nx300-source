@@ -1,0 +1,12 @@
+560ed1ae28a89fcb73ebb1ed59c96bf5  usr/include/libwifi-sns/NetworkPortingLayer.h
+245aae70ddd1cb5992bd8fd7ac9f194e  usr/include/libwifi-sns/client_predefined.h
+f2308f450f77584b5bb9041efc7bac70  usr/include/libwifi-sns/cloud.h
+626589d45efb513fa1e3fa11b63349c5  usr/include/libwifi-sns/data.h
+a7309a8f69926f234bb40b756da40879  usr/include/libwifi-sns/email.h
+7c606517dd6a2770894eae6195db7350  usr/include/libwifi-sns/shotLink.h
+8f19a6498afb269912382c641df2e54c  usr/include/libwifi-sns/shotLinkSocket.h
+eb0d72450dfe13b56959e8ac414caa5b  usr/include/libwifi-sns/snstypedef.h
+5d00b2b05b6f85847375cdbb009a8337  usr/include/libwifi-sns/web.h
+599a09ad6871e160d46e8509fe0dd0c2  usr/include/libwifi-sns/webSocket.h
+166e1457d0bfd61a449baa8b15d6f4bf  usr/lib/pkgconfig/libwifi-sns.pc
+72a45b0359f471b1c80f76c183c3ca90  usr/share/doc/libwifi-sns-dev/changelog.gz

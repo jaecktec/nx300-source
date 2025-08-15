@@ -1,0 +1,78 @@
+##
+## Makefile.slp.camera.sys
+##
+## History:
+##    2012/05/30 - [Hyeog Man Kwon] created file
+##
+##
+
+# Mandatory packages
+SLP_PACKAGES += \
+	appsvc-tool \
+	compcache \
+  d4library \
+	dbus \
+	device-manager-plugin-nx300 \
+	dlogutil-bin \
+	dpkg \
+	filesystem \
+	gpgv \
+	libbundle-0 \
+	libcurl \
+	libdbus-1-0 \
+	libdbus-glib-1-2 \
+	libdevman-0 \
+	libdmx1 \
+	libdri2 \
+	libexpat1 \
+	libfdfr \
+	libgpg-error0 \
+	libheynoti-0 \
+	libhibernation-slpcam-0 \
+	libice6 \
+	libisf-bin \
+	liblua5.1-0 \
+	libpciaccess0 \
+	libpkgmgr-client-0 \
+	libprivilege-control-0 \
+	libpthread-stubs0 \
+	libsavscodec-neon \
+	libslp-utilx-0 \
+	libsm6 \
+	libss-client-0 \
+	libsys-assert-0 \
+	libudev0 \
+	libusb-0.1-4 \
+	ltrace \
+	memps-0 \
+	menu-daemon \
+	module-init-tools \
+	mtd-utils \
+	mtp-responder \
+	ncurses-base \
+	power-manager-bin \
+	pkgmgr-server \
+	procps \
+	psmisc \
+	samsung-console-init \
+	samsung-locales-init \
+	sensor-framework \
+  sf-plugin-bma023 \
+  sf-plugin-filter-bma023 \
+  sf-plugin-proc-bma023 \
+	spp-client-tool \
+	sqlfs-bin \
+	strace \
+	svi-data \
+	sys-string-0 \
+	system-fonts-fraser \
+	system-server-bin \
+	sysvinit-utils \
+	udev \
+	ws-private-tools \
+	libdustreduction
+ 
+# Variant packages
+SLP_PACKAGES +=	
+
+

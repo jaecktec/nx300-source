@@ -1,0 +1,6 @@
+24717be33f1335cc802c757fb4c78eb3  usr/include/X11/SM/SM.h
+070a7be0bbab283576379790c04bff6e  usr/include/X11/SM/SMlib.h
+790e74e8e382e86e956ec4e848d45196  usr/include/X11/SM/SMproto.h
+126926c165b8cdcd1d45b481dbf4e80f  usr/lib/libSM.a
+4fe2902f9d60e8320cf618a4424b63f8  usr/lib/libSM.la
+8119e1e9f5ccff6e31fd971efb41dc30  usr/lib/pkgconfig/sm.pc

@@ -1,0 +1,31 @@
+<?xml version="1.0"?>
+<layout width="228" height="140" key_width="109" key_height="112" name="POPUP_SCENETEXT" style="popup" display_type="portrait" vibe_style="DEFAULT" sound_style="DEFAULT" magnifier="false">
+  <background_image>
+    <rec button="normal">textinput_cameraoption_button_nml.png</rec>
+    <rec button="pressed">textinput_cameraoption_button_press.png</rec>
+    <rec button="disabled">textinput_cameraoption_button_nml.png</rec>
+  </background_image>
+  <image_path>
+    <button_normal>textinput_popup_bg4.png</button_normal>
+  </image_path>
+  <row y="5">
+    <key key_type="control" x="5">
+      <image_label>
+        <rec button="normal">barcode.png</rec>
+        <rec button="pressed">barcode.png</rec>
+      </image_label>
+      <key_event>
+        <rec>0x901a</rec>
+      </key_event>
+    </key>
+    <key key_type="control" x="114">
+      <image_label>
+        <rec button="normal">ocr.png</rec>
+        <rec button="pressed">ocr.png</rec>
+      </image_label>
+      <key_event>
+        <rec>0x901b</rec>
+      </key_event>
+    </key>
+  </row>
+</layout>

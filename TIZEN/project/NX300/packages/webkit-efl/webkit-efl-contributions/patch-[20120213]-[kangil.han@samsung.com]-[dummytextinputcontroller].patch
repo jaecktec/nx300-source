@@ -1,0 +1,240 @@
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index b0e2ce8..329f157 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,5 +1,29 @@
+ 2012-02-12  Kangil Han  <kangil.han@samsung.com>
+ 
++        [EFL][DRT] Add initial implementation for TextInputController.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Create 8 dummy functions of TextInputController on DRT.
++
++        * DumpRenderTree/efl/CMakeLists.txt:
++        * DumpRenderTree/efl/DumpRenderTreeChrome.cpp:
++        (DumpRenderTreeChrome::onWindowObjectCleared):
++        * DumpRenderTree/efl/TextInputController.cpp: Added.
++        (setMarkedTextCallback):
++        (hasMarkedTextCallback):
++        (markedRangeCallback):
++        (insertTextCallback):
++        (unmarkTextCallback):
++        (firstRectForCharacterRangeCallback):
++        (selectedRangeCallback):
++        (doCommandCallback):
++        (makeTextInputController):
++        * DumpRenderTree/efl/TextInputController.h: Added.
++
++2012-02-12  Kangil Han  <kangil.han@samsung.com>
++
+         [EFL][DRT] Implement zoomPage{In,Out} and textZoom{In,Out} events.
+         https://bugs.webkit.org/show_bug.cgi?id=78091
+ 
+diff --git a/Tools/DumpRenderTree/efl/CMakeLists.txt b/Tools/DumpRenderTree/efl/CMakeLists.txt
+index 09726f6..ddf74ff 100644
+--- a/Tools/DumpRenderTree/efl/CMakeLists.txt
++++ b/Tools/DumpRenderTree/efl/CMakeLists.txt
+@@ -16,6 +16,7 @@ SET(DumpRenderTree_SOURCES
+     ${TOOLS_DIR}/DumpRenderTree/efl/LayoutTestControllerEfl.cpp
+     ${TOOLS_DIR}/DumpRenderTree/efl/PixelDumpSupportEfl.cpp
+     ${TOOLS_DIR}/DumpRenderTree/efl/WorkQueueItemEfl.cpp
++    ${TOOLS_DIR}/DumpRenderTree/efl/TextInputController.cpp
+ )
+ 
+ SET(ImageDiff_SOURCES
+diff --git a/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp b/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp
+index ce7a00d..5381105 100644
+--- a/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp
++++ b/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp
+@@ -33,6 +33,7 @@
+ #include "GCController.h"
+ #include "LayoutTestController.h"
+ #include "NotImplemented.h"
++#include "TextInputController.h"
+ #include "WebCoreSupport/DumpRenderTreeSupportEfl.h"
+ #include "WorkQueue.h"
+ #include "ewk_private.h" // FIXME: create some WebCoreSupport/DumpRenderTree.cpp instead
+@@ -210,6 +211,10 @@ void DumpRenderTreeChrome::onWindowObjectCleared(void* userData, Evas_Object*, v
+                         controllerName.get(),
+                         makeEventSender(objectClearedInfo->context, !DumpRenderTreeSupportEfl::frameParent(objectClearedInfo->frame)),
+                         kJSPropertyAttributeReadOnly | kJSPropertyAttributeDontDelete, 0);
++
++    JSRetainPtr<JSStringRef> textInputControllerName(JSStringCreateWithUTF8CString("textInputController"));
++    JSObjectSetProperty(objectClearedInfo->context, objectClearedInfo->windowObject, textInputControllerName.get(),
++        makeTextInputController(objectClearedInfo->context), kJSPropertyAttributeReadOnly | kJSPropertyAttributeDontDelete, 0);
+ }
+ 
+ void DumpRenderTreeChrome::onLoadStarted(void*, Evas_Object* view, void*)
+diff --git a/Tools/DumpRenderTree/efl/TextInputController.cpp b/Tools/DumpRenderTree/efl/TextInputController.cpp
+new file mode 100644
+index 0000000..dd93858
+--- /dev/null
++++ b/Tools/DumpRenderTree/efl/TextInputController.cpp
+@@ -0,0 +1,120 @@
++/*
++ * Copyright (C) 2011 Igalia S.L.
++ * Copyright (C) 2012 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ *
++ * 1.  Redistributions of source code must retain the above copyright
++ *     notice, this list of conditions and the following disclaimer.
++ * 2.  Redistributions in binary form must reproduce the above copyright
++ *     notice, this list of conditions and the following disclaimer in the
++ *     documentation and/or other materials provided with the distribution.
++ * 3.  Neither the name of Apple Computer, Inc. ("Apple") nor the names of
++ *     its contributors may be used to endorse or promote products derived
++ *     from this software without specific prior written permission.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE AND ITS CONTRIBUTORS "AS IS" AND ANY
++ * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++ * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++ * DISCLAIMED. IN NO EVENT SHALL APPLE OR ITS CONTRIBUTORS BE LIABLE FOR ANY
++ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
++ * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
++ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#include "config.h"
++#include "TextInputController.h"
++
++#include "DumpRenderTree.h"
++#include "DumpRenderTreeChrome.h"
++#include "WebCoreSupport/DumpRenderTreeSupportEfl.h"
++#include <JavaScriptCore/JSObjectRef.h>
++#include <JavaScriptCore/JSRetainPtr.h>
++#include <JavaScriptCore/JSStringRef.h>
++
++static JSValueRef setMarkedTextCallback(JSContextRef context, JSObjectRef function, JSObjectRef thisObject, size_t argumentCount, const JSValueRef arguments[], JSValueRef* exception)
++{
++    // FIXME: Implementation is needed.
++    return JSValueMakeUndefined(context);
++}
++
++static JSValueRef hasMarkedTextCallback(JSContextRef context, JSObjectRef function, JSObjectRef thisObject, size_t argumentCount, const JSValueRef arguments[], JSValueRef* exception)
++{
++    // FIXME: Implementation is needed.
++    return JSValueMakeUndefined(context);
++}
++
++static JSValueRef markedRangeCallback(JSContextRef context, JSObjectRef function, JSObjectRef thisObject, size_t argumentCount, const JSValueRef arguments[], JSValueRef* exception)
++{
++    // FIXME: Implementation is needed.
++    return JSValueMakeUndefined(context);
++}
++
++static JSValueRef insertTextCallback(JSContextRef context, JSObjectRef function, JSObjectRef thisObject, size_t argumentCount, const JSValueRef arguments[], JSValueRef* exception)
++{
++    // FIXME: Implementation is needed.
++    return JSValueMakeUndefined(context);
++}
++
++static JSValueRef unmarkTextCallback(JSContextRef context, JSObjectRef function, JSObjectRef thisObject, size_t argumentCount, const JSValueRef arguments[], JSValueRef* exception)
++{
++    // FIXME: Implementation is needed.
++    return JSValueMakeUndefined(context);
++}
++
++static JSValueRef firstRectForCharacterRangeCallback(JSContextRef context, JSObjectRef function, JSObjectRef thisObject, size_t argumentCount, const JSValueRef arguments[], JSValueRef* exception)
++{
++    // FIXME: Implementation is needed.
++    return JSValueMakeUndefined(context);
++}
++
++static JSValueRef selectedRangeCallback(JSContextRef context, JSObjectRef function, JSObjectRef thisObject, size_t argumentCount, const JSValueRef arguments[], JSValueRef* exception)
++{
++    // FIXME: Implementation is needed.
++    return JSValueMakeUndefined(context);
++}
++
++static JSValueRef doCommandCallback(JSContextRef context, JSObjectRef function, JSObjectRef thisObject, size_t argumentCount, const JSValueRef arguments[], JSValueRef* exception)
++{
++    // FIXME: Implementation is needed.
++    return JSValueMakeUndefined(context);
++}
++
++static JSStaticFunction staticFunctions[] = {
++    { "setMarkedText", setMarkedTextCallback, kJSPropertyAttributeReadOnly | kJSPropertyAttributeDontDelete },
++    { "hasMarkedText", hasMarkedTextCallback, kJSPropertyAttributeReadOnly | kJSPropertyAttributeDontDelete },
++    { "markedRange", markedRangeCallback, kJSPropertyAttributeReadOnly | kJSPropertyAttributeDontDelete },
++    { "insertText", insertTextCallback, kJSPropertyAttributeReadOnly | kJSPropertyAttributeDontDelete },
++    { "unmarkText", unmarkTextCallback, kJSPropertyAttributeReadOnly | kJSPropertyAttributeDontDelete },
++    { "firstRectForCharacterRange", firstRectForCharacterRangeCallback, kJSPropertyAttributeReadOnly | kJSPropertyAttributeDontDelete },
++    { "selectedRange", selectedRangeCallback, kJSPropertyAttributeReadOnly | kJSPropertyAttributeDontDelete },
++    { "doCommand", doCommandCallback, kJSPropertyAttributeReadOnly | kJSPropertyAttributeDontDelete },
++    { 0, 0, 0 }
++};
++
++static JSClassRef getClass(JSContextRef context)
++{
++    static JSClassRef textInputControllerClass = 0;
++
++    if (!textInputControllerClass) {
++        JSClassDefinition classDefinition = {
++                0, 0, 0, 0, 0, 0,
++                0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0};
++        classDefinition.staticFunctions = staticFunctions;
++
++        textInputControllerClass = JSClassCreate(&classDefinition);
++    }
++
++    return textInputControllerClass;
++}
++
++JSObjectRef makeTextInputController(JSContextRef context)
++{
++    return JSObjectMake(context, getClass(context), 0);
++}
++
+diff --git a/Tools/DumpRenderTree/efl/TextInputController.h b/Tools/DumpRenderTree/efl/TextInputController.h
+new file mode 100644
+index 0000000..bc24f11
+--- /dev/null
++++ b/Tools/DumpRenderTree/efl/TextInputController.h
+@@ -0,0 +1,39 @@
++/*
++ * Copyright (C) 2011 Igalia S.L.
++ * Copyright (C) 2012 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ *
++ * 1.  Redistributions of source code must retain the above copyright
++ *     notice, this list of conditions and the following disclaimer.
++ * 2.  Redistributions in binary form must reproduce the above copyright
++ *     notice, this list of conditions and the following disclaimer in the
++ *     documentation and/or other materials provided with the distribution.
++ * 3.  Neither the name of Apple Computer, Inc. ("Apple") nor the names of
++ *     its contributors may be used to endorse or promote products derived
++ *     from this software without specific prior written permission.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE AND ITS CONTRIBUTORS "AS IS" AND ANY
++ * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++ * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++ * DISCLAIMED. IN NO EVENT SHALL APPLE OR ITS CONTRIBUTORS BE LIABLE FOR ANY
++ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
++ * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
++ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#ifndef TextInputController_h
++#define TextInputController_h
++
++typedef const struct OpaqueJSContext* JSContextRef;
++typedef struct OpaqueJSValue* JSObjectRef;
++
++JSObjectRef makeTextInputController(JSContextRef);
++
++#endif
++

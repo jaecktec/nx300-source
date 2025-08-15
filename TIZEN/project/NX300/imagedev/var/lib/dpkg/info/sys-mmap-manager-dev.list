@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/sys-mmap-manager-dev
+/usr/share/doc/sys-mmap-manager-dev/changelog.gz
+/usr/include
+/usr/include/sys-mmap-manager
+/usr/include/sys-mmap-manager/sys_mmap_define.h
+/usr/include/sys-mmap-manager/sys_mmap_api.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/sys-mmap-manager.pc

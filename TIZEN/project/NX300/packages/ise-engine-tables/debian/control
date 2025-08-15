@@ -1,0 +1,23 @@
+Source: ise-engine-tables
+Section: utils
+Priority: optional
+Maintainer: Wei Ye <wei.ye@samsung.com>, Jihoon Kim <jihoon48.kim@samsung.com>
+Build-Depends: debhelper (>= 5), autotools-dev, pkg-config
+Standards-Version: 0.3.2
+
+Package: ise-engine-tables
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: ..
+
+
+Package: ise-engine-tables-dbg
+Section: debug
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: ise-engine-tables (unstripped)
+
+Package: ise-engine-tables-zh
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: ..

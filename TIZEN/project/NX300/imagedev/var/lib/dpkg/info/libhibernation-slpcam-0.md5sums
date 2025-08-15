@@ -1,0 +1,10 @@
+1efcba05fc3e45daadf40fd0f996dfab  usr/bin/erase_snapshot.sh
+11f74daea2382dd0c497298df6f82e0f  usr/bin/hib.sh
+ada2c313d50f3877fccfa6f7be8848ac  usr/bin/hib2.sh
+fe945ad873c9ba6c75c3967bd76b0bcf  usr/bin/hib_exjob
+c0555b67275f049f027703ff6a59f16d  usr/bin/hib_tool
+3ef5a78e94a155d62c8c6f4765bc1531  usr/bin/init.sh
+7e445b5adabbfcc548dd4b507a9bf9b5  usr/bin/init_ubifs.sh
+8cac08a72ceb8c6e16d76eea0fd4fba2  usr/bin/mount_ubifs.sh
+22eb2b06a6affb47a292276c4e639903  usr/bin/restore_rw.sh
+3522e33b29ebeedaacda6f4c2ca21eb0  usr/lib/libhibernation-slpcam-0.so

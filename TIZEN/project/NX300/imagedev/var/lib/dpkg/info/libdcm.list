@@ -1,0 +1,10 @@
+/.
+/usr
+/usr/sbin
+/usr/lib
+/usr/lib/libDCM.so
+/usr/bin
+/usr/share
+/usr/share/doc
+/usr/share/doc/libdcm
+/usr/share/doc/libdcm/changelog.Debian.gz

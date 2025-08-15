@@ -1,0 +1,137 @@
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index 55d184a..ecf7d04 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,22 @@
++2012-01-08  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [EFL][WK2] Rename viewObject() to viewWidget().
++
++        Reviewed by NOBODY (OOPS!).
++
++        Rename viewObject to viewWidget to use WidgetBackingStore which calls viewWidget().
++
++        * UIProcess/API/efl/PageClientImpl.cpp:
++        (WebKit::PageClientImpl::PageClientImpl):
++        (WebKit::PageClientImpl::setViewNeedsDisplay):
++        (WebKit::PageClientImpl::viewSize):
++        * UIProcess/API/efl/PageClientImpl.h:
++        (WebKit::PageClientImpl::create):
++        (WebKit::PageClientImpl::viewWidget):
++        * UIProcess/WebPageProxy.h:
++        * UIProcess/efl/WebPageProxyEfl.cpp:
++        (WebKit::WebPageProxy::viewWidget):
++
+ 2012-01-08  Dan Bernstein  <mitz@apple.com>
+ 
+         REGRESSION (r103859): WKViews leak
+diff --git a/Source/WebKit2/UIProcess/API/efl/PageClientImpl.cpp b/Source/WebKit2/UIProcess/API/efl/PageClientImpl.cpp
+index aaee956..9d9d09d 100644
+--- a/Source/WebKit2/UIProcess/API/efl/PageClientImpl.cpp
++++ b/Source/WebKit2/UIProcess/API/efl/PageClientImpl.cpp
+@@ -37,8 +37,8 @@ using namespace WebCore;
+ 
+ namespace WebKit {
+ 
+-PageClientImpl::PageClientImpl(WebContext* context, WebPageGroup* pageGroup, Evas_Object* viewObject)
+-    : m_viewObject(viewObject)
++PageClientImpl::PageClientImpl(WebContext* context, WebPageGroup* pageGroup, Evas_Object* viewWidget)
++    : m_viewWidget(viewWidget)
+ {
+     m_page = context->createWebPage(this, pageGroup);
+     m_page->initializeWebPage();
+@@ -56,7 +56,7 @@ PassOwnPtr<DrawingAreaProxy> PageClientImpl::createDrawingAreaProxy()
+ 
+ void PageClientImpl::setViewNeedsDisplay(const WebCore::IntRect& rect)
+ {
+-    evas_object_image_data_update_add(m_viewObject, rect.x(), rect.y(), rect.width(), rect.height());
++    evas_object_image_data_update_add(m_viewWidget, rect.x(), rect.y(), rect.width(), rect.height());
+ }
+ 
+ void PageClientImpl::displayView()
+@@ -72,7 +72,7 @@ void PageClientImpl::scrollView(const WebCore::IntRect& scrollRect, const WebCor
+ WebCore::IntSize PageClientImpl::viewSize()
+ {
+     int width, height;
+-    evas_object_geometry_get(m_viewObject, 0, 0, &width, &height);
++    evas_object_geometry_get(m_viewWidget, 0, 0, &width, &height);
+     return IntSize(width, height);
+ }
+ 
+diff --git a/Source/WebKit2/UIProcess/API/efl/PageClientImpl.h b/Source/WebKit2/UIProcess/API/efl/PageClientImpl.h
+index 01a2483..2522153 100644
+--- a/Source/WebKit2/UIProcess/API/efl/PageClientImpl.h
++++ b/Source/WebKit2/UIProcess/API/efl/PageClientImpl.h
+@@ -33,13 +33,13 @@ namespace WebKit {
+ 
+ class PageClientImpl : public PageClient {
+ public:
+-    static PassOwnPtr<PageClientImpl> create(WebContext* context, WebPageGroup* pageGroup, Evas_Object* viewObject)
++    static PassOwnPtr<PageClientImpl> create(WebContext* context, WebPageGroup* pageGroup, Evas_Object* viewWidget)
+     {
+-        return adoptPtr(new PageClientImpl(context, pageGroup, viewObject));
++        return adoptPtr(new PageClientImpl(context, pageGroup, viewWidget));
+     }
+     ~PageClientImpl();
+ 
+-    Evas_Object* viewObject() const { return m_viewObject; }
++    Evas_Object* viewWidget() const { return m_viewWidget; }
+ 
+     WebPageProxy* page() const { return m_page.get(); }
+ 
+@@ -100,7 +100,7 @@ private:
+ 
+ private:
+     RefPtr<WebPageProxy> m_page;
+-    Evas_Object* m_viewObject;
++    Evas_Object* m_viewWidget;
+ };
+ 
+ } // namespace WebKit
+diff --git a/Source/WebKit2/UIProcess/WebPageProxy.h b/Source/WebKit2/UIProcess/WebPageProxy.h
+index 42a18f3..725ff22 100644
+--- a/Source/WebKit2/UIProcess/WebPageProxy.h
++++ b/Source/WebKit2/UIProcess/WebPageProxy.h
+@@ -107,6 +107,12 @@ class WKView;
+ #endif
+ #endif
+ 
++#if PLATFORM(GTK)
++typedef GtkWidget* PlatformWidget;
++#elif PLATFORM(EFL)
++typedef Evas_Object* PlatformWidget;
++#endif
++
+ namespace WebKit {
+ 
+ class NativeWebKeyboardEvent;
+@@ -358,11 +364,8 @@ public:
+ 
+     HWND nativeWindow() const;
+ #endif
+-#if PLATFORM(GTK)
+-    GtkWidget* viewWidget();
+-#endif
+-#if PLATFORM(EFL)
+-    Evas_Object* viewObject();
++#if USE(CAIRO)
++    PlatformWidget viewWidget();
+ #endif
+ #if USE(TILED_BACKING_STORE)
+     void setFixedVisibleContentRect(const WebCore::IntRect&);
+diff --git a/Source/WebKit2/UIProcess/efl/WebPageProxyEfl.cpp b/Source/WebKit2/UIProcess/efl/WebPageProxyEfl.cpp
+index ae314b8..b076b4e 100644
+--- a/Source/WebKit2/UIProcess/efl/WebPageProxyEfl.cpp
++++ b/Source/WebKit2/UIProcess/efl/WebPageProxyEfl.cpp
+@@ -33,9 +33,9 @@
+ 
+ namespace WebKit {
+ 
+-Evas_Object* WebPageProxy::viewObject()
++Evas_Object* WebPageProxy::viewWidget()
+ {
+-    return static_cast<PageClientImpl*>(m_pageClient)->viewObject();
++    return static_cast<PageClientImpl*>(m_pageClient)->viewWidget();
+ }
+ 
+ String WebPageProxy::standardUserAgent(const String& applicationNameForUserAgent)

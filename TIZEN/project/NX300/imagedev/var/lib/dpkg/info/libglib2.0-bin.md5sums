@@ -1,0 +1,9 @@
+9b94a97a2d5525df81331959dc1ab1e7  usr/bin/gdbus
+3da16b8ce471b95d1363093568ad3b4d  usr/bin/gsettings
+b731b365d2156cc620884d9c68bf9bbd  usr/share/doc/libglib2.0-bin/changelog.Debian.gz
+b282a7eebefc7c1fded4ade8beff1676  usr/share/doc/libglib2.0-bin/changelog.gz
+9bc17a241845510b9ee386dd137d564e  usr/share/doc/libglib2.0-bin/copyright
+e9ffcf3a92e916a85e10c1c7f67f7077  usr/share/man/man1/gdbus.1.gz
+f1b0ce01f72fb1453320b054195cfa12  usr/share/man/man1/gio-querymodules.1.gz
+06c4cc6c8b81dcbd4790aff0b219e745  usr/share/man/man1/glib-compile-schemas.1.gz
+304ec5d6ad1f870248a8bd0f3eb132e5  usr/share/man/man1/gsettings.1.gz

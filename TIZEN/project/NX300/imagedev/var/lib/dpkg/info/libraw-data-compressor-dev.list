@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/include
+/usr/include/compressor.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libraw-data-compressor-dev
+/usr/share/doc/libraw-data-compressor-dev/changelog.gz
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/raw-data-compressor.pc

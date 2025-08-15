@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${prefix}/lib
+includedir=${prefix}/include/misc
+
+Name: misc
+Description: misc
+Version: $VERSION
+Libs: -L${libdir} -lmisc
+Libs.private:
+Cflags: -I${includedir}
+

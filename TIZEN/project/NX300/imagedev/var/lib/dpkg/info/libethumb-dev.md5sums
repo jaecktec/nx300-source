@@ -1,0 +1,16 @@
+bbaba8b8ba0ed2688b15991ab80b7a3a  usr/include/ethumb-1/Ethumb.h
+8e55bf79ab5ae6927609091ddc886085  usr/include/ethumb-1/Ethumb_Client.h
+a2f01365e5d6ab2957ddf063652102eb  usr/include/ethumb-1/Ethumb_Plugin.h
+daa2a1920c850f960c9bf9683b3a7106  usr/lib/libethumb.a
+9106a6fbdf3073c16821542bab71c674  usr/lib/libethumb.la
+7bced1fcc614607684df7b68193affd0  usr/lib/libethumb_client.a
+b4c606eeacf10c92e840aa43c541b59f  usr/lib/libethumb_client.la
+87d1f32fc10808b2d236a8025bb1769a  usr/lib/pkgconfig/ethumb.pc
+d3334114aad8bd94972ac700bb2e9805  usr/lib/pkgconfig/ethumb_client.pc
+e483354eace38d717e2662c84d33b8d2  usr/share/doc/libethumb-dev/AUTHORS
+d952aa103a82880d7d20103f28a4ac0f  usr/share/doc/libethumb-dev/BUGS
+97f0e26744972e4dbb56daab7b13d69f  usr/share/doc/libethumb-dev/README
+4297ab6f0edb1e7254ebda79934bdd35  usr/share/doc/libethumb-dev/TODO
+ad9c87c388d194d3d80db871453039f0  usr/share/doc/libethumb-dev/buildinfo.gz
+1ead4c5f65ed43c4704ec03d7b1d1b59  usr/share/doc/libethumb-dev/changelog.gz
+5c0eea93cd2eb2ea949f9eb3ea5075a1  usr/share/doc/libethumb-dev/copyright

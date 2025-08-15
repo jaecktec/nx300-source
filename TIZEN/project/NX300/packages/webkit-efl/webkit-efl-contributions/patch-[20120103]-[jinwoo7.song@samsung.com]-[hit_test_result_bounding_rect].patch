@@ -1,0 +1,72 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index d5d4b59..d341c5c 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,16 @@
++2012-01-02  Jinwoo Song  <jinwoo7.song@samsung.com>
++
++        [EFL] Implement the hit test result's bounding rect
++        https://bugs.webkit.org/show_bug.cgi?id=XXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Implement the hit test result to return the bounding rect of the element.
++
++        * ewk/ewk_frame.cpp:
++        (ewk_frame_hit_test_new):
++        * ewk/ewk_frame.h:
++
+ 2012-01-02  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Remove whitespace/declaration style exception
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.cpp b/Source/WebKit/efl/ewk/ewk_frame.cpp
+index 11b2af6..fea8553 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.cpp
++++ b/Source/WebKit/efl/ewk/ewk_frame.cpp
+@@ -47,6 +47,7 @@
+ #include "PlatformWheelEvent.h"
+ #include "ProgressTracker.h"
+ #include "RefPtr.h"
++#include "RenderObject.h"
+ #include "ResourceRequest.h"
+ #include "ScriptValue.h"
+ #include "SharedBuffer.h"
+@@ -686,18 +687,13 @@ Ewk_Hit_Test* ewk_frame_hit_test_new(const Evas_Object* ewkFrame, int x, int y)
+ 
+     hitTest->x = result.point().x();
+     hitTest->y = result.point().y();
+-#if 0
+-    // FIXME
+-    hitTest->bounding_box.x = result.boundingBox().x();
+-    hitTest->bounding_box.y = result.boundingBox().y();
+-    hitTest->bounding_box.width = result.boundingBox().width();
+-    hitTest->bounding_box.height = result.boundingBox().height();
+-#else
+-    hitTest->bounding_box.x = 0;
+-    hitTest->bounding_box.y = 0;
+-    hitTest->bounding_box.w = 0;
+-    hitTest->bounding_box.h = 0;
+-#endif
++
++    RefPtr<WebCore::Node> innerNonSharedNode = result.innerNonSharedNode();
++    WebCore::IntRect boundingRect = innerNonSharedNode ? innerNonSharedNode->renderer()->absoluteBoundingBoxRect() : WebCore::IntRect();
++    hitTest->bounding_box.x = boundingRect.x();
++    hitTest->bounding_box.y = boundingRect.y();
++    hitTest->bounding_box.w = boundingRect.width();
++    hitTest->bounding_box.h = boundingRect.height();
+ 
+     WebCore::TextDirection direction;
+     hitTest->title = eina_stringshare_add(result.title(direction).utf8().data());
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.h b/Source/WebKit/efl/ewk/ewk_frame.h
+index 0df8c51..d5e9ab1 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.h
++++ b/Source/WebKit/efl/ewk/ewk_frame.h
+@@ -126,7 +126,7 @@ struct _Ewk_Hit_Test {
+     int y; /**< the vertical position of the hit test */
+     struct {
+         int x, y, w, h;
+-    } bounding_box; /**< DEPRECATED, see ewk_frame_hit_test_new() */
++    } bounding_box; /**< the bounding rect of the element */
+     const char *title; /**< title of the element */
+     const char *alternate_text; /**< the alternate text for image, area, input and applet */
+     Evas_Object *frame; /**< the pointer to frame where hit test was requested */

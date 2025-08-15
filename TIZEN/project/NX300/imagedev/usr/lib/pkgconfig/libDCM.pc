@@ -1,0 +1,13 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include/libdcm
+
+Name: libdcm
+Description: SQL database engine
+Version: 1.0.1
+Libs: -L${libdir} -lDCM
+Libs.private: -ldl  
+Cflags: -I${includedir}

@@ -1,0 +1,37 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index b214742..73e3331 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,16 @@
++2011-11-02  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL] Add NULL checks to ewk_window_features_new_from_core.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        The function doesn't check pointer after creating a new instance of WebCore's WindowFeatures.
++        It may cause unexpected result while calling ewk_window_features_unref if WindowFeatures is NULL.
++
++        * ewk/ewk_window_features.cpp:
++        (ewk_window_features_new_from_core):
++
+ 2011-11-02  Ryuan Choi  <ryuan.choi@samsung.com>
+ 
+         [EFL] Fix build break when DEBUG_MEM_LEAKS is enabled.
+diff --git a/Source/WebKit/efl/ewk/ewk_window_features.cpp b/Source/WebKit/efl/ewk/ewk_window_features.cpp
+index 09cf27b..a85b1d1 100644
+--- a/Source/WebKit/efl/ewk/ewk_window_features.cpp
++++ b/Source/WebKit/efl/ewk/ewk_window_features.cpp
+@@ -120,6 +120,11 @@ Ewk_Window_Features* ewk_window_features_new_from_core(const WebCore::WindowFeat
+     else
+         window_features->core = new WebCore::WindowFeatures();
+ 
++    if (!window_features->core) {
++        CRITICAL("Could not allocate WebCore::WindowFeatures.");
++        return 0;
++    }
++
+     window_features->__ref = 1;
+ 
+     return window_features;

@@ -1,0 +1,10 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: mmf-include
+Description: Multimedia Framework Library
+Version: 0.3
+URL: 
+Cflags: -I${includedir} -I${includedir}/mmf/internal

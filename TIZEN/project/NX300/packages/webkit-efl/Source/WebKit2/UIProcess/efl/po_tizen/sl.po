@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Napaka na strani"
+
+msgid "Web page temporarily not available"
+msgstr "Spletna stran trenutno ni na voljo"
+
+msgid "Web page not available"
+msgstr "Spletna stran ni na voljo"
+
+msgid "Failed to load frames"
+msgstr "Okvirjev ni mogoče naložiti"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Med prikazovanjem spletne strani %s je prišlo do te napake."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Spleten strani ni mogoče prikazati. (Lahko je začasno onemogočena ali premaknjena na drug URL)"
+
+msgid "The most likely cause is given below"
+msgstr "Najverjetnejši vzrok je podan spodaj"
+
+msgid "Network connection not established normally"
+msgstr "Omrežna povezava ni vzpostavljena pravilno"
+
+msgid "Check Web page URL"
+msgstr "Preverite URL spletne strani"
+
+msgid "Reload Web page later"
+msgstr "Spletno stran znova naložite pozneje"
+

@@ -1,0 +1,90 @@
+!Mode dial
+keycode 67 = F1
+keycode 68 = F2
+keycode 69 = F3
+keycode 70 = F4
+keycode 71 = F5
+keycode 72 = F6
+keycode 73 = F7
+keycode 74 = F8
+keycode 75 = F9
+keycode 76 = F10
+!Key
+keycode 123 = XF86AudioRaiseVolume
+keycode 124 = XF86PowerOff
+keycode 133 = Super_L
+keycode 134 = Super_R
+keycode 83 = KP_Left
+keycode 80 = KP_Up
+keycode 85 = KP_Right
+keycode 88 = KP_Down
+keycode 104 = KP_Enter
+keycode 91 =  KP_Delete
+keycode 179 = XF86Tools
+keycode 180 = XF86HomePage
+keycode 135 = Menu
+keycode 181 = XF86Reload
+keycode 220 = XF86WebCam
+!Jog dial
+keycode 185 = XF86ScrollUp
+keycode 186 = XF86ScrollDown
+!wheel dial
+keycode 113 = Left
+keycode 114 = Right
+!Lens
+keycode 165 = XF86MyComputer
+keycode 166 = XF86Back
+keycode 167 = XF86Forward
+!wifi hot keycode
+keycode 223 = XF86Mail
+!shutter keycode
+keycode 130 = Hangul
+keycode 131 = Hangul_Hanja
+
+!--------HDMI-CEC--------
+!red
+keycode 232 = XF86MonBrightnessDown 
+!green
+keycode 233 = XF86MonBrightnessUp
+!yellow
+keycode 234 = XF86AudioMedia
+!blue
+keycode 235 = XF86Display
+
+keycode 236 = XF86KbdLightOnOff
+keycode 237 = XF86kbdBrightnessDown
+keycode 238 = XF86kbdBrightnessUp
+
+!play
+keycode 94 = less
+!stop
+keycode 95 = F11
+!pause
+keycode 96 = F12
+!------------------------------------
+
+!Jog push
+keycode 200 = XF86TouchpadToggle
+!reset
+keycode 190 = Redo
+!reposition
+keycode 208 = XF86AudioPlay
+!info
+keycode 209 = XF86AudioPause
+!delallimage
+keycode 210 = XF86Launch3
+!captureEnd
+keycode 211 = XF86Launch4
+!keymask
+keycode 213 = XF86Suspend
+!keyUnmask
+keycode 214 = XF86Close
+!dialmask
+keycode 215 = XF86AudioPlay
+!dialUnmask
+keycode 216 = XF86AudioForward
+!New-Mode Select key
+keycode 225 = XF86Search
+
+
+

@@ -1,0 +1,75 @@
+Index: Source/WebCore/ChangeLog
+===================================================================
+--- Source/WebCore/ChangeLog	(revision 103015)
++++ Source/WebCore/ChangeLog	(working copy)
+@@ -1,3 +1,22 @@
++2011-12-15  Kwangmin Bang <justine.bang@samsung.com>
++
++        [Plugins GTK/QT] Signed to Unsigned Conversion Error
++        https://bugs.webkit.org/show_bug.cgi?id=74680
++
++        Reviewed by NOBODY (OOPS!).
++
++        No new tests. (OOPS!)
++
++        If signed integer variables having negative number is allocated to unsigned short variables,
++        unsigned short variables will have an unexpected value.
++        So, if signed integer variable has negative number,fill unsigned short variables to zero before type casting.
++        If not, clipRect(unsigned short) have an unexpected value cause of the first bit for negative.
++
++        * plugins/gtk/PluginViewGtk.cpp:
++        (WebCore::PluginView::setNPWindowIfNeeded):
++        * plugins/qt/PluginViewQt.cpp:
++        (WebCore::PluginView::setNPWindowIfNeeded):
++
+ 2011-12-15  Adrienne Walker  <enne@google.com>
+ 
+         [chromium] Clean up unnecessary leaf functions in GraphicsLayerChromium
+Index: Source/WebCore/plugins/gtk/PluginViewGtk.cpp
+===================================================================
+--- Source/WebCore/plugins/gtk/PluginViewGtk.cpp	(revision 103006)
++++ Source/WebCore/plugins/gtk/PluginViewGtk.cpp	(working copy)
+@@ -517,11 +517,14 @@ void PluginView::setNPWindowIfNeeded()
+         m_npWindow.clipRect.top = 0;
+         m_npWindow.clipRect.bottom = 0;
+     } else {
+-        // Clipping rectangle of the plug-in; the origin is the top left corner of the drawable or window. 
+-        m_npWindow.clipRect.left = m_npWindow.x + m_clipRect.x();
+-        m_npWindow.clipRect.top = m_npWindow.y + m_clipRect.y();
+-        m_npWindow.clipRect.right = m_npWindow.x + m_clipRect.x() + m_clipRect.width();
+-        m_npWindow.clipRect.bottom = m_npWindow.y + m_clipRect.y() + m_clipRect.height();
++        // Clipping rectangle of the plug-in; the origin is the top left corner of the drawable or window.
++        // Signed to Unsigned Conversion Error; if signed integer variable has negative number,
++        // fill unsigned short variables to zero before type casting.
++        // If not, clipRect have an unexpected value cause of the first bit for negative.
++        m_npWindow.clipRect.left = max(0, m_npWindow.x + m_clipRect.x());
++        m_npWindow.clipRect.top = max(0, m_npWindow.y + m_clipRect.y());
++        m_npWindow.clipRect.right = max(0, m_npWindow.x + m_clipRect.x() + m_clipRect.width());
++        m_npWindow.clipRect.bottom = max(0, m_npWindow.y + m_clipRect.y() + m_clipRect.height());
+     }
+ 
+     // FLASH WORKAROUND: Only set initially. Multiple calls to
+Index: Source/WebCore/plugins/qt/PluginViewQt.cpp
+===================================================================
+--- Source/WebCore/plugins/qt/PluginViewQt.cpp	(revision 103006)
++++ Source/WebCore/plugins/qt/PluginViewQt.cpp	(working copy)
+@@ -602,11 +602,14 @@ void PluginView::setNPWindowIfNeeded()
+         m_npWindow.clipRect.top = 0;
+         m_npWindow.clipRect.bottom = 0;
+     } else {
+-        // Clipping rectangle of the plug-in; the origin is the top left corner of the drawable or window. 
+-        m_npWindow.clipRect.left = m_npWindow.x + m_clipRect.x();
+-        m_npWindow.clipRect.top = m_npWindow.y + m_clipRect.y();
+-        m_npWindow.clipRect.right = m_npWindow.x + m_clipRect.x() + m_clipRect.width();
+-        m_npWindow.clipRect.bottom = m_npWindow.y + m_clipRect.y() + m_clipRect.height();
++        // Clipping rectangle of the plug-in; the origin is the top left corner of the drawable or window.
++        // Signed to Unsigned Conversion Error; if signed integer variable has negative number,
++        // fill unsigned short variables to zero before type casting.
++        // If not, clipRect have an unexpected value cause of the first bit for negative.
++        m_npWindow.clipRect.left = max(0, m_npWindow.x + m_clipRect.x());
++        m_npWindow.clipRect.top = max(0, m_npWindow.y + m_clipRect.y());
++        m_npWindow.clipRect.right = max(0, m_npWindow.x + m_clipRect.x() + m_clipRect.width());
++        m_npWindow.clipRect.bottom = max(0, m_npWindow.y + m_clipRect.y() + m_clipRect.height());
+     }
+ 
+     if (m_plugin->quirks().contains(PluginQuirkDontCallSetWindowMoreThanOnce)) {

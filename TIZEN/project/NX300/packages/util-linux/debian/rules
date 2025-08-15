@@ -1,0 +1,96 @@
+#!/usr/bin/make -f
+# Sample debian/rules that uses debhelper.
+# GNU copyright 1997 to 1999 by Joey Hess.
+
+# Uncomment this to turn on verbose mode.
+#export DH_VERBOSE=1
+
+#export DH_OPTIONS = -Nlibblkid1 -Nlibblkid-dev -Nlibuuid1 -Nuuid-dev -Nuuid-runtime -Nutil-linux-locales -Nmount -Nbsdutils -Nfdisk-udeb -Ncfdisk-udeb -Nlibblkid1-udeb -Nlibuuid1-udeb -Nutil-linux-udeb
+
+PKGNAME := util-linux-swaputils
+
+DEB_HOST_GNU_TYPE=$(shell dpkg-architecture -qDEB_HOST_GNU_TYPE)
+DEB_BUILD_GNU_TYPE=$(shell dpkg-architecture -qDEB_BUILD_GNU_TYPE)
+ifneq ($(DEB_HOST_GNU_TYPE),$(DEB_BUILD_GNU_TYPE))
+CROSS= --build $(DEB_BUILD_GNU_TYPE) --host $(DEB_HOST_GNU_TYPE) --cache-file=$(DEB_HOST_GNU_TYPE).cache
+else
+CROSS=
+endif
+
+ifneq (,$(findstring nostrip,$(DEB_BUILD_OPTIONS)))
+STRIP=y
+endif
+
+ifndef DEB_HOST_ARCH
+DEB_BUILD_ARCH := $(shell dpkg --print-installation-architecture)
+DEB_HOST_ARCH = $(DEB_BUILD_ARCH)
+endif
+
+ifndef DEB_HOST_ARCH_OS
+DEB_HOST_ARCH_OS := $(shell dpkg-architecture -qDEB_HOST_ARCH_OS)
+endif
+
+export arch = $(DEB_HOST_ARCH)
+#version := $(shell sed -e '1{;s|^util-linux (\(.*\))\ .*|\1|;q;}' debian/changelog)
+Upstream := $(shell sed 's/^.*(\(.*\)-.*).*/\1/; q' debian/changelog)
+
+CONFOPTS= --enable-raw --without-ncurses --without-slang --without-selinux --enable-static --disable-shared
+
+build: build-stamp
+build-stamp:
+	dh_testdir
+	./configure $(CONFOPTS) $(CROSS)
+	$(MAKE) all CPU=$(arch) arch=$(arch)
+	touch build-stamp
+
+autofiles:
+	AM_OPTS=--copy ./autogen.sh
+	rm -rf autom4te.cache
+
+clean-preunpatch: 
+	dh_testdir
+	dh_testroot
+	dh_clean
+	test ! -d ${base} || rm -rf ${base}
+	-$(MAKE) distclean
+
+clean: clean-preunpatch
+	find . -name \*.o -exec rm {} \;
+	rm -f build-stamp
+
+install: build
+	dh_testdir
+	dh_testroot
+	dh_clean -k
+	$(MAKE) install DESTDIR=`pwd`/debian/$(PKGNAME) -C disk-utils
+	$(MAKE) install DESTDIR=`pwd`/debian/$(PKGNAME) -C mount
+	dh_compress -i -s
+	dh_link -i -s
+
+
+# Build architecture-independent files here.
+binary-indep: build install
+	dh_testdir -i
+	dh_testroot -i
+	dh_installdeb -i
+	dh_gencontrol -i -- -VUpstream=$(Upstream)
+	dh_md5sums -i
+	dh_builddeb -i
+
+# Build architecture-dependent files here.
+binary-arch: build install
+	dh_testdir -s
+	dh_testroot -s
+	dh_installinit -s -- defaults 15 85
+	[ -n "$(STRIP)" ] || dh_strip -s
+	dh_makeshlibs -s
+	dh_installdeb -s
+	dh_shlibdeps -s
+	dh_gencontrol -s -Xbsdutils
+	dh_md5sums -s
+	rm -f debian/*-udeb/DEBIAN/md5sums
+	dh_builddeb -s
+
+
+binary: binary-indep binary-arch
+.PHONY: build clean binary-indep binary-arch binary install configure

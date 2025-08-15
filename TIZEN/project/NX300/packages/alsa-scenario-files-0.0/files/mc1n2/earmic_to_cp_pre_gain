@@ -1,0 +1,8 @@
+kcontrol "Enable Codec" = "1"
+kcontrol "AD ATT Volume" = "1"
+kcontrol "AD Analog Volume" = "1"
+kcontrol "AD Digital Volume" = "1"
+kcontrol "AENG6 Volume" = "1"
+kcontrol "Mic 2 Gain Volume" = "1"
+kcontrol "DIT#1 Capture Volume" = "1"
+kcontrol "Disable Codec" = "1"

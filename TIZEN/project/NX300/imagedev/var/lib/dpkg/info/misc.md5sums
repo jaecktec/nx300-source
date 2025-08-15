@@ -1,0 +1,5 @@
+85aca52367d805ebf23ad5c1095008c7  usr/lib/libmisc.so
+8951980f03dbdbafcf298dd4533d17be  usr/sbin/ledctl
+206a3b282aa0ac3f0fb55d681ba548c0  usr/sbin/start_blink_led.sh
+1801ab3904ce20340985fdf9a694ab13  usr/sbin/stop_blink_led.sh
+8b04dadd2de66c0a4414115d249da54c  usr/share/doc/misc/changelog

@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/include
+/usr/include/devman
+/usr/include/devman/devman_haptic_ext_core.h
+/usr/include/devman/devman_haptic_ext.h
+/usr/include/devman/devman_haptic.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libdevman-haptic-dev
+/usr/share/doc/libdevman-haptic-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/devman_haptic.pc

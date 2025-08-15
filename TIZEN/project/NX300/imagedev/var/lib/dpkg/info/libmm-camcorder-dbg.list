@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-camcorder-dbg
+/usr/share/doc/libmm-camcorder-dbg/changelog.Debian.gz
+/usr/share/doc/libmm-camcorder-dbg/copyright
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/bin
+/usr/lib/debug/usr/bin/mm_camcorder_testsuite
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libmmfcamcorder.so.0.0.0

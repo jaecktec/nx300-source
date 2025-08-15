@@ -1,0 +1,2 @@
+#!/bin/sh
+  /sbin/zcip -f -q -r 169.254.0.1 $interface /usr/share/udhcpc/zcip.script

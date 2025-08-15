@@ -1,0 +1,32 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index dd94c85..41da5aa 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,15 @@
++2012-02-02  Krzysztof Czech  <k.czech@samsung.com>
++
++        [EFL] Add missing initialization of editable member
++        https://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        The value of editable in Ewk_Frame_Smart_Data struct is not properly set.
++
++        * ewk/ewk_frame.cpp:
++        (ewk_frame_editable_set):
++
+ 2012-01-31  Ryuan Choi  <ryuan.choi@samsung.com>
+
+         [EFL] Add basic DRT/Efl implementation to support viewport test.
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.cpp b/Source/WebKit/efl/ewk/ewk_frame.cpp
+index 961fa0b..6114b81 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.cpp
++++ b/Source/WebKit/efl/ewk/ewk_frame.cpp
+@@ -459,6 +459,7 @@ Eina_Bool ewk_frame_editable_set(Evas_Object* ewkFrame, Eina_Bool editable)
+     editable = !!editable;
+     if (smartData->editable == editable)
+         return true;
++    smartData->editable = editable;
+     if (editable)
+         smartData->frame->editor()->applyEditingStyleToBodyElement();
+     return true;

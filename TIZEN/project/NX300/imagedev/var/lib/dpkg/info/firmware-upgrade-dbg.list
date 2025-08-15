@@ -1,0 +1,15 @@
+/.
+/usr
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/sbin
+/usr/lib/debug/usr/sbin/fw_upgrade_display
+/usr/lib/debug/usr/sbin/fw_upgrade_start
+/usr/lib/debug/usr/sbin/fw_upgrade
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libfirmware-upgrade.so
+/usr/share
+/usr/share/doc
+/usr/share/doc/firmware-upgrade-dbg
+/usr/share/doc/firmware-upgrade-dbg/changelog

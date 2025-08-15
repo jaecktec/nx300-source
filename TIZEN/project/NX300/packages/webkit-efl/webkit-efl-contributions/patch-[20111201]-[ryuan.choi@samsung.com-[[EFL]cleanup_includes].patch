@@ -1,0 +1,380 @@
+diff --git a/Source/WebKit/CMakeLists.txt b/Source/WebKit/CMakeLists.txt
+index bbf4279..3f3c80f 100644
+--- a/Source/WebKit/CMakeLists.txt
++++ b/Source/WebKit/CMakeLists.txt
+@@ -14,6 +14,7 @@ SET(WebKit_INCLUDE_DIRECTORIES
+     "${WEBCORE_DIR}/html"
+     "${WEBCORE_DIR}/inspector"
+     "${WEBCORE_DIR}/loader"
++    "${WEBCORE_DIR}/loader/appcache"
+     "${WEBCORE_DIR}/loader/icon"
+     "${WEBCORE_DIR}/loader/cache"
+     "${WEBCORE_DIR}/page"
+diff --git a/Source/WebKit/ChangeLog b/Source/WebKit/ChangeLog
+index 784d7ed..5895742 100644
+--- a/Source/WebKit/ChangeLog
++++ b/Source/WebKit/ChangeLog
+@@ -1,3 +1,12 @@
++2011-11-30  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [EFL] Cleanup includes to reduce code complexity.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        * CMakeLists.txt: Add loader/appcache to WebKit_INCLUDE_DIRECTORIES.
++
+ 2011-11-28  Jon Lee  <jonlee@apple.com>
+ 
+         Create skeleton framework for notifications support in WK2
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index fd4168b..1cc440d 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,31 @@
++2011-11-30  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [EFL] Cleanup includes to reduce code complexity.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        EWebKit.h is a list of public header files for application to use WebKit/Efl.
++        This patch removes EWebKit.h in internal files to reduce unnecessary includes.
++        In addition, reorder optional includes to fix style.
++
++        * WebCoreSupport/ChromeClientEfl.cpp:
++        * WebCoreSupport/DumpRenderTreeSupportEfl.cpp:
++        * WebCoreSupport/EditorClientEfl.cpp:
++        * WebCoreSupport/FrameLoaderClientEfl.cpp:
++        * ewk/ewk_auth_soup.cpp:
++        (detach):
++        * ewk/ewk_contextmenu.cpp:
++        * ewk/ewk_cookies.cpp:
++        * ewk/ewk_frame.cpp:
++        * ewk/ewk_history.cpp:
++        * ewk/ewk_main.cpp:
++        * ewk/ewk_private.h:
++        * ewk/ewk_settings.cpp:
++        * ewk/ewk_util.cpp:
++        * ewk/ewk_view.cpp:
++        * ewk/ewk_window_features.cpp:
++
+ 2011-11-30  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Remove duplicated UA information function.
+diff --git a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
+index 9329450..9edfb40 100644
+--- a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
+@@ -34,12 +34,6 @@
+ #include "config.h"
+ #include "ChromeClientEfl.h"
+ 
+-#if ENABLE(SQL_DATABASE)
+-
+-#include "DatabaseDetails.h"
+-#include "DatabaseTracker.h"
+-#endif
+-#include "EWebKit.h"
+ #include "FileChooser.h"
+ #include "FileIconLoader.h"
+ #include "FloatRect.h"
+@@ -49,9 +43,6 @@
+ #include "IntRect.h"
+ #include "KURL.h"
+ #include "NavigationAction.h"
+-#if ENABLE(NOTIFICATIONS)
+-#include "NotificationPresenterClientEfl.h"
+-#endif
+ #include "NotImplemented.h"
+ #include "PlatformString.h"
+ #include "PopupMenuEfl.h"
+@@ -64,6 +55,15 @@
+ #include <Evas.h>
+ #include <wtf/text/CString.h>
+ 
++#if ENABLE(NOTIFICATIONS)
++#include "NotificationPresenterClientEfl.h"
++#endif
++
++#if ENABLE(SQL_DATABASE)
++#include "DatabaseDetails.h"
++#include "DatabaseTracker.h"
++#endif
++
+ using namespace WebCore;
+ 
+ static inline Evas_Object* kit(Frame* frame)
+diff --git a/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp b/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp
+index b7f28d8..e7ceef1 100644
+--- a/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp
+@@ -21,7 +21,6 @@
+ #include "config.h"
+ #include "DumpRenderTreeSupportEfl.h"
+ 
+-#include "EWebKit.h"
+ #include "FrameLoaderClientEfl.h"
+ #include "ewk_private.h"
+ 
+diff --git a/Source/WebKit/efl/WebCoreSupport/EditorClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/EditorClientEfl.cpp
+index 4993b80..0164ef6 100644
+--- a/Source/WebKit/efl/WebCoreSupport/EditorClientEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/EditorClientEfl.cpp
+@@ -23,7 +23,6 @@
+ #include "config.h"
+ #include "EditorClientEfl.h"
+ 
+-#include "EWebKit.h"
+ #include "EditCommand.h"
+ #include "Editor.h"
+ #include "EventNames.h"
+@@ -33,6 +32,7 @@
+ #include "NotImplemented.h"
+ #include "Page.h"
+ #include "PlatformKeyboardEvent.h"
++#include "Settings.h"
+ #include "WindowsKeyboardCodes.h"
+ #include "ewk_private.h"
+ 
+diff --git a/Source/WebKit/efl/WebCoreSupport/FrameLoaderClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/FrameLoaderClientEfl.cpp
+index 254df02..3025803 100644
+--- a/Source/WebKit/efl/WebCoreSupport/FrameLoaderClientEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/FrameLoaderClientEfl.cpp
+@@ -37,7 +37,6 @@
+ 
+ #include "APICast.h"
+ #include "DocumentLoader.h"
+-#include "EWebKit.h"
+ #include "FormState.h"
+ #include "FrameLoader.h"
+ #include "FrameNetworkingContextEfl.h"
+@@ -51,7 +50,9 @@
+ #include "ProgressTracker.h"
+ #include "RenderPart.h"
+ #include "ResourceRequest.h"
++#include "Settings.h"
+ #include "WebKitVersion.h"
++#include "ewk_logging.h"
+ #include "ewk_private.h"
+ #include <wtf/text/CString.h>
+ #include <wtf/text/StringConcatenate.h>
+diff --git a/Source/WebKit/efl/ewk/ewk_auth_soup.cpp b/Source/WebKit/efl/ewk/ewk_auth_soup.cpp
+index 96563c0..834dac7 100644
+--- a/Source/WebKit/efl/ewk/ewk_auth_soup.cpp
++++ b/Source/WebKit/efl/ewk/ewk_auth_soup.cpp
+@@ -21,7 +21,6 @@
+ #include "config.h"
+ #include "ewk_auth_soup.h"
+ 
+-#include "EWebKit.h"
+ #include "ewk_auth.h"
+ #include "ewk_logging.h"
+ #include <glib-object.h>
+diff --git a/Source/WebKit/efl/ewk/ewk_contextmenu.cpp b/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
+index 3678a2d..d2b9f19 100644
+--- a/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
++++ b/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
+@@ -24,9 +24,7 @@
+ #include "ContextMenu.h"
+ #include "ContextMenuController.h"
+ #include "ContextMenuItem.h"
+-#include "EWebKit.h"
+ #include "ewk_private.h"
+-
+ #include <Eina.h>
+ #include <eina_safety_checks.h>
+ #include <wtf/text/CString.h>
+diff --git a/Source/WebKit/efl/ewk/ewk_cookies.cpp b/Source/WebKit/efl/ewk/ewk_cookies.cpp
+index eed5e97..35e64ac 100644
+--- a/Source/WebKit/efl/ewk/ewk_cookies.cpp
++++ b/Source/WebKit/efl/ewk/ewk_cookies.cpp
+@@ -21,20 +21,16 @@
+ #include "config.h"
+ #include "ewk_cookies.h"
+ 
+-#if USE(SOUP)
+-#include "CookieJarSoup.h"
+-#endif
+-#include "EWebKit.h"
+ #include "ResourceHandle.h"
+-
+ #include <Eina.h>
+ #include <eina_safety_checks.h>
++#include <wtf/text/CString.h>
++
+ #if USE(SOUP)
++#include "CookieJarSoup.h"
+ #include <glib.h>
+ #include <libsoup/soup.h>
+ #endif
+-#include <wtf/text/CString.h>
+-
+ 
+ Eina_Bool ewk_cookies_file_set(const char* filename)
+ {
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.cpp b/Source/WebKit/efl/ewk/ewk_frame.cpp
+index 367a1d9b..e42aae9 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.cpp
++++ b/Source/WebKit/efl/ewk/ewk_frame.cpp
+@@ -25,7 +25,6 @@
+ #include "ewk_frame.h"
+ 
+ #include "DocumentMarkerController.h"
+-#include "EWebKit.h"
+ #include "EventHandler.h"
+ #include "FocusController.h"
+ #include "FrameLoaderClientEfl.h"
+@@ -50,11 +49,11 @@
+ #include "SharedBuffer.h"
+ #include "SubstituteData.h"
+ #include "WindowsKeyboardCodes.h"
++#include "ewk_logging.h"
+ #include "ewk_private.h"
+ 
+ #include <Eina.h>
+ #include <Evas.h>
+-#include <algorithm>
+ #include <eina_safety_checks.h>
+ #include <wtf/text/CString.h>
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_history.cpp b/Source/WebKit/efl/ewk/ewk_history.cpp
+index eb019f9..d8ddb38 100644
+--- a/Source/WebKit/efl/ewk/ewk_history.cpp
++++ b/Source/WebKit/efl/ewk/ewk_history.cpp
+@@ -22,14 +22,15 @@
+ #include "ewk_history.h"
+ 
+ #include "BackForwardListImpl.h"
+-#include "EWebKit.h"
+ #include "HistoryItem.h"
+ #include "IconDatabaseBase.h"
+ #include "Image.h"
+ #include "IntSize.h"
+ #include "Page.h"
+ #include "PageGroup.h"
++#include "ewk_logging.h"
+ #include "ewk_private.h"
++#include "ewk_util.h"
+ 
+ #include <Eina.h>
+ #include <eina_safety_checks.h>
+diff --git a/Source/WebKit/efl/ewk/ewk_main.cpp b/Source/WebKit/efl/ewk/ewk_main.cpp
+index 785e37b..b2f98ef 100644
+--- a/Source/WebKit/efl/ewk/ewk_main.cpp
++++ b/Source/WebKit/efl/ewk/ewk_main.cpp
+@@ -21,12 +21,13 @@
+ #include "config.h"
+ #include "ewk_main.h"
+ 
+-#include "EWebKit.h"
+ #include "FileSystem.h"
+ #include "Logging.h"
+ #include "PageCache.h"
+ #include "PageGroup.h"
+ #include "ScriptController.h"
++#include "Settings.h"
++#include "ewk_logging.h"
+ #include "ewk_private.h"
+ #include "ewk_settings.h"
+ #include "runtime/InitializeThreading.h"
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index f128255..36b1d27 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -28,17 +28,15 @@
+ 
+ #include "APICast.h"
+ #include "BackForwardListImpl.h"
+-#include "EWebKit.h"
+ #include "Frame.h"
+ #include "NP_jsobject.h"
+ #include "Page.h"
+-#include "Settings.h"
+ #include "Widget.h"
++#include "ewk_history.h"
+ #include "ewk_js.h"
+-#include "ewk_logging.h"
+-#include "ewk_util.h"
++#include "ewk_view.h"
+ 
+-#include <cairo.h>
++#include <Evas.h>
+ #include <wtf/PassRefPtr.h>
+ #include <wtf/Vector.h>
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_settings.cpp b/Source/WebKit/efl/ewk/ewk_settings.cpp
+index 8181f6c..d373efd 100644
+--- a/Source/WebKit/efl/ewk/ewk_settings.cpp
++++ b/Source/WebKit/efl/ewk/ewk_settings.cpp
+@@ -21,9 +21,9 @@
+ #include "config.h"
+ #include "ewk_settings.h"
+ 
++#include "ApplicationCacheStorage.h"
+ #include "CrossOriginPreflightResultCache.h"
+ #include "DatabaseTracker.h"
+-#include "EWebKit.h"
+ #include "FontCache.h"
+ #include "FrameView.h"
+ #include "IconDatabase.h"
+@@ -32,9 +32,10 @@
+ #include "KURL.h"
+ #include "MemoryCache.h"
+ #include "PageCache.h"
+-// FIXME: Why is there a directory in this include?
+-#include "appcache/ApplicationCacheStorage.h"
++#include "Settings.h"
++#include "ewk_logging.h"
+ #include "ewk_private.h"
++#include "ewk_util.h"
+ 
+ #include <Eina.h>
+ #include <eina_safety_checks.h>
+diff --git a/Source/WebKit/efl/ewk/ewk_util.cpp b/Source/WebKit/efl/ewk/ewk_util.cpp
+index b74025a..3a0ab4d 100644
+--- a/Source/WebKit/efl/ewk/ewk_util.cpp
++++ b/Source/WebKit/efl/ewk/ewk_util.cpp
+@@ -21,6 +21,7 @@
+ #include "config.h"
+ #include "ewk_util.h"
+ 
++#include "ewk_logging.h"
+ #include "ewk_private.h"
+ #include <eina_safety_checks.h>
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 82802c2..5852716 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -29,7 +29,6 @@
+ #include "ContextMenuController.h"
+ #include "DocumentLoader.h"
+ #include "DragClientEfl.h"
+-#include "EWebKit.h"
+ #include "EditorClientEfl.h"
+ #include "EventHandler.h"
+ #include "FocusController.h"
+@@ -49,7 +48,9 @@
+ #include "PopupMenuClient.h"
+ #include "ProgressTracker.h"
+ #include "RenderTheme.h"
++#include "Settings.h"
+ #include "c_instance.h"
++#include "ewk_logging.h"
+ #include "ewk_private.h"
+ #include "ewk_protocol_handler.h"
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_window_features.cpp b/Source/WebKit/efl/ewk/ewk_window_features.cpp
+index 09cf27b..98186de 100644
+--- a/Source/WebKit/efl/ewk/ewk_window_features.cpp
++++ b/Source/WebKit/efl/ewk/ewk_window_features.cpp
+@@ -22,6 +22,7 @@
+ #include "ewk_window_features.h"
+ 
+ #include "WindowFeatures.h"
++#include "ewk_logging.h"
+ #include "ewk_private.h"
+ 
+ #include <Eina.h>

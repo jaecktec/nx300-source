@@ -1,0 +1,11 @@
+7764ef4bc323ef7d4e3392748ce3fd00  usr/include/libavcodec/avcodec.h
+0fe21c37497419b4624d97a22027788b  usr/include/libavcodec/avfft.h
+33a2619ce69d1ab2c8632dd0c00cc4de  usr/include/libavcodec/dxva2.h
+f5bad87ce47a4e72cb143b4cf0f766b3  usr/include/libavcodec/opt.h
+5e02b9b9f5e6da430c08b90ad7956869  usr/include/libavcodec/vaapi.h
+4feef779caee68298a9ebe160c4b19a6  usr/include/libavcodec/vdpau.h
+0ab90c371ac736af30c11529825534b4  usr/include/libavcodec/version.h
+80e0d73b16b8867b6236e165c480d8cd  usr/include/libavcodec/xvmc.h
+6bda96b57cba9ad1cf2b283c526ecbf8  usr/lib/pkgconfig/libavcodec.pc
+e4fbc73fe0a5d36a2afc901abe408544  usr/share/doc/libavcodec-dev/changelog.Debian.gz
+bdefcf876e7d46fdb6d97c77cfb58ed9  usr/share/doc/libavcodec-dev/copyright

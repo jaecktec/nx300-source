@@ -1,0 +1,255 @@
+== WebKit-r104645 ==
+ 1. Rev : r104645 (Safari-534.54.4)
+  - Commit ID : af5a9e6bfa20de7474c3cec442428da63dd9ddf8
+  - Commit date : Jan. 10, 2012
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.02.16
+ 4. LOC
+  - C++ : 1,054,093 lines
+  - C/C++ Headers : 389,007 lines
+  - C : 45,368 lines
+  - JavaScript : 533,736 lines
+  - Total : 3,907,146 lines
+
+== WebKit-r104502 ==
+ 1. Rev : r104502 (Safari-534.54.3)
+  - Commit ID : 053f98daf68562b335901ded4d152c05dbaa1176
+  - Commit date : Jan. 9, 2012
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.02.14
+ 4. LOC
+  - C++ : 1,049,883 lines
+  - C/C++ Headers : 387,580 lines
+  - C : 45,265 lines
+  - JavaScript : 533,623 lines
+  - Total : 3,899,073 lines
+
+== WebKit-r104353 ==
+ 1. Rev : r104353 (Safari-535.15)
+  - Commit ID : 2135975e18d946e7cc2815ad9fac86a2281b491b
+  - Commit date : Jan. 6, 2012
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.02.14
+ 4. LOC
+  - C++ : 1,048,385 lines
+  - C/C++ Headers : 387,235 lines
+  - C : 45,249 lines
+  - JavaScript : 533,389 lines
+  - Total : 3,896,302 lines
+
+== WebKit-r103980 ==
+ 1. Rev : r103980 (Safari-534.54.2)
+  - Commit ID : eb349805a8156072e3c1099ff954b95fa156d7ae
+  - Commit date : Jan. 3, 2012
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.02.13
+ 4. LOC
+  - C++ : 1,046,313 lines
+  - C/C++ Headers : 386,566 lines
+  - C : 45,238 lines
+  - JavaScript : 532,911 lines
+  - Total : 3,891,066 lines
+
+== WebKit-r103863 ==
+ 1. Rev : r103863 (Safari-534.54.2)
+  - Commit ID : 7462f37f67f11deb48c269b305337df5217f3bda
+  - Commit date : Dec. 31, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.02.13
+ 4. LOC
+  - C++ : 1,045,548 lines
+  - C/C++ Headers : 386,086 lines
+  - C : 44,614 lines
+  - JavaScript : 532,865 lines
+  - Total : 3,889,220 lines
+
+== WebKit-r103736 ==
+ 1. Rev : r103736 (Safari-534.54.2)
+  - Commit ID : 99798958899e233871ccd55d5c0d45da136978f5
+  - Commit date : Dec. 27, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.02.10
+ 4. LOC
+  - C++ : 1,045,124 lines
+  - C/C++ Headers : 385,851 lines
+  - C : 44,614 lines
+  - JavaScript : 532,379 lines
+  - Total : 3,887,483 lines
+
+== WebKit-r103640 ==
+ 1. Rev : r103640 (Safari-534.54.2)
+  - Commit ID : b22c9e917bd452b3a9cec0d40f06647f22cee1d4
+  - Commit date : Dec. 23, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.02.10
+ 4. LOC
+  - C++ : 1,044,787 lines
+  - C/C++ Headers : 385,715 lines
+  - C : 44,614 lines
+  - JavaScript : 531,426 lines
+  - Total : 3,885,043 lines
+
+== WebKit-r103512 ==
+ 1. Rev : r103512 (Safari-534.54.1)
+  - Commit ID : f97cd69140d6aca3cadcdb39c4736b759f70b2ee
+  - Commit date : Dec. 22, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.02.08
+ 4. LOC
+  - C++ : 1,044,451 lines
+  - C/C++ Headers : 385,519 lines
+  - C : 44,614 lines
+  - JavaScript : 530,416 lines
+  - Total : 3,882,561 lines
+
+== WebKit-r103455 ==
+ 1. Rev : r103455 (Safari-534.53.11)
+  - Commit ID : e797230b5731bc67238cdaca8cd2f71e3c1b08c4
+  - Commit date : Dec. 21, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.02.08
+ 4. LOC
+  - C++ : 1,044,265 lines
+  - C/C++ Headers : 385,410 lines
+  - C : 44,614 lines
+  - JavaScript : 530,147 lines
+  - Total : 3,877,821 lines
+
+== WebKit-r103452 ==
+ 1. Rev : r103452 (Safari-534.53.11)
+  - Commit ID : ea30ccc52143557cc479f09eb052e4c17f7135c9
+  - Commit date : Dec. 21, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.02.08
+ 4. LOC
+  - C++ : 1,044,267 lines
+  - C/C++ Headers : 385,413 lines
+  - C : 44,614 lines
+  - JavaScript : 530,147 lines
+  - Total : 3,877,826 lines
+
+== WebKit-r103362 ==
+ 1. Rev : r103362 (Safari-534.53.11)
+  - Commit ID : ea30ccc52143557cc479f09eb052e4c17f7135c9
+  - Commit date : Dec. 20, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.02.07
+ 4. LOC
+  - C++ : 1,042,979 lines
+  - C/C++ Headers : 385,177 lines
+  - C : 44,614 lines
+  - JavaScript : 530,051 lines
+  - Total : 3,873,112 lines
+
+== WebKit-r103277 ==
+ 1. Rev : r103277 (Safari-535.13.1)
+  - Commit ID : ecbc5a7f0b313dd20c27d5b61deaa3b07ffb1ca9
+  - Commit date : Dec. 19, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.02.06
+ 4. LOC
+  - C++ : 1,042,710 lines
+  - C/C++ Headers : 384,992 lines
+  - C : 44,624 lines
+  - JavaScript : 529,972 lines
+  - Total : 3,777,201 lines
+
+== WebKit-r103123 ==
+ 1. Rev : r103123 (Safari-535.13.1)
+  - Commit ID : 4338de08b0bdb6b4e6b7d7a0c9546800b6d51bff
+  - Commit date : Dec. 16, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.02.03
+ 4. LOC
+  - C++ : 1,040,965 lines
+  - C/C++ Headers : 384,556 lines
+  - C : 44,624 lines
+  - JavaScript : 529,832 lines
+
+== WebKit-r102992 ==
+ 1. Rev : r102992 (Safari-535.13.1)
+  - Commit ID : 16b4319cad8241357d1de048405e9f5029789dd5
+  - Commit date : Dec. 15, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.02.02
+ 4. LOC
+  - C++ : 1,038,571 lines
+  - C/C++ Headers : 384,174 lines
+  - C : 44,624 lines
+  - JavaScript : 529,772 lines
+
+== WebKit-r102717 ==
+ 1. Rev : r102717 (Safari-535.13)
+  - Commit ID : b797d720463044e89a298750b52bef46579e737f
+  - Commit date : Dec. 13, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.01.31
+ 4. LOC
+  - C++ : 1,035,531 lines
+  - C/C++ Headers : 382,601 lines
+  - C : 44,624 lines
+  - JavaScript : 529,445 lines
+  - Total : 3,759,253 lines
+
+== WebKit-r102488 ==
+ 1. Rev : r102488 (Safari-535.12)
+  - Commit ID : 8930edef413fb2ac711f987d971b1d7007133424
+  - Commit date : Dec. 09, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.01.31
+ 4. LOC
+  - C++ : 1,032,590 lines
+  - C/C++ Headers : 381,976 lines
+  - C : 44,624 lines
+  - JavaScript : 529,590 lines
+  - Total : 3,752,972 lines
+
+== WebKit-r102187 ==
+ 1. Rev : r102187 (Safari-535.11)
+  - Commit ID : faf6d7ff0bebb9180a1320e37f902de5099a0753
+  - Commit date : Dec. 06, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.01.27
+ 4. LOC
+  - C++ : 1,023,837 lines
+  - C/C++ Headers : 375,942 lines
+  - C : 44,624 lines
+  - JavaScript : 529,507 lines
+  - Total : 3,734,317 lines
+
+== WebKit-r102060 ==
+ 1. Rev : r102060 (Safari-535.11)
+  - Commit ID : f4a27d79172386d3474e8e2029bb27cd15fde92e
+  - Commit date : Dec. 05, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.01.26
+ 4. LOC
+  - C++ : 1,037,828 lines
+  - C/C++ Headers : 375,975 lines
+  - C : 44,624 lines
+  - JavaScript : 529,313 lines
+  - Total : 3,747,864 lines
+
+== WebKit-r101719 ==
+ 1. Rev : r101719 (Safari-535.11)
+  - Commit ID : a6fb929a596c78881e7f9c27d4dd91bdc9134c26
+  - Commit date : Dec. 01, 2011
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.01.20
+ 4. LOC
+  - C++ : 1,034,256 lines
+  - C/C++ Headers : 375,352 lines
+  - C : 44,591 lines
+  - JavaScript : 529,208 lines
+  - Total : 3,743,409 lines
+
+== WebKit-r101562 ==
+ 1. Rev : r101562 (Safari-535.10)
+ 2. WebKitEFL Ver : 0.1.0
+ 3. Source Release Date : 2011.01.19
+ 4. LOC
+  - C++ : 874,593 lines
+  - C/C++ Headers : 320,496 lines
+  - C : 44,461 lines
+  - JavaScript : 528,351 lines
+  - Total : 3,477,086 lines

@@ -1,0 +1,11 @@
+prefix=/usr
+libdir=/usr/lib
+includedir=/usr/include
+
+Name: drm-service 
+Description: DRM Service Package
+Version: 1.0
+Requires: dlog glib-2.0
+Libs: -L/usr/lib -ldrm-service -ldrm-pr-mtp
+Cflags: -I/usr/include/drm-service
+ 

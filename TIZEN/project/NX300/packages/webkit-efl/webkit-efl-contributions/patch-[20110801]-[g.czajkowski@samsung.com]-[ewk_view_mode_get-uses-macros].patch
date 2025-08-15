@@ -1,0 +1,39 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 519b79e..54a6543 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,15 @@
++2011-08-01  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL] ewk_view_mode_get uses macro for NULL checks.
++        http://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXXXXXXXX
++
++        Function ewk_view_mode_get checks NULL through ewk_view' macros.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_view.cpp:
++        (ewk_view_mode_get):
++
+ 2011-07-29  Michal Pakula vel Rutka  <m.pakula@samsung.com>
+ 
+         [EFL] Implement EditorClientEfl::respondToChangedContents
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 506b43b..72f6fcc 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -3607,12 +3607,8 @@ Ewk_View_Mode ewk_view_mode_get(Evas_Object *o)
+ {
+     Ewk_View_Mode mode = EWK_VIEW_MODE_WINDOWED;
+ 
+-    EWK_VIEW_SD_GET(o, sd);
+-    if (!sd)
+-        return mode;
+-    EWK_VIEW_PRIV_GET(sd, priv);
+-    if (!priv)
+-        return mode;
++    EWK_VIEW_SD_GET_OR_RETURN(o, sd, mode);
++    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, mode);
+ 
+     switch (priv->page->viewMode()) {
+     case WebCore::Page::ViewModeFloating:

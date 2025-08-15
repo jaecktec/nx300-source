@@ -1,0 +1,7 @@
+src/efl_ise_korean_setup.cpp
+src/isemain.cpp
+src/ise.cpp
+src/hangul.cpp
+src/languagesetting.cpp
+src/include/languagesetting.h
+src/include/ise.h

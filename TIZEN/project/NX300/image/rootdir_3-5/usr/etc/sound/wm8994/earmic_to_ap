@@ -1,0 +1,6 @@
+205:'IN1R PGA IN1RN Switch':1:1
+204:'IN1R PGA IN1RP Switch':1:1
+20:'IN1R Switch':1:1
+197:'MIXINR IN1R Switch':1:1
+133:'ADCR Mux':1:0
+161:'AIF1ADC1R Mixer ADC/DMIC Switch':1:1

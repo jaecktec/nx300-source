@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/include
+/usr/include/ui-gadget-module.h
+/usr/include/ui-gadget.h
+/usr/include/ui-gadget-engine.h
+/usr/include/SLP_UI_Gadget_PG.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libui-gadget-dev
+/usr/share/doc/libui-gadget-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/ui-gadget.pc

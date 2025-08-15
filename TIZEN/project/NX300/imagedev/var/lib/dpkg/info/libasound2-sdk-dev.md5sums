@@ -1,0 +1,9 @@
+12e884880f2fb51f3acaa0e3d0c1a7c3  usr/lib/alsa-lib/smixer/smixer-ac97.la
+794485f3f57025ad688f06a5e4d2ac6c  usr/lib/alsa-lib/smixer/smixer-hda.la
+8b809bbb8938868550e11c4d71e12283  usr/lib/alsa-lib/smixer/smixer-sbase.la
+63d58dd5a917bcbc041f94277854bf74  usr/lib/libasound.la
+1afb9066e35374ded31673eea4ced43b  usr/lib/pkgconfig/alsa.pc
+9b021258f8cbf0f5aa8700a61ca86813  usr/share/aclocal/alsa.m4
+00fbac9f571d22c1deedf425983b711f  usr/share/doc/libasound2-sdk-dev/changelog.Debian.gz
+2ff62b48f3cf2856b5db7ed59e48c545  usr/share/doc/libasound2-sdk-dev/changelog.gz
+69d5d46205b09acc158853847cb67b71  usr/share/doc/libasound2-sdk-dev/copyright

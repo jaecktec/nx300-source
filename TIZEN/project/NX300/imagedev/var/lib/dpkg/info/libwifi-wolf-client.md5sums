@@ -1,0 +1,14 @@
+543b768517128a6ca2ad9b7300e1d55a  data/misc/wifi/dhcpd.conf
+a32c3e25254d69c6db751637b944ecb1  data/misc/wifi/hostapd.conf
+02fa0387b81ab7940416c323d0525f86  data/misc/wifi/wpa_supplicant.conf
+419a2bd0a0ffbf9f5ecfbcda72053ed3  data/misc/wifi/wpa_supplicant.p2p.conf
+ab810aa3471e1d4a55d26c5cf034528b  usr/bin/dhcpc.sh
+bd2e39ec0bec17264e80710f8a368d9e  usr/bin/dhcpd-notify.sh
+00fc8585c1545e7937c4fad0442fdaed  usr/bin/wlan.sh
+9c93a4148a527d2e787219ba37525497  usr/lib/libwifi-wolf-partner.so.0.1.0
+1affa4dec69f9e02e3095d741a43a50a  usr/lib/libwifi-wolf-samsung.so.0.1.0
+f5c28f43eac800c25db8ed121c71e190  usr/sbin/b4con
+536fe95e41924b26ffc421cb12a359f3  usr/sbin/b4pro
+807cd2fdb074bf43390bf4aa02e6be5f  usr/sbin/wolfd
+96898a69eee89c828ce4171bef05c88b  usr/share/dbus-1/services/com.wolfd.DBusNetwork.service
+b539b53f951deb1bcea87956db268799  usr/share/doc/libwifi-wolf-client/changelog.gz

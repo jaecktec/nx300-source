@@ -1,0 +1,32 @@
+##
+## Makefile.slp.camera
+##
+## History:
+##    2012/05/31 - [Hyeog Man Kwon] created file
+##
+##
+
+ifeq ($(CONFIG_INSTALL_APP),y)
+include		$(PRODUCT_TOP)/config/Makefile.slp.camera.app
+endif
+
+ifeq ($(CONFIG_INSTALL_CAP),y)
+include		$(PRODUCT_TOP)/config/Makefile.slp.camera.cap
+endif
+
+ifeq ($(CONFIG_INSTALL_EFL),y)
+include		$(PRODUCT_TOP)/config/Makefile.slp.camera.efl
+endif
+
+ifeq ($(CONFIG_INSTALL_MM),y)
+include		$(PRODUCT_TOP)/config/Makefile.slp.camera.mm
+endif
+
+ifeq ($(CONFIG_INSTALL_SYS),y)
+include		$(PRODUCT_TOP)/config/Makefile.slp.camera.sys
+endif
+
+ifeq ($(CONFIG_INSTALL_X),y)
+include		$(PRODUCT_TOP)/config/Makefile.slp.camera.x
+endif
+

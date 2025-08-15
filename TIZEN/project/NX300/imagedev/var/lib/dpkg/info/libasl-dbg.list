@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libasl-dbg
+/usr/share/doc/libasl-dbg/copyright
+/usr/share/doc/libasl-dbg/changelog.gz
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libasl.so

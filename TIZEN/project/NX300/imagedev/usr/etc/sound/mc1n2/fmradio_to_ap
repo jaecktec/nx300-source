@@ -1,0 +1,11 @@
+'Enable Codec':1:1
+'ADC PDM SEL':1:0
+'AD Analog Switch':2:1,1
+'AD Digital Switch':2:1,1
+'AENG6 Switch':2:1,1
+'AD ATT Switch':2:1,1
+'ADCL MIXER Line Switch':1:1
+'ADCR MIXER Line Switch':1:1
+'DIT0 SRC':1:1
+'DIT#0 Capture Switch':2:1,1
+'Disable Codec':1:1

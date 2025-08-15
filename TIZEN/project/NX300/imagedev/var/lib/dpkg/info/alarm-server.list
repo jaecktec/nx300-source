@@ -1,0 +1,17 @@
+/.
+/etc
+/etc/rc.d
+/etc/rc.d/rc3.d
+/etc/rc.d/init.d
+/etc/rc.d/init.d/alarm-server_run
+/etc/rc.d/rc5.d
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/alarm-server
+/usr/share/doc/alarm-server/changelog.gz
+/usr/sbin
+/usr/bin
+/usr/bin/alarm-server
+/etc/rc.d/rc3.d/S80alarm-server
+/etc/rc.d/rc5.d/S80alarm-server

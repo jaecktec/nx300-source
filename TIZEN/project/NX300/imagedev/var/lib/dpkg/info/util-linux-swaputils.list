@@ -1,0 +1,13 @@
+/.
+/sbin
+/sbin/swapon
+/sbin/mkswap
+/bin
+/usr
+/usr/share
+/usr/share/man
+/usr/share/man/man8
+/usr/share/man/man8/mkswap.8.gz
+/usr/share/man/man8/swapon.8.gz
+/usr/share/man/man8/swapoff.8.gz
+/sbin/swapoff

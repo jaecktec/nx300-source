@@ -1,0 +1,221 @@
+diff --git a/Source/WebKit2/CMakeLists.txt b/Source/WebKit2/CMakeLists.txt
+index 3c4a8d0..8c2e967 100644
+--- a/Source/WebKit2/CMakeLists.txt
++++ b/Source/WebKit2/CMakeLists.txt
+@@ -17,6 +17,7 @@ SET(WebKit2_INCLUDE_DIRECTORIES
+     "${WEBKIT2_DIR}/UIProcess/Authentication"
+     "${WEBKIT2_DIR}/UIProcess/Downloads"
+     "${WEBKIT2_DIR}/UIProcess/Launcher"
++    "${WEBKIT2_DIR}/UIProcess/Notifications"
+     "${WEBKIT2_DIR}/UIProcess/Plugins"
+     "${WEBKIT2_DIR}/WebProcess"
+     "${WEBKIT2_DIR}/WebProcess/ApplicationCache"
+@@ -33,6 +34,7 @@ SET(WebKit2_INCLUDE_DIRECTORIES
+     "${WEBKIT2_DIR}/WebProcess/KeyValueStorage"
+     "${WEBKIT2_DIR}/WebProcess/Launching"
+     "${WEBKIT2_DIR}/WebProcess/MediaCache"
++    "${WEBKIT2_DIR}/WebProcess/Notifications"
+     "${WEBKIT2_DIR}/WebProcess/ResourceCache"
+     "${WEBKIT2_DIR}/WebProcess/Plugins"
+     "${WEBKIT2_DIR}/WebProcess/Plugins/Netscape"
+@@ -66,6 +68,7 @@ SET(WebKit2_INCLUDE_DIRECTORIES
+     "${WEBCORE_DIR}/rendering/style"
+     "${WEBCORE_DIR}/storage"
+     "${WEBCORE_DIR}/svg"
++    "${WEBCORE_DIR}/svg/graphics"
+     "${WEBCORE_DIR}/svg/properties"
+     "${JAVASCRIPTCORE_DIR}"
+     "${JAVASCRIPTCORE_DIR}/ForwardingHeaders"
+@@ -131,6 +134,7 @@ SET(WebKit2_SOURCES
+     Shared/APIClientTraits.cpp
+     Shared/APIObject.cpp
+     Shared/ChildProcess.cpp
++    Shared/EditorState.cpp
+     Shared/ImmutableArray.cpp
+     Shared/ImmutableDictionary.cpp
+     Shared/MutableArray.cpp
+@@ -145,6 +149,8 @@ SET(WebKit2_SOURCES
+     Shared/UpdateInfo.cpp
+     Shared/VisitedLinkTable.cpp
+     Shared/WebBackForwardListItem.cpp
++    Shared/WebConnectionClient.cpp
++    Shared/WebConnection.cpp
+     Shared/WebContextMenuItem.cpp
+     Shared/WebContextMenuItemData.cpp
+     Shared/WebCoreArgumentCoders.cpp
+@@ -223,9 +229,11 @@ SET(WebKit2_SOURCES
+     UIProcess/VisitedLinkProvider.cpp
+     UIProcess/WebApplicationCacheManagerProxy.cpp
+     UIProcess/WebBackForwardList.cpp
++    UIProcess/WebConnectionToWebProcess.cpp
+     UIProcess/WebContext.cpp
+     UIProcess/WebContextInjectedBundleClient.cpp
+     UIProcess/WebContextMenuProxy.cpp
++    UIProcess/WebContextConnectionClient.cpp
+     UIProcess/WebCookieManagerProxy.cpp
+     UIProcess/WebCookieManagerProxyClient.cpp
+     UIProcess/WebDatabaseManagerProxy.cpp
+@@ -273,12 +281,18 @@ SET(WebKit2_SOURCES
+     UIProcess/Launcher/ProcessLauncher.cpp
+     UIProcess/Launcher/ThreadLauncher.cpp
+ 
++    UIProcess/Notifications/NotificationPermissionRequestManagerProxy.cpp
++    UIProcess/Notifications/NotificationPermissionRequest.cpp
++    UIProcess/Notifications/WebNotificationManagerProxy.cpp
++    UIProcess/Notifications/WebNotificationProvider.cpp
++    UIProcess/Notifications/WebNotification.cpp
++
+     UIProcess/Plugins/PluginInfoStore.cpp
+     UIProcess/Plugins/PluginProcessManager.cpp
+     UIProcess/Plugins/PluginProcessProxy.cpp
+     UIProcess/Plugins/WebPluginSiteDataManager.cpp
+ 
+-    WebProcess/WebKitMain.cpp
++    WebProcess/WebConnectionToUIProcess.cpp
+     WebProcess/WebProcess.cpp
+ 
+     WebProcess/ApplicationCache/WebApplicationCacheManager.cpp
+@@ -335,6 +349,9 @@ SET(WebKit2_SOURCES
+ 
+     WebProcess/MediaCache/WebMediaCacheManager.cpp
+ 
++    WebProcess/Notifications/NotificationPermissionRequestManager.cpp
++    WebProcess/Notifications/WebNotificationManager.cpp
++
+     WebProcess/Plugins/Plugin.cpp
+     WebProcess/Plugins/PluginProcessConnection.cpp
+     WebProcess/Plugins/PluginProcessConnectionManager.cpp
+@@ -370,6 +387,7 @@ SET(WebKit2_SOURCES
+     WebProcess/WebPage/DrawingArea.cpp
+     WebProcess/WebPage/DrawingAreaImpl.cpp
+     WebProcess/WebPage/EncoderAdapter.cpp
++    WebProcess/WebPage/EventDispatcher.cpp
+     WebProcess/WebPage/FindController.cpp
+     WebProcess/WebPage/LayerTreeHost.cpp
+     WebProcess/WebPage/PageOverlay.cpp
+@@ -385,41 +403,49 @@ SET(WebKit2_SOURCES
+ )
+ 
+ SET(WebKit2_MESSAGES_IN_FILES
+-    UIProcess/WebMediaCacheManagerProxy.messages.in
++    PluginProcess/PluginControllerProxy.messages.in
++    PluginProcess/PluginProcess.messages.in
++    PluginProcess/WebProcessConnection.messages.in
++
++    Shared/Plugins/NPObjectMessageReceiver.messages.in
++
++    UIProcess/DrawingAreaProxy.messages.in
++    UIProcess/WebApplicationCacheManagerProxy.messages.in
++    UIProcess/WebContext.messages.in
+     UIProcess/WebCookieManagerProxy.messages.in
+-    UIProcess/Plugins/PluginProcessProxy.messages.in
+-    UIProcess/WebInspectorProxy.messages.in
+-    UIProcess/WebFullScreenManagerProxy.messages.in
+     UIProcess/WebDatabaseManagerProxy.messages.in
+-    UIProcess/WebPageProxy.messages.in
+-    UIProcess/WebIconDatabase.messages.in
+-    UIProcess/Downloads/DownloadProxy.messages.in
+-    UIProcess/WebContext.messages.in
++    UIProcess/WebFullScreenManagerProxy.messages.in
+     UIProcess/WebGeolocationManagerProxy.messages.in
+-    UIProcess/DrawingAreaProxy.messages.in
++    UIProcess/WebIconDatabase.messages.in
++    UIProcess/WebInspectorProxy.messages.in
+     UIProcess/WebKeyValueStorageManagerProxy.messages.in
+-    UIProcess/WebResourceCacheManagerProxy.messages.in
++    UIProcess/WebMediaCacheManagerProxy.messages.in
++    UIProcess/WebPageProxy.messages.in
+     UIProcess/WebProcessProxy.messages.in
+-    UIProcess/WebApplicationCacheManagerProxy.messages.in
+-    PluginProcess/WebProcessConnection.messages.in
+-    PluginProcess/PluginControllerProxy.messages.in
+-    PluginProcess/PluginProcess.messages.in
+-    Shared/Plugins/NPObjectMessageReceiver.messages.in
+-    WebProcess/ApplicationCache/WebApplicationCacheManager.messages.in
+-    WebProcess/MediaCache/WebMediaCacheManager.messages.in
+-    WebProcess/Plugins/PluginProxy.messages.in
++    UIProcess/WebResourceCacheManagerProxy.messages.in
++
++    UIProcess/Downloads/DownloadProxy.messages.in
++    UIProcess/Notifications/WebNotificationManagerProxy.messages.in
++    UIProcess/Plugins/PluginProcessProxy.messages.in
++
+     WebProcess/WebProcess.messages.in
+-    WebProcess/Geolocation/WebGeolocationManager.messages.in
+-    WebProcess/WebCoreSupport/WebDatabaseManager.messages.in
+-    WebProcess/IconDatabase/WebIconDatabaseProxy.messages.in
++
++    WebProcess/ApplicationCache/WebApplicationCacheManager.messages.in
+     WebProcess/Authentication/AuthenticationManager.messages.in
+-    WebProcess/ResourceCache/WebResourceCacheManager.messages.in
+-    WebProcess/FullScreen/WebFullScreenManager.messages.in
+     WebProcess/Cookies/WebCookieManager.messages.in
++    WebProcess/FullScreen/WebFullScreenManager.messages.in
++    WebProcess/Geolocation/WebGeolocationManager.messages.in
++    WebProcess/IconDatabase/WebIconDatabaseProxy.messages.in
+     WebProcess/KeyValueStorage/WebKeyValueStorageManager.messages.in
+-    WebProcess/WebPage/WebPage.messages.in
+-    WebProcess/WebPage/WebInspector.messages.in
++    WebProcess/MediaCache/WebMediaCacheManager.messages.in
++    WebProcess/Notifications/WebNotificationManager.messages.in
++    WebProcess/Plugins/PluginProxy.messages.in
++    WebProcess/ResourceCache/WebResourceCacheManager.messages.in
++    WebProcess/WebCoreSupport/WebDatabaseManager.messages.in
+     WebProcess/WebPage/DrawingArea.messages.in
++    WebProcess/WebPage/EventDispatcher.messages.in
++    WebProcess/WebPage/WebInspector.messages.in
++    WebProcess/WebPage/WebPage.messages.in
+ )
+ 
+ # Create JavaScript C++ code given an IDL input
+@@ -440,7 +466,7 @@ SET(WebKit2_LIBRARIES
+     ${WebCore_LIBRARY_NAME}
+ )
+ 
+-SET(WebProcess_NAME ../Programs/WebProcess)
++SET(WebProcess_NAME Programs/WebProcess)
+ SET(WebProcess_SOURCES "")
+ 
+ SET(WebProcess_LIBRARIES
+@@ -454,7 +480,6 @@ SET(ForwardingNetworkHeaders_NAME )
+ INCLUDE_IF_EXISTS(${WEBKIT2_DIR}/Platform${PORT}.cmake)
+ 
+ ADD_DEFINITIONS(-DBUILDING_WEBKIT)
+-ADD_DEFINITIONS(-DWTF_USE_JSC=1)
+ INCLUDE_DIRECTORIES(${WebKit2_INCLUDE_DIRECTORIES})
+ ADD_LIBRARY(${WebKit2_LIBRARY_NAME} ${WebKit2_LIBRARY_TYPE} ${WebKit2_SOURCES})
+ 
+@@ -467,6 +492,8 @@ ADD_EXECUTABLE(${WebProcess_NAME} ${WebProcess_SOURCES})
+ TARGET_LINK_LIBRARIES(${WebProcess_NAME} ${WebProcess_LIBRARIES})
+ 
+ SET_TARGET_PROPERTIES(${WebKit2_LIBRARY_NAME} PROPERTIES VERSION ${PROJECT_VERSION} SOVERSION ${PROJECT_VERSION_MAJOR})
++SET_TARGET_PROPERTIES(${WebProcess_NAME} PROPERTIES RUNTIME_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}")
++
+ IF (WebKit2_LINK_FLAGS)
+     ADD_TARGET_PROPERTIES(${WebKit2_LIBRARY_NAME} LINK_FLAGS "${WebKit2_LINK_FLAGS}")
+     ADD_TARGET_PROPERTIES(${WebProcess_NAME} LINK_FLAGS "${WebKit2_LINK_FLAGS}")
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index 7799a1d..10c4a49 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,19 @@
++2012-01-10  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [CMAKE] Cleanup WebKit2/CMakeLists.txt.
++
++        Reviewed by NOBODY (OOPS!).
++
++        As WebKit2/CMakeLists.txt is not maintained well for a long time,
++        this patch caught up the changes via applying belows.
++
++        - Added missing files including Notification related files,
++          EditorState.cpp, EventDispatcher.cpp and WebConnection related files.
++        - Removed WebKitMain.cpp
++        - Reordered *.messages.in file list
++        - Fixed WebProcess path.
++
++        * CMakeLists.txt:
++
+ 2012-01-10  Ryosuke Niwa  <rniwa@webkit.org>
+ 
+         Snow Leopard build fix.

@@ -1,0 +1,13 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${prefix}/lib
+includedir=${prefix}/include/devman
+
+Name: device manager
+Description: SAMSUNG Linux platform device control library
+Version: 0.1
+Requires: 
+Libs: -L${libdir} -ldevman -ldl
+Cflags: -I${includedir}

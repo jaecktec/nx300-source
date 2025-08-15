@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Trang lỗi"
+
+msgid "Web page temporarily not available"
+msgstr "Trang web tạm thời không sẵn dùng"
+
+msgid "Web page not available"
+msgstr "Trang web không sẵn dùng"
+
+msgid "Failed to load frames"
+msgstr "Thất bại khi nạp khung"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Trong khi truy xuất trang web %s, đã xảy ra lỗi sau."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Không thể truy xuất trang web. (Trang web có thể tạm thời không sẵn dùng hoặc đã bị di chuyển tới URL mới)"
+
+msgid "The most likely cause is given below"
+msgstr "Nguyên nhân phổ biến nhất là"
+
+msgid "Network connection not established normally"
+msgstr "Kết nối mạng không được thiết lập bình thường"
+
+msgid "Check Web page URL"
+msgstr "Kiểm tra URL trang Web"
+
+msgid "Reload Web page later"
+msgstr "Nạp lại trang web sau"
+

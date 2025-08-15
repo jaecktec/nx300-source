@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libxdgmime
+/usr/share/doc/libxdgmime/copyright
+/usr/share/doc/libxdgmime/changelog.Debian.gz
+/usr/sbin
+/usr/bin
+/usr/lib
+/usr/lib/libxdgmime.so.1.1.0
+/usr/lib/libxdgmime.so.1
+/usr/lib/libxdgmime.so

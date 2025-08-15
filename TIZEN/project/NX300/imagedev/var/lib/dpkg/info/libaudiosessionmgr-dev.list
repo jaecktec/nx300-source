@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/include
+/usr/include/mmf
+/usr/include/mmf/audio-session-manager-types.h
+/usr/include/mmf/audio-session-manager.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libaudiosessionmgr-dev
+/usr/share/doc/libaudiosessionmgr-dev/copyright
+/usr/share/doc/libaudiosessionmgr-dev/buildinfo.gz
+/usr/share/doc/libaudiosessionmgr-dev/changelog.Debian.gz
+/usr/sbin
+/usr/bin

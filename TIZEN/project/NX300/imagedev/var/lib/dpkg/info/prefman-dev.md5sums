@@ -1,0 +1,9 @@
+acb2126631d122d9dcc08eec686da1c8  usr/include/pref/pref.h
+4a523014019b0c9f5b8a831cb20e2b3b  usr/include/pref/pref_app.h
+76b059b7f31a22882bfa673c0c2479ea  usr/include/pref/pref_app_share.h
+a68ecf33a7f1e6d6be29e5ce1eb78edf  usr/include/pref/pref_def.h
+bc17e370aee8e688a530611e976db29c  usr/include/pref/pref_line.h
+b874b4d6a37e896f5a342452be6be026  usr/include/pref/pref_sys.h
+44f84fb5eb4497dbadce971472ff9689  usr/include/pref/pref_sysrw.h
+11975b997f927c4ef077f0b37fc029ec  usr/lib/pkgconfig/prefman.pc
+887f2dcb4d1d5e9717002211b34cff97  usr/share/doc/prefman-dev/changelog

@@ -1,0 +1,4 @@
+SBS logging begin
+Tue Jul  8 20:13:07 KST 2014
+
+WARNING: setting root UBIFS inode UID=GID=0 (root) and permissions to u+rwx,go+rx; use --squash-rino-perm or --nosquash-rino-perm to suppress this warning

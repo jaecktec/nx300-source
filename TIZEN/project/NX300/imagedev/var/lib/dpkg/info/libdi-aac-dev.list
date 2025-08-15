@@ -1,0 +1,8 @@
+/.
+/usr
+/usr/include
+/usr/include/DIAACDecoder.h
+/usr/include/DIAACEncoder.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/di-aac.pc

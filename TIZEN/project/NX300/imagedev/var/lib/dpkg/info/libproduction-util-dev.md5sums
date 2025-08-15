@@ -1,0 +1,9 @@
+e8e6de1d9144089296224da4dd3230f3  usr/include/pmode/util/AdjustDataID.h
+9bd6d1651a02ec776c7893eb79e49a9f  usr/include/pmode/util/CAdjustDataManager.h
+8be9c5106df5412472c5323e396822fa  usr/include/pmode/util/CPTPAdjInterface.h
+550cb7c2f4dd3618b8d7488ab011a760  usr/include/pmode/util/CProductionCSV.h
+544328ddc4b5d4fb47d9a832c82b7207  usr/include/pmode/util/CProductionOSD.h
+dcac1fe697a1e67c510973e418a0c937  usr/include/pmode/util/PModeDefines.h
+a1c33e4d70ca918528a93a236f281a50  usr/include/pmode/util/PModeTypedef.h
+2a237d06020e9845c294809606a80b71  usr/include/pmode/util/ptp_adj_protocol.h
+4a19276c2a9d0ce33ba315146e469f43  usr/lib/pkgconfig/libproduction-util.pc

@@ -1,0 +1,15 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${prefix}/lib
+includedir=/usr/include/alg
+
+
+Name: arcsofthdr
+Description: arcsofthdr
+Version: $VERSION
+Libs: -L${libdir} -larcsofthdr
+Libs.private:
+Cflags: -I${includedir}
+

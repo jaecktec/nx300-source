@@ -1,0 +1,10 @@
+ab04da3fb8e3971baf2ebb4fa227bac8  usr/lib/libfirmware-upgrade.so
+e0bdf635bdd8eba32b92b36ffe91ffa9  usr/sbin/fw_upgrade
+fa226ab52a183dc79b3068e376a84491  usr/sbin/fw_upgrade_display
+86db7bb8945feedf946c3b4022862925  usr/sbin/fw_upgrade_start
+341fcac873722bff9adb6416c2ca3a3f  usr/sbin/hib_gui.raw
+990a01434f1825c6ceec506f6adb222d  usr/sbin/mk_partitions.sh
+22b360a797a5a4c7d17ec629c9addf4b  usr/sbin/pivot_rootfs.sh
+b5b971577e6c82a11de3c27ad211c6ca  usr/sbin/pivot_rootfs_ubi.sh
+23d52bbdfae92058dfcbd2501505875f  usr/sbin/rcS.pivot
+f7dfa53a1ce63cffc74e4b2ccc82eccc  usr/share/doc/firmware-upgrade/changelog

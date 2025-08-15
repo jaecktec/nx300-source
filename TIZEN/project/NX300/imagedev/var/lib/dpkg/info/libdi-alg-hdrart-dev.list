@@ -1,0 +1,8 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/di-alg-hdrart.pc
+/usr/include
+/usr/include/alg
+/usr/include/alg/ADE_HDRart.h

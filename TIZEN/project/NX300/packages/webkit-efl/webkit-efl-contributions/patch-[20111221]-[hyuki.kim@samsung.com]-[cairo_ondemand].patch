@@ -1,0 +1,172 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index d56980c..0c36b5e 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,23 @@
++2011-12-20  KwangHyuk Kim  <hyuki.kim@samsung.com>
++
++        [EFL] Refactor the way using cairo in ewk_tiled_backing_store.
++        https://bugs.webkit.org/show_bug.cgi?id=74993
++
++        Reviewed by NOBODY (OOPS!).
++
++        For now there are cairo related code scattered around the ewk_tiled_backing_store.
++        From the point of code complexity view, it doesn't look good and I couldn't notice any benefit of it.
++        So, this patch will let cairo related code be used only for painting operation.
++
++        * ewk/ewk_tiled_backing_store.h:
++        * ewk/ewk_tiled_matrix.cpp:
++        (ewk_tile_matrix_tile_new):
++        * ewk/ewk_tiled_model.cpp:
++        (ewk_tile_new):
++        (ewk_tile_free):
++        * ewk/ewk_view_tiled.cpp:
++        (_ewk_view_tiled_render_cb):
++
+ 2011-12-19  Ryuan Choi  <ryuan.choi@samsung.com>
+ 
+         [EFL] Change the behavior of ewk_view_scale_set.
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h
+index 0e50b87..e911947 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h
+@@ -67,10 +67,6 @@ struct _Ewk_Tile {
+     unsigned long col, row; /**< tile tile position */
+     Evas_Coord x, y;        /**< tile coordinate position */
+ 
+-    /* TODO: does it worth to keep those or create on demand? */
+-    cairo_surface_t* surface;
+-    cairo_t* cairo;
+-
+     /** Never ever change those after tile is created (respect const!) */
+     const Evas_Coord width, height;        /**< tile size (see TILE_SIZE_AT_ZOOM()) */
+     const Evas_Colorspace cspace; /**< colorspace */
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+index 69236b5..4e62208 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+@@ -464,9 +464,6 @@ Ewk_Tile* ewk_tile_matrix_tile_new(Ewk_Tile_Matrix* tileMatrix, Evas* canvas, un
+     tile->row = row;
+     tile->x = column * tileWidth;
+     tile->y = row * tileHeight;
+-
+-    cairo_translate(tile->cairo, -tile->x, -tile->y);
+-
+     tile->stats.full_update = true;
+     tileMatrix->updates = eina_list_append(tileMatrix->updates, tile);
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_model.cpp b/Source/WebKit/efl/ewk/ewk_tiled_model.cpp
+index 22bf32e..abd1151 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_model.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_model.cpp
+@@ -237,9 +237,6 @@ Ewk_Tile* ewk_tile_new(Evas* evas, Evas_Coord width, Evas_Coord height, float zo
+     Ewk_Tile* tile;
+     unsigned int area;
+     size_t bytes;
+-    cairo_format_t format;
+-    cairo_status_t status;
+-    int stride;
+     Ecore_Evas* ecoreEvas;
+     const char* engine;
+ 
+@@ -247,12 +244,8 @@ Ewk_Tile* ewk_tile_new(Evas* evas, Evas_Coord width, Evas_Coord height, float zo
+ 
+     if (colorSpace == EVAS_COLORSPACE_ARGB8888) {
+         bytes = area * 4;
+-        stride = width * 4;
+-        format = CAIRO_FORMAT_ARGB32;
+     } else if (colorSpace == EVAS_COLORSPACE_RGB565_A5P) {
+         bytes = area * 2;
+-        stride = width * 2;
+-        format = CAIRO_FORMAT_RGB16_565;
+     } else {
+         ERR("unknown color space: %d", colorSpace);
+         return 0;
+@@ -296,25 +289,6 @@ Ewk_Tile* ewk_tile_new(Evas* evas, Evas_Coord width, Evas_Coord height, float zo
+     evas_object_image_size_set(tile->image, tile->width, tile->height);
+     evas_object_image_colorspace_set(tile->image, tile->cspace);
+     tile->pixels = static_cast<uint8_t*>(evas_object_image_data_get(tile->image, true));
+-    tile->surface = cairo_image_surface_create_for_data(tile->pixels, format, width, height, stride);
+-    status = cairo_surface_status(tile->surface);
+-    if (status != CAIRO_STATUS_SUCCESS) {
+-        ERR("failed to create cairo surface: %s",
+-            cairo_status_to_string(status));
+-        free(tile);
+-        return 0;
+-    }
+-
+-    tile->cairo = cairo_create(tile->surface);
+-    status = cairo_status(tile->cairo);
+-    if (status != CAIRO_STATUS_SUCCESS) {
+-        ERR("failed to create cairo: %s", cairo_status_to_string(status));
+-        cairo_surface_destroy(tile->surface);
+-        evas_object_del(tile->image);
+-        free(tile);
+-        return 0;
+-    }
+-
+     _ewk_tile_account_allocated(tile);
+ 
+     return tile;
+@@ -330,8 +304,6 @@ void ewk_tile_free(Ewk_Tile* tile)
+     if (tile->updates)
+         eina_tiler_free(tile->updates);
+ 
+-    cairo_surface_destroy(tile->surface);
+-    cairo_destroy(tile->cairo);
+     evas_object_del(tile->image);
+     free(tile);
+ }
+diff --git a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+index daf979f..38e6cf3 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+@@ -34,8 +34,47 @@ static Eina_Bool _ewk_view_tiled_render_cb(void* data, Ewk_Tile* tile, const Ein
+ {
+     Ewk_View_Private_Data* priv = static_cast<Ewk_View_Private_Data*>(data);
+     Eina_Rectangle rect = {area->x + tile->x, area->y + tile->y, area->w, area->h};
++    Eina_Bool ret = false;
++
++    cairo_t * cairo;
++    cairo_surface_t * surface;
++    int stride;
++    cairo_format_t format;
++    cairo_status_t status;
++
++    if (tile->cspace == EVAS_COLORSPACE_ARGB8888) {
++        stride = tile->width * 4;
++        format = CAIRO_FORMAT_ARGB32;
++    } else if (tile->cspace == EVAS_COLORSPACE_RGB565_A5P) {
++        stride = tile->width * 2;
++        format = CAIRO_FORMAT_RGB16_565;
++    } else {
++        ERR("unknown color space: %d", tile->cspace);
++        return false;
++    }
++
++    surface = cairo_image_surface_create_for_data(tile->pixels, format, tile->width, tile->height, stride);
++    status = cairo_surface_status(surface);
++    if (status != CAIRO_STATUS_SUCCESS) {
++        ERR("failed to create cairo surface: %s", cairo_status_to_string(status));
++        return false;
++    }
++
++    cairo = cairo_create(surface);
++    status = cairo_status(cairo);
++    if (status != CAIRO_STATUS_SUCCESS) {
++        ERR("failed to create cairo: %s", cairo_status_to_string(status));
++        cairo_surface_destroy(surface);
++        return false;
++    }
++
++    cairo_translate(cairo, -tile->x, -tile->y);
++
++    ret = ewk_view_paint_contents(priv, cairo, &rect);
+ 
+-    return ewk_view_paint_contents(priv, tile->cairo, &rect);
++    cairo_surface_destroy(surface);
++    cairo_destroy(cairo);
++    return ret;
+ }
+ 
+ static void* _ewk_view_tiled_updates_process_pre(void* data, Evas_Object* ewkView)

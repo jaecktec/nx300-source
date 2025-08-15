@@ -1,0 +1,7 @@
+<?xml version="1.0"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets">
+  <preference/>
+  <preference name="skin"/>
+  <preference name="skin" value="alien"/>
+  <preference name="api-key" value="f6d3a312f9d742" readonly="true"/>
+</widget>

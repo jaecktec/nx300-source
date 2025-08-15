@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/include
+/usr/include/strlib.h
+/usr/include/dictionary.h
+/usr/include/iniparser.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/iniparser.pc
+/usr/lib/libiniparser.a
+/usr/lib/libiniparser.so

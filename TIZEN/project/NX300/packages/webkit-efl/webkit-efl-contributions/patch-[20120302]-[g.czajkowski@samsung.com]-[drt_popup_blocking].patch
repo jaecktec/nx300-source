@@ -1,0 +1,133 @@
+diff --git a/LayoutTests/ChangeLog b/LayoutTests/ChangeLog
+index cc46b39..6450d83 100644
+--- a/LayoutTests/ChangeLog
++++ b/LayoutTests/ChangeLog
+@@ -1,3 +1,14 @@
++2012-03-02  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL][DRT] Implements LayoutTestController's setPopupBlockingEnabled.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Enables tests connected with setPopupBlockingEnabled.
++
++        * platform/efl/Skipped:
++
+ 2012-03-01  Dirk Pranke  <dpranke@chromium.org>
+ 
+         Moar tightening of expectations (mac this time).
+diff --git a/LayoutTests/platform/efl/Skipped b/LayoutTests/platform/efl/Skipped
+index 02903cc..701086a 100644
+--- a/LayoutTests/platform/efl/Skipped
++++ b/LayoutTests/platform/efl/Skipped
+@@ -554,25 +554,6 @@ editing/selection/doubleclick-whitespace-crash.html
+ editing/selection/doubleclick-whitespace-img-crash.html
+ editing/selection/doubleclick-whitespace.html
+ 
+-# EFL's LayoutTestController does not implement setPopupBlockingEnabled
+-fast/events/open-window-from-another-frame.html
+-fast/events/popup-allowed-from-gesture-initiated-event.html
+-fast/events/popup-allowed-from-gesture-initiated-form-submit.html
+-fast/events/popup-blocked-from-fake-button-click.html
+-fast/events/popup-blocked-from-fake-focus.html
+-fast/events/popup-blocked-from-fake-user-gesture.html
+-fast/events/popup-blocked-from-history-reload.html
+-fast/events/popup-blocked-from-iframe-script.html
+-fast/events/popup-blocked-from-iframe-src.html
+-fast/events/popup-blocked-from-mousemove.html
+-fast/events/popup-blocked-from-untrusted-click-event-on-anchor.html
+-fast/events/popup-blocked-from-untrusted-mouse-click.html
+-fast/events/popup-blocked-from-window-open.html
+-fast/events/popup-blocked-to-post-blank.html
+-fast/events/popup-blocking-click-in-iframe.html
+-fast/events/popup-blocking-timers.html
+-fast/events/popup-when-select-change.html
+-
+ # EFL's LayoutTestController does not implement elementDoesAutoCompleteForElementWithId
+ security/set-form-autocomplete-attribute.html
+ 
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index ada6777..8b8c35b 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,24 @@
++2012-03-02  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL][DRT] Implements LayoutTestController's setPopupBlockingEnabled.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Adds implementation LayoutTestController's setPopupBlockingEnabled.
++        To pass popup-blocking-click-in-iframe.html EventSender should not
++        repeat click events in idler's function. EventSender allows to
++        asynchronously send click event through ecore_idler_add.
++        This event will be called repeatedly as long as it return true.
++        Click event needs to be called only once by returning ECORE_CALLBACK_CANCEL.
++
++        * DumpRenderTree/efl/EventSender.cpp:
++        (sendMouseEvent): changed return value from bool to void because it always returns true
++        (sendClick): idler is deleted by returning ECORE_CALLBACK_CANCEL
++        (mouseDownCallback): remove unnecessary checking the return value
++        * DumpRenderTree/efl/LayoutTestControllerEfl.cpp:
++        (LayoutTestController::setPopupBlockingEnabled):
++
+ 2012-03-01  Kalev Lember  <kalevlember@gmail.com>
+ 
+         WebKitTestRunner: Explicitly include unistd.h for gcc 4.7
+diff --git a/Tools/DumpRenderTree/efl/EventSender.cpp b/Tools/DumpRenderTree/efl/EventSender.cpp
+index 93fafb9..7a4ca30 100644
+--- a/Tools/DumpRenderTree/efl/EventSender.cpp
++++ b/Tools/DumpRenderTree/efl/EventSender.cpp
+@@ -130,7 +130,7 @@ static EvasMouseButton translateMouseButtonNumber(int eventSenderButtonNumber)
+     return EvasMouseButtonLeft;
+ }
+ 
+-static bool sendMouseEvent(Evas* evas, EvasMouseEvent event, int buttonNumber, EvasKeyModifier modifiers)
++static void sendMouseEvent(Evas* evas, EvasMouseEvent event, int buttonNumber, EvasKeyModifier modifiers)
+ {
+     unsigned timeStamp = 0;
+ 
+@@ -155,13 +155,12 @@ static bool sendMouseEvent(Evas* evas, EvasMouseEvent event, int buttonNumber, E
+         evas_event_feed_mouse_wheel(evas, 1, (event & EvasMouseEventScrollLeft) ? 10 : -10, timeStamp, 0);
+ 
+     setEvasModifiers(evas, EvasKeyModifierNone);
+-
+-    return true;
+ }
+ 
+ static Eina_Bool sendClick(void*)
+ {
+-    return !!sendMouseEvent(evas_object_evas_get(browser->mainFrame()), EvasMouseEventClick, EvasMouseButtonLeft, EvasKeyModifierNone);
++    sendMouseEvent(evas_object_evas_get(browser->mainFrame()), EvasMouseEventClick, EvasMouseButtonLeft, EvasKeyModifierNone);
++    return ECORE_CALLBACK_CANCEL;
+ }
+ 
+ static JSValueRef scheduleAsynchronousClickCallback(JSContextRef context, JSObjectRef function, JSObjectRef thisObject, size_t argumentCount, const JSValueRef arguments[], JSValueRef* exception)
+@@ -232,8 +231,7 @@ static JSValueRef mouseDownCallback(JSContextRef context, JSObjectRef function,
+     updateClickCount(button);
+ 
+     EvasKeyModifier modifiers = argumentCount >= 2 ? modifiersFromJSValue(context, arguments[1]) : EvasKeyModifierNone;
+-    if (!sendMouseEvent(evas_object_evas_get(browser->mainFrame()), EvasMouseEventDown, button, modifiers))
+-        return JSValueMakeUndefined(context);
++    sendMouseEvent(evas_object_evas_get(browser->mainFrame()), EvasMouseEventDown, button, modifiers);
+ 
+     gButtonCurrentlyDown = button;
+     return JSValueMakeUndefined(context);
+diff --git a/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp b/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp
+index da0c7ca..eb4a293 100644
+--- a/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp
++++ b/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp
+@@ -436,9 +436,9 @@ void LayoutTestController::setSelectTrailingWhitespaceEnabled(bool)
+     notImplemented();
+ }
+ 
+-void LayoutTestController::setPopupBlockingEnabled(bool)
++void LayoutTestController::setPopupBlockingEnabled(bool flag)
+ {
+-    notImplemented();
++    ewk_view_setting_scripts_can_open_windows_set(browser->mainView(), !flag);
+ }
+ 
+ void LayoutTestController::setPluginsEnabled(bool flag)

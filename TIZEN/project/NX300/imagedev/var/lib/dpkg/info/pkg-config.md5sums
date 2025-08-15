@@ -1,0 +1,10 @@
+1d3b8907df2a9247dd52179087d3409a  usr/bin/pkg-config
+788561463df4280c5047fbd24ee9d8da  usr/share/aclocal/pkg.m4
+8ff6019ef7d4da20c4e9f6be484b272a  usr/share/doc/pkg-config/AUTHORS
+4b2fb30c3b62d8340e0ae8eb05cb7a0d  usr/share/doc/pkg-config/NEWS.gz
+289b96d255e2d0a74d1f6746634cb340  usr/share/doc/pkg-config/README
+21fc71335882b965fdfe7e5af72d618e  usr/share/doc/pkg-config/changelog.Debian.gz
+d99a1d5c7cd4ff3756a93c01719c14a5  usr/share/doc/pkg-config/changelog.gz
+17945a01b1007e78511e2a10f3a0d884  usr/share/doc/pkg-config/copyright
+5f3a4e690ef36a237882ac80025255cb  usr/share/doc/pkg-config/pkg-config-guide.html
+6ebd49a9ca34c06879887ee66a18551c  usr/share/man/man1/pkg-config.1.gz

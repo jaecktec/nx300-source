@@ -1,0 +1,8 @@
+kcontrol "DAC1L Mixer AIF1.1 Switch" = "1"
+kcontrol "DAC1R Mixer AIF1.1 Switch" = "1"
+kcontrol "DAC1 Switch" = "1"
+kcontrol "SPKL DAC1 Switch" = "1"
+kcontrol "SPKR DAC1 Switch" = "1"
+kcontrol "SPKR Boost SPKL Switch" = "1"
+kcontrol "SPKR Boost SPKR Switch" = "1"
+kcontrol "Speaker Switch" = "1"

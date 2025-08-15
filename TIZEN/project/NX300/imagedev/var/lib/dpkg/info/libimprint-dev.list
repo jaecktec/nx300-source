@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/include
+/usr/include/libimprint
+/usr/include/libimprint/IImprint.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libimprint-dev
+/usr/share/doc/libimprint-dev/changelog
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libimprint.pc

@@ -1,0 +1,111 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 164826a..a3df99b 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,20 @@
++2012-01-01  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Remove whitespace/declaration style exception
++        https://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        EFL port doesn't need to avoid *whitespace/declaration* exception because of coding
++        style change.
++
++        * WebCoreSupport/FrameLoaderClientEfl.cpp:
++        * ewk/ewk_frame.cpp:
++        (ewk_frame_feed_touch_event):
++        * ewk/ewk_tiled_matrix.cpp:
++        (ewk_tile_matrix_invalidate):
++        * ewk/ewk_view.cpp:
++
+ 2011-12-27  JungJik Lee  <jungjik.lee@samsung.com>
+ 
+         [EFL] Remove duplicate code and remove entry after freeing the matrix.
+diff --git a/Source/WebKit/efl/WebCoreSupport/FrameLoaderClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/FrameLoaderClientEfl.cpp
+index ce36ed6..37c738c 100644
+--- a/Source/WebKit/efl/WebCoreSupport/FrameLoaderClientEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/FrameLoaderClientEfl.cpp
+@@ -54,9 +54,9 @@
+ #include "WebKitVersion.h"
+ #include "ewk_logging.h"
+ #include "ewk_private.h"
++#include <Ecore_Evas.h>
+ #include <wtf/text/CString.h>
+ #include <wtf/text/StringConcatenate.h>
+-#include <Ecore_Evas.h>
+ 
+ using namespace WebCore;
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.cpp b/Source/WebKit/efl/ewk/ewk_frame.cpp
+index c3f4ec7..11b2af6 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.cpp
++++ b/Source/WebKit/efl/ewk/ewk_frame.cpp
+@@ -949,8 +949,7 @@ Eina_Bool ewk_frame_feed_touch_event(Evas_Object* ewkFrame, Ewk_Touch_Event_Type
+     evas_object_geometry_get(smartData->view, &x, &y, 0, 0);
+ 
+     WebCore::PlatformEvent::Type type;
+-    switch (action)
+-    {
++    switch (action) {
+     case EWK_TOUCH_START:
+         type = WebCore::PlatformEvent::TouchStart;
+         break;
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+index 43e7679..91fae6f 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+@@ -272,7 +272,7 @@ void ewk_tile_matrix_invalidate(Ewk_Tile_Matrix* tileMatrix)
+     matrixList = tileMatrix->matrices;
+     while (matrixList) {
+         iterator = EINA_INLIST_CONTAINER_GET(matrixList, Ewk_Tile_Matrix_Entry);
+-        Eina_Inlist *next = (matrixList->next) ? matrixList->next : 0;
++        Eina_Inlist* next = (matrixList->next) ? matrixList->next : 0;
+ 
+         if (iterator->matrix != tileMatrix->matrix) {
+             eina_matrixsparse_free(iterator->matrix);
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 712db76..26130ff 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -254,7 +254,7 @@ struct _Ewk_View_Private_Data {
+     }
+ 
+ #define EWK_VIEW_PRIV_GET(smartData, ptr)              \
+-    Ewk_View_Private_Data *ptr = smartData->_priv
++    Ewk_View_Private_Data* ptr = smartData->_priv
+ 
+ #define EWK_VIEW_PRIV_GET_OR_RETURN(smartData, ptr, ...)               \
+     EWK_VIEW_PRIV_GET(smartData, ptr);                                 \
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index 587d294..8dbab89 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,12 @@
++2012-01-01  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Remove whitespace/declaration style exception
++        https://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        * Scripts/webkitpy/style/checker.py: Remove *whitespace/declaration* style rule.
++
+ 2011-12-31  Dan Bernstein  <mitz@apple.com>
+ 
+         MiniBrowser sets the WKView’s frame incorrectly
+diff --git a/Tools/Scripts/webkitpy/style/checker.py b/Tools/Scripts/webkitpy/style/checker.py
+index d770da3..b5019bd 100644
+--- a/Tools/Scripts/webkitpy/style/checker.py
++++ b/Tools/Scripts/webkitpy/style/checker.py
+@@ -185,8 +185,7 @@ _PATH_RULES_SPECIFIER = [
+       "Tools/EWebLauncher/",
+       "Tools/MiniBrowser/efl/"],
+      ["-readability/naming",
+-      "-readability/parameter_name",
+-      "-whitespace/declaration"]),
++      "-readability/parameter_name"]),
+ 
+     # WebKit2 rules:
+     # WebKit2 and certain directories have idiosyncracies.

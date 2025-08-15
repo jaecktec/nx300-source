@@ -1,0 +1,73 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 88d3ae9..8a7d938 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,18 @@
++2012-01-28  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [EFL] Broken rendering occur when scrolled in ewk_view_single.
++
++        Reviewed by NOBODY (OOPS!).
++
++        After r104687, broken rendering occur when scrolling contents.
++        It's because scrollWidth can be smaller than width of image buffer.
++
++        This patch fix it and rename parameter name to imageWidth not to confuse.
++
++        * ewk/ewk_view_single.cpp:
++        (_ewk_view_screen_move):
++        (_ewk_view_single_scroll_process_single):
++
+ 2012-01-26  Tomasz Morawski  <t.morawski@samsung.com>
+ 
+         [EFL] Added missing NETSCAPE_PLUGIN_API macro.
+diff --git a/Source/WebKit/efl/ewk/ewk_view_single.cpp b/Source/WebKit/efl/ewk/ewk_view_single.cpp
+index ed72633..766bbac 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_single.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_single.cpp
+@@ -88,10 +88,10 @@ static void _ewk_view_single_smart_resize(Evas_Object* ewkView, Evas_Coord width
+     }
+ }
+ 
+-static inline void _ewk_view_screen_move(uint32_t* image, size_t destinationX, size_t destinationY, size_t sourceX, size_t sourceY, size_t copyWidth, size_t copyHeight, size_t frameWidth)
++static inline void _ewk_view_screen_move(uint32_t* image, size_t destinationX, size_t destinationY, size_t sourceX, size_t sourceY, size_t copyWidth, size_t copyHeight, size_t imageWidth)
+ {
+-    uint32_t* sourceBegin = image + (frameWidth * sourceY) + sourceX;
+-    uint32_t* destinationBegin = image + (frameWidth * destinationY) + destinationX;
++    uint32_t* sourceBegin = image + (imageWidth * sourceY) + sourceX;
++    uint32_t* destinationBegin = image + (imageWidth * destinationY) + destinationX;
+ 
+     size_t copyLength = copyWidth * 4;
+     const int moveLineUpDown = sourceY >= destinationY ? 1 : -1;
+@@ -99,16 +99,16 @@ static inline void _ewk_view_screen_move(uint32_t* image, size_t destinationX, s
+ 
+     uint32_t* source, * destination;
+     if (sourceX >= destinationX) {
+-        for (int i = 0; i < copyHeight; i++) {
+-            source = sourceBegin + (frameWidth * startHeight);
+-            destination = destinationBegin + (frameWidth * startHeight);
++        for (size_t i = 0; i < copyHeight; i++) {
++            source = sourceBegin + (imageWidth * startHeight);
++            destination = destinationBegin + (imageWidth * startHeight);
+             startHeight = startHeight + moveLineUpDown;
+             memcpy(destination, source, copyLength);
+         }
+     } else {
+-        for (int i = 0; i < copyHeight; i++) {
+-            source = sourceBegin + (frameWidth * startHeight);
+-            destination = destinationBegin + (frameWidth * startHeight);
++        for (size_t i = 0; i < copyHeight; i++) {
++            source = sourceBegin + (imageWidth * startHeight);
++            destination = destinationBegin + (imageWidth * startHeight);
+             startHeight = startHeight + moveLineUpDown;
+             memmove(destination, source, copyLength);
+         }
+@@ -163,7 +163,7 @@ static inline void _ewk_view_single_scroll_process_single(Ewk_View_Smart_Data* s
+     int copyWidth = scrollWidth - abs(scrollRequest->dx);
+     int copyHeight = scrollHeight - abs(scrollRequest->dy);
+     if (scrollRequest->dx || scrollRequest->dy) {
+-        _ewk_view_screen_move(static_cast<uint32_t*>(pixels), destinationX, destinationY, sourceX, sourceY, copyWidth, copyHeight, scrollWidth);
++        _ewk_view_screen_move(static_cast<uint32_t*>(pixels), destinationX, destinationY, sourceX, sourceY, copyWidth, copyHeight, width);
+         evas_object_image_data_update_add(smartData->backing_store, destinationX, destinationY, copyWidth, copyHeight);
+     }
+ 

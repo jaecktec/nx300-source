@@ -1,0 +1,14 @@
+'IN1L PGA IN1LP Switch':1:1
+'IN1L PGA IN1LN Switch':1:1
+'IN1R PGA IN1RP Switch':1:1
+'IN1R PGA IN1RN Switch':1:1
+'IN1L Switch':1:1
+'IN1R Switch':1:1
+'MIXINL IN1L Switch':1:1
+'MIXINR IN1R Switch':1:1
+'ADCL Mux':1:0
+'AIF1ADC1L Mixer ADC/DMIC Switch':1:1
+'AIF1ADC1R Mixer ADC/DMIC Switch':1:1
+'AIF1ADC1 HPF Mode':1:0
+'AIF1ADC1L DRC Switch':1:1
+'AIF1ADC1R DRC Switch':1:1

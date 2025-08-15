@@ -1,0 +1,11 @@
+#!/bin/sh
+
+mkdir -p /var/run/memory
+chmod 777 /var/run/memory
+
+# Copy initialized memory backend key
+if [ -d /opt/var/kdb/memory_init/memory ]; then
+	cp /opt/var/kdb/memory_init/memory/* /var/run/memory -r -p
+fi
+
+touch /tmp/vconf-initialized

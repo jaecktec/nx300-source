@@ -1,0 +1,9 @@
+bceb3a9a15eff6c6688c872a8694c159  usr/lib/libnl-cli.so.2.0.0
+f42b4613b9adaee28bc56a5cce110755  usr/lib/libnl-genl.so.2.0.0
+588caa220a578c1912f9d886d37fce96  usr/lib/libnl-nf.so.2.0.0
+ec3de8de543d574e66c54c647e7ba14f  usr/lib/libnl-route.so.2.0.0
+4f8e0b6a11bc4a78e4736a1e31d438ad  usr/lib/libnl.so.2.0.0
+c9d0b64b5f724d23096be6ec51551faa  usr/share/doc/libnl2/buildinfo.gz
+dfa8a9f0a64ae1f47cb701cd0b7f30bd  usr/share/doc/libnl2/changelog.Debian.gz
+3671c6e5ba73c6623e7f7426bb9c5b75  usr/share/doc/libnl2/changelog.gz
+99105c196e866fb19461f0f580d697fa  usr/share/doc/libnl2/copyright

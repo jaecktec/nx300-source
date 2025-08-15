@@ -1,0 +1,136 @@
+;=================================
+; Initialize DDR3 for D4 DI ES Board
+; DDR Memory @ 266/400/500/533 MHz
+; 2011.12.22	by 16 
+; Version : 0.9
+;=================================
+
+local &tmp_reg
+
+;;-------------------------------------
+;; 1:1mode (266)
+;;-------------------------------------
+;d.s 0x50010004 %LONG 0x00000000;
+;d.s 0x50010008 %LONG 0x00000001;
+;d.s 0x50010004 %LONG 0x00000003;
+;;-------------------------------------
+
+;-------------------------------------
+; 400MHz 
+;-------------------------------------
+;PLL change Start
+d.s 0x50010004 %LONG 0x00000000;
+d.s 0x30110000 %LONG 0x00000008;
+
+;400mhz
+d.s 0x30120030 %LONG 0x27690001;
+;;500mhz
+;d.s 0x30120030 %LONG 0x25c8a001;
+
+d.s 0x30110000 %LONG 0x00000000;
+d.s 0x50010004 %LONG 0x00000003;
+;PLL change End
+;-------------------------------------
+
+;;-------------------------------------
+;; Offset Setting
+;;-------------------------------------
+;d.s 0x50000020 %LONG 0x00000000;read
+;d.s 0x50000024 %LONG 0x00000000;write
+;;-------------------------------------
+
+wait 0.01s
+d.s 0x50010100 %LONG 0x00000000;
+d.s 0x50010100 %LONG 0x00000001;
+
+wait 0.02s
+d.s 0x5000001C %LONG 0x200000F5;		
+
+; DLL Start
+d.s 0x50000018 %LONG 0x0010100A;		
+d.s 0x50000018 %LONG 0x0010100B;
+; ZQ Calibration Start
+d.s 0x50000044 %LONG 0x80073631;		
+d.s 0x50000044 %LONG 0x80073633;		
+
+d.s 0x50000000 %LONG 0x00FF401A;		
+d.s 0x50000004 %LONG 0x00302600;		
+d.s 0x50000008 %LONG 0xC0E01323;		
+d.s 0x5000000C %LONG 0xC0E01323;		
+d.s 0x50000014 %LONG 0xFF000000;		
+d.s 0x50000028 %LONG 0xFFFF00FF;		
+d.s 0x5000002C %LONG 0x00004029;		
+;ref cnt
+d.s 0x50000030 %LONG 0x0000040F;		
+d.s 0x50000034 %LONG 0x564886D4;		
+d.s 0x50000038 %LONG 0x48470607;		
+d.s 0x5000003C %LONG 0x62000D3C;		
+
+print "  Check ZQ Calibration "
+&tmp_reg=data.long(D:0x50000040);
+while ((&tmp_reg&0x00030000)==0x0)
+(
+	print "  Now In Calibration !!!!  "
+	wait 0.01s;
+	&tmp_reg=data.long(D:0x50000040);
+)
+if ((&tmp_reg&0x00020000)!=0x0)
+(
+	print "  ZQ Cal ERROR !!!!!!!!!!  "
+)
+else if ((&tmp_reg&0x00010000)!=0x0)
+(
+	print "  DDR ZQ Calibration Complete !!!!!!!!!!  "
+)
+else
+(
+	print "  DDR ZQ Calibration Something wrong !!!!!!!!!!  "
+)
+
+&tmp_reg=data.long(D:0x50000040);
+while ((&tmp_reg&0x00000003)!=0x00000003)
+(
+        wait 0.01s;
+        &tmp_reg=data.long(D:0x50000040);
+)
+print "  DLL Locked ~~!!  "
+
+d.s 0x5000001C %LONG 0x200000FD;		
+d.s 0x5000001C %LONG 0x200000F5;		
+
+wait 0.01s
+d.s 0x50000010 %LONG 0x07000000;		
+wait 0.01s
+d.s 0x50000010 %LONG 0x00020008;		
+d.s 0x50000010 %LONG 0x00030000;		
+d.s 0x50000010 %LONG 0x00010002;		
+d.s 0x50000010 %LONG 0x00000930;		
+;wait over 12 cycle
+wait 0.01s
+d.s 0x50000010 %LONG 0x0A000000;		
+;wait over 512 cycle
+wait 0.01s
+d.s 0x50000010 %LONG 0x07000000;		
+;wait over 512 cycle
+wait 0.01s
+
+; Auto Refresh on
+d.s 0x50000000 %LONG 0x00FF403A;
+; ZQCS en
+d.s 0x50000004 %LONG 0x01302600;
+
+;;-------------------------------------
+;; 1:1mode
+;;-------------------------------------
+;d.s 0x50000000 %LONG 0x00FF4038;
+;;-------------------------------------
+wait 0.02s
+
+print "  Initialization Done "
+
+
+
+
+
+
+

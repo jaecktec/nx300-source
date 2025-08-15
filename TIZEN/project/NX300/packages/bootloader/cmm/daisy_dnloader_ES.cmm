@@ -1,0 +1,49 @@
+;=================================
+;이곳은 icd와 target을 붙이는 작업
+;=================================
+Reset
+ReInit:
+local &FirstMem &MemOrg
+&MemOrg=0xDEADBEEF
+
+;WINCLEAR
+
+SYSTEM.RESET
+SYSTEM.OPTION.RESBREAK	OFF
+SYSTEM.OPTION.ENRESET	OFF
+SYStem.CPU CORTEXA9
+SYStem.JC 5mhz
+
+system.MULTICORE MEMORYACCESSPORT 0
+system.MULTICORE DEBUGACCESSPORT 1
+;system.MULTICORE COREBASE 0x8000a000
+system.MULTICORE COREBASE 0x80018000
+;system.MULTICORE JTAGACCESSPORT 2
+
+wait 0.5s
+wait 0.5s
+sys.up
+wait 0.5s
+
+d.load "../dnloader.elf"
+wait 0.1s
+
+y.spath.reset
+y.spath.setrecursedir ../usr
+y.spath.setrecursedir ../drv
+y.spath.setrecursedir ../bsp
+
+;do win.cmm
+;do source.cmm
+
+R.S pc 0x70200000
+
+b.s Main
+go
+
+d.l
+
+
+
+
+

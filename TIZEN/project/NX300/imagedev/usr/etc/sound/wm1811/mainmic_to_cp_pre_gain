@@ -1,0 +1,3 @@
+kcontrol "IN1L Volume" = "1"
+kcontrol "MIXINL IN1L Volume" = "1"
+kcontrol "DAC2 Left Sidetone Volume" = "1"

@@ -1,0 +1,12 @@
+e867abd8e2fc1209dcc2b92534f12487  usr/include/mdm.h
+ceec7656f4330975867b38fc7006bf67  usr/include/mdm/application.h
+e11dd79dcdb821f7ba2e3708feed1183  usr/include/mdm/bluetooth.h
+0543df6526fe57fae7fdb97cc07506bf  usr/include/mdm/eas.h
+7bdf978d01994aac8965bd3c8a3b4a8b  usr/include/mdm/mdm_client_type.h
+9fccba626ef5ad929ae86593fcfa67f7  usr/include/mdm/misc.h
+daaece3b2fe862f24fbac5c95e2982dd  usr/include/mdm/password.h
+e85a855b6086abf67128d94cd6708d65  usr/include/mdm/roaming.h
+22d97e03aa13156651fd1e73d7f5fc36  usr/include/mdm/security.h
+a57025af658bac27075a6a404b55ba80  usr/include/mdm/wifi.h
+20cb9f153e848ef9f478b970a09f956b  usr/include/mdm_papi.h
+c0e80b7295d7b617707e62deb4396823  usr/lib/pkgconfig/mdm.pc

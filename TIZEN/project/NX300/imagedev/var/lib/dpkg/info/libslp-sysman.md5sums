@@ -1,0 +1,4 @@
+db1aee88820afa0a82fce8ffbfda11bf  usr/bin/regpmon.sh
+a82ccb0a3509756e3e055f38b52a6cca  usr/bin/set_pmon
+2e938885299d307da23fb21d698e0422  usr/lib/libsysman.so.0.2.0
+9c401b6d7e942f52c35825cced744d41  usr/share/doc/libslp-sysman/changelog.Debian.gz

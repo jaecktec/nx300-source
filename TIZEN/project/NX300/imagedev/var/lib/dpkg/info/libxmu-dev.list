@@ -1,0 +1,7 @@
+/.
+/usr
+/usr/lib
+/usr/lib/libXmu.a
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/xmu.pc
+/usr/lib/libXmu.so

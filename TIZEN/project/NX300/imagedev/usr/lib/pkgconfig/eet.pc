@@ -1,0 +1,13 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: eet
+Description: Library for speedy data storage, retrieval, and compression
+Requires.private: eina >= 1.2.0 
+Version: 1.6.0-beta
+Libs: -L${libdir} -leet
+Libs.private:    -ljpeg -lz -lm
+Cflags: -I${includedir}/eet-1
+Cflags.private: 

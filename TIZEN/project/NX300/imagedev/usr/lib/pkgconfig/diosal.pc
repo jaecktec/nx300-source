@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${prefix}/lib
+includedir=${prefix}/include/diosal
+
+Name: diosal
+Description: sensor devices
+Version: $VERSION
+Libs: -L${libdir} -ldiosal
+Libs.private: 
+Cflags: -I${includedir}
+

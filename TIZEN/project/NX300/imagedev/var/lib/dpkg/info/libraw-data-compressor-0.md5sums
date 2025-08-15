@@ -1,0 +1,14 @@
+3c7e02c9b7ad9ea7136ea318bde19032  bin/bayer/code.cga
+0235d87ed7587152373d94b987b6eb18  bin/bayer/code.vliw
+7fe7cd2feb36f2915d02e9f2eb7d4e16  bin/bayer/data
+ce371688de95b8fa7e30948d755d223e  bin/secc/bit10/code.cga
+125e21eac8802ae0ddec13a501800c9c  bin/secc/bit10/code.vliw
+218760ed481c1957ed9b96d88f81e9ce  bin/secc/bit10/data
+6aab1650ee1b9a7073683fefb59d73b3  bin/secc/bit12/code.cga
+963b2f573d4f50a7aa30ff0d56d37cfa  bin/secc/bit12/code.vliw
+218760ed481c1957ed9b96d88f81e9ce  bin/secc/bit12/data
+dfa6bb4b9b9a501a697732c3bd4d359b  bin/secc/bit14/code.cga
+e67b32e810a15b0ba6d4858efe86dbce  bin/secc/bit14/code.vliw
+218760ed481c1957ed9b96d88f81e9ce  bin/secc/bit14/data
+49029bcd9e35468ce5fb3aea0fd95126  usr/lib/libraw-data-compressor-0.so
+c8f7393c0bd8b98e78089abadf0ed2e2  usr/share/doc/libraw-data-compressor-0/changelog.gz

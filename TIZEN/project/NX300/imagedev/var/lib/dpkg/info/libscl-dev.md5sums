@@ -1,0 +1,10 @@
+2c740cbf677f674cafb7d2a0e6ed2cf0  usr/include/scl/scl.h
+c882b727c6adcffdd2fa501cebca5653  usr/include/scl/sclconfig.h
+825cf76f218c7cd7c9bd04ea3189b03a  usr/include/scl/sclcore.h
+12aa16376eba919be0a7c50d902aded5  usr/include/scl/scleventcallback.h
+0865e1748311c05fbc3de2fb92430ff8  usr/include/scl/sclstructs.h
+da8e4971f6ecf59b873d77f26896265f  usr/include/scl/scltypes.h
+dd079dc769c80aa246c4759c9817d8b0  usr/include/scl/sclui.h
+ed909a97a44234cf98a1ae13b2905607  usr/lib/pkgconfig/libscl.pc
+22c44fdbf81eeb94dadf6336ad7694cd  usr/share/doc/libscl-dev/changelog.Debian.gz
+14c0b4b2bc9641b935629b24532478dd  usr/share/doc/libscl-dev/copyright

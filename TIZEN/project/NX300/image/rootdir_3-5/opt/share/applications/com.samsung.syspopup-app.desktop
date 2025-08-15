@@ -1,0 +1,8 @@
+Name=syspopup-app
+Exec=/usr/bin/syspopup-app
+Icon=com.samsung.syspopup-app.png
+Type=Application
+NoDisplay=true
+X-Tizen-TaskManage=false
+X-Tizen-Removable=false
+Version=0.1.0-0

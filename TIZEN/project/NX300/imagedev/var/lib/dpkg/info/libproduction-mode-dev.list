@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libproduction-mode.pc
+/usr/include
+/usr/include/pmode
+/usr/include/pmode/pmode
+/usr/include/pmode/pmode/PModeTypedef.h
+/usr/include/pmode/pmode/PModeDefines.h
+/usr/include/pmode/pmode/CProductionMode.h

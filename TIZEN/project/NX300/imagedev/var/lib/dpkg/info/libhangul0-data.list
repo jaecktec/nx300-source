@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libhangul0-data
+/usr/share/doc/libhangul0-data/README
+/usr/share/doc/libhangul0-data/buildinfo.gz
+/usr/share/doc/libhangul0-data/NEWS.gz
+/usr/share/doc/libhangul0-data/copyright
+/usr/share/doc/libhangul0-data/AUTHORS
+/usr/share/doc/libhangul0-data/changelog.gz
+/usr/share/libhangul
+/usr/share/libhangul/hanja
+/usr/share/libhangul/hanja/hanja.txt

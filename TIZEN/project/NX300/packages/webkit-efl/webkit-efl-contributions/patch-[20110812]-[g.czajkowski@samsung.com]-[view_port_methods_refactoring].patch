@@ -1,0 +1,53 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index cfacc73..24b707c 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,5 +1,20 @@
+ 2011-08-12  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
+ 
++        [EFL] Private function _ewk_view_viewport_attributes_compute takes an internal data of ewk_view.
++        https://bugs.webkit.org/show_bug.cgi?id=64682
++
++        Reviewed by NOBODY (OOPS!).
++
++        Passes to _ewk_view_viewport_attributes_compute an internal data of ewk_view
++        instead of the view object.
++        Adds to ewk_view_viewport_attributes_get NULL checking to avoid unexpected results since this is API.
++
++        * ewk/ewk_view.cpp:
++        (_ewk_view_viewport_attributes_compute):
++        (ewk_view_viewport_attributes_get):
++
++2011-08-12  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
+         [EFL] Fix after r91815 - restore changes from r91659.
+         https://bugs.webkit.org/show_bug.cgi?id=64682
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 92b512a..4020ab8 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -1015,11 +1015,8 @@ static void _ewk_view_zoom_animation_start(Ewk_View_Smart_Data *sd)
+         (_ewk_view_zoom_animator_cb, sd);
+ }
+ 
+-static WebCore::ViewportAttributes _ewk_view_viewport_attributes_compute(Evas_Object *o)
++static WebCore::ViewportAttributes _ewk_view_viewport_attributes_compute(Ewk_View_Private_Data *priv)
+ {
+-    EWK_VIEW_SD_GET(o, sd);
+-    EWK_VIEW_PRIV_GET(sd, priv);
+-
+     int desktop_width = 980;
+     int device_dpi = ewk_util_dpi_get();
+ 
+@@ -3391,7 +3388,9 @@ void ewk_view_viewport_attributes_set(Evas_Object *o, const WebCore::ViewportArg
+ 
+ void ewk_view_viewport_attributes_get(Evas_Object *o, float *w, float *h, float *init_scale, float *max_scale, float *min_scale, float *device_pixel_ratio, Eina_Bool *user_scalable)
+ {
+-    WebCore::ViewportAttributes attributes = _ewk_view_viewport_attributes_compute(o);
++    EWK_VIEW_SD_GET_OR_RETURN(o, sd);
++    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv);
++    WebCore::ViewportAttributes attributes = _ewk_view_viewport_attributes_compute(priv);
+ 
+     if (w)
+         *w = attributes.layoutSize.width();

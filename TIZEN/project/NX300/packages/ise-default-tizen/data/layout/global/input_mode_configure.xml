@@ -1,0 +1,392 @@
+<?xml version="1.0"?>
+<input_mode_table>
+  <mode name="ENGLISH_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_ENGLISH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_ENGLISH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="FRENCH_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_FRENCH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_FRENCH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SPANISH_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_SPANISH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_SPANISH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="ITALIAN_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_ITALIAN.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_ITALIAN.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="PORTUGUESE_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_PORTUGUESE.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_PORTUGUESE.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="GERMAN_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_GERMAN.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_GERMAN.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="TURKISH_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_TURKISH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_TURKISH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="KOREAN_QTY">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_KOREAN.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_KOREAN.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="ENGLISH_3X4">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_ENGLISH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_ENGLISH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="FRENCH_3X4">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_FRENCH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_FRENCH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SPANISH_3X4">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_SPANISH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_SPANISH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="ITALIAN_3X4">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_ITALIAN.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_ITALIAN.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="PORTUGUESE_3X4">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_PORTUGUESE.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_PORTUGUESE.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="GERMAN_3X4">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_GERMAN.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_GERMAN.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="TURKISH_3X4">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_TURKISH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_TURKISH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="KOREAN_3X4">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_KOREAN.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_KOREAN.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SYM_QTY_1">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_SYM_1.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SYM_QTY_2">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_SYM_2.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_SYM_2.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SYM_3X4_1">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_SYM_1.xml</portrait>
+      <landscape>LYT_PORTRAIT_3X4_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="PHONE_3X4">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_TELEPHONE.xml</portrait>
+      <landscape>LYT_LANDSCAPE_3X4_NUM.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="IPv6_3X4_123">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_IPv6_123.xml</portrait>
+      <landscape>LYT_LANDSCAPE_3X4_IPv6_123.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="IPv6_3X4_ABC">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_IPv6_ABC.xml</portrait>
+      <landscape>LYT_LANDSCAPE_3X4_IPv6_ABC.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="NUMONLY_3X4">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_NUMONLY.xml</portrait>
+      <landscape>LYT_LANDSCAPE_3X4_NUMONLY.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MONTH_3X4">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_MONTH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_3X4_NUMONLY.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="PUNCTUATION_POPUP" dim_window="true">
+    <layouts>
+      <portrait>LYT_PUNCTUATION_POPUP.xml</portrait>
+      <landscape>LYT_PUNCTUATION_POPUP.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MM_POPUP" dim_window="true">
+    <layouts>
+      <portrait>LYT_MM_POPUP_6.xml</portrait>
+      <landscape>LYT_MM_POPUP_6.xml</landscape>
+    </layouts>
+  </mode>
+  <!--
+  <mode name="NUM_3X4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_NUM.xml</portrait>
+      <landscape>LYT_LANDSCAPE_3X4_NUM.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SYM_3X4_1" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_SYM_1.xml</portrait>
+      <landscape>LYT_PORTRAIT_3X4_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SYM_3X4_2" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_SYM_1.xml</portrait>
+      <landscape>LYT_PORTRAIT_3X4_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SYM_3X4_3" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_SYM_1.xml</portrait>
+      <landscape>LYT_PORTRAIT_3X4_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SYM_3X4_4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_SYM_1.xml</portrait>
+      <landscape>LYT_PORTRAIT_3X4_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="PHONE_3X4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_TELEPHONE.xml</portrait>
+      <landscape>LYT_LANDSCAPE_3X4_NUM.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="URL_3X4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3x4_TELEPHONE.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_URL.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="EMAIL_3X4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3x4_TELEPHONE.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_EMAIL.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="PASSWD_3X4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_TELEPHONE.xml</portrait>
+      <landscape>LYT_LANDSCAPE_3X4_PASSWD.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="IPv6_3X4_123" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_IPv6_123.xml</portrait>
+      <landscape>LYT_LANDSCAPE_3X4_IPv6_123.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="IPv6_3X4_ABC" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_IPv6_ABC.xml</portrait>
+      <landscape>LYT_LANDSCAPE_3X4_IPv6_ABC.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="NUMONLY_3X4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_NUMONLY.xml</portrait>
+      <landscape>LYT_LANDSCAPE_3X4_NUMONLY.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MONTH_3X4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_MONTH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_3X4_NUMONLY.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="URL_QTY" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_URL.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_URL.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="EMAIL_QTY" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_EMAIL.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_EMAIL.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SYM_QTY_1" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_SYM_1.xml</portrait>
+      <landscape>LYT_PORTRAIT_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SYM_QTY_2" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_SYM_2.xml</portrait>
+      <landscape>LYT_PORTRAIT_QTY_SYM_2.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="ENGLISH_3X4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_ENGLISH.xml</portrait>
+      <landscape>LYT_PORTRAIT_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="FRENCH_3X4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_ENGLISH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_FRENCH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SPANISH_3X4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_ENGLISH.xml</portrait>
+      <landscape>LYT_PORTRAIT_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="ITALIAN_3X4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_ENGLISH.xml</portrait>
+      <landscape>LYT_PORTRAIT_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="PORTUGUESE_3X4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_ENGLISH.xml</portrait>
+      <landscape>LYT_PORTRAIT_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="GERMAN_3X4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_3X4_ENGLISH.xml</portrait>
+      <landscape>LYT_PORTRAIT_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="ENGLISH_QTY" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_ENGLISH.xml</portrait>
+      <landscape>LYT_PORTRAIT_QTY_ENGLISH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="FRENCH_QTY" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_FRENCH.xml</portrait>
+      <landscape>LYT_LANDSCAPE_QTY_FRENCH.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="SPANISH_QTY" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_SYM_1.xml</portrait>
+      <landscape>LYT_PORTRAIT_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="ITALIAN_QTY" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_SYM_1.xml</portrait>
+      <landscape>LYT_PORTRAIT_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="PORTUGUESE_QTY" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_SYM_1.xml</portrait>
+      <landscape>LYT_PORTRAIT_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="GERMAN_QTY" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_PORTRAIT_QTY_SYM_1.xml</portrait>
+      <landscape>LYT_PORTRAIT_QTY_SYM_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="3X4_TEXTMODE_POPUP" virtual_window="false" dim_window="true" timeout="0">
+    <layouts/>
+  </mode>
+  <mode name="PUNCTUATION_POPUP" virtual_window="false" dim_window="true" timeout="0">
+    <layouts>
+      <portrait>LYT_PUNCTUATION_POPUP.xml</portrait>
+      <landscape>LYT_PUNCTUATION_POPUP.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="EMOTICON_POPUP" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_EMOTICON_POPUP.xml</portrait>
+      <landscape>LYT_EMOTICON_POPUP.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MM_POPUP_6" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_MM_POPUP_6.xml</portrait>
+      <landscape>LYT_MM_POPUP_6.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MM_POPUP_5" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_MM_POPUP_5.xml</portrait>
+      <landscape>LYT_MM_POPUP_5.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MM_POPUP_4" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_MM_POPUP_4.xml</portrait>
+      <landscape>LYT_MM_POPUP_4.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MM_POPUP_3" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_MM_POPUP_3.xml</portrait>
+      <landscape>LYT_MM_POPUP_3.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MM_POPUP_2" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_MM_POPUP_2.xml</portrait>
+      <landscape>LYT_MM_POPUP_2.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="MM_POPUP_1" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_MM_POPUP_1.xml</portrait>
+      <landscape>LYT_MM_POPUP_1.xml</landscape>
+    </layouts>
+  </mode>
+  <mode name="URL_POPUP" virtual_window="false" dim_window="false" timeout="0">
+    <layouts>
+      <portrait>LYT_URL_POPUP.xml</portrait>
+      <landscape>LYT_URL_POPUP.xml</landscape>
+    </layouts>
+  </mode>
+  -->
+</input_mode_table>

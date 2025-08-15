@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/sbin
+/usr/sbin/start_blink_led.sh
+/usr/sbin/ledctl
+/usr/sbin/stop_blink_led.sh
+/usr/lib
+/usr/lib/libmisc.so
+/usr/share
+/usr/share/doc
+/usr/share/doc/misc
+/usr/share/doc/misc/changelog

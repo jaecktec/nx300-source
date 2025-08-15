@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libavutil
+/usr/share/doc/libavutil/copyright
+/usr/share/doc/libavutil/changelog.Debian.gz
+/usr/sbin
+/usr/bin
+/usr/lib
+/usr/lib/libavutil.so.51.9.1
+/usr/lib/libavutil.so.51
+/usr/lib/libavutil.so

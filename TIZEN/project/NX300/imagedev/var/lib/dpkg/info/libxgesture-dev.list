@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/include
+/usr/include/X11
+/usr/include/X11/extensions
+/usr/include/X11/extensions/gesture.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/xgesture.pc
+/usr/lib/libXgesture.a
+/usr/lib/libXgesture.la
+/usr/lib/libXgesture.so

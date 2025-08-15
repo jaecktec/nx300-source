@@ -1,0 +1,19 @@
+INCLUDE(FindPkgConfig)
+
+PKG_CHECK_MODULES (EDJE REQUIRED edje>=1.0.0)
+PKG_CHECK_MODULES (ECORE REQUIRED ecore>=1.0.0)
+PKG_CHECK_MODULES (ECORE_EVAS REQUIRED ecore-evas>=1.0.0)
+# for WEBKIT_UPVERSION, "eina>=1.0.999.63568" ===> "eina>=1.0.999"
+PKG_CHECK_MODULES (EFLDEPS REQUIRED
+  eina>=1.0.999.0
+  evas>=1.0.0
+  ecore>=1.0.0
+  ecore-file>=1.0.0
+  ecore-imf>=1.0.0
+  ecore-evas>=1.0.0
+  ecore-input>=1.0.0
+  edje>=1.0.0)
+PKG_CHECK_MODULES (EINA REQUIRED eina>=1.0.0)
+PKG_CHECK_MODULES (ECORE_X ecore-x>=1.0.0)
+PKG_CHECK_MODULES (EVAS REQUIRED evas>=1.0.0)
+

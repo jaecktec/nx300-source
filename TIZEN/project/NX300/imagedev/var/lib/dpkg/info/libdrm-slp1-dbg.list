@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libdrm_slp.so.1.0.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/libdrm-slp1-dbg
+/usr/share/doc/libdrm-slp1-dbg/copyright
+/usr/share/doc/libdrm-slp1-dbg/changelog.Debian.gz
+/usr/share/doc/libdrm-slp1-dbg/changelog.gz

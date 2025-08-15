@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Błąd strony"
+
+msgid "Web page temporarily not available"
+msgstr "Strona WWW tymczasowo niedostępna"
+
+msgid "Web page not available"
+msgstr "Strona WWW niedostępna"
+
+msgid "Failed to load frames"
+msgstr "Wczytywanie ramek nie powiodło się"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Podczas pobierania strony WWW %s wystąpił następujący błąd."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Nie można pobrać strony WWW. (Strona WWW może być tymczasowo wyłączona lub przeniesiono ją pod inny adres URL)"
+
+msgid "The most likely cause is given below"
+msgstr "Najbardziej prawdopodobna przyczyna została podana poniżej"
+
+msgid "Network connection not established normally"
+msgstr "Połączenie sieciowe nie jest ustanowione w zwykły sposób"
+
+msgid "Check Web page URL"
+msgstr "Sprawdź adres URL strony WWW"
+
+msgid "Reload Web page later"
+msgstr "Odśwież stronę WWW później"
+

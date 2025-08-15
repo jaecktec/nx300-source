@@ -1,0 +1,33 @@
+##
+## Makefile.slp.camera.comm
+##
+## History:
+##    2012/05/30 - [Hyeog Man Kwon] created file
+##
+##
+
+# Mandatory packages
+SLP_PACKAGES += \
+	com.samsung.alert-3g-syspopup \
+	com.samsung.all-share \
+	com.samsung.email \
+	com.samsung.facebook \
+	com.samsung.picasa \
+	net.wifi-qs \
+	connman \
+	email-service-0 \
+	live-email-0 \
+	libnetwork-0 \
+	libsoup2.4 \
+	libwbxml2-0 \
+	libwbxml2-utils \
+	libcurl \
+	sonet0 \
+	wifi-efl-ug \
+	wpasupplicant
+
+
+# Variant packages
+SLP_PACKAGES +=	
+
+

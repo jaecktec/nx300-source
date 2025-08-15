@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/share
+/usr/share/edje
+/usr/share/edje/ug_effect.edj
+/usr/share/doc
+/usr/share/doc/libui-gadget-0
+/usr/share/doc/libui-gadget-0/changelog.Debian.gz
+/usr/lib
+/usr/lib/libug-efl-engine.so
+/usr/lib/libui-gadget.so.0.1.0
+/usr/lib/libui-gadget.so.0
+/usr/lib/libui-gadget.so

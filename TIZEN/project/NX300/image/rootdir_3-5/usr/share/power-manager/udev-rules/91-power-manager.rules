@@ -1,0 +1,3 @@
+#input(like bt)
+ACTION=="add" SUBSYSTEM=="input"  DEVPATH=="/class/input/input[1-9]*/event[1-9]*" RUN+="/usr/bin/pm_event add $DEVNAME"
+ACTION=="remove" SUBSYSTEM=="input"  DEVPATH=="/class/input/input[1-9]*/event[1-9]*" RUN+="/usr/bin/pm_event remove $DEVNAME"

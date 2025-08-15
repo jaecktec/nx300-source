@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libswscale
+/usr/share/doc/libswscale/copyright
+/usr/share/doc/libswscale/changelog.Debian.gz
+/usr/lib
+/usr/lib/libswscale.so.2.0.0
+/usr/lib/libswscale.so
+/usr/lib/libswscale.so.2

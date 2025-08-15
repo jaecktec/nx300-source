@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libslp-sensor-0
+/usr/share/doc/libslp-sensor-0/changelog.Debian.gz
+/usr/share/doc/libslp-sensor-0/buildinfo.gz
+/usr/lib
+/usr/lib/libsensor.so.1.1.0
+/usr/lib/libsensor.so
+/usr/lib/libsensor.so.1

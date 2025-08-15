@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${prefix}/lib
+includedir=${prefix}/include/pref
+
+Name: prefman
+Description: SLP Preference Manager Package
+Version: $VERSION
+Libs: -L${libdir} -lprefman
+Libs.private: 
+Cflags: -I${includedir}
+

@@ -1,0 +1,39 @@
+= 2010.12.03 =
+1. Total Samsung Patches : 108
+  - Enable :99
+  - Disable : 9
+
+2. Category
+  - API Extension : 3
+  - EWK Patches : 40
+  - WebCore's Patches : 14
+  - WML's Patches : 1
+  - Download : 1
+  - Geolocation : 3
+  - Video : 1
+  - Plugin : 8
+  - Network : 5
+  - Cookie : 5
+  - Cache : 3
+  - Bug fix : 22
+  - Prevent Fix : 1
+  - Inspector : 1
+
+
+= 2010.05.12 =
+1. Total Samsung Patches : 35
+  - Enable :30 
+  - Disable : 5
+
+2. Category
+  - API Extension : 10
+  - WebCore's Patches : 3
+  - WML's Patches : 1
+  - Download : 1
+  - Geolocation : 1
+  - Video : 1
+  - Plugin : 2
+  - Network : 6
+  - Cookie : 5
+  - Cache : 2
+  - Bug fix : 3

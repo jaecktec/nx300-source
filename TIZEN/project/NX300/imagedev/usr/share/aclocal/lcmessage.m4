@@ -1,0 +1,1 @@
+/home/songha.choi/sbs/tools/usr/share/aclocal/lcmessage.m4

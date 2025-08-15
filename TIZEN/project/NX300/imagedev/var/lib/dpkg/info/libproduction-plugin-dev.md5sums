@@ -1,0 +1,5 @@
+bab646ca630955a12fe642ffa3fcb9ae  usr/include/pmode/plugin/CWorkerFactory.h
+f5f119ca6ce8c734fcc6c34176f2e79f  usr/include/pmode/plugin/IPModeWorker.h
+dcac1fe697a1e67c510973e418a0c937  usr/include/pmode/plugin/PModeDefines.h
+a1c33e4d70ca918528a93a236f281a50  usr/include/pmode/plugin/PModeTypedef.h
+f5dff35e55f3293b382534fad962dae9  usr/lib/pkgconfig/libproduction-plugin.pc

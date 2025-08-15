@@ -1,0 +1,11 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: ecore-evas
+Description: E core library, Evas module
+Requires.private: ecore-fb >= 1.2.0 ecore-x >= 1.2.0 ecore-input >= 1.2.0 ecore-input-evas >= 1.2.0 evas >= 1.2.0 ecore-ipc >= 1.2.0 ecore >= 1.2.0 eina >= 1.2.0 
+Version: 1.2.0-beta
+Libs: -L${libdir} -lecore_evas
+Cflags: -I${includedir}/ecore-1

@@ -1,0 +1,13 @@
+'Enable Codec':1:1
+'ADC PDM SEL':1:0
+'AD ATT Switch':2:1,1
+'AD Analog Switch':2:1,1
+'AD Digital Switch':2:1,1
+'AE SRC':1:1
+'AENG6 Switch':2:1,1
+'MB3 Switch':1:1
+'ADCL MIXER Mic3 Switch':1:1
+'ADCR MIXER Mic3 Switch':1:1
+'DIT1 SRC':1:1
+'DIT#1 Capture Switch':2:1,1
+'Disable Codec':1:1

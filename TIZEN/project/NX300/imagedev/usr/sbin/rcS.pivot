@@ -1,0 +1,93 @@
+#!/bin/sh
+#
+# rcS
+#
+
+# Firmware filename
+slp_firmware="`cat /etc/firmware`"
+
+check_card() {
+	while [ -z $card_path ]; do 
+		if [ -e /dev/mmcblk0p1 ]; then
+			card_path=/dev/mmcblk0p1
+		elif [ -e /dev/mmcblk0 ]; then
+			card_path=/dev/mmcblk0
+		#else
+			#echo "The card is not detectd."
+			#return 1
+		fi
+	done
+	
+	echo ""
+	echo "$card_path is detected."
+	
+	mkdir -p /mnt/mmc
+
+	while true; do
+		mount -t vfat -o noatime,nodiratime $card_path /mnt/mmc
+		if [ $? -eq 0 ]; then
+			echo "The card is mounted."
+			break
+		fi
+	done
+	
+	return 0
+}
+
+progress_led()
+{
+	while true; do
+		echo 1 > /sys/devices/platform/leds-gpio/leds/af/brightness
+		echo 1 > /sys/devices/platform/leds-gpio/leds/card/brightness
+		sleep 1
+		echo 0 > /sys/devices/platform/leds-gpio/leds/af/brightness
+		echo 0 > /sys/devices/platform/leds-gpio/leds/card/brightness
+		sleep 1
+	done
+}
+
+# remount default fs under new root
+mount /proc
+mount /tmp
+mount -t sysfs sysfs /sys
+mount --move /oldroot/dev /dev
+mount -o rw,remount /dev
+mount -o rw,remount /
+
+# unmount old root
+parts="/oldroot/var/run         \
+       /oldroot/var/lock        \
+       /oldroot/var/tmp         \
+       /oldroot/var/backups     \
+       /oldroot/var/cache       \
+       /oldroot/var/local       \
+       /oldroot/var/log         \
+       /oldroot/var/mail        \
+       /oldroot/var/opt         \
+       /oldroot/var/spool       \
+       /oldroot/opt/var/log     \
+       /oldroot/mnt/ubi1        \
+       /oldroot/mnt/ubi2"
+
+for i in $parts; do	
+	if [ -d $i ]; then
+		umount $i 2>/dev/null
+	fi
+done
+
+umount /oldroot
+
+# add /usr/sbin to PATH
+PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin:/usr/X11R6/bin:/sbin:/usr/local/bin
+
+# upgrade firmware
+check_card
+if [ $? -ne 1 ]
+then
+	progress_led &
+	fw_upgrade $slp_firmware &
+else
+	echo "!! Error in check card !!"
+fi
+
+exec /bin/sh </dev/console >/dev/console 2>&1

@@ -1,0 +1,14 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+appdefaultdir=/etc/X11/app-defaults
+
+Name: Xt
+Description: X Toolkit Library
+Version: 1.0.9
+Requires: xproto 
+#Requires: xproto x11
+Requires.private: x11 ice sm
+Cflags: -I${includedir}
+Libs: -L${libdir} -lXt

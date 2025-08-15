@@ -1,0 +1,4 @@
+63d995c64f3965a32825fa17354e3566  usr/include/X11/extensions/Xdamage.h
+f26fb885c8c3a9c01299178774c076ee  usr/lib/libXdamage.a
+91ad15cc9aa27ff77da688a85a43f669  usr/lib/libXdamage.la
+6be29d320169a0798c6906bd832cf918  usr/lib/pkgconfig/xdamage.pc

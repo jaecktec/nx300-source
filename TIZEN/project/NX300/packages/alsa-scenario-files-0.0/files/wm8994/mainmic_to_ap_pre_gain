@@ -1,0 +1,5 @@
+kcontrol "IN1L Volume" = "6"
+kcontrol "IN1R Volume" = "6"
+kcontrol "MIXINL IN1L Volume" = "1"
+kcontrol "MIXINL IN1LP Volume" = "7"
+kcontrol "AIF1ADC1 Volume" = "96"

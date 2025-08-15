@@ -1,0 +1,4 @@
+libasound 2 libasound2
+smixer ac97 libasound2
+smixer hda libasound2
+smixer sbase libasound2

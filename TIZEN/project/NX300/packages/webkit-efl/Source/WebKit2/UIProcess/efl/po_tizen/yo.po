@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Ojú-ewé àṣìṣe"
+
+msgid "Web page temporarily not available"
+msgstr "Kò sí Ojú-ewé ayélujára fún ìgbà díẹ̀"
+
+msgid "Web page not available"
+msgstr "Kò sí Ojú-ewé ayélujára"
+
+msgid "Failed to load frames"
+msgstr "Ti kùnnà láti ṣàkójọ àwọn òpó"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Nígbàtí o ń gba Ojú-ewé ayélujára %s padà, àṣìṣe wọ̀nyí ṣẹlẹ̀."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Kò le gba Ojú-ewé ayélujára padà. (Ojú-ewé ayélujára le má ṣiṣẹ́ fún ìgbà díẹ̀ tàbí ó ti lọ sí URL titun)"
+
+msgid "The most likely cause is given below"
+msgstr "Okùnfà tó dájú ní a sọ nísàlẹ̀"
+
+msgid "Network connection not established normally"
+msgstr "Ìsopọ̀ nẹ́tíwọ̀kì kò fìdí múlẹ̀ dáradára"
+
+msgid "Check Web page URL"
+msgstr "Yẹ URL Ojú-ewé ayélujára wò"
+
+msgid "Reload Web page later"
+msgstr "Tún ṣàkójọ Ojú-ewé ayélujára tóbáyá"
+

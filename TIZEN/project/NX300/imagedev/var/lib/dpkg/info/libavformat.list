@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libavformat
+/usr/share/doc/libavformat/copyright
+/usr/share/doc/libavformat/changelog.Debian.gz
+/usr/lib
+/usr/lib/libavformat.so.53.4.0
+/usr/lib/libavformat.so.53
+/usr/lib/libavformat.so

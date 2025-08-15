@@ -1,0 +1,9 @@
+'Headset Mic Switch':1:1
+'IN2L PGA IN2LN Switch':1:1
+'IN2L PGA IN2LP Switch':1:1
+'IN2L Switch':1:1
+'MIXINL IN2L Switch':1:1
+'ADCL Mux':1:0
+'AIF1ADC1L Mixer ADC/DMIC Switch':1:1
+'AIF1ADCL Source':1:0
+'AIF1ADCR Source':1:0

@@ -1,0 +1,5 @@
+bc66952c3a64e7c742a569064a78cb13  usr/include/aul/SLP_AUL_PG.h
+07fdfb657bbe7b07c26654507538803a  usr/include/aul/aul.h
+7cd71db5588c536ae94d84d019225092  usr/include/aul/aul_service.h
+b30b417c3a4d2e409ddfa426f7b17362  usr/lib/pkgconfig/aul.pc
+f3883bdaad8efd9f92c3d8e75f940a04  usr/share/doc/libaul-1-dev/changelog.gz

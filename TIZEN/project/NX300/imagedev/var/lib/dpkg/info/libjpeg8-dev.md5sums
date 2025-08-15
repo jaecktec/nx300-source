@@ -1,0 +1,14 @@
+d6f83bf182b4e612ee60dabbadfdeac8  usr/include/jconfig.h
+92e582f55ca95ca224f032b1a7c9ee10  usr/include/jerror.h
+f7a191f2672da7e6f6e7e16a82d0fb3d  usr/include/jmorecfg.h
+3d2224cdb479451788a10f515f597a1e  usr/include/jpeglib.h
+c379fb83d2d60628905f15a84f2b3014  usr/lib/libjpeg.a
+67f5c5dc0769d935198d24c55ca28e02  usr/lib/libjpeg.la
+a1f077826ae05c1693eb59812a7f6d05  usr/share/doc/libjpeg8-dev/README.Debian
+069f9512b269cc52cbee8b864caee5ce  usr/share/doc/libjpeg8-dev/changelog.Debian.gz
+01578d66e75753ffa3e01c5c12d2700d  usr/share/doc/libjpeg8-dev/changelog.gz
+4376aee126a4cc43d64318bef0567fd5  usr/share/doc/libjpeg8-dev/coderules.txt.gz
+14868fe2be0ef8ab706157cab0f852bc  usr/share/doc/libjpeg8-dev/copyright
+dd1091f3ad8983ede9f1b83e52813855  usr/share/doc/libjpeg8-dev/examples/example.c.gz
+3bc6af4ba8bda80e6a3564ae47577630  usr/share/doc/libjpeg8-dev/libjpeg.txt.gz
+26becc68f4df24c1bb0fe32d1bedac81  usr/share/doc/libjpeg8-dev/structure.txt.gz

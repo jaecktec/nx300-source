@@ -1,0 +1,8 @@
+60fc4f580792535507a786c4ac6f836e  usr/etc/connman/main.conf
+55e5f9a4c0d959af784537942be3707b  usr/etc/dbus-1/system.d/connman.conf
+214a725d620e66f92f6b2cf55369c8c6  usr/lib/connman/plugins/ethernet.so
+0c7691db11ba2e474247251e07e77f48  usr/lib/connman/plugins/loopback.so
+67d6ea4ea516ec12b743e051e1c9e3a0  usr/lib/connman/plugins/telephony.so
+475ab497d2a8012bca1ae50a8de7cde0  usr/sbin/connmand
+46cba23a55220f74c2adeb3493cdf408  usr/share/dbus-1/services/net.connman.service
+931cfffc49e7fa08b0e3218ee5ee3405  var/lib/connman/settings

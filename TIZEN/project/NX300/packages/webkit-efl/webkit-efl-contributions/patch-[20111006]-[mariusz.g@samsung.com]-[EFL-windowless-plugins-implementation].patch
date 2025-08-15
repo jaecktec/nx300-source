@@ -1,0 +1,444 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index a49ae2c..07f10d2 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,30 @@
++2011-10-06  Mariusz Grzegorczyk  <mariusz.g@samsung.com>
++
++        [EFL] Windowless plugins implementation
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Implementation of windowless plugins in EFL port. Adds plugin initializing, XPixmap creating and painting.
++        Tested on Ubuntu with flashplugin-nonfree package with additional gtk initialization.
++
++        * plugins/efl/PluginViewEfl.cpp:
++        (WebCore::PluginView::dispatchNPEvent):
++        (WebCore::getRootWindow):
++        (WebCore::PluginView::updatePluginWidget):
++        (WebCore::PluginView::setFocus):
++        (WebCore::PluginView::show):
++        (WebCore::PluginView::hide):
++        (WebCore::PluginView::paint):
++        (WebCore::PluginView::setNPWindowRect):
++        (WebCore::PluginView::setNPWindowIfNeeded):
++        (WebCore::PluginView::platformGetValueStatic):
++        (WebCore::PluginView::platformGetValue):
++        (WebCore::PluginView::invalidateRect):
++        (WebCore::PluginView::invalidateRegion):
++        (WebCore::PluginView::platformStart):
++        (WebCore::PluginView::platformDestroy):
++
+ 2011-09-16  Mariusz Grzegorczyk  <mariusz.g@samsung.com>
+ 
+         Bug 44505 - [EFL] Missing plugins support for efl port
+diff --git a/Source/WebCore/plugins/efl/PluginViewEfl.cpp b/Source/WebCore/plugins/efl/PluginViewEfl.cpp
+index 2086f2a..d53f8f4 100644
+--- a/Source/WebCore/plugins/efl/PluginViewEfl.cpp
++++ b/Source/WebCore/plugins/efl/PluginViewEfl.cpp
+@@ -45,20 +45,27 @@
+ #include <Ecore_X.h>
+ #include <Evas.h>
+ 
++#if defined(XP_UNIX)
++#include <PlatformContextCairo.h>
++#include <X11/Xlib.h>
++#include <cairo/cairo-xlib.h>
++#endif
++
+ namespace WebCore {
+ 
+ using namespace HTMLNames;
+ 
+ bool PluginView::dispatchNPEvent(NPEvent& event)
+ {
++    // sanity check
+     if (!m_plugin->pluginFuncs()->event)
+         return false;
+ 
+     PluginView::setCurrentPluginView(this);
+-    JSC::JSLock::DropAllLocks dropAllLocks(false);
++    JSC::JSLock::DropAllLocks dropAllLocks(JSC::SilenceAssertionsOnly);
+     setCallingPlugin(true);
+ 
+-    bool accepted = m_plugin->pluginFuncs()->event(m_instance, &event);
++    bool accepted = !m_plugin->pluginFuncs()->event(m_instance, &event);
+ 
+     setCallingPlugin(false);
+     PluginView::setCurrentPluginView(0);
+@@ -75,6 +82,14 @@ void PluginView::handleFocusOutEvent()
+ {
+     notImplemented();
+ }
++
++static Window getRootWindow(Frame* parentFrame)
++{
++    Evas_Object* widget = parentFrame->view()->hostWindow()->platformPageClient();
++    Evas* evas = evas_object_evas_get(widget);
++    Ecore_Evas* ecoreEvas = ecore_evas_ecore_evas_get(evas);
++    return static_cast<Window>(ecore_evas_window_get(ecoreEvas));
++}
+ #endif
+ 
+ void PluginView::handleKeyboardEvent(KeyboardEvent*)
+@@ -116,11 +131,44 @@ void PluginView::handleMouseEvent(MouseEvent* event)
+ 
+ void PluginView::updatePluginWidget()
+ {
+-    notImplemented();
++    if (!parent())
++        return;
++
++    ASSERT(parent()->isFrameView());
++    FrameView* frameView = static_cast<FrameView*>(parent());
++
++    IntRect oldWindowRect = m_windowRect;
++    IntRect oldClipRect = m_clipRect;
++
++    m_windowRect = IntRect(frameView->contentsToWindow(frameRect().location()), frameRect().size());
++    m_clipRect = windowClipRect();
++    m_clipRect.move(-m_windowRect.x(), -m_windowRect.y());
++
++    if (m_windowRect == oldWindowRect && m_clipRect == oldClipRect)
++        return;
++
++    if (m_status != PluginStatusLoadedSuccessfully)
++        return;
++
++#if defined(XP_UNIX)
++    if (!m_isWindowed && !m_windowRect.isEmpty()) {
++        if (m_drawable)
++            ecore_x_pixmap_free(m_drawable);
++
++        m_drawable = ecore_x_pixmap_new(getRootWindow(m_parentFrame.get()),  m_windowRect.width(), m_windowRect.height(),
++                                   ((NPSetWindowCallbackStruct*)m_npWindow.ws_info)->depth);
++
++        ecore_x_sync(); // make sure that the server knows about the Drawable
++    }
++#endif
++
++    setNPWindowIfNeeded();
+ }
+ 
+ void PluginView::setFocus(bool focused)
+ {
++    ASSERT(platformPluginWidget() == platformWidget());
++
+     if (focused)
+         m_element->document()->setFocusedNode(m_element);
+ 
+@@ -129,6 +177,8 @@ void PluginView::setFocus(bool focused)
+ 
+ void PluginView::show()
+ {
++    ASSERT(platformPluginWidget() == platformWidget());
++
+     setSelfVisible(true);
+ 
+     Widget::show();
+@@ -136,6 +186,8 @@ void PluginView::show()
+ 
+ void PluginView::hide()
+ {
++    ASSERT(platformPluginWidget() == platformWidget());
++
+     setSelfVisible(false);
+ 
+     Widget::hide();
+@@ -143,8 +195,93 @@ void PluginView::hide()
+ 
+ void PluginView::paint(GraphicsContext* context, const IntRect& rect)
+ {
+-    if (!m_isStarted)
++    if (!m_isStarted || m_status != PluginStatusLoadedSuccessfully) {
+         paintMissingPluginIcon(context, rect);
++        return;
++    }
++
++    if (context->paintingDisabled())
++        return;
++
++    setNPWindowIfNeeded();
++
++    if (m_isWindowed)
++        return;
++
++#if defined(XP_UNIX)
++    if (!m_drawable)
++        return;
++
++    Display* display = static_cast<Display*>(ecore_x_display_get());
++    const bool syncX = m_pluginDisplay && m_pluginDisplay != display;
++
++    IntRect exposedRect(rect);
++    exposedRect.intersect(frameRect());
++    exposedRect.move(-frameRect().x(), -frameRect().y());
++
++    RefPtr<cairo_surface_t> drawableSurface = adoptRef(cairo_xlib_surface_create(display,
++                                                       m_drawable,
++                                                       m_visual,
++                                                       m_windowRect.width(),
++                                                       m_windowRect.height()));
++
++    if (m_isTransparent) {
++        // If we have a 32 bit drawable and the plugin wants transparency,
++        // we'll clear the exposed area to transparent first. Otherwise,
++        // we'd end up with junk in there from the last paint, or, worse,
++        // uninitialized data.
++        RefPtr<cairo_t> cr = adoptRef(cairo_create(drawableSurface.get()));
++
++        if (!(cairo_surface_get_content(drawableSurface.get()) & CAIRO_CONTENT_ALPHA)) {
++            // Attempt to fake it when we don't have an alpha channel on our
++            // pixmap. If that's not possible, at least clear the window to
++            // avoid drawing artifacts.
++
++            // This Would not work without double buffering, but we always use it.
++            cairo_set_source_surface(cr.get(), cairo_get_group_target(context->platformContext()->cr()),
++                                     -m_windowRect.x(), -m_windowRect.y());
++            cairo_set_operator(cr.get(), CAIRO_OPERATOR_SOURCE);
++        } else
++            cairo_set_operator(cr.get(), CAIRO_OPERATOR_CLEAR);
++
++        cairo_rectangle(cr.get(), exposedRect.x(), exposedRect.y(),
++                        exposedRect.width(), exposedRect.height());
++        cairo_fill(cr.get());
++    }
++
++    XEvent xevent;
++    memset(&xevent, 0, sizeof(XEvent));
++    XGraphicsExposeEvent& exposeEvent = xevent.xgraphicsexpose;
++    exposeEvent.type = GraphicsExpose;
++    exposeEvent.display = display;
++    exposeEvent.drawable = m_drawable;
++    exposeEvent.x = exposedRect.x();
++    exposeEvent.y = exposedRect.y();
++    exposeEvent.width = exposedRect.x() + exposedRect.width(); // flash bug? it thinks width is the right in transparent mode
++    exposeEvent.height = exposedRect.y() + exposedRect.height(); // flash bug? it thinks height is the bottom in transparent mode
++    dispatchNPEvent(xevent);
++    if (syncX)
++        ecore_x_sync(); // sync changes by plugin
++
++    cairo_t* cr = context->platformContext()->cr();
++    cairo_save(cr);
++
++    cairo_set_source_surface(cr, drawableSurface.get(), frameRect().x(), frameRect().y());
++
++    cairo_rectangle(cr,
++                    frameRect().x() + exposedRect.x(), frameRect().y() + exposedRect.y(),
++                    exposedRect.width(), exposedRect.height());
++    cairo_clip(cr);
++
++    if (m_isTransparent)
++        cairo_set_operator(cr, CAIRO_OPERATOR_OVER);
++    else
++        cairo_set_operator(cr, CAIRO_OPERATOR_SOURCE);
++
++    cairo_paint(cr);
++
++    cairo_restore(cr);
++#endif // defined(XP_UNIX)
+ }
+ 
+ void PluginView::setParent(ScrollView* parent)
+@@ -155,13 +292,58 @@ void PluginView::setParent(ScrollView* parent)
+         init();
+ }
+ 
+-void PluginView::setNPWindowRect(const IntRect& rect)
++void PluginView::setNPWindowRect(const IntRect&)
+ {
+-    notImplemented();
++    if (!m_isWindowed)
++        setNPWindowIfNeeded();
+ }
+ 
+ void PluginView::setNPWindowIfNeeded()
+ {
++    if (!m_isStarted || !parent() || !m_plugin->pluginFuncs()->setwindow)
++        return;
++
++    // If the plugin didn't load sucessfully, no point in calling setwindow
++    if (m_status != PluginStatusLoadedSuccessfully)
++        return;
++
++    // On Unix, only call plugin's setwindow if it's full-page or windowed
++    if (m_mode != NP_FULL && m_mode != NP_EMBED)
++        return;
++
++    // Check if the platformPluginWidget still exists
++    if (m_isWindowed && !platformPluginWidget())
++        return;
++
++    // If width or height are null, set the clipRect to null, indicating that
++    // the plugin is not visible/scrolled out.
++    if (!m_clipRect.isEmpty()) {
++        m_npWindow.clipRect.left = 0;
++        m_npWindow.clipRect.right = 0;
++        m_npWindow.clipRect.top = 0;
++        m_npWindow.clipRect.bottom = 0;
++    } else {
++        // Clipping rectangle of the plug-in; the origin is the top left corner of the drawable or window.
++        m_npWindow.clipRect.left = m_npWindow.x + m_clipRect.x();
++        m_npWindow.clipRect.top = m_npWindow.y + m_clipRect.y();
++        m_npWindow.clipRect.right = m_npWindow.x + m_clipRect.x() + m_clipRect.width();
++        m_npWindow.clipRect.bottom = m_npWindow.y + m_clipRect.y() + m_clipRect.height();
++    }
++
++    // FLASH WORKAROUND: Only set initially. Multiple calls to
++    // setNPWindow() cause the plugin to crash in windowed mode.
++    if (!m_plugin->quirks().contains(PluginQuirkDontCallSetWindowMoreThanOnce) || !m_isWindowed
++        || m_npWindow.width == static_cast<uint32_t>(-1) || m_npWindow.height == static_cast<uint32_t>(-1)) {
++        m_npWindow.width = m_windowRect.width();
++        m_npWindow.height = m_windowRect.height();
++    }
++
++    PluginView::setCurrentPluginView(this);
++    JSC::JSLock::DropAllLocks dropAllLocks(JSC::SilenceAssertionsOnly);
++    setCallingPlugin(true);
++    m_plugin->pluginFuncs()->setwindow(m_instance, &m_npWindow);
++    setCallingPlugin(false);
++    PluginView::setCurrentPluginView(0);
+ }
+ 
+ void PluginView::setParentVisible(bool visible)
+@@ -201,14 +383,25 @@ NPError PluginView::handlePostReadFile(Vector<char>& buffer, uint32_t len, const
+ 
+ bool PluginView::platformGetValueStatic(NPNVariable variable, void* value, NPError* result)
+ {
++    if (!value || !result)
++        return false;
++
+     switch (variable) {
+     case NPNVToolkit:
++#if defined(XP_UNIX)
++        *static_cast<uint32_t*>(value) = 2;
++#else
+         *static_cast<uint32_t*>(value) = 0;
++#endif
+         *result = NPERR_NO_ERROR;
+         return true;
+ 
+     case NPNVSupportsXEmbedBool:
++#if defined(XP_UNIX)
++        *static_cast<NPBool*>(value) = true;
++#else
+         *static_cast<NPBool*>(value) = false;
++#endif
+         *result = NPERR_NO_ERROR;
+         return true;
+ 
+@@ -218,7 +411,11 @@ bool PluginView::platformGetValueStatic(NPNVariable variable, void* value, NPErr
+         return true;
+ 
+     case NPNVSupportsWindowless:
++#if defined(XP_UNIX)
++        *static_cast<NPBool*>(value) = true;
++#else
+         *static_cast<NPBool*>(value) = false;
++#endif
+         *result = NPERR_NO_ERROR;
+         return true;
+ 
+@@ -234,8 +431,12 @@ bool PluginView::platformGetValue(NPNVariable variable, void* value, NPError* re
+ 
+     switch (variable) {
+     case NPNVxDisplay:
++#if defined(XP_UNIX)
+         *static_cast<void**>(value) = static_cast<Display*>(ecore_x_display_get());
+         *result = NPERR_NO_ERROR;
++#else
++        *result = NPERR_GENERIC_ERROR;
++#endif
+         return true;
+ 
+     case NPNVxtAppContext:
+@@ -314,12 +515,13 @@ void PluginView::invalidateRect(NPRect* rect)
+         return;
+     }
+ 
+-    invalidateRect(IntRect(rect->left, rect->top, rect->right - rect->left, rect->bottom - rect->top));
++    invalidateWindowlessPluginRect(IntRect(rect->left, rect->top, rect->right - rect->left, rect->bottom - rect->top));
+ }
+ 
+-void PluginView::invalidateRegion(NPRegion region)
++void PluginView::invalidateRegion(NPRegion)
+ {
+-    notImplemented();
++    // TODO: optimize
++    invalidate();
+ }
+ 
+ void PluginView::forceRedraw()
+@@ -332,12 +534,71 @@ bool PluginView::platformStart()
+     ASSERT(m_isStarted);
+     ASSERT(m_status == PluginStatusLoadedSuccessfully);
+ 
++#if defined(XP_UNIX)
++    if (m_plugin->pluginFuncs()->getvalue) {
++        PluginView::setCurrentPluginView(this);
++        JSC::JSLock::DropAllLocks dropAllLocks(JSC::SilenceAssertionsOnly);
++        setCallingPlugin(true);
++        m_plugin->pluginFuncs()->getvalue(m_instance, NPPVpluginNeedsXEmbed, &m_needsXEmbed);
++        setCallingPlugin(false);
++        PluginView::setCurrentPluginView(0);
++    }
++#endif
++
++    setPlatformWidget(0);
++#if defined(XP_UNIX)
++    m_pluginDisplay = static_cast<Display*>(ecore_x_display_get());
++#endif
++
++    show();
++
++#if defined(XP_UNIX)
++    NPSetWindowCallbackStruct* ws = new NPSetWindowCallbackStruct();
++    ws->type = 0;
++#endif
++
++    m_npWindow.type = NPWindowTypeDrawable;
++    m_npWindow.window = 0; // Not used?
++
++#if defined(XP_UNIX)
++    Screen* screen = static_cast<Screen*>(ecore_x_default_screen_get());
++    m_visual = static_cast<Visual*>(ecore_x_default_visual_get(m_pluginDisplay, screen));
++    m_colormap = ecore_x_default_colormap_get(m_pluginDisplay, screen);
++
++    ws->depth = ecore_x_default_depth_get(m_pluginDisplay, screen);
++    ws->display = m_pluginDisplay;
++    ws->visual = m_visual;
++    ws->colormap = m_colormap;
++
++    m_npWindow.x = 0;
++    m_npWindow.y = 0;
++    m_npWindow.width = -1;
++    m_npWindow.height = -1;
++#else
+     notImplemented();
++    m_status = PluginStatusCanNotLoadPlugin;
++    return false;
++#endif
++
++#if defined(XP_UNIX)
++    m_npWindow.ws_info = ws;
++#endif
++
++    // TODO remove in favor of null events, like mac port?
++    if (!(m_plugin->quirks().contains(PluginQuirkDeferFirstSetWindowCall)))
++        updatePluginWidget(); // was: setNPWindowIfNeeded(), but this doesn't produce 0x0 rects at first go
++
+     return true;
+ }
+ 
+ void PluginView::platformDestroy()
+ {
++#if defined(XP_UNIX)
++    if (m_drawable) {
++        ecore_x_pixmap_free(m_drawable);
++        m_drawable = 0;
++    }
++#endif
+ }
+ 
+ } // namespace WebCore

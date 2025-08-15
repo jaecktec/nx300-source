@@ -1,0 +1,8 @@
+cdac90d3d3ef8d60e4bc0eb73efa68d7  usr/share/doc-base/users-and-groups
+be797b0ca959ebb26502a83979385850  usr/share/base-passwd/passwd.master
+eee0dc6a097ceaab6fd938092bc4b86c  usr/share/base-passwd/group.master
+b8c19268e869d13cf26ab89cb681c5fb  usr/share/doc/base-passwd/copyright
+5e659f82a0900db62fdf2d8e724939fe  usr/share/doc/base-passwd/changelog.gz
+9c2566fe7c1e710fb521d2e5b6753bb6  usr/share/doc/base-passwd/README
+f76294ee6900c25174ab73ca8267867d  usr/share/lintian/overrides/base-passwd
+c16af88d9aa682f5ef432a1eb3cf3b52  usr/sbin/update-passwd

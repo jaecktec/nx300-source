@@ -1,0 +1,11 @@
+'IN1L PGA IN1LP Switch':1:1
+'IN1L PGA IN1LN Switch':1:1
+'IN1L Switch':1:1
+'MIXINL IN1L Switch':1:1
+'ADCL Mux':1:0
+'Left Sidetone':1:0
+'AIF2DAC2L Mixer Left Sidetone Switch':1:1
+'DAC2 Switch':2:1,1
+'Sidetone HPF Mux':1:3
+'Sidetone HPF Switch':1:1
+'AIF2ADC Mux':1:0

@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${prefix}/lib
+includedir=${prefix}/include/sys-mmap-manager
+
+Name: sys-mmap-manager
+Description: System Memory Mananger Package
+Version: $VERSION
+Libs: -L${libdir} -lsys-mmap-manager
+Libs.private: -ldl
+Cflags: -I${includedir}
+

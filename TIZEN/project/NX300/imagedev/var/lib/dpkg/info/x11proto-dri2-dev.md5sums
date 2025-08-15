@@ -1,0 +1,3 @@
+987b25036628774f95d5c19a7a4903e6  usr/include/X11/extensions/dri2proto.h
+a197670c154d3911dcab860a3fab42e0  usr/include/X11/extensions/dri2tokens.h
+31f748378ea6feff626695083b145500  usr/lib/pkgconfig/dri2proto.pc

@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/include
+/usr/include/appcore
+/usr/include/appcore/appcore-common.h
+/usr/include/SLP_Appcore_PG.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libappcore-common-dev
+/usr/share/doc/libappcore-common-dev/CMakeLists.txt
+/usr/share/doc/libappcore-common-dev/changelog.Debian.gz
+/usr/sbin
+/usr/bin
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/appcore-common.pc

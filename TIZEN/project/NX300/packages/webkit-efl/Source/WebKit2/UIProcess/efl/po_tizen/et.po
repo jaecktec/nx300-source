@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Lehe tõrge"
+
+msgid "Web page temporarily not available"
+msgstr "Veebileht pole ajutiselt saadaval"
+
+msgid "Web page not available"
+msgstr "Veebileht pole saadaval"
+
+msgid "Failed to load frames"
+msgstr "Raamide laadimine nurjus"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Veebilehe %s toomisel ilmnes järgmine tõrge."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Veebilehte ei saa tuua. (Veebileht võib olla ajutiselt maas või viidud uuele URL-ile)"
+
+msgid "The most likely cause is given below"
+msgstr "Allpool on esitatud kõige tõenäolisem põhjus"
+
+msgid "Network connection not established normally"
+msgstr "Võrguühendus ei taastunud normaalselt"
+
+msgid "Check Web page URL"
+msgstr "Kontrollige veebilehe URL-i"
+
+msgid "Reload Web page later"
+msgstr "Laadi veebileht hiljem"
+

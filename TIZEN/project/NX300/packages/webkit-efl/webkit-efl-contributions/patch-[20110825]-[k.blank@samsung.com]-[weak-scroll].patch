@@ -1,0 +1,226 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index b05d470..97ec465 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,27 @@
++2011-08-25  Kamil Blank  <k.blank@samsung.com>
++
++        [EFL] Weak scroll implementation.
++        http://bugs.webkit.org/show_bug.cgi?id=...
++
++        Implements weak scroll feature which allows WebKit to move viewport
++        without informing WebCore about this fact. Scroll requests will be
++        processed when disabling weak scroll.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_frame.cpp:
++        (_ewk_frame_smart_add):
++        (ewk_frame_scroll_add):
++        (ewk_frame_scroll_set):
++        (ewk_frame_weak_scroll_enabled_get):
++        (ewk_frame_weak_scroll_enabled_set):
++        (ewk_frame_weak_scroll_moving_viewport_get):
++        (ewk_frame_scroll_pos_get):
++        * ewk/ewk_frame.h:
++        * ewk/ewk_private.h:
++        * ewk/ewk_view.cpp:
++        (ewk_view_scroll):
++
+ 2011-08-24  Jaehun Lim  <ljaehun.lim@samsung.com>
+ 
+         [EFL] Add dummy IconDatabaseClientEfl.
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.cpp b/Source/WebKit/efl/ewk/ewk_frame.cpp
+index 91f2237..7db4379 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.cpp
++++ b/Source/WebKit/efl/ewk/ewk_frame.cpp
+@@ -77,6 +77,11 @@ struct Ewk_Frame_Smart_Data {
+     } contents_size;
+     Eina_Bool textZoom:1;
+     Eina_Bool editable:1;
++    struct {
++        Eina_Bool enabled:1;
++        int dx, dy;
++        Eina_Bool moving_viewport:1;
++    } weak_scroll;
+ };
+ 
+ struct Eina_Iterator_Ewk_Frame {
+@@ -196,6 +201,11 @@ static void _ewk_frame_smart_add(Evas_Object *o)
+     evas_object_move(sd->base.clipper, 0, 0);
+     evas_object_resize(sd->base.clipper, 0, 0);
+ 
++    sd->weak_scroll.dx = 0;
++    sd->weak_scroll.dy = 0;
++    sd->weak_scroll.enabled = EINA_FALSE;
++    sd->weak_scroll.moving_viewport = EINA_TRUE;
++
+ #ifdef EWK_FRAME_DEBUG
+     sd->region = evas_object_rectangle_add(sd->base.evas);
+     static int i = 0;
+@@ -752,6 +762,41 @@ ewk_frame_scroll_add(Evas_Object *o, int dx, int dy)
+     EWK_FRAME_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame, EINA_FALSE);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame->view(), EINA_FALSE);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(sd->view, EINA_FALSE);
++
++    if (ewk_frame_weak_scroll_enabled_get(o)) {
++        int vw, vh, sx, sy, sdx, sdy, fw, fh;
++        ewk_frame_visible_content_geometry_get(o, EINA_FALSE, 0, 0, &vw, &vh);
++        ewk_frame_scroll_pos_get(o, &sx, &sy);
++        ewk_frame_contents_size_get(o, &fw, &fh);
++
++        if (sx + dx < 0)
++            // Reached left bound.
++            sdx = -sx;
++        else if (dx > fw - sx - vw)
++            // Reached right bound.
++            sdx = fw - sx - vw;
++        else
++            sdx = dx;
++
++        if (sy + dy < 0)
++            // Reached top bound.
++            sdy = -sy;
++        else if (dy > fh - sy - vh)
++            // Reached bottom bound.
++            sdy = fh - sy - vh;
++        else
++            sdy = dy;
++
++        sd->weak_scroll.dx += sdx;
++        sd->weak_scroll.dy += sdy;
++
++        if (sdx || sdy)
++            ewk_view_scroll(sd->view, -sdx, -sdy, 0, 0, vw, vh, 0, 0, vw, vh, EINA_TRUE);
++
++        return EINA_TRUE;
++    }
++
+     sd->frame->view()->scrollBy(WebCore::IntSize(dx, dy));
+     return EINA_TRUE;
+ }
+@@ -762,10 +807,47 @@ ewk_frame_scroll_set(Evas_Object *o, int x, int y)
+     EWK_FRAME_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame, EINA_FALSE);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame->view(), EINA_FALSE);
++    sd->weak_scroll.dx = 0;
++    sd->weak_scroll.dy = 0;
+     sd->frame->view()->setScrollPosition(WebCore::IntPoint(x, y));
+     return EINA_TRUE;
+ }
+ 
++Eina_Bool ewk_frame_weak_scroll_enabled_get(const Evas_Object *o)
++{
++    EWK_FRAME_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
++    return sd->weak_scroll.enabled;
++}
++
++Eina_Bool ewk_frame_weak_scroll_enabled_set(Evas_Object *o, Eina_Bool setting)
++{
++    EWK_FRAME_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame, EINA_FALSE);
++    setting = !!setting;
++    if (sd->weak_scroll.enabled == setting)
++        return EINA_TRUE;
++
++    if (!setting) {
++        // We have just finished weak scrolling so we have to pass scrolls requests
++        // that were missed during weak scrolling. We need to avoid moving viewport in this case.
++        sd->weak_scroll.moving_viewport = EINA_FALSE;
++        sd->frame->view()->scrollBy(WebCore::IntSize(sd->weak_scroll.dx, sd->weak_scroll.dy));
++    }
++
++    sd->weak_scroll.moving_viewport = EINA_TRUE;
++    sd->weak_scroll.dx = 0;
++    sd->weak_scroll.dy = 0;
++    sd->weak_scroll.enabled = setting;
++
++    return EINA_TRUE;
++}
++
++Eina_Bool ewk_frame_weak_scroll_moving_viewport_get(Evas_Object *o)
++{
++    EWK_FRAME_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
++    return sd->weak_scroll.moving_viewport;
++}
++
+ Eina_Bool
+ ewk_frame_scroll_size_get(const Evas_Object *o, int *w, int *h)
+ {
+@@ -799,6 +881,13 @@ ewk_frame_scroll_pos_get(const Evas_Object *o, int *x, int *y)
+         *x = pos.x();
+     if (y)
+         *y = pos.y();
++
++    if (ewk_frame_weak_scroll_enabled_get(o)) {
++        if (x)
++            *x += sd->weak_scroll.dx;
++        if (y)
++            *y += sd->weak_scroll.dy;
++    }
+     return EINA_TRUE;
+ }
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.h b/Source/WebKit/efl/ewk/ewk_frame.h
+index a35677b..f65ea0d 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.h
++++ b/Source/WebKit/efl/ewk/ewk_frame.h
+@@ -599,6 +599,29 @@ EAPI Eina_Bool    ewk_frame_scroll_add(Evas_Object *o, int dx, int dy);
+ EAPI Eina_Bool    ewk_frame_scroll_set(Evas_Object *o, int x, int y);
+ 
+ /**
++ * Sets if weak scroll is enabled.
++ *
++ * When disabling weak scroll function scrolls WebCore about scroll requests
++ * which were called when weak scroll was used.
++ *
++ * @param o frame object to enable weak scroll
++ * @param setting @c EINA_TRUE to enable weak scroll,
++ *        @c EINA_FALSE to disable
++ *
++ * @return @c EINA_TRUE on success or @c EINA_FALSE otherwise
++ */
++EAPI Eina_Bool    ewk_frame_weak_scroll_enabled_set(Evas_Object *o, Eina_Bool setting);
++
++/**
++ * Gets if weak scroll is enabled.
++ *
++ * @param o frame object
++ *
++ * @return @c EINA_TRUE if weak scroll is enabled, @c EINA_FALSE otherwise
++ */
++EAPI Eina_Bool    ewk_frame_weak_scroll_enabled_get(const Evas_Object *o);
++
++/**
+  * Gets the possible scroll size of the given frame.
+  *
+  * Possible scroll size is contents size minus the viewport
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index 3d62284..a08eca9 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -218,6 +218,8 @@ const char* ewk_settings_default_user_agent_get(void);
+ void ewk_frame_editor_client_contents_changed(Evas_Object *o);
+ void ewk_frame_editor_client_selection_changed(Evas_Object *o);
+ 
++Eina_Bool ewk_frame_weak_scroll_moving_viewport_get(Evas_Object *o);
++
+ #ifdef __cplusplus
+ 
+ }
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 1959d46..9f47d34 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -3233,6 +3233,10 @@ void ewk_view_scroll(Evas_Object *o, Evas_Coord dx, Evas_Coord dy, Evas_Coord sx
+             sx, sy, sw, sh, cx, cy, cw, ch);
+ 
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd);
++
++    if (!ewk_frame_weak_scroll_moving_viewport_get(sd->main_frame))
++        return;
++
+     EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv);
+     EINA_SAFETY_ON_TRUE_RETURN(!dx && !dy);
+ 

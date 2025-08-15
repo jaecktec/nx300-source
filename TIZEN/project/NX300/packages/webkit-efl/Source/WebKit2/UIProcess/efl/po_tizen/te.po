@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "పేజీ లోపం"
+
+msgid "Web page temporarily not available"
+msgstr "వెబ్ పేజీ తాత్కాలికంగా అందుబాటులో లేదు"
+
+msgid "Web page not available"
+msgstr "వెబ్ పేజీ అందుబాటులో లేదు"
+
+msgid "Failed to load frames"
+msgstr "ఫ్రేములను లోడ్ చేయడం విఫలమైంది"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "వెబ్ పేజీ %sని తిరిగిపొందే సమయంలో, ముందున్నా లోపం ఏర్పడింది."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "వెబ్ పేజీని తిరిగిపొందడం సాధ్యం కాదు. (వెబ్ పేజీ తాత్కాలికంగా పోవచ్చు లేదా కొత్త URLకు కరలించబడుతాయి)"
+
+msgid "The most likely cause is given below"
+msgstr "అధికంగా వచ్చే కారణం కిందన ఇవ్వబడింది"
+
+msgid "Network connection not established normally"
+msgstr "నెట్‌వర్క్ కనెక్షన్ సాధారణంగా ఆవిష్కరించబడదు"
+
+msgid "Check Web page URL"
+msgstr "వెబ్ పేజీ URLను తనిఖీ చెయ్యి"
+
+msgid "Reload Web page later"
+msgstr "తర్వాతా వెబ్ పేజీని రీలోడ్ చెయ్యి"
+

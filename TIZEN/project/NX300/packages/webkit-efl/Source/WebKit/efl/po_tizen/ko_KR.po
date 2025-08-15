@@ -1,0 +1,14 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: DongJae KIM <dongjae1.kim@samsung.com>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "ERROR_OCCURRED_WHILE_LOADING"
+msgstr "웹 페이지를 여는 중에 오류가 발생했습니다. 잠시후 다시 시도하거나 네트워크가 정상적으로 연결되어 있는지 확인하세요."
+

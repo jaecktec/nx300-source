@@ -1,0 +1,5 @@
+libpangox-1.0 0 libpango1.0 (>= 1.25.5)
+libpangoxft-1.0 0 libpango1.0 (>= 1.25.5)
+libpango-1.0 0 libpango1.0 (>= 1.25.5)
+libpangocairo-1.0 0 libpango1.0 (>= 1.25.5)
+libpangoft2-1.0 0 libpango1.0 (>= 1.25.5)

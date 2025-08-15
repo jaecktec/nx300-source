@@ -1,0 +1,11 @@
+prefix = /usr
+exec_prefix=${prefix}
+libdir = ${exec_prefix}/lib
+includedir = ${prefix}/include
+
+Name : mm-player
+Description : Multimedia Framework Player Library
+Requires : mm-common
+Version : 0.0.1
+Libs : -L${libdir} -lmmfplayer
+Cflags : -I${includedir}/mmf

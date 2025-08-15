@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/include
+/usr/include/X11
+/usr/include/X11/extensions
+/usr/include/X11/extensions/xf86bigfproto.h
+/usr/include/X11/extensions/xf86bigfstr.h
+/usr/include/X11/extensions/xf86bigfont.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/xf86bigfontproto.pc

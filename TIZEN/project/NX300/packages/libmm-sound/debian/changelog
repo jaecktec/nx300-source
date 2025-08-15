@@ -1,0 +1,1579 @@
+libmm-sound (0.7.3-35) unstable; urgency=low
+
+  * Fix for DRC values in low mic sensitivity case.
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Mon, 03 Jun 2013 17:38:42 +0900
+
+libmm-sound (0.7.3-34) unstable; urgency=low
+
+  * Fix for mic sensitivity update for ext mic scenario.
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Fri, 31 May 2013 15:21:40 +0900
+
+libmm-sound (0.7.3-33) unstable; urgency=low
+
+  * Fix for lens id.
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Tue, 28 May 2013 18:07:49 +0900
+
+libmm-sound (0.7.3-32) unstable; urgency=low
+
+  * uload package 
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Mon, 27 May 2013 19:33:52 +0900
+
+libmm-sound (0.7.3-31) unstable; urgency=low
+
+  * Test 
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Mon, 27 May 2013 19:30:35 +0900
+
+libmm-sound (0.7.3-30) unstable; urgency=low
+
+  * Corrected packages sequence in debian/control file
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Mon, 27 May 2013 19:23:51 +0900
+
+libmm-sound (0.7.3-29) unstable; urgency=low
+
+  * Updated indices for DRC settings for different lenses in low sensitivity.
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Thu, 23 May 2013 23:44:00 +0900
+
+libmm-sound (0.7.3-28) unstable; urgency=low
+
+  * Fix for equalizer issue.
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Wed, 22 May 2013 19:50:40 +0900
+
+libmm-sound (0.7.3-27) unstable; urgency=low
+
+  * Fixed mutex blocking issue.
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Fri, 10 May 2013 21:16:40 +0900
+
+libmm-sound (0.7.3-26) unstable; urgency=low
+
+  * Added new API to tune 8994 while recording in louder environment
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Tue, 07 May 2013 21:48:34 +0900
+
+libmm-sound (0.7.3-25) unstable; urgency=low
+
+  * Fixed sound mute problem when ext mic is connected 
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Sat, 23 Feb 2013 23:51:17 +0900
+
+libmm-sound (0.7.3-24) unstable; urgency=low
+
+  * Resolve halt issue in 3D image capture
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Sat, 23 Feb 2013 20:23:02 +0900
+
+libmm-sound (0.7.3-23) unstable; urgency=low
+
+  * Fix for slideshow sound mute. Updated log
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Fri, 22 Feb 2013 21:39:54 +0900
+
+libmm-sound (0.7.3-22) unstable; urgency=low
+
+  * Priority of sound playback thread is maintained as caller thread.
+  * WM8994 mixer is not used while playing the keyboard sound to eliminate
+  * sound break issue.
+  * Log parameter is changed to be normal in case of error prints.
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Wed, 20 Feb 2013 17:16:38 +0900
+
+libmm-sound (0.7.3-21) unstable; urgency=low
+
+  * Resolve ext mic mute issue. Updated log for error cases.
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Tue, 19 Feb 2013 20:42:05 +0900
+
+libmm-sound (0.7.3-20) unstable; urgency=low
+
+  * Update for keyboard noise issue in wifi mode
+
+ -- Sachin Pandhare <s.pandhare@samsung.com>  Thu, 14 Feb 2013 19:50:40 +0900
+
+libmm-sound (0.7.3-19) unstable; urgency=low
+
+  * When stopped by a user, sound is immediately stopped 
+
+ -- Han Oh <han.oh@samsung.com>  Fri, 08 Feb 2013 10:55:49 +0900
+
+libmm-sound (0.7.3-18) unstable; urgency=low
+
+  * Added mm_sound_nx300_extmic_zoom_noise_reduction for external mic 
+
+ -- Han Oh <han.oh@samsung.com>  Wed, 06 Feb 2013 19:15:51 +0900
+
+libmm-sound (0.7.3-17) unstable; urgency=low
+
+  * loads ALSA scenario files depending on the availability of external mic 
+
+ -- Han Oh <han.oh@samsung.com>  Tue, 05 Feb 2013 13:31:47 +0900
+
+libmm-sound (0.7.3-16) unstable; urgency=low
+
+  * Added mm_sound_nx300_pre_init() not to check external mic when wm8994 is
+    not ready
+
+ -- Han Oh <han.oh@samsung.com>  Mon, 04 Feb 2013 21:15:02 +0900
+
+libmm-sound (0.7.3-15) unstable; urgency=low
+
+  * Added delayed wm8994 resume function 
+
+ -- Han Oh <han.oh@samsung.com>  Mon, 04 Feb 2013 18:56:16 +0900
+
+libmm-sound (0.7.3-14) unstable; urgency=low
+
+  * Added silent mode function 
+
+ -- Han Oh <han.oh@samsung.com>  Mon, 28 Jan 2013 16:40:07 +0900
+
+libmm-sound (0.7.3-13) unstable; urgency=low
+
+  * Added the function that reloads the system volume 
+
+ -- Han Oh <han.oh@samsung.com>  Sun, 27 Jan 2013 17:19:36 +0900
+
+libmm-sound (0.7.3-12) unstable; urgency=low
+
+  * fix for conflict between external mic checking and wave file playback  
+
+ -- Han Oh <han.oh@samsung.com>  Tue, 22 Jan 2013 20:01:06 +0900
+
+libmm-sound (0.7.3-11) unstable; urgency=low
+
+  * corrected ALSA mixer setting handling
+  * added temporary debugging code (this will be removed once this issue is cleared) 
+
+ -- Han Oh <han.oh@samsung.com>  Mon, 21 Jan 2013 15:16:09 +0900
+
+libmm-sound (0.7.3-10) unstable; urgency=low
+
+  * Modified mm_sound_play_keysound() 
+
+ -- Han Oh <han.oh@samsung.com>  Thu, 10 Jan 2013 16:02:48 +0900
+
+libmm-sound (0.7.3-9) unstable; urgency=low
+
+  * new API for wifi 
+
+ -- Han Oh <han.oh@samsung.com>  Tue, 08 Jan 2013 13:34:16 +0900
+
+libmm-sound (0.7.3-8) unstable; urgency=low
+
+  * changes DRC Mode and EQ Mode depending on the attached lens
+
+ -- Han Oh <han.oh@samsung.com>  Sat, 05 Jan 2013 00:13:11 +0900
+
+libmm-sound (0.7.3-7) unstable; urgency=low
+
+  * implemeted stereo mic test function 
+
+ -- Han Oh <han.oh@samsung.com>  Fri, 04 Jan 2013 17:29:06 +0900
+
+libmm-sound (0.7.3-6) unstable; urgency=low
+
+  * added NX300-specific functions (play_sound_sync and zoom_noise_reduction) 
+
+ -- Han Oh <han.oh@samsung.com>  Thu, 03 Jan 2013 14:21:42 +0900
+
+libmm-sound (0.7.3-5) unstable; urgency=low
+
+  * Adjust thread priority 
+
+ -- Han Oh <han.oh@samsung.com>  Fri, 28 Dec 2012 23:30:58 +0900
+
+libmm-sound (0.7.3-4) unstable; urgency=low
+
+  * modify threadSoundFunc
+
+ -- Jo Young Rae <youngrae0.cho@samsung.com>  Sat, 22 Dec 2012 01:16:35 +0900
+
+libmm-sound (0.7.3-3) unstable; urgency=low
+
+   * always update volume 
+
+ -- Han Oh <han.oh@samsung.com>  Fri, 21 Nov 2012 22:45:17 +0900
+
+libmm-sound (0.7.3-2) unstable; urgency=low
+
+   * Fixed memory leakage for beep sound
+
+ -- Jiwoon Kim <jiwoon.kim@samsung.com>  Fri, 21 Nov 2012 10:33:37 +0900
+
+libmm-sound (0.7.3-1) unstable; urgency=low
+
+   * NX300 external mic support (i.e. ext mic availability check and route
+
+ -- Han Oh <han.oh@samsung.com>  Wed, 07 Nov 2012 16:33:37 +0900
+
+libmm-sound (0.7.3-0) unstable; urgency=low
+
+   * NX300 external mic support (i.e. ext mic availability check and route
+     change)
+
+ -- Han Oh <han.oh@samsung.com>  Wed, 7 Nov 2012 14:59:11 +0900
+
+libmm-sound (0.7.2-0) unstable; urgency=low
+
+   * adjusted priority for mm_sound_play_sound()
+
+ -- Han Oh <han.oh@samsung.com>  Thu, 1 Nov 2012 16:09:21 +0900
+libmm-sound (0.7.1-0) unstable; urgency=low
+
+   * error handling
+
+ -- Han Oh <han.oh@samsung.com>  Fri, 12 Oct 2012 13:06:12 +0900
+
+libmm-sound (0.7.0-0) unstable; urgency=low
+
+  * A minimal sound system for NX300
+  * no pulseaudio dependency for the functions that are used in
+    di-camera-app
+  * does not require the sound_server for use of di-camera-app
+
+ -- Han Oh <han.oh@samsung.com>  Thu, 29 Aug 2012 21:05:21 +0900
+
+libmm-sound (0.6.0-4) unstable; urgency=low
+
+  * Fix WAV file playback
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.6.0-4
+
+ -- Kiseok Chang <kiso.chang@samsung.com>  Sun, 22 Jul 2012 00:40:48 +0900
+
+libmm-sound (0.6.0-3) unstable; urgency=low
+
+  * Don't set path to speaker for loud if it is already speaker path
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.6.0-3
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Fri, 27 Apr 2012 18:20:48 +0900
+
+libmm-sound (0.6.0-2) unstable; urgency=low
+
+  * Fix mute bug when earjack plug
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.6.0-2
+
+ -- Hyunseok Lee <hs7388.lee@samsung.com>  Fri, 27 Apr 2012 17:09:40 +0900
+
+libmm-sound (0.6.0-1) unstable; urgency=low
+
+  * Change volume when earjack plug/unplug
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.6.0-1
+
+ -- Hyunseok Lee <hs7388.lee@samsung.com>  Fri, 27 Apr 2012 12:01:43 +0900
+
+libmm-sound (0.6.0-0) unstable; urgency=low
+
+  * [AudioRoute] apply new audioroute
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.6.0-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Tue, 24 Apr 2012 15:58:53 +0900
+
+libmm-sound (0.5.19-0) unstable; urgency=low
+
+  * change booting priority of log script (S10->S47)
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.19-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Mon, 16 Apr 2012 12:11:04 +0900
+
+libmm-sound (0.5.18-1) unstable; urgency=low
+
+  * sync with obs
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.18-1
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Sun, 25 Mar 2012 15:16:59 +0900
+
+libmm-sound (0.5.18-0) unstable; urgency=low
+
+  * re-check path when headset plugin init
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.18-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Wed, 14 Mar 2012 19:32:25 +0900
+
+libmm-sound (0.5.17-0) unstable; urgency=low
+
+  * rc3.d also makes mmfwaudio init.d for dlog
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.17-0
+
+ -- YoungHun Kim <yh8004.kim@samsung.com>  Wed, 14 Mar 2012 16:14:44 +0900
+
+libmm-sound (0.5.16-0) unstable; urgency=low
+
+  * remove sdk option and update spec
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.16-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Mon, 12 Mar 2012 21:01:09 +0900
+
+libmm-sound (0.5.15-0) unstable; urgency=low
+
+  * Change rc.sysinit script saving soundserver dlog
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.15-0
+
+ -- YoungHun Kim <yh8004.kim@samsung.com>  Mon, 05 Mar 2012 12:10:48 +0900
+
+libmm-sound (0.5.14-0) unstable; urgency=low
+
+  * Enable MDM for target only
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.14-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Mon, 20 Feb 2012 13:21:28 +0900
+
+libmm-sound (0.5.13-0) unstable; urgency=low
+
+  * Disable MDM until thread safety support by MDM
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.13-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Tue, 14 Feb 2012 18:38:28 +0900
+
+libmm-sound (0.5.12-0) unstable; urgency=low
+
+  * Add dlog
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.12-0
+
+ -- YoungHun Kim <yh8004.kim@samsung.com>  Tue, 14 Feb 2012 14:50:58 +0900
+
+libmm-sound (0.5.11-0) unstable; urgency=low
+
+  * Remove MMSoundDtmf_t and TC file
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.11-0
+
+ -- YoungHun Kim <yh8004.kim@samsung.com>  Fri, 10 Feb 2012 14:31:26 +0900
+
+libmm-sound (0.5.10-0) unstable; urgency=low
+
+  * Remove the deprecated API
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.10-0
+
+ -- YoungHun Kim <yh8004.kim@samsung.com>  Thu, 09 Feb 2012 14:39:26 +0900
+
+libmm-sound (0.5.9-0) unstable; urgency=low
+
+  * Update TC and testsuite
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.9-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Wed, 08 Feb 2012 15:27:29 +0900
+
+libmm-sound (0.5.8-0) unstable; urgency=low
+
+  * Code Cleanup
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.8-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Thu, 26 Jan 2012 18:08:53 +0900
+
+libmm-sound (0.5.7-0) unstable; urgency=low
+
+  * Support MDM for pcm capture
+  * Send msg when interrupted by asm
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.7-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Fri, 13 Jan 2012 11:47:39 +0900
+
+libmm-sound (0.5.6-0) unstable; urgency=low
+
+  * Support stereo channel for pcm capture
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.6-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Fri, 06 Jan 2012 13:25:39 +0900
+
+libmm-sound (0.5.5-0) unstable; urgency=low
+
+  * Update dtmf to tone
+  * Git: slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.5-0
+
+ -- YoungHun Kim <yh8004.kim@samsung.com>  Wed, 28 Dec 2011 14:09:32 +0900
+
+libmm-sound (0.5.4-0) unstable; urgency=low
+
+ * Support 48kHz samplerate in pcm api
+ * Git: slp/pkgs/l/libmm-sound
+ * Tag: libmm-sound_0.5.4-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com> Fri, 23 Dec 2011 16:02:39 +0900
+
+libmm-sound (0.5.3-0) unstable; urgency=low
+
+  * Implement User-defined Tone
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.3-0
+
+ -- YoungHun Kim <yh8004.kim@samsung.com>  Wed, 09 Nov 2011 21:37:53 +0900
+
+libmm-sound (0.5.2-0) unstable; urgency=low
+
+  * [security] Apply keytone group
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.2-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Mon, 07 Nov 2011 17:41:24 +0900
+
+libmm-sound (0.5.1-0) unstable; urgency=low
+
+  * fix build break
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.1-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Wed, 02 Nov 2011 17:45:23 +0900
+
+libmm-sound (0.5.0-0) unstable; urgency=low
+
+  * Add exclusive version of pcm open
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.5.0-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Wed, 02 Nov 2011 16:17:10 +0900
+
+libmm-sound (0.4.8-0) unstable; urgency=low
+
+  * Add mm_sound_play_tone API
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.4.8-0
+
+ -- YoungHun Kim <yh8004.kim@samsung.com>  Fri, 28 Oct 2011 12:43:33 +0900
+
+libmm-sound (0.4.7-0) unstable; urgency=low
+
+  * [H0100135432] Do not handle earjack eject when special case
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.4.7-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Tue, 25 Oct 2011 13:37:40 +0900
+
+libmm-sound (0.4.6-0) unstable; urgency=low
+
+  * fix for prevent run #91
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.4.6-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Fri, 21 Oct 2011 10:47:09 +0900
+
+libmm-sound (0.4.5-0) unstable; urgency=low
+
+  * Implement virtual sink routing feature
+  * remove sysman dependancy
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.4.5-0
+    
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Thu, 20 Oct 2011 14:40:10 +0900
+
+libmm-sound (0.4.4-0) unstable; urgency=low
+
+  * 1. Change handle max (15->256)
+  * 2. Refine code (headset plugin)
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.4.4-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Mon, 10 Oct 2011 13:56:22 +0900
+
+libmm-sound (0.4.3-1) unstable; urgency=low
+
+  * Fix TC (update keysound wav path)
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.4.3-1
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Thu, 06 Oct 2011 20:21:17 +0900
+
+libmm-sound (0.4.3-0) unstable; urgency=low
+
+  * 1. add earphone enum in mm_sound_route_get_playing_device()
+  * 2. enable mm_sound_system_get_capture_status ()
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.4.3-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Wed, 05 Oct 2011 15:55:56 +0900
+
+libmm-sound (0.4.2-0) unstable; urgency=low
+
+  * Set policy to default when playing earphone eject
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.4.2-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Tue, 04 Oct 2011 08:57:56 +0900
+
+libmm-sound (0.4.1-0) unstable; urgency=low
+
+  * Handle FM-RADIO case in policy control
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.4.1-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Fri, 16 Sep 2011 20:28:29 +0900
+
+libmm-sound (0.4.0-0) unstable; urgency=low
+
+  * Fix earphone control
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.4.0-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Thu, 15 Sep 2011 13:38:15 +0900
+
+libmm-sound (0.3.17-0) unstable; urgency=low
+
+  * [pulse] enhance thread safty
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.17-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Mon, 05 Sep 2011 16:46:30 +0900
+
+libmm-sound (0.3.16-2) unstable; urgency=low
+
+  * Fix to stop sound properly
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.16-2
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Mon, 29 Aug 2011 15:07:15 +0900
+
+libmm-sound (0.3.16-1) unstable; urgency=low
+
+  * Fix for prevent
+  * update for storage path changed
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.16-1
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Mon, 22 Aug 2011 14:58:40 +0900
+
+libmm-sound (0.3.16-0) unstable; urgency=low
+
+  * Enhance thread pool by using g_thread_pool
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.16-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Fri, 19 Aug 2011 11:38:40 +0900
+
+libmm-sound (0.3.15-0) unstable; urgency=low
+
+  * simpliy code in ipc managing module
+  * Add mm_sound_play_beep() private API.
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.15-0 
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Thu, 18 Aug 2011 18:33:51 +0900
+
+libmm-sound (0.3.14-0) unstable; urgency=low
+
+  * Enable direct callback instead of g_idle_add
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.14-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Wed, 17 Aug 2011 20:06:38 +0900
+
+libmm-sound (0.3.13-1) unstable; urgency=low
+
+  * Code cleanup & Remove REPLACE
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.13-1
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Wed, 13 Jul 2011 19:48:31 +0900
+
+libmm-sound (0.3.13-0) unstable; urgency=low
+
+  * Update default volume on postinst
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.13-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Thu, 07 Jul 2011 16:00:08 +0900
+
+libmm-sound (0.3.12-0) unstable; urgency=low
+
+  * Change vol max & default (system, noti, ringtone)
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.12-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Tue, 05 Jul 2011 15:34:11 +0900
+
+libmm-sound (0.3.11-1) unstable; urgency=low
+
+  * Remove PLATFORM_INIT macro in configure.ac
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.11-1
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Thu, 19 May 2011 16:29:21 +0900
+
+libmm-sound (0.3.11-0) unstable; urgency=low
+
+  * Increase thread pool from 6 to 10
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.11-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Fri, 01 Apr 2011 13:40:06 +0900
+
+libmm-sound (0.3.10-0) unstable; urgency=low
+
+  * code cleanup
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.10-0
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 16 Mar 2011 16:08:16 +0900
+
+libmm-sound (0.3.9-5) unstable; urgency=low
+
+  * ignore SIGPIPE signal
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.9-5
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Tue, 08 Mar 2011 15:46:28 +0900
+
+libmm-sound (0.3.9-4) unstable; urgency=low
+
+  * minor refactoring to reduce memory usage
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.9-4
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 23 Feb 2011 18:49:16 +0900
+
+libmm-sound (0.3.9-3) unstable; urgency=low
+
+  * remove daemonize & child process monitoring
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.9-3
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 17 Feb 2011 10:10:30 +0900
+
+libmm-sound (0.3.9-2) unstable; urgency=low
+
+  * earjack plugin updated to handle BT connection also
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.9-2
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 15 Feb 2011 10:10:36 +0900
+
+libmm-sound (0.3.9-1) unstable; urgency=low
+
+  * add support VIDEOCALL Session type
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.9-1
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 10 Feb 2011 13:53:09 +0900
+
+libmm-sound (0.3.9-0) unstable; urgency=low
+
+  * Add mutex for global variable
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.9-0
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 27 Jan 2011 18:29:55 +0900
+
+libmm-sound (0.3.8-3) unstable; urgency=low
+
+  * Reupload
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.8-3
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Thu, 27 Jan 2011 13:21:28 +0900
+
+libmm-sound (0.3.8-2) unstable; urgency=low
+
+  * Fix asm register issue for security-server
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.8-2
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Wed, 26 Jan 2011 18:22:18 +0900
+
+libmm-sound (0.3.8-1) unstable; urgency=low
+
+  * Update TC
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.8-1
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Fri, 21 Jan 2011 09:04:19 +0900
+
+libmm-sound (0.3.8-0) unstable; urgency=low
+
+  * Update TC & misc update
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.8-0
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 20 Jan 2011 13:30:37 +0900
+
+libmm-sound (0.3.7-7) unstable; urgency=low
+
+  * fix vconf URI and postinst
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.7-7
+
+ -- Jisung Ahn <jcastle.ahn@samsung.com>  Fri, 14 Jan 2011 11:01:09 +0900
+
+libmm-sound (0.3.7-6) unstable; urgency=low
+
+  * update postinst file to check user when use vconftool
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.7-6
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 13 Jan 2011 17:09:40 +0900
+
+libmm-sound (0.3.7-5) unstable; urgency=low
+
+  * fix mutex unlock
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.7-5
+
+ -- Jisung Ahn <jcastle.ahn@samsung.com>  Thu, 13 Jan 2011 10:46:06 +0900
+
+libmm-sound (0.3.7-4) unstable; urgency=low
+
+  * add gid 29 for db/Sound/route_policy
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.7-4
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 12 Jan 2011 16:24:39 +0900
+
+libmm-sound (0.3.7-3) unstable; urgency=low
+
+  * fix bug : earjack control
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.7-3
+
+ -- Jisung Ahn <jcastle.ahn@samsung.com>  Thu, 06 Jan 2011 16:10:42 +0900
+
+libmm-sound (0.3.7-2) unstable; urgency=low
+
+  * update TC - wav file path changed
+  * pause on bt off if policy is default, set default policy when bt is on
+  * Revise is_a2dp API
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.7-2
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Wed, 05 Jan 2011 13:22:39 +0900
+
+libmm-sound (0.3.7-1) unstable; urgency=low
+
+  * misc update (avsystem enum change)
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.7-1
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Mon, 27 Dec 2010 15:42:18 +0900
+
+libmm-sound (0.3.7-0) unstable; urgency=low
+
+  * update mm_sound_play_loud_solo_sound api
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.7-0
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 23 Dec 2010 09:10:41 +0900
+
+libmm-sound (0.3.6-3) unstable; urgency=low
+
+  * remove internal sound path code
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.6-3
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 14 Dec 2010 16:37:18 +0900
+
+libmm-sound (0.3.6-2) unstable; urgency=low
+
+  * set vconf key with group id
+  * Git: 165.213.180.234:slp/pkgs/l/libmm-sound
+  * Tag: libmm-sound_0.3.6-2
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Fri, 10 Dec 2010 15:34:54 +0900
+
+libmm-sound (0.3.6-1) unstable; urgency=low
+
+  * change pa client name
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.6-1
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Fri, 03 Dec 2010 17:59:22 +0900
+
+libmm-sound (0.3.6-0) unstable; urgency=low
+
+  * add loud solo
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.6-0
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Fri, 26 Nov 2010 11:43:52 +0900
+
+libmm-sound (0.3.5-2) unstable; urgency=low
+
+  * Fix for as-needed
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.5-2 
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Wed, 24 Nov 2010 20:59:26 +0900
+
+libmm-sound (0.3.5-1) unstable; urgency=low
+
+  * add Fixed volume type
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.5-1
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 24 Nov 2010 13:48:34 +0900
+
+libmm-sound (0.3.5-0) unstable; urgency=low
+
+  * change hibernation ready check
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.5-0
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 23 Nov 2010 17:06:09 +0900
+
+libmm-sound (0.3.4-5) unstable; urgency=low
+
+  * misc update
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.4-5
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 23 Nov 2010 14:55:18 +0900
+
+libmm-sound (0.3.4-4) unstable; urgency=low
+
+  * update debian/rules
+  * update some doxygen tag
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.4-4 
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 18 Nov 2010 15:11:42 +0900
+
+libmm-sound (0.3.4-3) unstable; urgency=low
+
+  * Fix Build Error
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.4-3
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Fri, 12 Nov 2010 14:18:11 +0900
+
+libmm-sound (0.3.4-2) unstable; urgency=low
+
+  * use hibernation check vconf
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.4-2
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Fri, 12 Nov 2010 10:13:59 +0900
+
+libmm-sound (0.3.4-1) unstable; urgency=low
+
+  * update audio route api internal
+  * apply asm to mm_sound_pcm_XXX api
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.4-1
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Fri, 12 Nov 2010 08:28:06 +0900
+
+libmm-sound (0.3.4-0) unstable; urgency=low
+
+  * Fix permission error on create semaphore
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.4-0
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 02 Nov 2010 15:14:34 +0900
+
+libmm-sound (0.3.3-2) unstable; urgency=low
+
+  * Add copyright
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.3-2
+
+ -- JongHyuk Choi <jhchoi.choi@samsung.com>  Thu, 28 Oct 2010 16:44:25 +0900
+
+libmm-sound (0.3.3-1) unstable; urgency=low
+
+  * Java volume bug fix  
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.3-1
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Wed, 27 Oct 2010 13:50:38 +0900
+
+libmm-sound (0.3.3-0) unstable; urgency=low
+
+  * update earjack manager processing sequence
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.3-0
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Mon, 25 Oct 2010 13:59:40 +0900
+
+libmm-sound (0.3.2-10) unstable; urgency=low
+
+  * update testsuite
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.2-10
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Mon, 25 Oct 2010 11:19:24 +0900
+
+libmm-sound (0.3.2-9) unstable; urgency=low
+
+  * ignore SIGPIPE on worker process
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.2-9
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Mon, 18 Oct 2010 17:15:47 +0900
+
+libmm-sound (0.3.2-8) unstable; urgency=low
+
+  * use keytone LOW_LATENCY mode
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.2-8
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Mon, 18 Oct 2010 15:19:28 +0900
+
+libmm-sound (0.3.2-7) unstable; urgency=low
+
+  * add rc4 script
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.2-7
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Mon, 18 Oct 2010 14:03:03 +0900
+
+libmm-sound (0.3.2-6) unstable; urgency=low
+
+  * misc code cleanup
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.2-6
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Fri, 15 Oct 2010 15:26:44 +0900
+
+libmm-sound (0.3.2-5) unstable; urgency=low
+
+  * misc header doxygen update
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.2-5
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Thu, 14 Oct 2010 17:00:10 +0900
+
+libmm-sound (0.3.2-4) unstable; urgency=low
+
+  * misc header doxygen update
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.2-4
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Thu, 14 Oct 2010 07:52:19 +0900
+
+libmm-sound (0.3.2-3) unstable; urgency=low
+
+  * remove deprecated function
+  * change 8bit audio from Signed to Unsigned
+  * update example on mm_sound.h
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.2-3
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Tue, 12 Oct 2010 16:32:48 +0900
+
+libmm-sound (0.3.2-2) unstable; urgency=low
+
+  * ignore oom api fails
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.2-2
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Fri, 08 Oct 2010 11:36:19 +0900
+
+libmm-sound (0.3.2-1) unstable; urgency=low
+
+  * Change prototype of DTMF api
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.2-1
+  * 0ui
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Fri, 08 Oct 2010 11:36:15 +0900
+
+libmm-sound (0.3.2-0) unstable; urgency=low
+
+  * support pause when bt disconnect
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.2-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Wed, 06 Oct 2010 18:08:14 +0900
+
+libmm-sound (0.3.1-5) unstable; urgency=low
+
+  * header clean up
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.1-5
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Wed, 06 Oct 2010 08:40:40 +0900
+
+libmm-sound (0.3.1-4) unstable; urgency=low
+
+  * add misc log
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.1-4
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Tue, 05 Oct 2010 09:24:11 +0900
+
+libmm-sound (0.3.1-3) unstable; urgency=low
+
+  * asm update (replace & alarm type added)
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.1-3
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Mon, 04 Oct 2010 09:47:30 +0900
+
+libmm-sound (0.3.1-2) unstable; urgency=low
+
+  * Update header
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.1-2
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Fri, 01 Oct 2010 15:26:38 +0900
+
+libmm-sound (0.3.1-1) unstable; urgency=low
+
+  * Add Java & Android volume type
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.1-1 
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Thu, 30 Sep 2010 17:24:07 +0900
+
+libmm-sound (0.3.1-0) unstable; urgency=low
+
+  * API cleanup
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.1-0 
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Wed, 29 Sep 2010 09:09:04 +0900
+
+libmm-sound (0.3.0-3) unstable; urgency=low
+
+  * Add primary volume api
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.0-3 
+  
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Tue, 28 Sep 2010 10:25:12 +0900
+
+libmm-sound (0.3.0-2) unstable; urgency=low
+
+  * Add mm_sound_volume_remove_callback api
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.0-2 
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Mon, 27 Sep 2010 15:42:47 +0900
+
+libmm-sound (0.3.0-1) unstable; urgency=low
+
+  * Update recovery thread
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.0-1 
+  
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Mon, 27 Sep 2010 08:51:00 +0900
+
+libmm-sound (0.3.0-0) unstable; urgency=low
+
+  * Use new volume api
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.3.0-0 
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Tue, 21 Sep 2010 12:07:10 +0900
+
+libmm-sound (0.2.7-4) unstable; urgency=low
+
+  * Apply sbs patch
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.2.7-4 
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Mon, 20 Sep 2010 12:52:03 +0900
+
+libmm-sound (0.2.7-3) unstable; urgency=low
+
+  * Update pkg-config dependency
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.2.7-3 
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Mon, 20 Sep 2010 08:49:32 +0900
+
+libmm-sound (0.2.7-2) unstable; urgency=low
+
+  * Add common-internal dependency for mm_debug
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.2.7-2 
+
+ -- YoungHwan Ahn <younghwan_.an@samsung.com>  Sat, 18 Sep 2010 15:37:03 +0900
+
+libmm-sound (0.2.7-1) unstable; urgency=low
+
+  * Fix i386 build error
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.2.7-1
+  
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Sat, 18 Sep 2010 07:33:32 +0900
+
+libmm-sound (0.2.7-0) unstable; urgency=low
+
+  * make libmm-keysound.so
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.2.7-0
+  
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Fri, 17 Sep 2010 18:26:52 +0900
+
+libmm-sound (0.2.6-3) unstable; urgency=low
+
+  * Update asm code (resource added)
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.2.6-3
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 14 Sep 2010 09:00:16 +0900
+
+libmm-sound (0.2.6-2) unstable; urgency=low
+
+  * Fix compile warning & error
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.2.6-2
+  
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Mon, 06 Sep 2010 13:31:43 +0900
+
+libmm-sound (0.2.6-1) unstable; urgency=low
+
+  * Initialize avsys_audio_param when use
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.2.6-1
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Thu, 02 Sep 2010 22:56:49 +0900
+
+libmm-sound (0.2.6-0) unstable; urgency=low
+
+  * Add get/set route API, is_bt_on API
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.2.6-0
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Thu, 02 Sep 2010 19:57:27 +0900
+
+libmm-sound (0.2.5-11) unstable; urgency=low
+
+  * Add support earphone unplug player pause feature
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.2.5-11
+
+ -- Kwanghui Cho <kwanghui.cho@samsung.com>  Wed, 01 Sep 2010 19:50:09 +0900
+
+libmm-sound (0.2.5-10) unstable; urgency=low
+
+  * Fix hidden symbol in plugin
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.2.5-10
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Fri, 16 Jul 2010 17:22:32 +0900
+
+libmm-sound (0.2.5-9) unstable; urgency=low
+
+  * Fix build breaks in testsuite
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.2.5-9
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Fri, 16 Jul 2010 11:51:29 +0900
+
+libmm-sound (0.2.5-8) unstable; urgency=low
+
+  * Fix doxygen, Hidden unexported APIs
+  * Git: 165.213.180.234:/git/slp/pkgs/libmm-sound
+  * Tag: libmm-sound_0.2.5-8
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Thu, 15 Jul 2010 10:51:28 +0900
+
+libmm-sound (0.2.5-7) unstable; urgency=low
+
+  * apply doxygen policy to generate doc
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.5-7
+
+ -- YoungHwan Ahn <younghwan_.an@samsung.com>  Wed, 14 Jul 2010 12:54:43 +0900
+
+libmm-sound (0.2.5-6) unstable; urgency=low
+
+  * Change maintainer
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.5-6
+
+ -- JongHyuk Choi <jhchoi.choi@samsung.com>  Wed, 07 Jul 2010 13:55:56 +0900
+
+libmm-sound (0.2.5-5) unstable; urgency=low
+
+  * reupload
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.5-5
+
+ -- YoungHwan Ahn <younghwan_.an@samsung.com>  Fri, 25 Jun 2010 21:13:52 +0900
+
+libmm-sound (0.2.5-4) unstable; urgency=low
+
+  * remove dlog old dependency
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.5-4
+
+ -- YoungHwan Ahn <younghwan_.an@samsung.com>  Fri, 25 Jun 2010 19:11:07 +0900
+
+libmm-sound (0.2.5-3) unstable; urgency=low
+
+  * Reupload for mm-log update
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.5-3
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 17 Jun 2010 13:50:27 +0900
+
+libmm-sound (0.2.5-2) unstable; urgency=low
+
+  * reupload for dlog change
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.5-2
+  
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 16 Jun 2010 10:18:11 +0900
+ 
+libmm-sound (0.2.5-1) unstable; urgency=low
+ 
+  * Reupload for mm-log update
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.5-1
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Tue, 15 Jun 2010 18:57:53 +0900
+
+libmm-sound (0.2.5-0) unstable; urgency=low
+
+  * remove deprecated functions in header file
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.5-0
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Fri, 04 Jun 2010 08:48:49 +0900
+
+libmm-sound (0.2.4-2) unstable; urgency=low
+
+  * Repackage for libslp-setting update
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.4-2
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 12 May 2010 14:40:36 +0900
+
+libmm-sound (0.2.4-1) unstable; urgency=low
+
+  * Use libsavscodec SDK package
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.4-1
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Tue, 11 May 2010 13:40:44 +0900
+
+libmm-sound (0.2.4-0) unstable; urgency=low
+
+  * update earjack manager to support silent mode
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.4-0
+  
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 11 May 2010 10:04:57 +0900
+
+libmm-sound (0.2.3-6) unstable; urgency=low
+
+  * fix mp3 plugin loading failure
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.3-6
+  
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Mon, 10 May 2010 11:18:17 +0900
+
+
+libmm-sound (0.2.3-5) unstable; urgency=low
+
+  * update internal function
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.3-5
+  
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 04 May 2010 13:35:34 +0900
+
+libmm-sound (0.2.3-4) unstable; urgency=low
+
+  * add new sdk-dev package  
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.3-4
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Mon, 03 May 2010 19:46:00 +0900
+
+libmm-sound (0.2.3-3) unstable; urgency=low
+
+  * change api & import some mm-common resource to mm-sound
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.3-3
+  
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Mon, 03 May 2010 10:19:41 +0900
+
+libmm-sound (0.2.3-2) unstable; urgency=low
+
+  * add libmm-sound-tool.postinst (for DAC)
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.3-2
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 27 Apr 2010 08:40:05 +0900
+
+libmm-sound (0.2.3-1) unstable; urgency=low
+
+  * fix dependency issue
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.3-1
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Sun, 25 Apr 2010 07:00:22 +0900
+
+libmm-sound (0.2.3-0) unstable; urgency=low
+
+  * remove unnecessary dependecy in pkgconfig file
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.3-0
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Fri, 23 Apr 2010 10:25:19 +0900
+
+libmm-sound (0.2.2-1) unstable; urgency=low
+
+  * deprecate unused extended api
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.2-1
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 21 Apr 2010 19:31:15 +0900
+
+libmm-sound (0.2.2-0) unstable; urgency=low
+
+  * Change stop callback implementation to g_idle_add
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.2-0
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 21 Apr 2010 10:08:21 +0900
+
+libmm-sound (0.2.1-4) unstable; urgency=low
+
+  * Apply chmod/chown
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.1-4
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Mon, 19 Apr 2010 19:44:14 +0900
+
+libmm-sound (0.2.1-3) unstable; urgency=low
+
+  * Repackage for mm-log update
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.1-3
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Tue, 13 Apr 2010 12:49:53 +0900
+
+libmm-sound (0.2.1-2) unstable; urgency=low
+
+  * apply internal sound path
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.1-2
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Sat, 10 Apr 2010 09:49:27 +0900
+
+libmm-sound (0.2.1-1) unstable; urgency=low
+
+  * Add init script
+  * Git: 165.213.180.234:/git/slp2.0/slp2.0-pkgs/libmm-sound-0.1
+  * Tag: libmm-sound_0.2.1-1
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 08 Apr 2010 20:35:31 +0900
+
+libmm-sound (0.2.1-0) unstable; urgency=low
+
+  * integrate audio session manager
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 25 Mar 2010 20:39:26 +0900
+
+libmm-sound (0.2.0-10) unstable; urgency=low
+
+  * Toolchain Upgrade
+
+ -- Wonhyung Cho <wh01.cho@samsung.com>  Thu, 25 Mar 2010 13:45:18 +0900
+
+libmm-sound (0.2.0-9) unstable; urgency=low
+
+  * remove TRUE/FALSE define (mm_types.h)
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 18 Mar 2010 14:52:10 +0900
+
+libmm-sound (0.2.0-8) unstable; urgency=low
+
+  * remove 1Khz.mp3 file from libmm-sound-tool. this will be added to
+    mm-tool-0 package 
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 18 Mar 2010 10:53:01 +0900
+
+libmm-sound (0.2.0-7) unstable; urgency=low
+
+  * Repackaing for mm-common update
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Thu, 11 Mar 2010 12:00:14 +0900
+
+libmm-sound (0.2.0-6) unstable; urgency=low
+
+  * Reupload
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Wed, 10 Mar 2010 12:00:00 +0900
+
+libmm-sound (0.2.0-5) unstable; urgency=low
+
+  * Repackaging for lost source in debian repository
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Wed, 10 Mar 2010 11:56:34 +0900
+
+libmm-sound (0.2.0-4) unstable; urgency=low
+
+  * Add sysconf_set_mempolicy() to avoid kill by oom
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 09 Mar 2010 18:11:31 +0900
+
+libmm-sound (0.2.0-3) unstable; urgency=low
+
+  * change section
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Sat, 06 Mar 2010 08:11:53 +0900
+
+libmm-sound (0.2.0-2) unstable; urgency=low
+
+  * Disable audio-session-manager (until fix asm state update when end of playback)
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Sat, 27 Feb 2010 07:22:37 +0900
+
+libmm-sound (0.2.0-1) unstable; urgency=low
+
+  * change keytone's avsystem open mode
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 25 Feb 2010 14:17:54 +0900
+
+libmm-sound (0.2.0-0) unstable; urgency=low
+
+  * Apply audio session manager
+  * add new api
+
+ -- KwangHui Cho <seungbae.shin@samsung.com>  Mon, 22 Feb 2010 20:52:11 +0900
+
+libmm-sound (0.1.17-3) unstable; urgency=low
+
+  * Set LIMO tag
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Mon, 22 Feb 2010 13:50:56 +0900
+
+libmm-sound (0.1.17-2) unstable; urgency=low
+
+  * Remove sound_check -- this is not used in Aquila
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 17 Feb 2010 09:28:28 +0900
+
+libmm-sound (0.1.17-1) unstable; urgency=low
+
+  * Repackaging for mm-common updates (.la)
+
+ -- Seungbae Shin <seungbae.shin@samsung.com>  Tue, 16 Feb 2010 20:11:25 +0900
+
+libmm-sound (0.1.17-0) unstable; urgency=low
+
+  * Add "use sub-mic" soundpath option
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 09 Feb 2010 10:26:54 +0900
+
+libmm-sound (0.1.16-0) unstable; urgency=low
+
+  * refine APIs
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Fri, 05 Feb 2010 08:57:24 +0900
+
+libmm-sound (0.1.15-1) unstable; urgency=low
+
+  * Update mm_sound.h for doxygen
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Fri, 29 Jan 2010 17:49:22 +0900
+
+libmm-sound (0.1.15-0) unstable; urgency=low
+
+  * Update by MMSource Update
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Fri, 29 Jan 2010 09:28:31 +0900
+
+libmm-sound (0.1.14-0) unstable; urgency=low
+
+  * Add postinst, preinst script in debian
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 27 Jan 2010 10:24:52 +0900
+
+libmm-sound (0.1.13) unstable; urgency=low
+
+  * Prevent Fix
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Sat, 23 Jan 2010 06:41:14 +0900
+
+libmm-sound (0.1.12) unstable; urgency=low
+
+  * Fix. segmentation fault when playing wav file (buffer size was up to 48K mono)
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 21 Jan 2010 15:10:22 +0900
+
+libmm-sound (0.1.11) unstable; urgency=low
+
+  * Add voice call recording option & reduce thread pool count 7->6
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 19 Jan 2010 19:21:34 +0900
+
+libmm-sound (0.1.10) unstable; urgency=low
+
+  * reduce pthread pool count 15 -> 7 
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 14 Jan 2010 16:52:32 +0900
+
+libmm-sound (0.1.9) unstable; urgency=low
+
+  * Amp on sequence changed to "before" avsys_audio_open
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 05 Jan 2010 09:52:45 +0900
+
+libmm-sound (0.1.8) unstable; urgency=low
+
+  * add support volume table & priority as separate 
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 23 Dec 2009 19:37:10 +0900
+
+libmm-sound (0.1.7) unstable; urgency=low
+
+  * Add sound priority policy
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 22 Dec 2009 15:10:22 +0900
+
+libmm-sound (0.1.6) unstable; urgency=low
+
+  * Restore workaround code for smp123 channel bug.
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Mon, 21 Dec 2009 18:45:13 +0900
+
+libmm-sound (0.1.5) unstable; urgency=low
+
+  * Fix mp3 parser
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Sat, 19 Dec 2009 17:23:35 +0900
+
+libmm-sound (0.1.4) unstable; urgency=low
+
+  * Update form SISO (mp3 support) 
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 17 Dec 2009 19:33:06 +0900
+
+libmm-sound (0.1.3) unstable; urgency=low
+
+  * Change Makefile.am for sound_check build
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 17 Dec 2009 08:51:03 +0900
+
+libmm-sound (0.1.2) unstable; urgency=low
+
+  * Testsuite update 
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Wed, 16 Dec 2009 10:03:06 +0900
+
+libmm-sound (0.1.1) unstable; urgency=low
+
+  * Add support gain(sw volume table) 
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Tue, 08 Dec 2009 11:14:03 +0900
+
+libmm-sound (0.1.0) unstable; urgency=low
+
+  * Initial Release.
+
+ -- KwangHui Cho <kwanghui.cho@samsung.com>  Thu, 03 Dec 2009 21:09:12 +0900

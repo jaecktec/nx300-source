@@ -1,0 +1,13 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include/libasl
+
+Name: libasl
+Description: asl interface
+Version: 1.0.1
+Libs: -L${libdir} -lasl
+Libs.private: -ldl
+Cflags: -I${includedir}

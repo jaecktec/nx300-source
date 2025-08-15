@@ -1,0 +1,263 @@
+diff --git a/Source/WebCore/CMakeLists.txt b/Source/WebCore/CMakeLists.txt
+index 107835d..469aa63 100644
+--- a/Source/WebCore/CMakeLists.txt
++++ b/Source/WebCore/CMakeLists.txt
+@@ -1519,6 +1519,8 @@ ENDIF ()
+ IF (ENABLE_NOTIFICATIONS)
+     LIST(APPEND WebCore_SOURCES
+         bindings/js/JSDesktopNotificationsCustom.cpp
++        notifications/NotificationCenter.cpp
++        notifications/Notification.cpp
+     )
+     LIST(APPEND WebCore_IDL_FILES
+         notifications/Notification.idl
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index a077d2e..5c64277 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,14 @@
++2011-07-06  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Add dummy NotificationPresenterClientEfl
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Add two files to CMakeLists.txt for HTML5 Notification.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * CMakeLists.txt: Add NotificationCenter.cpp and Notification.cpp
++
+ 2011-07-05  Kentaro Hara  <haraken@google.com>
+ 
+         Trigger a 'change' event whenever selected files are changed
+diff --git a/Source/WebKit/efl/CMakeListsEfl.txt b/Source/WebKit/efl/CMakeListsEfl.txt
+index 5a879ca..e9c3b5d 100644
+--- a/Source/WebKit/efl/CMakeListsEfl.txt
++++ b/Source/WebKit/efl/CMakeListsEfl.txt
+@@ -32,6 +32,12 @@ LIST(APPEND WebKit_INCLUDE_DIRECTORIES
+ )
+ ENDIF()
+ 
++IF (ENABLE_NOTIFICATIONS)
++LIST(APPEND WebKit_INCLUDE_DIRECTORIES
++    "${WEBCORE_DIR}/notifications"
++  )
++ENDIF ()
++
+ IF (WTF_USE_FREETYPE)
+   LIST(APPEND WebKit_INCLUDE_DIRECTORIES
+     "${WEBCORE_DIR}/platform/graphics/freetype"
+@@ -57,6 +63,7 @@ LIST(APPEND WebKit_SOURCES
+     efl/WebCoreSupport/FrameLoaderClientEfl.cpp
+     efl/WebCoreSupport/FullscreenVideoControllerEfl.cpp
+     efl/WebCoreSupport/InspectorClientEfl.cpp
++    efl/WebCoreSupport/NotificationPresenterClientEfl.cpp
+ 
+     efl/ewk/ewk_contextmenu.cpp
+     efl/ewk/ewk_cookies.cpp
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 993df73..00143de 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,29 @@
++2011-07-06  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Add dummy NotificationPresenterClientEfl
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Add dummy files for HTML5 Notification. And also, notificationPresenter() is added to
++        ChromeClientEfl. Without this function implemented, there would be a build break when
++        ENABLE_NOTIFICATION is enabled.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * CMakeListsEfl.txt:
++        * WebCoreSupport/ChromeClientEfl.cpp:
++        (WebCore::ChromeClientEfl::notificationPresenter):
++        * WebCoreSupport/ChromeClientEfl.h:
++        * WebCoreSupport/NotificationPresenterClientEfl.cpp: Added.
++        (WebCore::NotificationPresenterClientEfl::NotificationPresenterClientEfl):
++        (WebCore::NotificationPresenterClientEfl::~NotificationPresenterClientEfl):
++        (WebCore::NotificationPresenterClientEfl::show):
++        (WebCore::NotificationPresenterClientEfl::cancel):
++        (WebCore::NotificationPresenterClientEfl::notificationObjectDestroyed):
++        (WebCore::NotificationPresenterClientEfl::requestPermission):
++        (WebCore::NotificationPresenterClientEfl::checkPermission):
++        (WebCore::NotificationPresenterClientEfl::cancelRequestsForPermission):
++        * WebCoreSupport/NotificationPresenterClientEfl.h: Added.
++
+ 2011-06-29  Kangil Han  <kangil.han@samsung.com>
+ 
+         Reviewed by Kenneth Rohde Christiansen.
+diff --git a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
+index 4e00fb1..7d0ca01 100644
+--- a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
+@@ -48,6 +48,9 @@
+ #include "IntRect.h"
+ #include "KURL.h"
+ #include "NavigationAction.h"
++#if ENABLE(NOTIFICATIONS)
++#include "NotificationPresenterClientEfl.h"
++#endif
+ #include "NotImplemented.h"
+ #include "PlatformString.h"
+ #include "PopupMenuEfl.h"
+@@ -417,6 +420,14 @@ void ChromeClientEfl::exceededDatabaseQuota(Frame* frame, const String& database
+ }
+ #endif
+ 
++#if ENABLE(NOTIFICATIONS)
++NotificationPresenter* ChromeClientEfl::notificationPresenter() const
++{
++    notImplemented();
++    return 0;
++}
++#endif
++
+ void ChromeClientEfl::runOpenPanel(Frame* frame, PassRefPtr<FileChooser> prpFileChooser)
+ {
+     RefPtr<FileChooser> chooser = prpFileChooser;
+diff --git a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h
+index 577a6fe..dd7a24c 100644
+--- a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h
++++ b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h
+@@ -112,6 +112,10 @@ public:
+     virtual void exceededDatabaseQuota(Frame*, const String&);
+ #endif
+ 
++#if ENABLE(NOTIFICATIONS)
++    virtual NotificationPresenter* notificationPresenter() const;
++#endif
++
+ #if ENABLE(OFFLINE_WEB_APPLICATIONS)
+     virtual void reachedMaxAppCacheSize(int64_t spaceNeeded);
+     virtual void reachedApplicationCacheOriginQuota(SecurityOrigin*);
+diff --git a/Source/WebKit/efl/WebCoreSupport/NotificationPresenterClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/NotificationPresenterClientEfl.cpp
+new file mode 100644
+index 0000000..9588d52
+--- /dev/null
++++ b/Source/WebKit/efl/WebCoreSupport/NotificationPresenterClientEfl.cpp
+@@ -0,0 +1,71 @@
++/*
++ *  Copyright (C) 2011 Samsung Electronics
++ *
++ *  This library is free software; you can redistribute it and/or
++ *  modify it under the terms of the GNU Library General Public
++ *  License as published by the Free Software Foundation; either
++ *  version 2 of the License, or (at your option) any later version.
++ *
++ *  This library is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ *  Library General Public License for more details.
++ *
++ *  You should have received a copy of the GNU Library General Public License
++ *  along with this library; see the file COPYING.LIB.  If not, write to
++ *  the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++ *  Boston, MA 02110-1301, USA.
++ */
++
++#include "config.h"
++#include "NotificationPresenterClientEfl.h"
++
++#if ENABLE(NOTIFICATIONS)
++#include "NotImplemented.h"
++
++using namespace WebCore;
++
++namespace WebCore {
++
++NotificationPresenterClientEfl::NotificationPresenterClientEfl()
++{
++}
++
++NotificationPresenterClientEfl::~NotificationPresenterClientEfl()
++{
++}
++
++bool NotificationPresenterClientEfl::show(Notification* notification)
++{
++    notImplemented();
++    return false;
++}
++
++void NotificationPresenterClientEfl::cancel(Notification* notification)
++{
++    notImplemented();
++}
++
++void NotificationPresenterClientEfl::notificationObjectDestroyed(Notification* notification)
++{
++    notImplemented();
++}
++
++void NotificationPresenterClientEfl::requestPermission(ScriptExecutionContext* context, PassRefPtr<VoidCallback> callback)
++{
++    notImplemented();
++}
++
++NotificationPresenter::Permission NotificationPresenterClientEfl::checkPermission(ScriptExecutionContext* context)
++{
++    notImplemented();
++    return PermissionDenied;
++}
++
++void NotificationPresenterClientEfl::cancelRequestsForPermission(ScriptExecutionContext* context)
++{
++    notImplemented();
++}
++
++}
++#endif
+diff --git a/Source/WebKit/efl/WebCoreSupport/NotificationPresenterClientEfl.h b/Source/WebKit/efl/WebCoreSupport/NotificationPresenterClientEfl.h
+new file mode 100644
+index 0000000..35aadc9
+--- /dev/null
++++ b/Source/WebKit/efl/WebCoreSupport/NotificationPresenterClientEfl.h
+@@ -0,0 +1,45 @@
++/*
++ *  Copyright (C) 2011 Samsung Electronics
++ *
++ *  This library is free software; you can redistribute it and/or
++ *  modify it under the terms of the GNU Library General Public
++ *  License as published by the Free Software Foundation; either
++ *  version 2 of the License, or (at your option) any later version.
++ *
++ *  This library is distributed in the hope that it will be useful,
++ *  but WITHOUT ANY WARRANTY; without even the implied warranty of
++ *  MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ *  Library General Public License for more details.
++ *
++ *  You should have received a copy of the GNU Library General Public License
++ *  along with this library; see the file COPYING.LIB.  If not, write to
++ *  the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++ *  Boston, MA 02110-1301, USA.
++ */
++
++#ifndef NotificationPresenterClientEfl_h
++#define NotificationPresenterClientEfl_h
++
++#if ENABLE(NOTIFICATIONS)
++#include "Notification.h"
++#include "NotificationPresenter.h"
++
++namespace WebCore {
++
++class NotificationPresenterClientEfl : public NotificationPresenter {
++
++public:
++    NotificationPresenterClientEfl();
++    ~NotificationPresenterClientEfl();
++
++    virtual bool show(Notification*);
++    virtual void cancel(Notification*);
++    virtual void notificationObjectDestroyed(Notification*);
++    virtual void requestPermission(ScriptExecutionContext*, PassRefPtr<VoidCallback>);
++    virtual NotificationPresenter::Permission checkPermission(ScriptExecutionContext*);
++    virtual void cancelRequestsForPermission(ScriptExecutionContext*);
++};
++
++}
++#endif
++#endif // NotificationPresenterClientEfl_h

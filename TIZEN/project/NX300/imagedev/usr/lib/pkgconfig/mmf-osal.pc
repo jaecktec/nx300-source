@@ -1,0 +1,11 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: mmf-osal
+Description: Multimedia Framework OS Abstraction Library
+Version: 0.3
+URL: 
+Libs: -L${libdir} -lmmfosal 
+Cflags: -I${includedir} -I${includedir}/mmf/osal

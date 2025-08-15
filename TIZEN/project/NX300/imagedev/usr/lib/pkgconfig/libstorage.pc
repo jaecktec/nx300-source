@@ -1,0 +1,13 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include/libstorage
+
+Name: libstorage
+Description: Storage Manager
+Version: 1.0.1
+Libs: -L${libdir} -lstorage
+Libs.private: -ldl  
+Cflags: -I${includedir}

@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "ତ୍ରୁଟି ପୃଷ୍ଠା"
+
+msgid "Web page temporarily not available"
+msgstr "ୱେବ୍ ପୃଷ୍ଠା ସାମୟିକ ଭାବେ ଉପଲବ୍ଧ ନାହିଁ"
+
+msgid "Web page not available"
+msgstr "ୱେବ୍ ପୃଷ୍ଠା ଉପଲବ୍ଧ ନାହିଁ"
+
+msgid "Failed to load frames"
+msgstr "ଫ୍ରେମ୍ ଲୋଡ୍ କରିବାରେ ବିଫଳ ହେଲା"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "ୱେବ୍ ପୃଷ୍ଠା %s ପୁନର୍ଲାଭ କରିବା ବେଳେ, ଇମ୍ନ ତ୍ରୁଟି ଘଟିଲା ।"
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "ୱେବ୍ ପୃଷ୍ଠା ପୁନର୍ଲାଭ କରିବାରେ ଅସମର୍ଥ । (ୱେବ୍ ପୃଷ୍ଠା ସାମୟିକ ଭାବରେ ଡାଉନ୍ ଥାଇ ପାରେ କିମ୍ବା ଏକ ନୂତନ URLକୁ ନିଆଯାଇ ଥାଇ ପାରେ)"
+
+msgid "The most likely cause is given below"
+msgstr "ସର୍ବାଧିକ ପସନ୍ଦ ନିମ୍ନରେ ପ୍ରଦାନ କରାଯାଇଛି"
+
+msgid "Network connection not established normally"
+msgstr "ନେଟୱାର୍କ ସଂଯୋଜନା ସାମାନ୍ୟ ଭାବରେ ସ୍ଥାପିତ ହେଲା ନାହିଁ"
+
+msgid "Check Web page URL"
+msgstr "ୱେବ୍ ପୃଷ୍ଠା URL ଯାଞ୍ଚ କରନ୍ତୁ"
+
+msgid "Reload Web page later"
+msgstr "ୱେବ୍ ପୃଷ୍ଠା ପରେ ପୁନଃଲୋଡ୍ କରନ୍ତୁ"
+

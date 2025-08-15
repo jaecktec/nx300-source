@@ -1,0 +1,9 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/di-network-dlna-autobackup.pc
+/usr/include
+/usr/include/dlna-autobackup
+/usr/include/dlna-autobackup/AutoBackup.h
+/usr/include/dlna-autobackup/UploadHandleManager.h

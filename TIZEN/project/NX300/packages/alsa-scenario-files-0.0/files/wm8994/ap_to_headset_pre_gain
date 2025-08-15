@@ -1,0 +1,6 @@
+kcontrol "AIF1DAC1 Volume" = "96"
+kcontrol "AIF1 Boost Volume" = "3"
+kcontrol "DAC1 Volume" = "96"
+kcontrol "Left Output Mixer DAC Volume" = "7"
+kcontrol "Right Output Mixer DAC Volume" = "7"
+kcontrol "Headphone Volume" = "63"

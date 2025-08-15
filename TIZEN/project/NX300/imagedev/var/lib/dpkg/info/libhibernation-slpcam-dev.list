@@ -1,0 +1,8 @@
+/.
+/usr
+/usr/include
+/usr/include/hibernation.h
+/usr/include/hibernation_internal.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/hibernation-slpcam.pc

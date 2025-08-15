@@ -1,0 +1,10 @@
+2e1e66acd5a770d33a4de15d7270afda  usr/include/libmm-photo/PhotoCommonDataTypes.h
+92c4458f8335606e1f57fd71bbd90654  usr/include/libmm-photo/StillImageExifFormat.h
+6112af1e6302a9926a3b5999183251e5  usr/include/libmm-photo/mm_device_driver.h
+1451313b9669c3d6b7e08dbe85d2eecb  usr/include/libmm-photo/mm_photo_capture_interface.h
+e498ba536d186510d3518c66b89f8c05  usr/include/libmm-photo/mm_photo_common_interface.h
+c3c6b50e9346ba05a1648a0418aec985  usr/include/libmm-photo/mm_photo_editor_interface.h
+eb1cf4d6da8489312b7f96b935267db6  usr/include/libmm-photo/mm_photo_magnifier_interface.h
+edb59e0c47b60961a43a80d653cde6b4  usr/include/libmm-photo/mm_photo_playback_interface.h
+6661d75cb9ae25aa63a184c758a07d69  usr/lib/pkgconfig/libmm-photo.pc
+126d4369e58b65078b40a46f505b4c6b  usr/share/doc/libmm-photo-dev/changelog.gz

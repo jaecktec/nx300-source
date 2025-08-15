@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libaudiosessionmgr-sdk-dev
+/usr/share/doc/libaudiosessionmgr-sdk-dev/copyright
+/usr/share/doc/libaudiosessionmgr-sdk-dev/buildinfo.gz
+/usr/share/doc/libaudiosessionmgr-sdk-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/libaudio-session-mgr.a
+/usr/lib/libaudio-session-mgr.la
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/audio-session-mgr.pc

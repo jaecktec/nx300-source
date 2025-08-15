@@ -1,0 +1,497 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 64739c9..84c04b7 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,36 @@
++2011-10-04  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [EFL] Refactor zoom related APIs
++        https://bugs.webkit.org/show_bug.cgi?id=62842
++
++        Replace ewk_{view|frame}_zoom_text_only_{get|set} to ewk_{view|frame}_text_zoom_{get|set}
++        and introduce ewk_view_scale_{get|set} to support all zoom features
++        of webkit.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_frame.cpp:
++        (ewk_frame_text_zoom_get):
++        (ewk_frame_text_zoom_set):
++        (ewk_frame_zoom_get):
++        (ewk_frame_zoom_set):
++        * ewk/ewk_frame.h:
++        * ewk/ewk_view.cpp:
++        (_ewk_view_smart_scale_set):
++        (_ewk_view_zoom_animator_cb):
++        (ewk_view_base_smart_set):
++        (ewk_view_scale_get):
++        (ewk_view_scale_set):
++        (ewk_view_text_zoom_get):
++        (ewk_view_text_zoom_set):
++        (ewk_view_zoom_get):
++        (ewk_view_zoom_set):
++        (ewk_view_zoom_weak_set):
++        (ewk_view_zoom_animated_set):
++        (ewk_view_pre_render_region):
++        (ewk_view_pre_render_relative_radius):
++        * ewk/ewk_view.h:
++
+ 2011-10-03  Ryuan Choi  <ryuan.choi@samsung.com>
+ 
+         [EFL] Rename ewk_tiled_*.c to ewk_tiled_*.cpp
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.cpp b/Source/WebKit/efl/ewk/ewk_frame.cpp
+index bc8f8ae..56ca640 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.cpp
++++ b/Source/WebKit/efl/ewk/ewk_frame.cpp
+@@ -75,7 +75,6 @@ struct Ewk_Frame_Smart_Data {
+     struct {
+         Evas_Coord w, h;
+     } contents_size;
+-    Eina_Bool textZoom : 1;
+     Eina_Bool editable : 1;
+ };
+ 
+@@ -612,46 +611,33 @@ Eina_Bool ewk_frame_navigate_possible(Evas_Object* o, int steps)
+     return page->canGoBackOrForward(steps);
+ }
+ 
+-float ewk_frame_zoom_get(const Evas_Object* o)
++float ewk_frame_text_zoom_get(const Evas_Object* ewkFrame)
+ {
+-    EWK_FRAME_SD_GET_OR_RETURN(o, sd, -1.0);
++    EWK_FRAME_SD_GET_OR_RETURN(ewkFrame, sd, -1.0);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame, -1.0);
+-
+-    if (sd->textZoom)
+-        return sd->frame->textZoomFactor();
+-    return sd->frame->pageZoomFactor();
++    return sd->frame->textZoomFactor();
+ }
+ 
+-Eina_Bool ewk_frame_zoom_set(Evas_Object* o, float zoom)
++Eina_Bool ewk_frame_text_zoom_set(Evas_Object* ewkFrame, float textZoomFactor)
+ {
+-    EWK_FRAME_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
++    EWK_FRAME_SD_GET_OR_RETURN(ewkFrame, sd, EINA_FALSE);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame, EINA_FALSE);
+-    if (sd->textZoom)
+-        sd->frame->setTextZoomFactor(zoom);
+-    else
+-        sd->frame->setPageZoomFactor(zoom);
++    sd->frame->setTextZoomFactor(textZoomFactor);
+     return EINA_TRUE;
+ }
+ 
+-Eina_Bool ewk_frame_zoom_text_only_get(const Evas_Object* o)
++float ewk_frame_zoom_get(const Evas_Object* ewkFrame)
+ {
+-    EWK_FRAME_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+-    return sd->textZoom;
++    EWK_FRAME_SD_GET_OR_RETURN(ewkFrame, sd, -1.0);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame, -1.0);
++    return sd->frame->pageZoomFactor();
+ }
+ 
+-Eina_Bool ewk_frame_zoom_text_only_set(Evas_Object* o, Eina_Bool setting)
++Eina_Bool ewk_frame_zoom_set(Evas_Object* ewkFrame, float zoomFactor)
+ {
+-    EWK_FRAME_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
++    EWK_FRAME_SD_GET_OR_RETURN(ewkFrame, sd, EINA_FALSE);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame, EINA_FALSE);
+-    if (sd->textZoom == setting)
+-        return EINA_TRUE;
+-
+-    float zoom_level = sd->textZoom ? sd->frame->textZoomFactor() : sd->frame->pageZoomFactor();
+-    sd->textZoom = setting;
+-    if (sd->textZoom)
+-        sd->frame->setPageAndTextZoomFactors(1, zoom_level);
+-    else
+-        sd->frame->setPageAndTextZoomFactors(zoom_level, 1);
++    sd->frame->setPageZoomFactor(zoomFactor);
+     return EINA_TRUE;
+ }
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.h b/Source/WebKit/efl/ewk/ewk_frame.h
+index 662b0d5..e7e55fa 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.h
++++ b/Source/WebKit/efl/ewk/ewk_frame.h
+@@ -520,44 +520,50 @@ EAPI Eina_Bool    ewk_frame_forward_possible(Evas_Object *o);
+ EAPI Eina_Bool    ewk_frame_navigate_possible(Evas_Object *o, int steps);
+ 
+ /**
+- * Gets the current zoom level used by this frame.
++ * Gets the current text zoom level used by this frame.
+  *
+  * @param o frame object to get zoom level
+  *
+- * @return zoom level for the frame or @c -1.0 on failure
++ * @return text zoom level for the frame or @c -1.0 on failure
++ *
++ * @see ewk_frame_zoom_get()
+  */
+-EAPI float        ewk_frame_zoom_get(const Evas_Object *o);
++EAPI float        ewk_frame_text_zoom_get(const Evas_Object *o);
+ 
+ /**
+- * Sets the current zoom level used by this frame.
++ * Sets the current text zoom level used by this frame.
+  *
+  * @param o frame object to change zoom level
+- * @param zoom a new zoom level
++ * @param textZoomFactor a new zoom level
+  *
+  * @return @c EINA_TRUE on success or @c EINA_FALSE on failure
+  *
+- * @see ewk_frame_zoom_text_only_set()
++ * @see ewk_frame_zoom_set()
+  */
+-EAPI Eina_Bool    ewk_frame_zoom_set(Evas_Object *o, float zoom);
++EAPI Eina_Bool    ewk_frame_text_zoom_set(Evas_Object *o, float textZoomFactor);
+ 
+ /**
+- * Queries if zoom level just applies to text only and not other elements.
++ * Gets the current zoom level used by this frame.
+  *
+- * @param o frame to query zoom level for text only
++ * @param o frame object to get zoom level
+  *
+- * @return @c EINA_TRUE if zoom level is applied to text only, @c EINA_FALSE if not or on failure
++ * @return zoom level for the frame or @c -1.0 on failure
++ *
++ * @see ewk_frame_text_zoom_set()
+  */
+-EAPI Eina_Bool    ewk_frame_zoom_text_only_get(const Evas_Object *o);
++EAPI float        ewk_frame_zoom_get(const Evas_Object *o);
+ 
+ /**
+- * Sets if zoom level just applies to text only and not other elements.
++ * Sets the current zoom level used by this frame.
++ *
++ * @param o frame object to change zoom level
++ * @param zoomFactor a new zoom level
+  *
+- * @param o frame to apply zoom level for text only
+- * @param setting @c EINA_TRUE if zoom level should be applied to text only, @c EINA_FALSE if not
++ * @return @c EINA_TRUE on success or @c EINA_FALSE on failure
+  *
+- * @return @c EINA_TRUE on success, @c EINA_FALSE otherwise
++ * @see ewk_frame_zoom_text_only_set()
+  */
+-EAPI Eina_Bool    ewk_frame_zoom_text_only_set(Evas_Object *o, Eina_Bool setting);
++EAPI Eina_Bool    ewk_frame_zoom_set(Evas_Object *o, float zoomFactor);
+ 
+ /**
+  * Frees hit test instance created by ewk_frame_hit_test_new().
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 59906e3..18f0fcf 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -916,32 +916,22 @@ static Eina_Bool _ewk_view_smart_contents_resize(Ewk_View_Smart_Data* sd, int w,
+     return EINA_TRUE;
+ }
+ 
+-static Eina_Bool _ewk_view_smart_zoom_set(Ewk_View_Smart_Data* sd, float zoom, Evas_Coord cx, Evas_Coord cy)
++static Eina_Bool _ewk_view_smart_scale_set(Ewk_View_Smart_Data* sd, float scaleFactor, Evas_Coord cx, Evas_Coord cy)
+ {
+-    double px, py;
+-    Evas_Coord x, y, w, h;
+-    Eina_Bool ret;
+-
+-    ewk_frame_scroll_size_get(sd->main_frame, &w, &h);
+-    ewk_frame_scroll_pos_get(sd->main_frame, &x, &y);
++    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+ 
+-    if (w + sd->view.w > 0)
+-        px = static_cast<double>(x + cx) / (w + sd->view.w);
+-    else
+-        px = 0.0;
++    float currentScaleFactor = ewk_view_scale_get(sd->self);
++    if (currentScaleFactor == -1)
++        return EINA_FALSE;
+ 
+-    if (h + sd->view.h > 0)
+-        py = static_cast<double>(y + cy) / (h + sd->view.h);
+-    else
+-        py = 0.0;
++    int x, y;
++    ewk_frame_scroll_pos_get(sd->main_frame, &x, &y);
+ 
+-    ret = ewk_frame_zoom_set(sd->main_frame, zoom);
++    x = static_cast<double>(x + cx) / currentScaleFactor * scaleFactor - cx;
++    y = static_cast<double>(y + cy) / currentScaleFactor * scaleFactor - cy;
+ 
+-    ewk_frame_scroll_size_get(sd->main_frame, &w, &h);
+-    x = (w + sd->view.w) * px - cx;
+-    y = (h + sd->view.h) * py - cy;
+-    ewk_frame_scroll_set(sd->main_frame, x, y);
+-    return ret;
++    priv->page->setPageScaleFactor(scaleFactor, WebCore::LayoutPoint(x, y));
++    return EINA_TRUE;
+ }
+ 
+ static void _ewk_view_smart_flush(Ewk_View_Smart_Data* sd)
+@@ -1021,7 +1011,7 @@ static Eina_Bool _ewk_view_zoom_animator_cb(void* data)
+     if ((now >= priv->animated_zoom.time.end)
+         || (now < priv->animated_zoom.time.start)) {
+         _ewk_view_zoom_animated_finish(sd);
+-        ewk_view_zoom_set(sd->self, priv->animated_zoom.zoom.end, cx, cy);
++        ewk_view_scale_set(sd->self, priv->animated_zoom.zoom.end, cx, cy);
+         sd->api->sc.calculate(sd->self);
+         return EINA_FALSE;
+     }
+@@ -1093,7 +1083,7 @@ Eina_Bool ewk_view_base_smart_set(Ewk_View_Smart_Class* api)
+     api->sc.data = EWK_VIEW_TYPE_STR; /* used by type checking */
+ 
+     api->contents_resize = _ewk_view_smart_contents_resize;
+-    api->zoom_set = _ewk_view_smart_zoom_set;
++    api->zoom_set = _ewk_view_smart_scale_set;
+     api->flush = _ewk_view_smart_flush;
+     api->pre_render_region = _ewk_view_smart_pre_render_region;
+     api->pre_render_relative_radius = _ewk_view_smart_pre_render_relative_radius;
+@@ -1537,13 +1527,14 @@ Ewk_History* ewk_view_history_get(const Evas_Object* o)
+     return priv->history;
+ }
+ 
+-float ewk_view_zoom_get(const Evas_Object* o)
++float ewk_view_scale_get(const Evas_Object* o)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, -1.0);
+-    return ewk_frame_zoom_get(sd->main_frame);
++    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, -1.0);
++    return priv->page->pageScaleFactor();
+ }
+ 
+-Eina_Bool ewk_view_zoom_set(Evas_Object* o, float zoom, Evas_Coord cx, Evas_Coord cy)
++Eina_Bool ewk_view_scale_set(Evas_Object* o, float scaleFactor, Evas_Coord cx, Evas_Coord cy)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+     EWK_VIEW_PRIV_GET(sd, priv);
+@@ -1556,17 +1547,41 @@ Eina_Bool ewk_view_zoom_set(Evas_Object* o, float zoom, Evas_Coord cx, Evas_Coor
+         return EINA_FALSE;
+     }
+ 
+-    if (zoom < priv->settings.zoom_range.min_scale) {
+-        WRN("zoom level is < %f : %f", priv->settings.zoom_range.min_scale, zoom);
++    if (scaleFactor < priv->settings.zoom_range.min_scale) {
++        WRN("zoom level is < %f : %f", priv->settings.zoom_range.min_scale, scaleFactor);
+         return EINA_FALSE;
+     }
+-    if (zoom > priv->settings.zoom_range.max_scale) {
+-        WRN("zoom level is > %f : %f", priv->settings.zoom_range.max_scale, zoom);
++    if (scaleFactor > priv->settings.zoom_range.max_scale) {
++        WRN("zoom level is > %f : %f", priv->settings.zoom_range.max_scale, scaleFactor);
+         return EINA_FALSE;
+     }
+ 
+     _ewk_view_zoom_animated_mark_stop(sd);
+-    return sd->api->zoom_set(sd, zoom, cx, cy);
++    return sd->api->zoom_set(sd, scaleFactor, cx, cy);
++}
++
++float ewk_view_text_zoom_get(const Evas_Object* o)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(o, sd, -1.0);
++    return ewk_frame_text_zoom_get(sd->main_frame);
++}
++
++Eina_Bool ewk_view_text_zoom_set(Evas_Object* o, float textZoomFactor)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
++    return ewk_frame_text_zoom_set(sd->main_frame, textZoomFactor);
++}
++
++float ewk_view_zoom_get(const Evas_Object* o)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(o, sd, -1.0);
++    return ewk_frame_zoom_get(sd->main_frame);
++}
++
++Eina_Bool ewk_view_zoom_set(Evas_Object* o, float zoomFactor)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
++    return ewk_frame_zoom_set(sd->main_frame, zoomFactor);
+ }
+ 
+ Eina_Bool ewk_view_zoom_weak_smooth_scale_get(const Evas_Object* o)
+@@ -1609,7 +1624,7 @@ Eina_Bool ewk_view_zoom_weak_set(Evas_Object* o, float zoom, Evas_Coord cx, Evas
+         return EINA_FALSE;
+     }
+ 
+-    sd->animated_zoom.zoom.start = ewk_frame_zoom_get(sd->main_frame);
++    sd->animated_zoom.zoom.start = ewk_view_scale_get(o);
+     sd->animated_zoom.zoom.end = zoom;
+     sd->animated_zoom.zoom.current = zoom;
+     return sd->api->zoom_weak_set(sd, zoom, cx, cy);
+@@ -1668,7 +1683,7 @@ Eina_Bool ewk_view_zoom_animated_set(Evas_Object* o, float zoom, float duration,
+     if (priv->animated_zoom.animator)
+         priv->animated_zoom.zoom.start = _ewk_view_zoom_animated_current(priv);
+     else {
+-        priv->animated_zoom.zoom.start = ewk_frame_zoom_get(sd->main_frame);
++        priv->animated_zoom.zoom.start = ewk_view_scale_get(o);
+         _ewk_view_zoom_animation_start(sd);
+     }
+ 
+@@ -1692,18 +1707,6 @@ Eina_Bool ewk_view_zoom_animated_set(Evas_Object* o, float zoom, float duration,
+     return EINA_TRUE;
+ }
+ 
+-Eina_Bool ewk_view_zoom_text_only_get(const Evas_Object* o)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+-    return ewk_frame_zoom_text_only_get(sd->main_frame);
+-}
+-
+-Eina_Bool ewk_view_zoom_text_only_set(Evas_Object* o, Eina_Bool setting)
+-{
+-    EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+-    return ewk_frame_zoom_text_only_set(sd->main_frame, setting);
+-}
+-
+ Eina_Bool ewk_view_pre_render_region(Evas_Object* o, Evas_Coord x, Evas_Coord y, Evas_Coord w, Evas_Coord h, float zoom)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+@@ -1718,7 +1721,7 @@ Eina_Bool ewk_view_pre_render_region(Evas_Object* o, Evas_Coord x, Evas_Coord y,
+     if (priv->animated_zoom.animator)
+         return EINA_FALSE;
+ 
+-    cur_zoom = ewk_frame_zoom_get(sd->main_frame);
++    cur_zoom = ewk_view_scale_get(o);
+ 
+     if (cur_zoom < 0.00001)
+         return EINA_FALSE;
+@@ -1757,7 +1760,7 @@ Eina_Bool ewk_view_pre_render_relative_radius(Evas_Object* o, unsigned int n)
+     if (priv->animated_zoom.animator)
+         return EINA_FALSE;
+ 
+-    cur_zoom = ewk_frame_zoom_get(sd->main_frame);
++    cur_zoom = ewk_view_scale_get(o);
+     return sd->api->pre_render_relative_radius(sd, n, cur_zoom);
+ }
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_view.h b/Source/WebKit/efl/ewk/ewk_view.h
+index 27d6a6b..151b802 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.h
++++ b/Source/WebKit/efl/ewk/ewk_view.h
+@@ -972,6 +972,46 @@ EAPI Eina_Bool    ewk_view_history_enable_set(Evas_Object *o, Eina_Bool enable);
+ EAPI Ewk_History *ewk_view_history_get(const Evas_Object *o);
+ 
+ /**
++ * Gets the current scale factor of the page.
++ *
++ * @param o view object to get the scale factor 
++ *
++ * @return current scale factor in use on success or @c -1.0 on failure
++ */
++EAPI float        ewk_view_scale_get(const Evas_Object *o);
++
++/**
++ * Scales the current page, centered at the given point.
++ *
++ * @param o view object to set the zoom level
++ * @param scaleFactor a new level to set
++ * @param cx x of center coordinate
++ * @param cy y of center coordinate
++ *
++ * @return @c EINA_TRUE on success or @c EINA_FALSE otherwise
++ */
++EAPI Eina_Bool    ewk_view_scale_set(Evas_Object *o, float scaleFactor, Evas_Coord cx, Evas_Coord cy);
++
++/**
++ * Gets the current text zoom level of the main frame.
++ *
++ * @param o view object to get the zoom level
++ *
++ * @return current zoom level in use on success or @c -1.0 on failure
++ */
++EAPI float        ewk_view_text_zoom_get(const Evas_Object *o);
++
++/**
++ * Sets the current text zoom level of the main frame.
++ *
++ * @param o view object to set the zoom level
++ * @param zoomFactor a new level to set
++ *
++ * @return @c EINA_TRUE on success or @c EINA_FALSE otherwise
++ */
++EAPI Eina_Bool    ewk_view_text_zoom_set(Evas_Object *o, float zoomFactor);
++
++/**
+  * Gets the current zoom level of the main frame.
+  *
+  * @param o view object to get the zoom level
+@@ -981,16 +1021,14 @@ EAPI Ewk_History *ewk_view_history_get(const Evas_Object *o);
+ EAPI float        ewk_view_zoom_get(const Evas_Object *o);
+ 
+ /**
+- * Sets the current zoom level of the main frame, centered at the given point.
++ * Sets the current zoom level of the main frame.
+  *
+  * @param o view object to set the zoom level
+  * @param zoom a new level to set
+- * @param cx x of center coordinate
+- * @param cy y of center coordinate
+  *
+  * @return @c EINA_TRUE on success or @c EINA_FALSE otherwise
+  */
+-EAPI Eina_Bool    ewk_view_zoom_set(Evas_Object *o, float zoom, Evas_Coord cx, Evas_Coord cy);
++EAPI Eina_Bool    ewk_view_zoom_set(Evas_Object *o, float zoom);
+ 
+ /**
+  * Queries if the smooth scale is enabled while the weak zoom.
+@@ -1138,25 +1176,6 @@ EAPI Eina_Bool    ewk_view_zoom_animated_mark_stop(Evas_Object *o);
+ EAPI Eina_Bool    ewk_view_zoom_animated_set(Evas_Object *o, float zoom, float duration, Evas_Coord cx, Evas_Coord cy);
+ 
+ /**
+- * Queries if zoom level just applies to text only and not other elements.
+- *
+- * @param o view to query zoom level for text only
+- *
+- * @return @c EINA_TRUE if zoom level is applied to text only, @c EINA_FALSE if not or on failure
+- */
+-EAPI Eina_Bool    ewk_view_zoom_text_only_get(const Evas_Object *o);
+-
+-/**
+- * Sets if zoom level just applies to text only and not other elements.
+- *
+- * @param o view to apply zoom level for text only
+- * @param setting @c EINA_TRUE if zoom level should be applied to text only, @c EINA_FALSE if not
+- *
+- * @return @c EINA_TRUE on success or @c EINA_FALSE otherwise
+- */
+-EAPI Eina_Bool    ewk_view_zoom_text_only_set(Evas_Object *o, Eina_Bool setting);
+-
+-/**
+  * Asks engine to pre-render region.
+  *
+  * Engines and backing store might be able to pre-render regions in
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index b12cdba..a3bae87 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,13 @@
++2011-10-04  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [EFL] Refactor zoom related APIs
++        https://bugs.webkit.org/show_bug.cgi?id=62842
++
++        Reviewed by NOBODY (OOPS!).
++
++        * EWebLauncher/main.c:
++        (viewport_set): remove position because ewk_view_zoom_set is refactored.
++
+ 2011-10-03  Adam Barth  <abarth@webkit.org>
+ 
+         garden-o-matic should remove builders from the failure grid once they start to pass
+diff --git a/Tools/EWebLauncher/main.c b/Tools/EWebLauncher/main.c
+index 6ae9f3d..5deb596 100644
+--- a/Tools/EWebLauncher/main.c
++++ b/Tools/EWebLauncher/main.c
+@@ -271,7 +271,7 @@ viewport_set()
+     app = (ELauncher*) eina_list_data_get(windows);
+ 
+     ewk_view_fixed_layout_size_set(app->browser, app->viewport.w, app->viewport.h);
+-    ewk_view_zoom_set(app->browser, app->viewport.initScale, 0, 0);
++    ewk_view_zoom_set(app->browser, app->viewport.initScale);
+     if (!ewk_view_zoom_range_set(app->browser, app->viewport.minScale, app->viewport.maxScale))
+         info(" Fail to set zoom range. minScale = %f, maxScale = %f\n", app->viewport.minScale, app->viewport.maxScale);
+     ewk_view_user_scalable_set(app->browser, app->viewport.userScalable);

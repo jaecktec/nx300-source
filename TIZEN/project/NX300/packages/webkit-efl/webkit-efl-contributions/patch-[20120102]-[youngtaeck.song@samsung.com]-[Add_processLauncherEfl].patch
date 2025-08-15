@@ -1,0 +1,126 @@
+diff --git a/Source/WebKit2/ChangeLog b/Source/WebKit2/ChangeLog
+index 3019de3..0feef1b 100644
+--- a/Source/WebKit2/ChangeLog
++++ b/Source/WebKit2/ChangeLog
+@@ -1,3 +1,17 @@
++2012-01-02  YoungTaeck Song  <youngtaeck.song@samsung.com>
++
++        [EFL][WK2] Add ProcessLauncherEfl.cpp
++        https://bugs.webkit.org/show_bug.cgi?id=75464
++
++        Reviewed by NOBODY (OOPS!).
++
++        Add first version of ProcessLauncherEfl.cpp including launchProcess() and terminateProcess().
++
++        * UIProcess/Launcher/efl/ProcessLauncherEfl.cpp: Added.
++        (WebKit::ProcessLauncher::launchProcess):
++        (WebKit::ProcessLauncher::terminateProcess):
++        (WebKit::ProcessLauncher::platformInvalidate):
++
+ 2012-01-01  Dan Bernstein  <mitz@apple.com>
+ 
+         EnvironmentUtilities::stripValuesEndingWithString enters an infinite loop if the search value
+diff --git a/Source/WebKit2/UIProcess/Launcher/efl/ProcessLauncherEfl.cpp b/Source/WebKit2/UIProcess/Launcher/efl/ProcessLauncherEfl.cpp
+new file mode 100644
+index 0000000..bbcb933
+--- /dev/null
++++ b/Source/WebKit2/UIProcess/Launcher/efl/ProcessLauncherEfl.cpp
+@@ -0,0 +1,98 @@
++/*
++    Copyright (C) 2012 Samsung Electronics
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++ */
++
++#include "config.h"
++#include "ProcessLauncher.h"
++
++#include "Connection.h"
++#include "RunLoop.h"
++#include <WebCore/FileSystem.h>
++#include <WebCore/ResourceHandle.h>
++#include <errno.h>
++#include <stdio.h>
++#include <unistd.h>
++#include <wtf/gobject/GlibUtilities.h>
++#include <wtf/text/CString.h>
++#include <wtf/text/WTFString.h>
++
++using namespace WebCore;
++
++namespace WebKit {
++
++static const char* WebProcessName = "WebProcess";
++static const char* PluginProcessName = "PluginProcess";
++
++void ProcessLauncher::launchProcess()
++{
++    pid_t pid = 0;
++
++    int sockets[2];
++    if (socketpair(AF_UNIX, SOCK_STREAM, 0, sockets) < 0) {
++        ASSERT_NOT_REACHED();
++        return;
++    }
++
++    pid = fork();
++    if (!pid) { // child process
++        close(sockets[1]);
++        String socket = String::format("%d", sockets[0]);
++        const char* processName = 0;
++        switch (m_launchOptions.processType) {
++        case WebProcess:
++            processName = WebProcessName;
++            break;
++        case PluginProcess:
++            processName = PluginProcessName;
++            break;
++        default:
++            ASSERT_NOT_REACHED();
++            return;
++        }
++        String executablePath = String(getCurrentExecutablePath().data());
++        if (executablePath.isNull())
++            executablePath = String("/usr/bin");
++        else
++            executablePath = directoryName(executablePath.utf8().data());
++
++        String fullPath = String::format("%s/%s", executablePath.utf8().data(), processName);
++        execl(fullPath.utf8().data(), processName, socket.utf8().data(), static_cast<char*>(0));
++    } else if (pid > 0) { // parent process
++        close(sockets[0]);
++        m_processIdentifier = pid;
++        // We've finished launching the process, message back to the main run loop.
++        RunLoop::main()->dispatch(bind(&ProcessLauncher::didFinishLaunchingProcess, this, pid, sockets[1]));
++    } else {
++        ASSERT_NOT_REACHED();
++        return;
++    }
++
++}
++
++void ProcessLauncher::terminateProcess()
++{
++    if (!m_processIdentifier)
++        return;
++    kill(m_processIdentifier, SIGKILL);
++}
++
++void ProcessLauncher::platformInvalidate()
++{
++}
++
++} // namespace WebKit

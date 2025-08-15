@@ -1,0 +1,8 @@
+24f53fc6cd2eed095e7aa6586b02cda6  usr/lib/debug/usr/bin/memtrace_reader
+3a18d3b0154551f8a84f89f2e604eb64  usr/lib/debug/usr/bin/mm_file_test
+93647b0554247bee4a0ce2e608b5c121  usr/lib/debug/usr/lib/libmmffile.so.0.0.0
+2b6f89e1220f217c11065477136df5d9  usr/lib/debug/usr/lib/libmmfile_codecs.so.0.0.0
+0c2e21d6529434c4c20b47d8a538ee10  usr/lib/debug/usr/lib/libmmfile_formats.so.0.0.0
+9bfa2f5cd6fc590bccad3fcbf64f286e  usr/lib/debug/usr/lib/libmmfile_utils.so.0.0.0
+0eda5d0f0193ff5d64b81be29130a90f  usr/share/doc/libmm-fileinfo-dbg/changelog.Debian.gz
+1ff4d50f738d90856652567252a376be  usr/share/doc/libmm-fileinfo-dbg/copyright

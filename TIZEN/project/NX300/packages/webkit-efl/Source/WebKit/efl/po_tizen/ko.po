@@ -1,0 +1,44 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: \n"
+"POT-Creation-Date: \n"
+"PO-Revision-Date: \n"
+"Last-Translator: DongJae KIM <dongjae1.kim@samsung.com>\n"
+"Language-Team: \n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+
+msgid "Can't retrieve web page. ( web page might be temporarily down or moved to new web address )"
+msgstr "웹 페이지를 가져오지 못했습니다. (웹 페이지가 일시적으로 중단 되었거나 새로운 URL 로 이동했을 수 있습니다.)"
+
+msgid "Check this web page address."
+msgstr "입력한 웹페이지 URL 을 확인하세요."
+
+msgid "Error Page"
+msgstr "에러 페이지"
+
+msgid "Frame load failed"
+msgstr "Frame load failed"
+
+msgid "Network connection is not established normally."
+msgstr "Network 설정 상태를 확인하세요."
+
+msgid "Reload this web page later."
+msgstr "나중에 웹페이지를 다시 로드하세요."
+
+msgid "The following error was encountered."
+msgstr "다음과 같은 오류가 발생했습니다."
+
+msgid "The most likely cause is that"
+msgstr "다음 사항을 확인하세요."
+
+msgid "Web page not available."
+msgstr "웹 페이지를 표시할 수 없습니다."
+
+msgid "Web page temporarily unavailable."
+msgstr "일시적으로 웹페이지를 표시할 수 없습니다."
+
+msgid "While trying to retrieve the web page"
+msgstr "아래 URL을 가져오는 동안"
+

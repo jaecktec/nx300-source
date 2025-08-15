@@ -1,0 +1,10 @@
+'Right Headphone Mux':1:0
+'Left Headphone Mux':1:0
+'DAC1R Mixer AIF2 Switch':1:1
+'DAC1L Mixer AIF2 Switch':1:1
+'DAC1 Switch':2:1,1
+'Right Output Mixer DAC Switch':1:1
+'Left Output Mixer DAC Switch':1:1
+'Headphone Switch':2:1,1
+'HP Switch':1:1
+'AIF2 Mode':1:0

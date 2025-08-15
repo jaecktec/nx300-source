@@ -1,0 +1,44 @@
+##
+## config/bootloader.config.in
+##
+## History:
+##	2012/05/03 - [Jeon, Seungchul] Created.
+##
+## Copyright (C) 2008-2010, Samsung Elec. Co. LTD
+##
+## All rights reserved. No Part of this file may be reproduced, stored
+## in a retrieval system, or transmitted, in any form, or by any means,
+## electronic, mechanical, photocopying, recording, or otherwise,
+## without the prior consent of Samsung Elec. Co. LTD
+##
+
+menu "Bootloader Configuration"
+
+choice
+	prompt "DDR type"
+	default CONFIG_LPDDR2_533MHZ
+	help
+		Select memory
+config CONFIG_DDR3_400MHZ
+	bool "DDR3 400MHz"
+config CONFIG_DDR3_533MHZ
+	bool "DDR3 533MHz"
+config CONFIG_LPDDR2_400MHZ
+	bool "LPDDR2 400MHz"
+config CONFIG_LPDDR2_533MHZ
+	bool "LPDDR2 533MHz"
+endchoice
+
+config CONFIG_KERNEL_IMAGE
+	string "Kernel image"
+	default "../zImage"
+	help
+		Define linux kernel image path.
+
+config CONFIG_ROOTFS_IMAGE
+	string "Root filesystem image"
+	default "../platform.img"
+	help
+		Define root file system image path.
+
+endmenu

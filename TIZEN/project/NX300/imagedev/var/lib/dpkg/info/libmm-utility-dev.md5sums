@@ -1,0 +1,11 @@
+27885d7db0279754c6a9ab9746ed78b7  usr/include/mmf/mm_util_imgp.h
+e2235cc1cdff47806c8f087d5ae6cb40  usr/include/mmf/mm_util_jpeg.h
+1fdbdb8fa39382b809950ab22d9a7d51  usr/include/mmf/mm_util_movie.h
+b70bfe5b649e19a6a5ee976197a9a895  usr/lib/libmmutil_imgp.a
+25947d5d26226161f9fe69d4a12acfd9  usr/lib/libmmutil_jpeg.a
+59c651184d97c06cd3c155899833352a  usr/lib/libmmutil_movie.a
+cf363b4cfcb24947a9dfb583bdedc89d  usr/lib/pkgconfig/mmutil-imgp.pc
+faa3f49b2ffff6469c2680a975b7f898  usr/lib/pkgconfig/mmutil-jpeg.pc
+5ba627b3923152a96c46e915d7ee9432  usr/lib/pkgconfig/mmutil-movie.pc
+c7d2549804d1184100e5df9a18e5f41f  usr/share/doc/libmm-utility-dev/changelog.Debian.gz
+4481c024581bd2a352b51b241fc1e3a0  usr/share/doc/libmm-utility-dev/copyright

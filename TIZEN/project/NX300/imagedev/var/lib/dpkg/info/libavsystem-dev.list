@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/include
+/usr/include/avsystem
+/usr/include/avsystem/avsys-types.h
+/usr/include/avsystem/avsystem.h
+/usr/include/avsystem/avsys-error.h
+/usr/include/avsystem/avsys-audio.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libavsystem-dev
+/usr/share/doc/libavsystem-dev/buildinfo.gz
+/usr/share/doc/libavsystem-dev/changelog.Debian.gz
+/usr/share/doc/libavsystem-dev/copyright
+/usr/sbin
+/usr/bin

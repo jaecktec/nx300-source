@@ -1,0 +1,6 @@
+e1b084872a87409d95cadfa2714814aa  usr/bin/fsck.exfat
+c0dde9380b4c8ac529c053d68c366673  usr/bin/mkfs.exfat
+2d5dd7607ea053f805100a0795cd543b  usr/bin/mkimg.exfat
+d9587d37c0438ac2976489e90122dcd2  usr/lib/exfat_core.ko
+2c15c52d50e1ba6cec1d6ab44e470c4f  usr/lib/exfat_fs.ko
+9d6ef6996c062e5e52b37957c6009bc9  usr/share/doc/filesystem/changelog

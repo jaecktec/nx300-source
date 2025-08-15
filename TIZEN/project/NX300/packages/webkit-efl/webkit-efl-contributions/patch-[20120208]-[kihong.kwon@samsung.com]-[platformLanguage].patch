@@ -1,0 +1,40 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 448783f..0b2c506 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,16 @@
++2012-02-07  Kihong Kwon  <kihong.kwon@samsung.com>
++
++        [EFL] Using string method instead of char* operation in the platformLanguage().
++        https://bugs.webkit.org/show_bug.cgi?id=78077
++
++        Reviewed by NOBODY (OOPS!).
++
++        No new tests. Just fix a bug of platformLanguage function.
++
++        * platform/efl/LanguageEfl.cpp:
++        (WebCore::platformLanguage):
++        Change char* operation to string operation.
++
+ 2012-02-07  David Reveman  <reveman@chromium.org>
+ 
+         [Chromium] REGRESSION(r101854): Causing large amounts of unnecessary repainting.
+diff --git a/Source/WebCore/platform/efl/LanguageEfl.cpp b/Source/WebCore/platform/efl/LanguageEfl.cpp
+index e6c1a72..2b0a13d 100644
+--- a/Source/WebCore/platform/efl/LanguageEfl.cpp
++++ b/Source/WebCore/platform/efl/LanguageEfl.cpp
+@@ -42,13 +42,8 @@ static String platformLanguage()
+ 
+     if (!localeDefault)
+         return String("c");
+- 
+-    char* ptr = strchr(localeDefault, '_');
+ 
+-    if (ptr)
+-        *ptr = '-';
+-  
+-    return String(localeDefault);
++    return String(localeDefault).replace('_', '-');
+ }
+ 
+ Vector<String> platformUserPreferredLanguages()

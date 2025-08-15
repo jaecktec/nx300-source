@@ -1,0 +1,4 @@
+'Enable Codec':1:1
+'Master Playback Switch':2:0,0
+'DAC Playback Switch':2:0,0
+'Disable Codec':1:1

@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "เพ​จ​ผิด​พลาด"
+
+msgid "Web page temporarily not available"
+msgstr "เว็บ​เพ​จ​ใช้​ไม่​ได้​ชั่ว​คราว"
+
+msgid "Web page not available"
+msgstr "เว็บ​เพ​จ​ใช้​ไม่​ได้"
+
+msgid "Failed to load frames"
+msgstr "โหลด​เฟรม​ไม่​ได้"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "ใน​ขณะ​เรียก​เว็บ​เพ​จ​ %s ​เกิด​ข้อ​ผิด​พลาด​ต่อ​ไป​นี้"
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "ไม่​สา​มา​รถ​เรียก​เว็บ​เพ​จ​ได้ (​เว็บ​เพ​จ​อาจ​ขัด​ข้อง​ชั่ว​คราว​หรือ​ย้าย​ไป​ยัง URL ​ใหม่)"
+
+msgid "The most likely cause is given below"
+msgstr "สาเหตุ​ใกล้​เคียง​มาก​ที่​สุด​แสดงอยู่​ด้าน​ล่าง"
+
+msgid "Network connection not established normally"
+msgstr "ไม่​สามารถ​เชื่อม​ต่อ​เครือ​ข่าย​ได้​ตาม​ปกติ"
+
+msgid "Check Web page URL"
+msgstr "ตรวจ​สอบ URL ​เว็บ​เพ​จ"
+
+msgid "Reload Web page later"
+msgstr "โหลด​เว็บ​เพ​จ​ใหม่​ภาย​หลัง"
+

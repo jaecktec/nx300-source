@@ -1,0 +1,98 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 560a577..920a3d6 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,19 @@
++2011-09-01  KwangHyuk Kim  <hyuki.kim@samsung.com>
++
++        [EFL] Move assignment of some variables out of loop for ewk_tiled_backing_store.
++        https://bugs.webkit.org/show_bug.cgi?id=xxxxx
++
++        Some of variables which aren't related with loop count or other variables
++        inside of loop are moved out of loop.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_tiled_backing_store.c:
++        (_ewk_tiled_backing_store_view_wrap_up):
++        (_ewk_tiled_backing_store_view_wrap_down):
++        (_ewk_tiled_backing_store_view_wrap_left):
++        (_ewk_tiled_backing_store_view_wrap_right):
++
+ 2011-08-31  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
+ 
+         [EFL] Fonts API refactoring.
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
+index 1a8e09c..816996f 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
+@@ -952,6 +952,7 @@ static void _ewk_tiled_backing_store_view_wrap_up(Ewk_Tiled_Backing_Store_Data *
+     Evas_Coord off_y = priv->view.offset.base.y + count * th;
+     Evas_Coord oy = y + (last_row - count + 1) * th + off_y;
+     Eina_Inlist **itr_start, **itr_end;
++    Evas_Coord ox = x + priv->view.offset.base.x;
+ 
+     itr_start = priv->view.items;
+     itr_end = itr_start + last_row;
+@@ -960,7 +961,6 @@ static void _ewk_tiled_backing_store_view_wrap_up(Ewk_Tiled_Backing_Store_Data *
+         Eina_Inlist **itr;
+         Eina_Inlist *tmp = *itr_start;
+         Ewk_Tiled_Backing_Store_Item *it;
+-        Evas_Coord ox = x + priv->view.offset.base.x;
+         int c = 0;
+ 
+         for (itr = itr_start; itr < itr_end; itr++)
+@@ -999,6 +999,7 @@ static void _ewk_tiled_backing_store_view_wrap_down(Ewk_Tiled_Backing_Store_Data
+     Evas_Coord off_y = priv->view.offset.base.y - count * th;
+     Evas_Coord oy = y + off_y + (count - 1) * th;
+     Eina_Inlist **itr_start, **itr_end;
++    Evas_Coord ox = x + priv->view.offset.base.x;
+ 
+     itr_start = priv->view.items + priv->view.rows - 1;
+     itr_end = priv->view.items;
+@@ -1007,7 +1008,6 @@ static void _ewk_tiled_backing_store_view_wrap_down(Ewk_Tiled_Backing_Store_Data
+         Eina_Inlist **itr;
+         Eina_Inlist *tmp = *itr_start;
+         Ewk_Tiled_Backing_Store_Item *it;
+-        Evas_Coord ox = x + priv->view.offset.base.x;
+         int c = 0;
+ 
+         for (itr = itr_start; itr > itr_end; itr--)
+@@ -1048,6 +1048,8 @@ static void _ewk_tiled_backing_store_view_wrap_left(Ewk_Tiled_Backing_Store_Data
+     Evas_Coord oy = y + priv->view.offset.base.y;
+     Eina_Inlist **itr;
+     Eina_Inlist **itr_end;
++    int base_col = last_col - count + 1;
++    Evas_Coord ox = x + base_col * tw + off_x;
+ 
+     itr = priv->view.items;
+     itr_end = itr + priv->view.rows;
+@@ -1056,8 +1058,7 @@ static void _ewk_tiled_backing_store_view_wrap_left(Ewk_Tiled_Backing_Store_Data
+     priv->model.base.col += count;
+ 
+     for (; itr < itr_end; itr++, r++) {
+-        Evas_Coord ox = x + (last_col - count + 1) * tw + off_x;
+-        unsigned int i, c = last_col - count + 1;
++        unsigned int i, c = base_col;
+ 
+         for (i = 0; i < count; i++, c++, ox += tw) {
+             Ewk_Tiled_Backing_Store_Item *it;
+@@ -1094,6 +1095,8 @@ static void _ewk_tiled_backing_store_view_wrap_right(Ewk_Tiled_Backing_Store_Dat
+     Evas_Coord off_x = priv->view.offset.base.x - count * tw;
+     Evas_Coord oy = y + priv->view.offset.base.y;
+     Eina_Inlist **itr, **itr_end;
++    int base_col = count - 1;
++    Evas_Coord ox = x + base_col * tw + off_x;
+ 
+     itr = priv->view.items;
+     itr_end = itr + priv->view.rows;
+@@ -1102,8 +1105,7 @@ static void _ewk_tiled_backing_store_view_wrap_right(Ewk_Tiled_Backing_Store_Dat
+     priv->model.base.col -= count;
+ 
+     for (; itr < itr_end; itr++, r++) {
+-        Evas_Coord ox = x + (count - 1) * tw + off_x;
+-        unsigned int i, c = count - 1;
++        unsigned int i, c = base_col;
+ 
+         for (i = 0; i < count; i++, c--, ox -= tw) {
+             Ewk_Tiled_Backing_Store_Item *it;

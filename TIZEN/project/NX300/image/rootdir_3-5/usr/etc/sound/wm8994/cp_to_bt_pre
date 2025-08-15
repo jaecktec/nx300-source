@@ -1,0 +1,6 @@
+kcontrol "AIF2DAC Mux" = "1"
+kcontrol "AIF2DAC2L Mixer AIF2 Switch" = "1"
+kcontrol "AIF2DAC2R Mixer AIF2 Switch" = "1"
+kcontrol "DAC2 Switch" = "1"
+kcontrol "AIF3ADC Mux" = "1"
+kcontrol "Enable on Suspend" = "1"

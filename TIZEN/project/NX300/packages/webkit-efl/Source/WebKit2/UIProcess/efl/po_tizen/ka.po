@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "შეცდომის გვერდი"
+
+msgid "Web page temporarily not available"
+msgstr "ვებგვერდი დროებით მიუწვდომელია"
+
+msgid "Web page not available"
+msgstr "ვებგვერდი მიუწვდომელია"
+
+msgid "Failed to load frames"
+msgstr "ჩარჩოები ვერ ჩამოიტვირთა"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "როდესაც იტვირთებოდა ვებგვერდი %s, მოხდა შემდეგი შეცდომა."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "ვებგვერდი ვერ იხსნება. (შეიძლება, ვებგვერდი დროებით მიუწვდომელია, ან გადავიდა ახალ URL-ზე)"
+
+msgid "The most likely cause is given below"
+msgstr "ყველაზე მეტად სავარაუდო მიზეზი მოცემულია ქვემოთ"
+
+msgid "Network connection not established normally"
+msgstr "ქსელთან კავშირი არ დამყარდა ნორმალურად"
+
+msgid "Check Web page URL"
+msgstr "შეამოწმეთ ვებგვერდის URL"
+
+msgid "Reload Web page later"
+msgstr "თავიდან ჩამოტვირთეთ ვებგვერდი მოგვიანებით"
+

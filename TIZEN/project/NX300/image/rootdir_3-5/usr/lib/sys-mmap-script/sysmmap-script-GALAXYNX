@@ -1,0 +1,81 @@
+//
+//Sys-mmap-manager GALAXYNX init script
+//This is a script for GALAXYNX Project
+//
+//Define opmode Map
+//BUFFER TOP ADDR = 0xC6800000, SIZE = 385MB
+//OPMODE <opmode name> <opmode id>  <opmode buf size>
+//parameter <opmode name> : max 12 char, don't use space
+//parameter <opmode id> : using unsigned int
+//parameter <opmode buf size> : opmode buffer size, set MByte Size, if set 0, use full size of buffer
+//ex) OPMODE test 0 0 : set "test" opmode, it use full of buffer
+//ex) OPMODE abc 1 100 : set "abc" opmode, it use 100MB of buffer
+OPMODE capture 0 0
+OPMODE movie 1 0
+OPMODE cap-hdmi 2 0
+OPMODE mov-hdmi 3 370
+OPMODE rvf 4 0
+OPMODE playback 5 370
+OPMODE pbedit 6 370
+OPMODE cmm 7 370
+OPMODE wifi 8 0
+OPMODE hib 9 0
+
+//Define Client
+//CLIENT <client name> <opmode id> <start offset> <size> <attribute>
+//parameter <client name> : max 12 char, don't use space
+//parameter <opmode name> : target op mode name
+//parameter <start offset> : using hex value
+//                                       if you dont want offset input 0
+//parameter <attribute> : set client attribute( n : normal client, it must be released when op mode change, s : Specification client, don't released when op mode changed)
+//Define Capture Map
+CLIENT cap-still capture n 0 362
+CLIENT cap-cmm capture s 0 22
+CLIENT srp capture n 0 1
+CLIENT mm-display capture n 0 4
+CLIENT iq_ipc_s capture s 0 2
+CLIENT iq_ipc_n capture n 0 4
+
+//Define Movie Map
+CLIENT cap-cmm movie s 0 22
+CLIENT mfc_0 movie n C8000000 32
+CLIENT mfc_1 movie n CC000000 32
+CLIENT mfc_2 movie n CA000000 8
+CLIENT srp movie n 0 1
+CLIENT cap-movie movie n CE000000 45
+CLIENT mm-display movie n 0 4
+CLIENT iq_ipc_s movie s 0 2
+CLIENT iq_ipc_n movie n 0 4
+
+//Define Capture-HDMI Map
+CLIENT cap-cmmhdmi cap-hdmi s 0 21
+CLIENT srp cap-hdmi n 0 1
+CLIENT cap-stlhdmi cap-hdmi n 0 363
+CLIENT mm-display cap-hdmi n 0 4
+
+//Define Movie-HDMI Map
+CLIENT mfc_0 mov-hdmi n C8000000 32
+CLIENT cap-cmmhdmi mov-hdmi s 0 21
+CLIENT mfc_1 mov-hdmi n CC000000 32
+CLIENT mfc_2 mov-hdmi n CA000000 8
+CLIENT cap-movhdmi mov-hdmi n CE000000 45
+CLIENT srp mov-hdmi n 0 1
+CLIENT mm-display mov-hdmi n 0 4
+
+//Define Rvf(Remote Viewfiner) Map
+CLIENT cap-cmm rvf s 0 22
+CLIENT mfc_0 rvf n C8000000 32
+CLIENT mfc_1 rvf n CC000000 32
+CLIENT mfc_2 rvf n CA000000 8
+CLIENT cap-still rvf n CE000000 253
+CLIENT srp rvf n 0 1
+CLIENT mm-display rvf n 0 4
+CLIENT iq_ipc_s rvf s 0 2
+CLIENT iq_ipc_n rvf n 0 4
+
+//Define hib Map
+CLIENT hib-ext hib n 0 100
+
+//Script End
+END
+

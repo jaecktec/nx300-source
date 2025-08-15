@@ -1,0 +1,1 @@
+/sbin/udhcpc -i wlan0  -b -s /usr/share/udhcpc/udhcpc.script

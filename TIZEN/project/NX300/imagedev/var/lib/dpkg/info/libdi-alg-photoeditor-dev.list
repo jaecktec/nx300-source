@@ -1,0 +1,9 @@
+/.
+/usr
+/usr/include
+/usr/include/alg
+/usr/include/alg/ADE_PhotoEditor.h
+/usr/include/alg/ADE_PhotoEditor_Interface.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/di-alg-photoeditor.pc

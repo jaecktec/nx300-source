@@ -1,0 +1,14 @@
+3d282b590352d30b9cf01be941fa8045  usr/lib/libgstapp-0.10.so.0.24.0
+638af3f6a0a47eecd69a7e2eb594b813  usr/lib/libgstaudio-0.10.so.0.24.0
+fe368fab990adffe943cef2b0f3526e3  usr/lib/libgstcdda-0.10.so.0.24.0
+1f379c1818ca3e2cbb730650d8c1f355  usr/lib/libgstfft-0.10.so.0.24.0
+44983a49a687d609e11fe59bf8a2076b  usr/lib/libgstinterfaces-0.10.so.0.24.0
+dec88676ff20f203074691680df30ede  usr/lib/libgstnetbuffer-0.10.so.0.24.0
+db5254abdcc5d23fc9f852582f027343  usr/lib/libgstpbutils-0.10.so.0.24.0
+70c34f2b48f47b966311dc68764f1644  usr/lib/libgstriff-0.10.so.0.24.0
+c72ce7ff739fe3dd179a0246a74764bf  usr/lib/libgstrtp-0.10.so.0.24.0
+7b83e3994dc711bc5f153692fb428643  usr/lib/libgstrtsp-0.10.so.0.24.0
+9b68982a1f2030382647a1f32d0ecd6e  usr/lib/libgstsdp-0.10.so.0.24.0
+c45c1a5d08ee7d38de2fe81ca934d155  usr/lib/libgsttag-0.10.so.0.24.0
+f48acdecbaecfd1b31ceb449c384c080  usr/lib/libgstvideo-0.10.so.0.24.0
+3b0890bede362cf160daa2127dd8daad  usr/share/doc/libgstreamer-plugins-base0.10-0/changelog.Debian.gz

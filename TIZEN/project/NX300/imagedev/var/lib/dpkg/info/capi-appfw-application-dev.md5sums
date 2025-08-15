@@ -1,0 +1,9 @@
+79532ccd128a68534b79e4b5fd7a05d3  usr/include/appfw/app.h
+85d237ed24b24f0290925dd6a2174291  usr/include/appfw/app_alarm.h
+235500984fc9472e0438e705ad690596  usr/include/appfw/app_i18n.h
+ff53559c6d2e28169ce5b904d8555e0d  usr/include/appfw/app_preference.h
+ab13d54ec8d2547f0779b5f4266adff8  usr/include/appfw/app_service.h
+cda7baa3c452d153ffa1561e2618f64c  usr/include/appfw/app_storage.h
+8d9bd37cd38c1e881a2cdefd9a05cf2d  usr/include/appfw/app_ui_notification.h
+de8fc8944665a50e96292218bcab67cc  usr/lib/pkgconfig/capi-appfw-application.pc
+8a3d8caac15692a74529a7c0d0baf899  usr/share/doc/capi-appfw-application-dev/changelog.Debian

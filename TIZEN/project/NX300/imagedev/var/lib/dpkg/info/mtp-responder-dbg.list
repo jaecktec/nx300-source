@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/bin
+/usr/lib/debug/usr/bin/mtp-responder
+/usr/share
+/usr/share/doc
+/usr/share/doc/mtp-responder-dbg
+/usr/share/doc/mtp-responder-dbg/changelog.gz

@@ -1,0 +1,27 @@
+echo "DRM First Initialization"
+
+if [ -f /usr/bin/drm_create_oma_uk ]; then
+    echo "### drm_create_oma_uk    ###"
+    /usr/bin/drm_create_oma_uk &
+fi
+if [ -f /usr/bin/drm_create_divx_uk ]; then
+    echo "### drm_create_divx_uk   ###"
+    /usr/bin/drm_create_divx_uk &
+fi
+if [ -f /usr/bin/drm_master_reset ]; then
+    echo "### drm_master_reset     ###"
+    /usr/bin/drm_master_reset &
+fi
+if [ -f /usr/bin/drm_initialize ]; then
+    echo "### drm_initialize       ###"
+    /usr/bin/drm_initialize &
+fi
+if [ -f /usr/bin/drm_pr_initialize ]; then
+    echo "### drm_pr_initialize    ###"
+    /usr/bin/drm_pr_initialize &
+fi
+if [ -f /usr/bin/drm_sapps_initialize ]; then
+    echo "### drm_sapps_initialize ###"
+    /usr/bin/drm_sapps_initialize &
+fi
+

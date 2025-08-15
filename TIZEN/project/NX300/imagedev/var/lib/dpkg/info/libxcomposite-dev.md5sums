@@ -1,0 +1,4 @@
+13c104ff06dce331bc61c8ccc587b5b1  usr/include/X11/extensions/Xcomposite.h
+a8ab8e8d05edc45b15ac1cc1a92105a9  usr/lib/libXcomposite.a
+287d3a1090a20242292ecf587681072d  usr/lib/libXcomposite.la
+d4e3a88ee31d12cceacf17b39031b8d7  usr/lib/pkgconfig/xcomposite.pc

@@ -1,0 +1,20 @@
+##
+## config/slp.web.in
+##
+## History:
+##	2012/05/31 - [Hyeog Man Kwon] Created.
+##
+## Copyright (C) 2008-2010, Samsung Elec. Co. LTD
+##
+## All rights reserved. No Part of this file may be reproduced, stored
+## in a retrieval system, or transmitted, in any form, or by any means,
+## electronic, mechanical, photocopying, recording, or otherwise,
+## without the prior consent of Samsung Elec. Co. LTD
+##
+
+config CONFIG_INSTALL_WEB
+	bool "Web packages"
+	depends CONFIG_INSTALL_WIFI
+	default y
+	help
+		This option will install web-related packages into ubi image.

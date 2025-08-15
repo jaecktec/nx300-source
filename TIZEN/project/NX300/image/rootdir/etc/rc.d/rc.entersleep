@@ -1,0 +1,20 @@
+export DISPLAY=:0
+
+echo "Kill all running applications"
+/usr/bin/enter_deepsleep
+
+echo "Reload Menuscreen"
+vconftool -t int set memory/menuscreen/reload 3
+
+echo "Stoppping Boot animation..."
+nice -n -15 /usr/bin/boot-animation --off &
+
+CHK_ANI=0
+while [ "$CHK_ANI" != "1" ]; do
+	echo "waiting animation finished.."
+	sleep 0.5
+	CHK_ANI=`vconftool get memory/boot-animation/finished | awk '{print $4}'`
+done
+
+#echo 4 > /sys/class/graphics/fb0/blank
+

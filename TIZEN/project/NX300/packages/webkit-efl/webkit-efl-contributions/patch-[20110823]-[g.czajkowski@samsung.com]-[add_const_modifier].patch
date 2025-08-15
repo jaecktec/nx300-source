@@ -1,0 +1,626 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 21ef11d..bcb336c 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,53 @@
++2011-08-23  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL] Add const modifier to passed objects where it's recommended.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Add const modifier to passed Evas_Object if the function doesn't change its (the most
++        cases to the getter functions).
++
++        * ewk/ewk_contextmenu.cpp:
++        (ewk_context_menu_item_list_get):
++        (ewk_context_menu_item_type_get):
++        (ewk_context_menu_item_action_get):
++        (ewk_context_menu_item_title_get):
++        (ewk_context_menu_item_checked_get):
++        (ewk_context_menu_item_enabled_get):
++        (ewk_context_menu_custom_get):
++        (ewk_context_menu_show):
++        * ewk/ewk_contextmenu.h:
++        * ewk/ewk_frame.cpp:
++        (ewk_frame_text_matches_nth_pos_get):
++        (ewk_frame_text_selection_type_get):
++        (ewk_frame_source_get):
++        (ewk_frame_resources_location_get):
++        * ewk/ewk_frame.h:
++        * ewk/ewk_private.h:
++        * ewk/ewk_view.cpp:
++        (_ewk_view_viewport_attributes_compute):
++        (ewk_view_fixed_layout_size_get):
++        (ewk_view_theme_get):
++        (ewk_view_imh_get):
++        (ewk_view_setting_encoding_detector_get):
++        (ewk_view_setting_enable_developer_extras_get):
++        (ewk_view_setting_spatial_navigation_get):
++        (ewk_view_setting_local_storage_get):
++        (ewk_view_setting_page_cache_get):
++        (ewk_view_viewport_attributes_get):
++        (ewk_view_zoom_range_min_get):
++        (ewk_view_zoom_range_max_get):
++        (ewk_view_user_scalable_get):
++        (ewk_view_device_pixel_ratio_get):
++        (ewk_view_page_rect_get):
++        (ewk_view_mode_get):
++        * ewk/ewk_view.h:
++        * ewk/ewk_window_features.cpp:
++        (ewk_window_features_bool_property_get):
++        (ewk_window_features_int_property_get):
++        * ewk/ewk_window_features.h:
++
+ 2011-08-20  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
+ 
+         [EFL] Fix and update doxygen documentation for ewk_view.
+diff --git a/Source/WebKit/efl/ewk/ewk_contextmenu.cpp b/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
+index ce681d8..6faffc8 100644
+--- a/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
++++ b/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
+@@ -92,7 +92,7 @@ Eina_Bool ewk_context_menu_destroy(Ewk_Context_Menu *menu)
+ #endif
+ }
+ 
+-const Eina_List *ewk_context_menu_item_list_get(Ewk_Context_Menu *o)
++const Eina_List *ewk_context_menu_item_list_get(const Ewk_Context_Menu *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, 0);
+ 
+@@ -142,7 +142,7 @@ void ewk_context_menu_item_free(Ewk_Context_Menu_Item *item)
+     free(item);
+ }
+ 
+-Ewk_Context_Menu_Item_Type ewk_context_menu_item_type_get(Ewk_Context_Menu_Item *o)
++Ewk_Context_Menu_Item_Type ewk_context_menu_item_type_get(const Ewk_Context_Menu_Item *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, EWK_ACTION_TYPE);
+     return o->type;
+@@ -155,7 +155,7 @@ Eina_Bool ewk_context_menu_item_type_set(Ewk_Context_Menu_Item *o, Ewk_Context_M
+     return EINA_TRUE;
+ }
+ 
+-Ewk_Context_Menu_Action ewk_context_menu_item_action_get(Ewk_Context_Menu_Item *o)
++Ewk_Context_Menu_Action ewk_context_menu_item_action_get(const Ewk_Context_Menu_Item *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, EWK_CONTEXT_MENU_ITEM_TAG_NO_ACTION);
+     return o->action;
+@@ -168,7 +168,7 @@ Eina_Bool ewk_context_menu_item_action_set(Ewk_Context_Menu_Item *o, Ewk_Context
+     return EINA_TRUE;
+ }
+ 
+-const char *ewk_context_menu_item_title_get(Ewk_Context_Menu_Item *o)
++const char *ewk_context_menu_item_title_get(const Ewk_Context_Menu_Item *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, 0);
+     return o->title;
+@@ -181,7 +181,7 @@ const char *ewk_context_menu_item_title_set(Ewk_Context_Menu_Item *o, const char
+     return o->title;
+ }
+ 
+-Eina_Bool ewk_context_menu_item_checked_get(Ewk_Context_Menu_Item *o)
++Eina_Bool ewk_context_menu_item_checked_get(const Ewk_Context_Menu_Item *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, EINA_FALSE);
+     return o->checked;
+@@ -194,7 +194,7 @@ Eina_Bool ewk_context_menu_item_checked_set(Ewk_Context_Menu_Item *o, Eina_Bool
+     return EINA_TRUE;
+ }
+ 
+-Eina_Bool ewk_context_menu_item_enabled_get(Ewk_Context_Menu_Item *o)
++Eina_Bool ewk_context_menu_item_enabled_get(const Ewk_Context_Menu_Item *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, EINA_FALSE);
+     return o->enabled;
+@@ -301,7 +301,7 @@ void ewk_context_menu_item_append(Ewk_Context_Menu *o, WebCore::ContextMenuItem
+  *
+  * @see ewk_context_menu_item_list_get
+  */
+-Ewk_Context_Menu *ewk_context_menu_custom_get(Ewk_Context_Menu *o)
++Ewk_Context_Menu *ewk_context_menu_custom_get(const Ewk_Context_Menu *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, 0);
+ 
+@@ -316,7 +316,7 @@ Ewk_Context_Menu *ewk_context_menu_custom_get(Ewk_Context_Menu *o)
+  *
+  * @param o the context menu object
+  */
+-void ewk_context_menu_show(Ewk_Context_Menu *o)
++void ewk_context_menu_show(const Ewk_Context_Menu *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN(o);
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_contextmenu.h b/Source/WebKit/efl/ewk/ewk_contextmenu.h
+index cf0e9b7..3884435 100644
+--- a/Source/WebKit/efl/ewk/ewk_contextmenu.h
++++ b/Source/WebKit/efl/ewk/ewk_contextmenu.h
+@@ -183,7 +183,7 @@ EAPI Eina_Bool                   ewk_context_menu_destroy(Ewk_Context_Menu *menu
+  * @param o the context menu object to get list of the items
+  * @return the list of the items on success or @c 0 on failure
+  */
+-EAPI const Eina_List            *ewk_context_menu_item_list_get(Ewk_Context_Menu *o);
++EAPI const Eina_List            *ewk_context_menu_item_list_get(const Ewk_Context_Menu *o);
+ 
+ /**
+  * Creates a new item of the context menu.
+@@ -227,7 +227,7 @@ EAPI Eina_Bool                   ewk_context_menu_item_select(Ewk_Context_Menu *
+  *
+  * @see ewk_context_menu_item_type_set
+  */
+-EAPI Ewk_Context_Menu_Item_Type  ewk_context_menu_item_type_get(Ewk_Context_Menu_Item *o);
++EAPI Ewk_Context_Menu_Item_Type  ewk_context_menu_item_type_get(const Ewk_Context_Menu_Item *o);
+ 
+ /**
+  * Sets the type of item.
+@@ -248,7 +248,7 @@ EAPI Eina_Bool                   ewk_context_menu_item_type_set(Ewk_Context_Menu
+  *
+  * @see ewk_context_menu_item_action_set
+  */
+-EAPI Ewk_Context_Menu_Action     ewk_context_menu_item_action_get(Ewk_Context_Menu_Item *o);
++EAPI Ewk_Context_Menu_Action     ewk_context_menu_item_action_get(const Ewk_Context_Menu_Item *o);
+ 
+ /**
+  * Sets an action of the item.
+@@ -269,7 +269,7 @@ EAPI Eina_Bool                   ewk_context_menu_item_action_set(Ewk_Context_Me
+  *
+  * @see ewk_context_menu_item_title_set
+  */
+-EAPI const char                 *ewk_context_menu_item_title_get(Ewk_Context_Menu_Item *o);
++EAPI const char                 *ewk_context_menu_item_title_get(const Ewk_Context_Menu_Item *o);
+ 
+ /**
+  * Sets a title of the item.
+@@ -282,7 +282,7 @@ EAPI const char                 *ewk_context_menu_item_title_get(Ewk_Context_Men
+  */
+ EAPI const char                 *ewk_context_menu_item_title_set(Ewk_Context_Menu_Item *o, const char *title);
+ 
+-EAPI Eina_Bool                   ewk_context_menu_item_checked_get(Ewk_Context_Menu_Item *o);
++EAPI Eina_Bool                   ewk_context_menu_item_checked_get(const Ewk_Context_Menu_Item *o);
+ EAPI Eina_Bool                   ewk_context_menu_item_checked_set(Ewk_Context_Menu_Item *o, Eina_Bool checked);
+ 
+ /**
+@@ -293,7 +293,7 @@ EAPI Eina_Bool                   ewk_context_menu_item_checked_set(Ewk_Context_M
+  *
+  * @see ewk_context_menu_item_enabled_set
+  */
+-EAPI Eina_Bool                   ewk_context_menu_item_enabled_get(Ewk_Context_Menu_Item *o);
++EAPI Eina_Bool                   ewk_context_menu_item_enabled_get(const Ewk_Context_Menu_Item *o);
+ 
+ /**
+  * Enables/disables the item.
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.cpp b/Source/WebKit/efl/ewk/ewk_frame.cpp
+index ced5e81..a32a20f 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.cpp
++++ b/Source/WebKit/efl/ewk/ewk_frame.cpp
+@@ -533,7 +533,7 @@ static bool _ewk_frame_rect_is_negative_value(const WebCore::IntRect &i)
+     return (i.x() < 0 || i.y() < 0);
+ }
+ 
+-Eina_Bool ewk_frame_text_matches_nth_pos_get(Evas_Object *o, size_t n, int *x, int *y)
++Eina_Bool ewk_frame_text_matches_nth_pos_get(const Evas_Object *o, size_t n, int *x, int *y)
+ {
+     EWK_FRAME_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame, EINA_FALSE);
+@@ -1063,7 +1063,7 @@ Eina_Bool ewk_frame_feed_key_up(Evas_Object *o, const Evas_Event_Key_Up *ev)
+     return sd->frame->eventHandler()->keyEvent(event);
+ }
+ 
+-Ewk_Text_Selection_Type ewk_frame_text_selection_type_get(Evas_Object *o)
++Ewk_Text_Selection_Type ewk_frame_text_selection_type_get(const Evas_Object *o)
+ {
+     EWK_FRAME_SD_GET_OR_RETURN(o, sd, EWK_TEXT_SELECTION_NONE);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame, EWK_TEXT_SELECTION_NONE);
+@@ -1485,7 +1485,7 @@ void ewk_frame_view_create_for_view(Evas_Object *o, Evas_Object *view)
+     sd->frame->view()->setEvasObject(o);
+ }
+ 
+-ssize_t ewk_frame_source_get(Evas_Object *o, char **frame_source)
++ssize_t ewk_frame_source_get(const Evas_Object *o, char **frame_source)
+ {
+     EWK_FRAME_SD_GET_OR_RETURN(o, sd, -1);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame, -1);
+@@ -1535,7 +1535,7 @@ ssize_t ewk_frame_source_get(Evas_Object *o, char **frame_source)
+     return source_length;
+ }
+ 
+-Eina_List *ewk_frame_resources_location_get(Evas_Object *o)
++Eina_List *ewk_frame_resources_location_get(const Evas_Object *o)
+ {
+     EWK_FRAME_SD_GET_OR_RETURN(o, sd, 0);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(sd->frame, 0);
+diff --git a/Source/WebKit/efl/ewk/ewk_frame.h b/Source/WebKit/efl/ewk/ewk_frame.h
+index a35677b..ea65300 100644
+--- a/Source/WebKit/efl/ewk/ewk_frame.h
++++ b/Source/WebKit/efl/ewk/ewk_frame.h
+@@ -413,7 +413,7 @@ EAPI Eina_Bool    ewk_frame_text_matches_highlight_get(const Evas_Object *o);
+  * @return @c EINA_TRUE on success, @c EINA_FALSE when no matches were found or
+  *         @a n is bigger than search results or on failure
+  */
+-EAPI Eina_Bool    ewk_frame_text_matches_nth_pos_get(Evas_Object *o, size_t n, int *x, int *y);
++EAPI Eina_Bool    ewk_frame_text_matches_nth_pos_get(const Evas_Object *o, size_t n, int *x, int *y);
+ 
+ /**
+  * Asks frame to stop loading.
+@@ -763,7 +763,7 @@ EAPI Eina_Bool    ewk_frame_feed_key_up(Evas_Object *o, const Evas_Event_Key_Up
+  * @param o a frame object to check selection type
+  * @return current text selection type on success or no selection otherwise
+  */
+-EAPI Ewk_Text_Selection_Type ewk_frame_text_selection_type_get(Evas_Object *o);
++EAPI Ewk_Text_Selection_Type ewk_frame_text_selection_type_get(const Evas_Object *o);
+ 
+ /**
+  * Gets the frame source.
+@@ -778,7 +778,7 @@ EAPI Ewk_Text_Selection_Type ewk_frame_text_selection_type_get(Evas_Object *o);
+  *
+  * @see ewk_frame_resources_location_get()
+  */
+-EAPI ssize_t ewk_frame_source_get(Evas_Object *o, char **frame_source);
++EAPI ssize_t ewk_frame_source_get(const Evas_Object *o, char **frame_source);
+ 
+ /**
+  * Gets the resource list of this frame.
+@@ -793,7 +793,7 @@ EAPI ssize_t ewk_frame_source_get(Evas_Object *o, char **frame_source);
+  *
+  * @see ewk_frame_source_get()
+  */
+-EAPI Eina_List *ewk_frame_resources_location_get(Evas_Object *o);
++EAPI Eina_List *ewk_frame_resources_location_get(const Evas_Object *o);
+ 
+ #ifdef __cplusplus
+ }
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index 339a0a0..42a232e 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -118,7 +118,7 @@ int ewk_util_dpi_get(void);
+ 
+ #if ENABLE(TOUCH_EVENTS)
+ void ewk_view_need_touch_events_set(Evas_Object*, bool needed);
+-Eina_Bool ewk_view_need_touch_events_get(Evas_Object*);
++Eina_Bool ewk_view_need_touch_events_get(const Evas_Object*);
+ #endif
+ 
+ Ewk_History *ewk_history_new(WebCore::BackForwardListImpl *history);
+@@ -128,8 +128,8 @@ void ewk_history_free(Ewk_History *history);
+ Ewk_Context_Menu *ewk_context_menu_new(Evas_Object *view, WebCore::ContextMenuController *controller);
+ Eina_Bool ewk_context_menu_free(Ewk_Context_Menu *o);
+ void ewk_context_menu_item_append(Ewk_Context_Menu *o, WebCore::ContextMenuItem &core);
+-Ewk_Context_Menu *ewk_context_menu_custom_get(Ewk_Context_Menu *o);
+-void ewk_context_menu_show(Ewk_Context_Menu *o);
++Ewk_Context_Menu *ewk_context_menu_custom_get(const Ewk_Context_Menu *o);
++void ewk_context_menu_show(const Ewk_Context_Menu *o);
+ #endif
+ 
+ const Eina_Rectangle *ewk_view_repaints_get(const Ewk_View_Private_Data *priv, size_t *count);
+@@ -176,7 +176,7 @@ Eina_Bool ewk_view_navigation_policy_decision(Evas_Object *o, Ewk_Frame_Resource
+ 
+ void ewk_view_contents_size_changed(Evas_Object *o, Evas_Coord w, Evas_Coord h);
+ 
+-WebCore::FloatRect ewk_view_page_rect_get(Evas_Object *o);
++WebCore::FloatRect ewk_view_page_rect_get(const Evas_Object *o);
+ 
+ const char* ewk_settings_default_user_agent_get(void);
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 820b843..796a084 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -1023,7 +1023,7 @@ static void _ewk_view_zoom_animation_start(Ewk_View_Smart_Data *sd)
+         (_ewk_view_zoom_animator_cb, sd);
+ }
+ 
+-static WebCore::ViewportAttributes _ewk_view_viewport_attributes_compute(Evas_Object *o)
++static WebCore::ViewportAttributes _ewk_view_viewport_attributes_compute(const Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET(o, sd);
+     EWK_VIEW_PRIV_GET(sd, priv);
+@@ -1130,7 +1130,7 @@ void ewk_view_fixed_layout_size_set(Evas_Object *o, Evas_Coord w, Evas_Coord h)
+     view->forceLayout();
+ }
+ 
+-void ewk_view_fixed_layout_size_get(Evas_Object *o, Evas_Coord *w, Evas_Coord *h)
++void ewk_view_fixed_layout_size_get(const Evas_Object *o, Evas_Coord *w, Evas_Coord *h)
+ {
+     if (w)
+         *w = 0;
+@@ -1163,7 +1163,7 @@ void ewk_view_theme_set(Evas_Object *o, const char *path)
+ 
+ }
+ 
+-const char* ewk_view_theme_get(Evas_Object *o)
++const char* ewk_view_theme_get(const Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, 0);
+     EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, 0);
+@@ -1748,7 +1748,7 @@ Eina_Bool ewk_view_pre_render_relative_radius(Evas_Object *o, unsigned int n)
+     return sd->api->pre_render_relative_radius(sd, n, cur_zoom);
+ }
+ 
+-unsigned int ewk_view_imh_get(Evas_Object *o)
++unsigned int ewk_view_imh_get(const Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, 0);
+     EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, 0);
+@@ -2075,14 +2075,14 @@ Eina_Bool ewk_view_setting_encoding_detector_set(Evas_Object *o, Eina_Bool enabl
+     return EINA_TRUE;
+ }
+ 
+-Eina_Bool ewk_view_setting_encoding_detector_get(Evas_Object *o)
++Eina_Bool ewk_view_setting_encoding_detector_get(const Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+     EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+     return priv->settings.encoding_detector;
+ }
+ 
+-Eina_Bool ewk_view_setting_enable_developer_extras_get(Evas_Object *o)
++Eina_Bool ewk_view_setting_enable_developer_extras_get(const Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+     EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+@@ -2269,7 +2269,7 @@ Eina_Bool ewk_view_setting_font_sans_serif_set(Evas_Object *o, const char *famil
+     return EINA_TRUE;
+ }
+ 
+-Eina_Bool ewk_view_setting_spatial_navigation_get(Evas_Object *o)
++Eina_Bool ewk_view_setting_spatial_navigation_get(const Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+     EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+@@ -2288,7 +2288,7 @@ Eina_Bool ewk_view_setting_spatial_navigation_set(Evas_Object *o, Eina_Bool enab
+     return EINA_TRUE;
+ }
+ 
+-Eina_Bool ewk_view_setting_local_storage_get(Evas_Object *o)
++Eina_Bool ewk_view_setting_local_storage_get(const Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+     EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+@@ -2307,7 +2307,7 @@ Eina_Bool ewk_view_setting_local_storage_set(Evas_Object *o, Eina_Bool enable)
+     return EINA_TRUE;
+ }
+ 
+-Eina_Bool ewk_view_setting_page_cache_get(Evas_Object *o)
++Eina_Bool ewk_view_setting_page_cache_get(const Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+     EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+@@ -3405,7 +3405,7 @@ void ewk_view_viewport_attributes_set(Evas_Object *o, const WebCore::ViewportArg
+     evas_object_smart_callback_call(o, "viewport,changed", 0);
+ }
+ 
+-void ewk_view_viewport_attributes_get(Evas_Object *o, float *w, float *h, float *init_scale, float *max_scale, float *min_scale, float *device_pixel_ratio, Eina_Bool *user_scalable)
++void ewk_view_viewport_attributes_get(const Evas_Object *o, float *w, float *h, float *init_scale, float *max_scale, float *min_scale, float *device_pixel_ratio, Eina_Bool *user_scalable)
+ {
+     WebCore::ViewportAttributes attributes = _ewk_view_viewport_attributes_compute(o);
+ 
+@@ -3441,7 +3441,7 @@ Eina_Bool ewk_view_zoom_range_set(Evas_Object *o, float min_scale, float max_sca
+     return EINA_TRUE;
+ }
+ 
+-float ewk_view_zoom_range_min_get(Evas_Object *o)
++float ewk_view_zoom_range_min_get(const Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, -1.0);
+     EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, -1.0);
+@@ -3449,7 +3449,7 @@ float ewk_view_zoom_range_min_get(Evas_Object *o)
+     return priv->settings.zoom_range.min_scale;
+ }
+ 
+-float ewk_view_zoom_range_max_get(Evas_Object *o)
++float ewk_view_zoom_range_max_get(const Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, -1.0);
+     EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, -1.0);
+@@ -3467,7 +3467,7 @@ Eina_Bool ewk_view_user_scalable_set(Evas_Object *o, Eina_Bool user_scalable)
+     return EINA_TRUE;
+ }
+ 
+-Eina_Bool ewk_view_user_scalable_get(Evas_Object *o)
++Eina_Bool ewk_view_user_scalable_get(const Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, EINA_FALSE);
+     EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, EINA_FALSE);
+@@ -3475,7 +3475,7 @@ Eina_Bool ewk_view_user_scalable_get(Evas_Object *o)
+     return priv->settings.zoom_range.user_scalable;
+ }
+ 
+-float ewk_view_device_pixel_ratio_get(Evas_Object *o)
++float ewk_view_device_pixel_ratio_get(const Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(o, sd, -1.0);
+     EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv, -1.0);
+@@ -3566,7 +3566,7 @@ void ewk_view_contents_size_changed(Evas_Object *o, int w, int h)
+  *
+  * @return page size.
+  */
+-WebCore::FloatRect ewk_view_page_rect_get(Evas_Object *o)
++WebCore::FloatRect ewk_view_page_rect_get(const Evas_Object *o)
+ {
+     EWK_VIEW_SD_GET(o, sd);
+     EWK_VIEW_PRIV_GET(sd, priv);
+@@ -3620,7 +3620,7 @@ Eina_Bool ewk_view_mode_set(Evas_Object *o, Ewk_View_Mode view_mode)
+     return EINA_TRUE;
+ }
+ 
+-Ewk_View_Mode ewk_view_mode_get(Evas_Object *o)
++Ewk_View_Mode ewk_view_mode_get(const Evas_Object *o)
+ {
+     Ewk_View_Mode mode = EWK_VIEW_MODE_WINDOWED;
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_view.h b/Source/WebKit/efl/ewk/ewk_view.h
+index 8c2baca..ac963a9 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.h
++++ b/Source/WebKit/efl/ewk/ewk_view.h
+@@ -543,7 +543,7 @@ EAPI void         ewk_view_fixed_layout_size_set(Evas_Object *o, Evas_Coord w, E
+  * @param h the pointer to store fixed height, returns @c 0 on failure or if there is no
+  *        fixed layout in use
+  */
+-EAPI void         ewk_view_fixed_layout_size_get(Evas_Object *o, Evas_Coord *w, Evas_Coord *h);
++EAPI void         ewk_view_fixed_layout_size_get(const Evas_Object *o, Evas_Coord *w, Evas_Coord *h);
+ 
+ /**
+  * Sets the theme path that will be used by this view.
+@@ -566,7 +566,7 @@ EAPI void         ewk_view_theme_set(Evas_Object *o, const char *path);
+  *
+  * @return the theme path, may be @c 0 if not set
+  */
+-EAPI const char  *ewk_view_theme_get(Evas_Object *o);
++EAPI const char  *ewk_view_theme_get(const Evas_Object *o);
+ 
+ /**
+  * Gets the object that represents the main frame.
+@@ -1225,7 +1225,7 @@ EAPI Eina_Bool    ewk_view_disable_render(const Evas_Object *o);
+  *
+  * @return the input method hints as @a Ewk_Imh bits-field
+  */
+-EAPI unsigned int ewk_view_imh_get(Evas_Object *o);
++EAPI unsigned int ewk_view_imh_get(const Evas_Object *o);
+ 
+ /**
+  * Gets the user agent string.
+@@ -1748,7 +1748,7 @@ EAPI Eina_Bool    ewk_view_setting_font_sans_serif_set(Evas_Object *o, const cha
+  * @return @c EINA_TRUE if spatial navigation is enabled,
+  *         @c EINA_FALSE if not or on failure
+  */
+-EAPI Eina_Bool    ewk_view_setting_spatial_navigation_get(Evas_Object *o);
++EAPI Eina_Bool    ewk_view_setting_spatial_navigation_get(const Evas_Object *o);
+ 
+ /**
+  * Enables/disables the spatial navigation feature.
+@@ -1769,7 +1769,7 @@ EAPI Eina_Bool    ewk_view_setting_spatial_navigation_set(Evas_Object *o, Eina_B
+  * @return @c EINA_TRUE if local storage is enabled,
+  *         @c EINA_FALSE if not or on failure
+  */
+-EAPI Eina_Bool    ewk_view_setting_local_storage_get(Evas_Object *o);
++EAPI Eina_Bool    ewk_view_setting_local_storage_get(const Evas_Object *o);
+ 
+ /**
+  * Enables/disable the local storage feature of HTML5.
+@@ -1810,7 +1810,7 @@ EAPI Eina_Bool    ewk_view_setting_local_storage_database_path_set(Evas_Object *
+  * @return @c EINA_TRUE if page cache is enabled,
+  *         @c EINA_FALSE if not or on failure
+  */
+-EAPI Eina_Bool    ewk_view_setting_page_cache_get(Evas_Object *o);
++EAPI Eina_Bool    ewk_view_setting_page_cache_get(const Evas_Object *o);
+ 
+ /**
+  * Enables/disables the page cache feature.
+@@ -1831,7 +1831,7 @@ EAPI Eina_Bool    ewk_view_setting_page_cache_set(Evas_Object *o, Eina_Bool enab
+  * @return @c EINA_TRUE if the encoding feature is enabled,
+  *         @c EINA_FALSE if not or on failure
+  */
+-EAPI Eina_Bool    ewk_view_setting_encoding_detector_get(Evas_Object *o);
++EAPI Eina_Bool    ewk_view_setting_encoding_detector_get(const Evas_Object *o);
+ 
+ /**
+  * Enables/disables the encoding detector.
+@@ -1855,7 +1855,7 @@ EAPI Eina_Bool    ewk_view_setting_encoding_detector_set(Evas_Object *o, Eina_Bo
+  * @return @c EINA_TRUE if developer extensions are enabled, @c EINA_FALSE
+  *         otherwise
+  */
+-EAPI Eina_Bool    ewk_view_setting_enable_developer_extras_get(Evas_Object *o);
++EAPI Eina_Bool    ewk_view_setting_enable_developer_extras_get(const Evas_Object *o);
+ 
+ /**
+  * Enables/disables developer extensions.
+@@ -2091,7 +2091,7 @@ EAPI Eina_Bool ewk_view_paint_contents(Ewk_View_Private_Data *priv, cairo_t *cr,
+  * @param device_pixel_ratio the pointer to store the device pixel ratio value
+  * @param user_scalable the pointer to store if user can scale viewport
+  */
+-EAPI void ewk_view_viewport_attributes_get(Evas_Object *o, float *w, float *h, float *init_scale, float *max_scale, float *min_scale, float *device_pixel_ratio , Eina_Bool *user_scalable);
++EAPI void ewk_view_viewport_attributes_get(const Evas_Object *o, float *w, float *h, float *init_scale, float *max_scale, float *min_scale, float *device_pixel_ratio , Eina_Bool *user_scalable);
+ 
+ /**
+  * Sets the zoom range.
+@@ -2112,7 +2112,7 @@ EAPI Eina_Bool ewk_view_zoom_range_set(Evas_Object *o, float min_scale, float ma
+  * @return the minimum value of the zoom range on success, or
+  *         @c -1 on failure
+  */
+-EAPI float ewk_view_zoom_range_min_get(Evas_Object *o);
++EAPI float ewk_view_zoom_range_min_get(const Evas_Object *o);
+ 
+ /**
+  * Gets the maximum value of the zoom range.
+@@ -2122,7 +2122,7 @@ EAPI float ewk_view_zoom_range_min_get(Evas_Object *o);
+  * @return the maximum value of the zoom range on success, or
+  *         @c -1.0 on failure
+  */
+-EAPI float ewk_view_zoom_range_max_get(Evas_Object *o);
++EAPI float ewk_view_zoom_range_max_get(const Evas_Object *o);
+ 
+ /**
+  * Enables/disables the zoom.
+@@ -2141,7 +2141,7 @@ EAPI Eina_Bool ewk_view_user_scalable_set(Evas_Object *o, Eina_Bool user_scalabl
+  *
+  * @return @c EINA_TRUE if the zoom is enabled, @c EINA_FALSE if not or on failure
+  */
+-EAPI Eina_Bool ewk_view_user_scalable_get(Evas_Object *o);
++EAPI Eina_Bool ewk_view_user_scalable_get(const Evas_Object *o);
+ 
+ /**
+  * Gets the device pixel ratio value.
+@@ -2150,7 +2150,7 @@ EAPI Eina_Bool ewk_view_user_scalable_get(Evas_Object *o);
+  *
+  * @return the device pixel ratio value on success or @c -1.0 on failure
+  */
+-EAPI float ewk_view_device_pixel_ratio_get(Evas_Object *o);
++EAPI float ewk_view_device_pixel_ratio_get(const Evas_Object *o);
+ 
+ /**
+  * Sets the view mode.
+@@ -2174,7 +2174,7 @@ EAPI Eina_Bool ewk_view_mode_set(Evas_Object *o, Ewk_View_Mode view_mode);
+  *
+  * @see ewk_view_mode_set()
+  */
+-EAPI Ewk_View_Mode ewk_view_mode_get(Evas_Object *o);
++EAPI Ewk_View_Mode ewk_view_mode_get(const Evas_Object *o);
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/Source/WebKit/efl/ewk/ewk_window_features.cpp b/Source/WebKit/efl/ewk/ewk_window_features.cpp
+index 62f7de8..69d52f9 100644
+--- a/Source/WebKit/efl/ewk/ewk_window_features.cpp
++++ b/Source/WebKit/efl/ewk/ewk_window_features.cpp
+@@ -54,7 +54,7 @@ void ewk_window_features_ref(Ewk_Window_Features *window_features)
+     window_features->__ref++;
+ }
+ 
+-void ewk_window_features_bool_property_get(Ewk_Window_Features *window_features, Eina_Bool *toolbar_visible, Eina_Bool *statusbar_visible, Eina_Bool *scrollbars_visible, Eina_Bool *menubar_visible, Eina_Bool *locationbar_visible, Eina_Bool *fullscreen)
++void ewk_window_features_bool_property_get(const Ewk_Window_Features *window_features, Eina_Bool *toolbar_visible, Eina_Bool *statusbar_visible, Eina_Bool *scrollbars_visible, Eina_Bool *menubar_visible, Eina_Bool *locationbar_visible, Eina_Bool *fullscreen)
+ {
+     EINA_SAFETY_ON_NULL_RETURN(window_features);
+     EINA_SAFETY_ON_NULL_RETURN(window_features->core);
+@@ -78,7 +78,7 @@ void ewk_window_features_bool_property_get(Ewk_Window_Features *window_features,
+         *fullscreen = window_features->core->fullscreen;
+ }
+ 
+-void ewk_window_features_int_property_get(Ewk_Window_Features *window_features, int *x, int *y, int *w, int *h)
++void ewk_window_features_int_property_get(const Ewk_Window_Features *window_features, int *x, int *y, int *w, int *h)
+ {
+     EINA_SAFETY_ON_NULL_RETURN(window_features);
+     EINA_SAFETY_ON_NULL_RETURN(window_features->core);
+diff --git a/Source/WebKit/efl/ewk/ewk_window_features.h b/Source/WebKit/efl/ewk/ewk_window_features.h
+index f29c81a..a901395 100644
+--- a/Source/WebKit/efl/ewk/ewk_window_features.h
++++ b/Source/WebKit/efl/ewk/ewk_window_features.h
+@@ -67,7 +67,7 @@ EAPI void         ewk_window_features_ref(Ewk_Window_Features *window_features);
+  *
+  * @see ewk_window_features_int_property_get
+  */
+-EAPI void         ewk_window_features_bool_property_get(Ewk_Window_Features *window_features, Eina_Bool *toolbar_visible, Eina_Bool *statusbar_visible, Eina_Bool *scrollbars_visible, Eina_Bool *menubar_visible, Eina_Bool *locationbar_visible, Eina_Bool *fullscreen);
++EAPI void         ewk_window_features_bool_property_get(const Ewk_Window_Features *window_features, Eina_Bool *toolbar_visible, Eina_Bool *statusbar_visible, Eina_Bool *scrollbars_visible, Eina_Bool *menubar_visible, Eina_Bool *locationbar_visible, Eina_Bool *fullscreen);
+ 
+ /**
+  * Gets int properties of an Ewk_Window_Features.
+@@ -86,7 +86,7 @@ EAPI void         ewk_window_features_bool_property_get(Ewk_Window_Features *win
+  *
+  * @see ewk_window_features_bool_property_get
+  */
+-EAPI void         ewk_window_features_int_property_get(Ewk_Window_Features *window_features, int *x, int *y, int *w, int *h);
++EAPI void         ewk_window_features_int_property_get(const Ewk_Window_Features *window_features, int *x, int *y, int *w, int *h);
+ 
+ #ifdef __cplusplus
+ }

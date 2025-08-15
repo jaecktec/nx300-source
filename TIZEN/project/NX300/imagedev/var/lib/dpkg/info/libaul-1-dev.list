@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/include
+/usr/include/aul
+/usr/include/aul/aul.h
+/usr/include/aul/SLP_AUL_PG.h
+/usr/include/aul/aul_service.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libaul-1-dev
+/usr/share/doc/libaul-1-dev/changelog.gz
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/aul.pc

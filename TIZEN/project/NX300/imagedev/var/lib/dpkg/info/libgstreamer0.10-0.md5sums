@@ -1,0 +1,10 @@
+ce4ac262627181246bfe3d624afdbf94  usr/lib/gstreamer-0.10/libgstcoreelements.so
+6b7ce719d23ff2e16116049d75bc518b  usr/lib/gstreamer-0.10/libgstcoreindexers.so
+88710fd0859bf7e509c67ae77fe542a4  usr/lib/libgstbase-0.10.so.0.29.0
+e8ce74414782fc168ac040e38f8ceccc  usr/lib/libgstcheck-0.10.so.0.29.0
+0aa5053a4a91641eebe4a84510786b0d  usr/lib/libgstcontroller-0.10.so.0.29.0
+9824538f823b35322eec4be7b4ef2044  usr/lib/libgstdataprotocol-0.10.so.0.29.0
+10afb94ea9977fd783e7d88e15874a21  usr/lib/libgstnet-0.10.so.0.29.0
+a1172ca90113a999280443ff1696c8bf  usr/lib/libgstreamer-0.10.so.0.29.0
+f9a93a7e4efe69ca663965a8e128153b  usr/share/doc/libgstreamer0.10-0/changelog.Debian.gz
+58afe71a3df11ad72a42613606ecd6a7  usr/share/doc/libgstreamer0.10-0/copyright

@@ -1,0 +1,6 @@
+
+APT::Get::AllowUnauthenticated true;
+APT::Install-Recommends false;
+APT::Get::Show-Versions true;
+Acquire::http::No-Cache true;
+Acquire::http::BrokenProxy true;

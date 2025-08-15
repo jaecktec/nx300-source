@@ -1,0 +1,11 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: edbus
+Description: DBus convenience library
+Requires.private: ecore >= 1.2.0 eina >= 1.2.0 dbus-1 >= 0.62
+Version: 1.2.0-beta
+Libs: -L${libdir} -ledbus -ldbus-1 -lpthread -lrt  
+Cflags: -I${includedir}/e_dbus-1 -I/usr/include/dbus-1.0 -I/usr/lib/dbus-1.0/include   

@@ -1,0 +1,6 @@
+# if your module, creates shared libraries
+usr/sbin/wpa_cli
+usr/sbin/wpa_passphrase
+usr/sbin/wpa_supplicant
+usr/share/dbus-1/services/fi.w1.wpa_supplicant1.service
+usr/etc/dbus-1/system.d/wpa_supplicant.conf

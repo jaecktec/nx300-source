@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libtiffxx0c2
+/usr/share/doc/libtiffxx0c2/changelog.gz
+/usr/share/doc/libtiffxx0c2/copyright
+/usr/share/doc/libtiffxx0c2/TODO
+/usr/share/doc/libtiffxx0c2/buildinfo.gz
+/usr/share/doc/libtiffxx0c2/README
+/usr/share/doc/libtiffxx0c2/changelog.Debian.gz
+/usr/share/lintian
+/usr/share/lintian/overrides
+/usr/share/lintian/overrides/libtiffxx0c2
+/usr/lib
+/usr/lib/libtiffxx.so.0.0.7
+/usr/lib/libtiffxx.so.0

@@ -1,0 +1,7 @@
+alsa-scenario-scn (1.0.18) unstable; urgency=low
+
+  * Initial release.
+  * Git: 165.213.180.234:/git/kernel/alsa-scenario-scn-data-0
+  * Tag: alsa-scenario-scn_1.0.18
+
+ -- Chanwoo Choi <cw00.choi@samsung.com>  Tue, 30 Nov 2010 09:47:13 +0900

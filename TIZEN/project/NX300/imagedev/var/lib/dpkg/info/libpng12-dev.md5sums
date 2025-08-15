@@ -1,0 +1,14 @@
+dd6f5bb9f01d6024a9a6e622af55e885  usr/bin/libpng12-config
+96735b679fdd23ac9bbafc1d45554ddf  usr/include/libpng12/png.h
+f1481beb4d21e9b7cfc734e306b0ebc6  usr/include/libpng12/pngconf.h
+04c88e2e31e8f1c841d5fd58b572b3a4  usr/lib/libpng12.a
+d6f4d180a58e542e8da9559efb017108  usr/lib/pkgconfig/libpng12.pc
+2b619fc692fe94fd8e02ce90b886a900  usr/share/doc/libpng12-dev/changelog.Debian.gz
+80b44c8cb610ccf8e827b028d064140f  usr/share/doc/libpng12-dev/changelog.gz
+3cf0b6cc5304828a927b3cb62a46204d  usr/share/doc/libpng12-dev/copyright
+5b609d09fdb2e93dc09224c2fa6d7b06  usr/share/doc/libpng12-dev/examples/example.c.gz
+3e80ef159bc3618b9ede1fdab7d3c39b  usr/share/doc/libpng12-dev/examples/pngtest.c.gz
+6debbb6e22cfb2d2db6ae33fbf7eed79  usr/share/doc/libpng12-dev/examples/pngtest.png
+a341c0e2680be61ade3047c44e1dd061  usr/share/man/man1/libpng12-config.1.gz
+3022aae887882219369e7c482d6c252c  usr/share/man/man3/libpng.3.gz
+45fc4da3cfb1a8aa30fa2c04f262dd22  usr/share/man/man5/png.5.gz

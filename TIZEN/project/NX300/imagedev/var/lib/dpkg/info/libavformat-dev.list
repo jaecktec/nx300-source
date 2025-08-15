@@ -1,0 +1,15 @@
+/.
+/usr
+/usr/include
+/usr/include/libavformat
+/usr/include/libavformat/avio.h
+/usr/include/libavformat/avformat.h
+/usr/include/libavformat/version.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libavformat-dev
+/usr/share/doc/libavformat-dev/copyright
+/usr/share/doc/libavformat-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libavformat.pc

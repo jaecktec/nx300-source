@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libwifi-wolf-client.pc
+/usr/include
+/usr/include/wolf
+/usr/include/wolf/ath_production_handler.h
+/usr/include/wolf/WM_Command.h
+/usr/include/wolf/WM_Wifi_Operation.h
+/usr/include/wolf/wolf_config.h
+/usr/include/wolf/reg_domain_table.h
+/usr/include/wolf/ath6k_config.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libwifi-wolf-client-dev
+/usr/share/doc/libwifi-wolf-client-dev/changelog.gz

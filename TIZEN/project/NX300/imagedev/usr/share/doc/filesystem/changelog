@@ -1,0 +1,139 @@
+filesystem (0.0.25) unstable; urgency=low
+
+  * Handling corrupted folder
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Monday, 29 April 2013 14:01:13 +0900
+
+filesystem (0.0.24) unstable; urgency=low
+
+  * Handling corrupted file-system.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Tuesday, 19 March 2013 14:01:13 +0900
+
+filesystem (0.0.23) unstable; urgency=low
+
+  * Handling direct unsupported media.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Friday, 01 Feb 2013 14:01:13 +0900
+
+filesystem (0.0.22) unstable; urgency=low
+
+  * Sudden card remove handling.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Wednesday, 28 Nov 2012 14:01:13 +0900
+
+filesystem (0.0.21) unstable; urgency=low
+
+  * Cache use disabling.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Friday, 23 Nov 2012 14:01:13 +0900
+
+filesystem (0.0.20) unstable; urgency=low
+
+  * Attribute support.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Mon, 15 Oct 2012 14:01:13 +0900
+
+filesystem (0.0.19) unstable; urgency=low
+
+  * Clean up.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Fri, 05 Oct 2012 14:01:13 +0900
+
+filesystem (0.0.18) unstable; urgency=low
+
+  * Includes for Application layer.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Fri, 28 Sept 2012 14:01:13 +0900
+
+filesystem (0.0.17) unstable; urgency=low
+
+  * API for file combine/divide & cluster insert/delete.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Tues, 18 Sept 2012 14:01:13 +0900
+
+filesystem (0.0.16) unstable; urgency=low
+
+  * Kernel related update.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Tues, 18 Sept 2012 14:01:13 +0900
+
+filesystem (0.0.15) unstable; urgency=low
+
+  * Modified for supporting kernel 3.5.0 and 2.6.39.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Mon, 27 August 2012 14:01:13 +0900
+
+filesystem (0.0.14) unstable; urgency=low
+
+  * GPL issue fix.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Thurs, 23 August 2012 14:01:13 +0900
+
+filesystem (0.0.12) unstable; urgency=low
+
+  * add tmpfs mount for /var/xxx except for /var/lib.
+
+ -- Hyeog Man Kwon <hman.kwon@samsung.com>  Mon, 13 Aug 2012 16:28:12 +0900
+
+filesystem (0.0.11) unstable; urgency=low
+
+  * build again due to kernel is updated
+
+ -- Seungchul Jeon <sc.jun@samsung.com>  Wed, 18 Jul 2012 13:58:06 +0900
+
+filesystem (0.0.10) unstable; urgency=low
+
+  * Include source code.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Fri, 06 July 2012 14:01:13 +0900
+
+filesystem (0.0.9) unstable; urgency=low
+
+  * Include source code.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Fri, 06 July 2012 14:01:13 +0900
+
+filesystem (0.0.8) unstable; urgency=low
+
+  * Re-build to adapt new kernel configurations.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Thurs, 17 May 2012 14:01:13 +0900
+
+filesystem (0.0.7) unstable; urgency=low
+
+  * File System updated.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Thurs, 17 May 2012 14:01:13 +0900
+
+filesystem (0.0.6) unstable; urgency=low
+
+  * Temp rollback.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Wed, 02 May 2012 14:01:13 +0900
+
+filesystem (0.0.5) unstable; urgency=low
+
+  * Temp rollback.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Wed, 02 May 2012 14:01:13 +0900
+
+filesystem (0.0.4) unstable; urgency=low
+
+  * Update fstab.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Wed, 02 May 2012 14:01:13 +0900
+
+filesystem (0.0.2) unstable; urgency=low
+
+  * Add kernel objects.
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Thurs, 19 Apr 2012 14:01:13 +0900
+
+filesystem (0.0.1) unstable; urgency=low
+
+  * Initial release.
+  * Git : 10.220.206.88:/git/filesystem
+  * Tag : filesystem_0.0.1
+
+ -- Nandan Chaturbhuj <n.chaturbhuj@samsung.com>  Mon, 19 Mar 2012 14:01:13 +0900

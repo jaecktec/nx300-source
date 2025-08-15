@@ -1,0 +1,4 @@
+Name=di-camera-app-nx300
+Exec=/usr/bin/di-camera-app
+Icon=/usr/share/icons/icon_di-camera-app.png
+Type=Application

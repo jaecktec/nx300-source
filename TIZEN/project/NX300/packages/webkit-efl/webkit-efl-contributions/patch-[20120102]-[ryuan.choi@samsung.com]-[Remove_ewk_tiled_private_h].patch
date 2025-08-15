@@ -1,0 +1,152 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 6849537..a510465 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,19 @@
++2012-01-05  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [EFL] Remove ewk_tiled_private.h
++
++        Reviewed by NOBODY (OOPS!).
++
++        ewk_tiled_private.h is internal header file for ewk_tiled_XXX to log and
++        allocate memory.
++        But, the macros for allocation are not used since r96495 and the macros for
++        logging can be replaced to the one in ewk_logging.h
++
++        * ewk/ewk_tiled_backing_store.cpp:
++        * ewk/ewk_tiled_matrix.cpp:
++        * ewk/ewk_tiled_model.cpp:
++        * ewk/ewk_tiled_private.h: Removed.
++
+ 2012-01-05  KwangHyuk Kim  <hyuki.kim@samsung.com>
+ 
+         [EFL] Invalidation request for ewk_view can be discarded without rendering.
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
+index 25268b3..fd767a2 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
+@@ -21,8 +21,8 @@
+ #include "config.h"
+ #include "ewk_tiled_backing_store.h"
+ 
++#include "ewk_logging.h"
+ #include "ewk_tiled_matrix.h"
+-#include "ewk_tiled_private.h"
+ #include <Ecore.h>
+ #include <Eina.h>
+ #include <algorithm>
+@@ -111,7 +111,6 @@ struct _Ewk_Tiled_Backing_Store_Data {
+ };
+ 
+ static Evas_Smart_Class _parent_sc = EVAS_SMART_CLASS_INIT_NULL;
+-int _ewk_tiled_log_dom = -1;
+ 
+ #define PRIV_DATA_GET_OR_RETURN(obj, ptr, ...)                       \
+     Ewk_Tiled_Backing_Store_Data* ptr = static_cast<Ewk_Tiled_Backing_Store_Data*>(evas_object_smart_data_get(obj)); \
+@@ -1385,9 +1384,6 @@ Evas_Object* ewk_tiled_backing_store_add(Evas* canvas)
+ {
+     static Evas_Smart* smart = 0;
+ 
+-    if (_ewk_tiled_log_dom < 0)
+-        _ewk_tiled_log_dom = eina_log_domain_register("Ewk_Tiled_Backing_Store", 0);
+-
+     if (!smart) {
+         static Evas_Smart_Class sc =
+             EVAS_SMART_CLASS_INIT_NAME_VERSION("Ewk_Tiled_Backing_Store");
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+index 95e2319..1e4cfc4 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+@@ -22,8 +22,8 @@
+ #include "config.h"
+ #include "ewk_tiled_matrix.h"
+ 
++#include "ewk_logging.h"
+ #include "ewk_tiled_backing_store.h"
+-#include "ewk_tiled_private.h"
+ #include <Eina.h>
+ #include <errno.h>
+ #include <inttypes.h>
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_model.cpp b/Source/WebKit/efl/ewk/ewk_tiled_model.cpp
+index 0ef28b3..387b574 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_model.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_model.cpp
+@@ -22,8 +22,8 @@
+ #include "config.h"
+ #include "ewk_tiled_model.h"
+ 
++#include "ewk_logging.h"
+ #include "ewk_tiled_backing_store.h"
+-#include "ewk_tiled_private.h"
+ #include <Ecore_Evas.h>
+ #include <Eina.h>
+ #include <eina_safety_checks.h>
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_private.h b/Source/WebKit/efl/ewk/ewk_tiled_private.h
+deleted file mode 100644
+index 94896c4..0000000
+--- a/Source/WebKit/efl/ewk/ewk_tiled_private.h
++++ /dev/null
+@@ -1,62 +0,0 @@
+-/*
+-    Copyright (C) 2009-2010 Samsung Electronics
+-    Copyright (C) 2009-2010 ProFUSION embedded systems
+-
+-    This library is free software; you can redistribute it and/or
+-    modify it under the terms of the GNU Library General Public
+-    License as published by the Free Software Foundation; either
+-    version 2 of the License, or (at your option) any later version.
+-
+-    This library is distributed in the hope that it will be useful,
+-    but WITHOUT ANY WARRANTY; without even the implied warranty of
+-    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
+-    Library General Public License for more details.
+-
+-    You should have received a copy of the GNU Library General Public License
+-    along with this library; see the file COPYING.LIB.  If not, write to
+-    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
+-    Boston, MA 02110-1301, USA.
+-*/
+-
+-#ifndef ewk_tiled_private_h
+-#define ewk_tiled_private_h
+-
+-/* logging */
+-extern int _ewk_tiled_log_dom;
+-
+-#define CRITICAL(...) EINA_LOG_DOM_CRIT(_ewk_tiled_log_dom, __VA_ARGS__)
+-#define ERR(...) EINA_LOG_DOM_ERR(_ewk_tiled_log_dom, __VA_ARGS__)
+-#define WRN(...) EINA_LOG_DOM_WARN(_ewk_tiled_log_dom, __VA_ARGS__)
+-#define INF(...) EINA_LOG_DOM_INFO(_ewk_tiled_log_dom, __VA_ARGS__)
+-#define DBG(...) EINA_LOG_DOM_DBG(_ewk_tiled_log_dom, __VA_ARGS__)
+-#define OOM(op, size) CRITICAL("could not %s %zd bytes: %s", op, size, strerror(errno))
+-#define MALLOC_OR_OOM_RET(ptr, size, ...)       \
+-    do {                                        \
+-        ptr = malloc(size);                     \
+-        if (!ptr && (size) > 0) {               \
+-            OOM("malloc", (size));              \
+-            return __VA_ARGS__;                 \
+-        }                                       \
+-    } while (0)
+-
+-#define CALLOC_OR_OOM_RET(ptr, size, ...)       \
+-    do {                                        \
+-        ptr = calloc(1, size);                  \
+-        if (!ptr && (size) > 0) {               \
+-            OOM("calloc", (size));              \
+-            return __VA_ARGS__;                 \
+-        }                                       \
+-    } while (0)
+-
+-#define REALLOC_OR_OOM_RET(ptr, size, ...)      \
+-    do {                                        \
+-        void* __tmp_ptr;                        \
+-        __tmp_ptr = realloc(ptr, size);         \
+-        if (!__tmp_ptr && (size) > 0) {         \
+-            OOM("realloc", (size));             \
+-            return __VA_ARGS__;                 \
+-        }                                       \
+-        ptr = __tmp_ptr;                        \
+-    } while (0)
+-
+-#endif // ewk_tiled_private_h

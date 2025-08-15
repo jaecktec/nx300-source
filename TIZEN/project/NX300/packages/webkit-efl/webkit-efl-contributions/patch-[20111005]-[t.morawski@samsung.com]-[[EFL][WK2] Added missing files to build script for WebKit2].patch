@@ -1,0 +1,34 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 4fbc401..62833ef 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,14 @@
++2011-10-04  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL][WK2] Added missing files to build script for WebKit2
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Allows to build WebKit2 EFL Port
++
++        * CMakeListsEfl.txt:
++
+ 2011-10-03  Ryosuke Niwa  <rniwa@webkit.org>
+ 
+         Mac release build fix after r96561, and Leopard build fix after r96568.
+diff --git a/Source/WebCore/CMakeListsEfl.txt b/Source/WebCore/CMakeListsEfl.txt
+index 0f01795..9bc6e72 100644
+--- a/Source/WebCore/CMakeListsEfl.txt
++++ b/Source/WebCore/CMakeListsEfl.txt
+@@ -147,7 +147,9 @@ IF (WTF_USE_SOUP)
+   )
+   LIST(APPEND WebCore_SOURCES
+     platform/network/soup/CookieJarSoup.cpp
++    platform/network/soup/CredentialStorageSoup.cpp
+     platform/network/soup/GOwnPtrSoup.cpp
++    platform/network/soup/ProxyServerSoup.cpp
+     platform/network/soup/ResourceHandleSoup.cpp
+     platform/network/soup/ResourceRequestSoup.cpp
+     platform/network/soup/ResourceResponseSoup.cpp
+

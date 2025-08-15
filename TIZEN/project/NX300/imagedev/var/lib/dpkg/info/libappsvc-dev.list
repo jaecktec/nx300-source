@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/include
+/usr/include/appsvc
+/usr/include/appsvc/appsvc.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libappsvc-dev
+/usr/share/doc/libappsvc-dev/changelog.gz
+/usr/sbin
+/usr/bin
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/appsvc.pc

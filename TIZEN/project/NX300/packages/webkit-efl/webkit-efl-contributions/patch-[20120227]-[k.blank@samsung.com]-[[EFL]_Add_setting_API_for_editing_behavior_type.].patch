@@ -1,0 +1,256 @@
+diff --git a/LayoutTests/ChangeLog b/LayoutTests/ChangeLog
+index bce47e1..f577e7a 100644
+--- a/LayoutTests/ChangeLog
++++ b/LayoutTests/ChangeLog
+@@ -1,3 +1,14 @@
++2012-02-27  Kamil Blank  <k.blank@samsung.com>
++
++        [EFL] Add setting API for editing behavior type.
++        https://bugs.webkit.org/show_bug.cgi?id=XXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Enable tests connected with setEditingBehavior.
++
++        * platform/efl/Skipped:
++
+ 2012-02-08  Nikolas Zimmermann  <nzimmermann@rim.com>
+ 
+         SVGLoad event fires too early
+diff --git a/LayoutTests/platform/efl/Skipped b/LayoutTests/platform/efl/Skipped
+index 4004a09..2ea8ed1 100644
+--- a/LayoutTests/platform/efl/Skipped
++++ b/LayoutTests/platform/efl/Skipped
+@@ -199,6 +199,9 @@ fast/events/selectstart-prevent-selection-on-right-click.html
+ media/context-menu-actions.html
+ media/controls-right-click-on-timebar.html
+ 
++# EFL's EventSender does not implement backspace yet
++fast/events/backspace-navigates-back.html
++
+ # EFL's DRT needs to show modal dialogs
+ fast/events/show-modal-dialog-onblur-onfocus.html
+ fast/events/scroll-event-during-modal-dialog.html
+@@ -792,24 +795,6 @@ media/video-volume-slider.html
+ # EFL's LayoutTestController does not implement authenticateSession
+ http/tests/xmlhttprequest/cross-origin-authorization-with-embedder.html
+ 
+-# EFL's LayoutTestController does not implement setEditingBehavior
+-editing/execCommand/query-command-state.html
+-editing/execCommand/query-text-alignment.html
+-editing/execCommand/toggle-compound-styles.html
+-editing/selection/5195166-1.html
+-editing/selection/5354455-1.html
+-editing/selection/click-in-margins-inside-editable-div.html
+-editing/selection/click-in-padding-with-multiple-line-boxes.html
+-editing/selection/context-menu-text-selection.html
+-editing/selection/extend-after-mouse-selection.html
+-editing/selection/extend-selection-after-double-click.html
+-editing/selection/rtl-move-selection-right-left.html
+-editing/selection/shift-click.html
+-editing/style/iframe-onload-crash-mac.html
+-editing/style/iframe-onload-crash-unix.html
+-editing/style/iframe-onload-crash-win.html
+-fast/events/backspace-navigates-back.html
+-
+ # EFL's LayoutTestController does not implement abortModal
+ fast/events/show-modal-dialog-onblur-onfocus.html
+ fast/harness/show-modal-dialog.html
+@@ -1900,6 +1885,14 @@ compositing/tiling/crash-huge-layer.html
+ # BUG: causing infinite ecore errors
+ http/tests/websocket/tests/hixie76
+ 
++# BUG: selection issues
++editing/selection/5195166-1.html
++editing/selection/5354455-1.html
++editing/selection/context-menu-text-selection.html
++editing/selection/extend-after-mouse-selection.html
++editing/selection/rtl-move-selection-right-left.html
++editing/selection/shift-click.html
++
+ # Flaky tests (text diff mismatch)
+ http/tests/navigation/document-location-mouseover.html
+ http/tests/websocket/tests/hixie76/cross-origin.html
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 6a52fa2..3d586df 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,20 @@
++2012-02-27  Kamil Blank  <k.blank@samsung.com>
++
++        [EFL] Add setting API for editing behavior type.
++        https://bugs.webkit.org/show_bug.cgi?id=XXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Make it possible to set editing behavior type.
++
++        * WebCoreSupport/AssertMatchingEnums.cpp:
++        * ewk/ewk_view.cpp:
++        (_Ewk_View_Private_Data):
++        (_ewk_view_priv_new):
++        (ewk_view_setting_editing_behavior_type_set):
++        (ewk_view_setting_editing_behavior_type_get):
++        * ewk/ewk_view.h:
++
+ 2012-02-07  Krzysztof Czech  <k.czech@samsung.com>
+ 
+         [EFL] Add missing initialization of editable variable.
+diff --git a/Source/WebKit/efl/WebCoreSupport/AssertMatchingEnums.cpp b/Source/WebKit/efl/WebCoreSupport/AssertMatchingEnums.cpp
+index bff2fcd..83d4b93 100644
+--- a/Source/WebKit/efl/WebCoreSupport/AssertMatchingEnums.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/AssertMatchingEnums.cpp
+@@ -23,6 +23,7 @@
+ 
+ #include "config.h"
+ 
++#include "EditingBehaviorTypes.h"
+ #include "Page.h"
+ #include "VisibleSelection.h"
+ #include "ewk_frame.h"
+@@ -62,3 +63,7 @@ COMPILE_ASSERT_MATCHING_ENUM(EWK_VIEW_MODE_FLOATING, Page::ViewModeFloating);
+ COMPILE_ASSERT_MATCHING_ENUM(EWK_VIEW_MODE_FULLSCREEN, Page::ViewModeFullscreen);
+ COMPILE_ASSERT_MATCHING_ENUM(EWK_VIEW_MODE_MAXIMIZED, Page::ViewModeMaximized);
+ COMPILE_ASSERT_MATCHING_ENUM(EWK_VIEW_MODE_MINIMIZED, Page::ViewModeMinimized);
++
++COMPILE_ASSERT_MATCHING_ENUM(EWK_EDITING_BEHAVIOR_MAC, EditingMacBehavior);
++COMPILE_ASSERT_MATCHING_ENUM(EWK_EDITING_BEHAVIOR_WIN, EditingWindowsBehavior);
++COMPILE_ASSERT_MATCHING_ENUM(EWK_EDITING_BEHAVIOR_UNIX, EditingUnixBehavior);
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 9789c1c..223165b 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -29,6 +29,7 @@
+ #include "ContextMenuController.h"
+ #include "DocumentLoader.h"
+ #include "DragClientEfl.h"
++#include "EditingBehaviorTypes.h"
+ #include "EditorClientEfl.h"
+ #include "EflScreenUtilities.h"
+ #include "EventHandler.h"
+@@ -194,6 +195,7 @@ struct _Ewk_View_Private_Data {
+         } zoomRange;
+         float devicePixelRatio;
+         double domTimerInterval;
++        Ewk_Editing_Behavior_Type editingBehaviorType;
+     } settings;
+     struct {
+         struct {
+@@ -702,6 +704,8 @@ static Ewk_View_Private_Data* _ewk_view_priv_new(Ewk_View_Smart_Data* smartData)
+ 
+     priv->settings.domTimerInterval = priv->pageSettings->defaultMinDOMTimerInterval();
+ 
++    priv->settings.editingBehaviorType = static_cast<Ewk_Editing_Behavior_Type>(priv->pageSettings->editingBehaviorType());
++
+     priv->mainFrame = _ewk_view_core_frame_new(smartData, priv, 0).get();
+     if (!priv->mainFrame) {
+         CRITICAL("Could not create main frame.");
+@@ -2437,6 +2441,26 @@ double ewk_view_setting_minimum_timer_interval_get(const Evas_Object* ewkView)
+     return priv->settings.domTimerInterval;
+ }
+ 
++Eina_Bool ewk_view_setting_editing_behavior_type_set(Evas_Object* ewkView, Ewk_Editing_Behavior_Type editingBehaviorType)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData, false);
++    EWK_VIEW_PRIV_GET_OR_RETURN(smartData, priv, false);
++    if (editingBehaviorType == EWK_EDITING_BEHAVIOR_ERROR)
++        return false;
++    if (priv->settings.editingBehaviorType != editingBehaviorType) {
++        priv->pageSettings->setEditingBehaviorType(static_cast<WebCore::EditingBehaviorType>(editingBehaviorType));
++        priv->settings.editingBehaviorType = editingBehaviorType;
++    }
++    return true;
++}
++
++Ewk_Editing_Behavior_Type ewk_view_setting_editing_behavior_type_get(const Evas_Object* ewkView)
++{
++    EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData, EWK_EDITING_BEHAVIOR_ERROR);
++    EWK_VIEW_PRIV_GET_OR_RETURN(smartData, priv, EWK_EDITING_BEHAVIOR_ERROR);
++    return priv->settings.editingBehaviorType;
++}
++
+ Ewk_View_Smart_Data* ewk_view_smart_data_get(const Evas_Object* ewkView)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData, 0);
+diff --git a/Source/WebKit/efl/ewk/ewk_view.h b/Source/WebKit/efl/ewk/ewk_view.h
+index d3474a6..6c2f8d8 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.h
++++ b/Source/WebKit/efl/ewk/ewk_view.h
+@@ -1938,6 +1938,35 @@ EAPI Eina_Bool    ewk_view_setting_minimum_timer_interval_set(Evas_Object *o, do
+  */
+ EAPI double       ewk_view_setting_minimum_timer_interval_get(const Evas_Object *o);
+ 
++/// Contains editing behavior types.
++enum _Ewk_Editing_Behavior_Type {
++    EWK_EDITING_BEHAVIOR_ERROR = -1,
++    EWK_EDITING_BEHAVIOR_MAC,
++    EWK_EDITING_BEHAVIOR_WIN,
++    EWK_EDITING_BEHAVIOR_UNIX
++};
++/// Creates a type name for @a _Ewk_Editing_Behavior_Type.
++typedef enum _Ewk_Editing_Behavior_Type Ewk_Editing_Behavior_Type;
++
++/**
++ * Sets editing behavior type.
++ *
++ * @param o view object to set editing behavior type
++ * @param type editing behavior type to be set
++ *
++ * @return @c EINA_TRUE on success or @c EINA_FALSE on failure
++ */
++EAPI Eina_Bool    ewk_view_setting_editing_behavior_type_set(Evas_Object *o, Ewk_Editing_Behavior_Type type);
++
++/**
++ * Gets editing behavior type.
++ *
++ * @param o view object to get editing behavior type
++ *
++ * @return editing behavior type or @c EWK_EDITING_BEHAVIOR_ERROR on failure
++ */
++EAPI Ewk_Editing_Behavior_Type ewk_view_setting_editing_behavior_type_get(const Evas_Object *o);
++
+ /**
+  * Gets the internal data of @a o.
+  *
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index 3fabc6e..1598e8d 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,15 @@
++2012-02-27  Kamil Blank  <k.blank@samsung.com>
++
++        [EFL] Add setting API for editing behavior type.
++        https://bugs.webkit.org/show_bug.cgi?id=XXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Implementation of setEditingBehavior.
++
++        * DumpRenderTree/efl/LayoutTestControllerEfl.cpp:
++        (LayoutTestController::setEditingBehavior):
++
+ 2012-02-07  Ryosuke Niwa  <rniwa@webkit.org>
+ 
+         run-perf-tests doesn't recognize paths that start with PerformanceTests
+diff --git a/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp b/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp
+index 66594f7..6467363 100644
+--- a/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp
++++ b/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp
+@@ -719,9 +719,14 @@ void LayoutTestController::authenticateSession(JSStringRef, JSStringRef, JSStrin
+     notImplemented();
+ }
+ 
+-void LayoutTestController::setEditingBehavior(const char*)
+-{
+-    notImplemented();
++void LayoutTestController::setEditingBehavior(const char* editingBehavior)
++{
++    if (!strcmp(editingBehavior, "win"))
++        ewk_view_setting_editing_behavior_type_set(browser->mainView(), EWK_EDITING_BEHAVIOR_WIN);
++    else if (!strcmp(editingBehavior, "mac"))
++        ewk_view_setting_editing_behavior_type_set(browser->mainView(), EWK_EDITING_BEHAVIOR_MAC);
++    else if (!strcmp(editingBehavior, "unix"))
++        ewk_view_setting_editing_behavior_type_set(browser->mainView(), EWK_EDITING_BEHAVIOR_UNIX);
+ }
+ 
+ void LayoutTestController::abortModal()

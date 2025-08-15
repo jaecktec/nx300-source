@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/bin
+/usr/bin/rtc_s
+/usr/bin/dtree
+/usr/bin/st
+/usr/share
+/usr/share/doc
+/usr/share/doc/slp-shell-command
+/usr/share/doc/slp-shell-command/changelog
+/usr/lib
+/usr/lib/libslp-shell-command.so
+/usr/scripts
+/usr/scripts/capture.sh
+/usr/scripts/smart_and_wifi.sh
+/usr/scripts/record_play.sh
+/usr/scripts/dial_change.sh

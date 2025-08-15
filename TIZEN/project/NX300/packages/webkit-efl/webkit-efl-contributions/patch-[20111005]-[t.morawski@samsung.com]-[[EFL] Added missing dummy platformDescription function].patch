@@ -1,0 +1,55 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 4fbc401..3e7a3cd 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,14 @@
++2011-10-04  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Added missing dummy platformDescription function
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Added dummy platformDescription function and fixed headers order.
++
++        * platform/efl/ContextMenuEfl.cpp:
++        (WebCore::ContextMenu::platformDescription):
++
+ 2011-10-03  Ryosuke Niwa  <rniwa@webkit.org>
+ 
+         Mac release build fix after r96561, and Leopard build fix after r96568.
+diff --git a/Source/WebCore/platform/efl/ContextMenuEfl.cpp b/Source/WebCore/platform/efl/ContextMenuEfl.cpp
+index 45d1758..d431978 100644
+--- a/Source/WebCore/platform/efl/ContextMenuEfl.cpp
++++ b/Source/WebCore/platform/efl/ContextMenuEfl.cpp
+@@ -20,9 +20,11 @@
+  */
+ 
+ #include "config.h"
++
+ #include "ContextMenu.h"
+ 
+ #include "NotImplemented.h"
++#include "PlatformMenuDescription.h"
+ 
+ namespace WebCore {
+ 
+@@ -47,11 +49,18 @@ void* ContextMenu::nativeMenu() const
+ {
+     return createNativeMenuFromItems(m_items);
+ }
++
+ #else
+ ContextMenu::ContextMenu()
+ {
+     notImplemented();
+ }
++
++PlatformMenuDescription ContextMenu::platformDescription() const
++{
++    notImplemented();
++    return 0;
++}
+ #endif
+ 
+ }

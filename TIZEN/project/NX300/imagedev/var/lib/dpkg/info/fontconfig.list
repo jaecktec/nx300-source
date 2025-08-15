@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/fontconfig
+/usr/share/doc/fontconfig/copyright
+/usr/share/doc/fontconfig/README.gz
+/usr/share/doc/fontconfig/changelog.Debian.gz
+/usr/sbin
+/usr/bin
+/usr/bin/fc-match
+/usr/bin/fc-cat
+/usr/bin/fc-list
+/usr/bin/fc-cache

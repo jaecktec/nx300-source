@@ -1,0 +1,57 @@
+'Enable Codec':1:1
+'DACMAIN SRC':1:0
+'DACVOICE SRC':1:0
+'DIGITAL MIXER Dir0 Switch':1:0
+'DIR#0 ATT Switch':2:0,0
+'DIR#0 Switch':2:0,0
+'DIGITAL MIXER Dir1 Switch':1:0
+'DIR#1 ATT Switch':2:0,0
+'DIR#1 Switch':2:0,0
+'Voice Playback Switch':2:0,0
+'Master Playback Switch':2:0,0
+'DAC Playback Switch':2:0,0
+'SPL MIXER Dac Switch':1:0
+'SPR MIXER Dac Switch':1:0
+'SPL MIXER Line Switch':1:0
+'SPR MIXER Line Switch':1:0
+'Speaker Playback Switch':2:0,0
+'SPL DAC MIXMODE':1:0
+'SPR DAC MIXMODE':1:0
+'SPL LINE MIXMODE':1:0
+'SPR LINE MIXMODE':1:0
+'HPL MIXER Dac Switch':1:0
+'HPR MIXER DacR Switch':1:0
+'HPL LINE MIXMODE':1:0
+'HPL MIXER Line Switch':1:0
+'HPR MIXER LineR Switch':1:0
+'Headphone Playback Switch':2:0,0
+'RC MIXER DacL Switch':1:0
+'RC MIXER DacR Switch':1:0
+'Receiver Playback Switch':1:0
+'DIGITAL MIXER Adc Switch':1:0
+'ADC PDM SEL':1:0
+'AD ATT Switch':2:0,0
+'AD Analog Switch':2:0,0
+'AD Digital Switch':2:0,0
+'AE SRC':1:0
+'AENG6 Switch':2:0,0
+'MB1 Switch':1:0
+'ADCL MIXER Mic1 Switch':1:0
+'ADCR MIXER Mic1 Switch':1:0
+'MB2 Switch':1:0
+'ADCL MIXER Mic2 Switch':1:0
+'ADCR MIXER Mic2 Switch':1:0
+'MB3 Switch':1:0
+'ADCL MIXER Mic3 Switch':1:0
+'ADCR MIXER Mic3 Switch':1:0
+'ADCL MIXER Line Switch':1:0
+'ADCR MIXER Line Switch':1:0
+'DIT0 SRC':1:0
+'DIT#0 Capture Switch':2:0,0
+'DIT1 SRC':1:0
+'DIT#1 Capture Switch':2:0,0
+'Line 1 Playback Switch':2:0,0
+'Line 2 Playback Switch':2:0,0
+'Line Bypass Playback Switch':2:,0,0
+'Enable on Suspend':1:0
+'Disable Codec':1:1

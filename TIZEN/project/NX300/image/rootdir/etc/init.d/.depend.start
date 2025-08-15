@@ -1,0 +1,6 @@
+TARGETS = killprocs bootlogs single rmnologin rc.local stop-bootlogd
+INTERACTIVE =
+single: killprocs bootlogs
+rmnologin: bootlogs
+rc.local: bootlogs
+stop-bootlogd: bootlogs

@@ -1,0 +1,8 @@
+ebf63344837a0af83bbc96fd9778752f  usr/bin/gpg-error
+106a3489155d8183ef6ffde631d098af  usr/bin/gpg-error-config
+7f6213f2e16968b0338a22e27de40caa  usr/include/gpg-error.h
+d6d6a0e76faadcde93497269d312547f  usr/lib/libgpg-error.a
+fedcacc8ba7d2b77dcd6e02f5a31ffb3  usr/lib/libgpg-error.la
+674c61c0cf66c6d0948be39c8a437c7f  usr/share/doc/libgpg-error-dev/NEWS.gz
+1d5c24ee9d78cc011a0c39cc1d874c4c  usr/share/doc/libgpg-error-dev/README
+e9c442b82583ccaaf529c0e03fa05537  usr/share/doc/libgpg-error-dev/changelog.Debian.gz

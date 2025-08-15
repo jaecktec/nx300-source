@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libascenario-dbg
+/usr/share/doc/libascenario-dbg/copyright
+/usr/share/doc/libascenario-dbg/changelog.Debian.gz
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libascenario-0.2.so.0.0.0

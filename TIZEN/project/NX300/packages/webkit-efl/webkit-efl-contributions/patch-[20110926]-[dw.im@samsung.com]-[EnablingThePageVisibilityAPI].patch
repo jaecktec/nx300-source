@@ -1,0 +1,131 @@
+diff --git a/ChangeLog b/ChangeLog
+index cda6580..ebd8d9a 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,16 @@
++2011-09-26  Dongwoo Im  <dw.im@samsung.com>
++
++        [EFL] Enabling the Page Visibility API.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        This patch will enable the Page Visibility API on EFL port.
++        http://www.w3.org/TR/page-visibility/
++
++        * Source/cmake/OptionsEfl.cmake:
++        * Source/cmakeconfig.h.cmake:
++
+ 2011-09-23  Adam Klein  <adamk@chromium.org>
+ 
+         Add ENABLE_MUTATION_OBSERVERS feature flag
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index ebbeaf1..abc7633 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,20 @@
++2011-09-26  Dongwoo Im  <dw.im@samsung.com>
++
++        [EFL] Enabling the Page Visibility API.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        This patch will enable the Page Visibility API on EFL port.
++        http://www.w3.org/TR/page-visibility/
++
++        Browser(or, other application) should call this newly added function
++        when page visibility is changed.
++
++        * ewk/ewk_view.cpp:
++        (ewk_view_visibility_state_set): Setter function of EFL port.
++        * ewk/ewk_view.h:
++
+ 2011-09-21  Lucas De Marchi  <lucas.demarchi@profusion.mobi>
+ 
+         [EFL] Revert pointer operator coding style in ewk
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 4824cbc..5abd445 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -3781,3 +3781,28 @@ void ewk_view_editor_client_contents_changed(Evas_Object* o)
+ {
+     evas_object_smart_callback_call(o, "editorclient,contents,changed", 0);
+ }
++
++void ewk_view_visibility_state_set(Evas_Object* o, Ewk_Page_Visibility_State page_visible_state, Eina_Bool initial_state)
++{
++#if ENABLE(PAGE_VISIBILITY_API)
++    EWK_VIEW_SD_GET_OR_RETURN(o, sd);
++    EWK_VIEW_PRIV_GET_OR_RETURN(sd, priv);
++
++    switch (page_visible_state) {
++    case EWK_PAGE_VISIBILITY_STATE_VISIBLE:
++        priv->page->setVisibilityState(WebCore::PageVisibilityStateVisible, initial_state);
++        return;
++    case EWK_PAGE_VISIBILITY_STATE_HIDDEN:
++        priv->page->setVisibilityState(WebCore::PageVisibilityStateHidden, initial_state);
++        return;
++    case EWK_PAGE_VISIBILITY_STATE_PRERENDER:
++        priv->page->setVisibilityState(WebCore::PageVisibilityStatePrerender, initial_state);
++        return;
++    default:
++        return;
++    }
++#else
++    DBG("PAGE_VISIBILITY_API is disabled.\n");
++#endif
++}
++
+diff --git a/Source/WebKit/efl/ewk/ewk_view.h b/Source/WebKit/efl/ewk/ewk_view.h
+index edac952..f63c4e4 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.h
++++ b/Source/WebKit/efl/ewk/ewk_view.h
+@@ -2167,6 +2167,23 @@ EAPI Eina_Bool ewk_view_protocol_handler_set(Evas_Object* o, const char** protoc
+  */
+ EAPI Eina_Bool ewk_view_protocol_handler_unset(Evas_Object* o);
+ 
++/// Defines the page visibility status
++enum _Ewk_Page_Visibility_State {
++    EWK_PAGE_VISIBILITY_STATE_VISIBLE,
++    EWK_PAGE_VISIBILITY_STATE_HIDDEN,
++    EWK_PAGE_VISIBILITY_STATE_PRERENDER
++};
++/// Creates a type name for @a _Ewk_Page_Visibility_State.
++typedef enum _Ewk_Page_Visibility_State Ewk_Page_Visibility_State;
++
++/**
++ * Sets the visibility state of the page.
++ *
++ * @param page_visible_state It is the visible state of the page.
++ * @param initial_state It is true only when this function is called at page initialization.
++ */
++EAPI void ewk_view_visibility_state_set(Evas_Object* o, Ewk_Page_Visibility_State page_visible_state, Eina_Bool initial_state);
++
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/Source/cmake/OptionsEfl.cmake b/Source/cmake/OptionsEfl.cmake
+index ba53ab3..37ec8c2 100644
+--- a/Source/cmake/OptionsEfl.cmake
++++ b/Source/cmake/OptionsEfl.cmake
+@@ -84,6 +84,7 @@ WEBKIT_FEATURE(ENABLE_NETSCAPE_PLUGIN_API "Enable Netscape plugin API" DEFAULT O
+ WEBKIT_FEATURE(ENABLE_NOTIFICATIONS "Enable notifications" DEFAULT OFF)
+ WEBKIT_FEATURE(ENABLE_OFFLINE_WEB_APPLICATIONS "Enable offline web applications" DEFAULT ON)
+ WEBKIT_FEATURE(ENABLE_ORIENTATION_EVENTS "Enable orientation events" DEFAULT OFF)
++WEBKIT_FEATURE(ENABLE_PAGE_VISIBILITY_API "Enable Page Visibility API" DEFAULT ON)
+ WEBKIT_FEATURE(ENABLE_PROGRESS_TAG "Enable progress tag" DEFAULT ON)
+ WEBKIT_FEATURE(ENABLE_SHARED_WORKERS "Enable shared workers" DEFAULT ON)
+ WEBKIT_FEATURE(ENABLE_SVG "Enable SVG" DEFAULT ON)
+diff --git a/Source/cmakeconfig.h.cmake b/Source/cmakeconfig.h.cmake
+index a9b737c..79f2ebc 100644
+--- a/Source/cmakeconfig.h.cmake
++++ b/Source/cmakeconfig.h.cmake
+@@ -31,6 +31,7 @@
+ #cmakedefine01 ENABLE_NOTIFICATIONS
+ #cmakedefine01 ENABLE_OFFLINE_WEB_APPLICATIONS
+ #cmakedefine01 ENABLE_ORIENTATION_EVENTS
++#cmakedefine01 ENABLE_PAGE_VISIBILITY_API
+ #cmakedefine01 ENABLE_PROGRESS_TAG
+ #cmakedefine01 ENABLE_SHARED_WORKERS
+ #cmakedefine01 ENABLE_SVG

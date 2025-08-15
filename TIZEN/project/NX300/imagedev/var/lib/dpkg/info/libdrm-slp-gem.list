@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/lib
+/usr/lib/bufmgr
+/usr/lib/bufmgr/libdrm_slp_gem.so.0.0.0
+/usr/share
+/usr/share/doc
+/usr/share/doc/libdrm-slp-gem
+/usr/share/doc/libdrm-slp-gem/copyright
+/usr/share/doc/libdrm-slp-gem/changelog.Debian.gz
+/usr/share/doc/libdrm-slp-gem/changelog.gz
+/usr/lib/bufmgr/libdrm_slp_gem.so
+/usr/lib/bufmgr/libdrm_slp_gem.so.0

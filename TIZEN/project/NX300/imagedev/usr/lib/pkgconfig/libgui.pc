@@ -1,0 +1,12 @@
+# Package Information for pkg-config
+
+prefix=/usr
+libdir=${prefix}/lib
+includedir=${prefix}/include/gui
+
+Name: libgui
+Description: osd library for production mode
+Version: 0.0.1
+Libs: -L${libdir} -lgui -llogutil
+Cflags: -I${includedir} -I/usr/include/evas-1 -I/usr/include/eina-1 -I/usr/include/eina-1/eina
+

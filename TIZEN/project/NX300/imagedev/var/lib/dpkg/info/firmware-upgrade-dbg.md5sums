@@ -1,0 +1,5 @@
+4a3c962730a19135dc168d8e553dd2b5  usr/lib/debug/usr/lib/libfirmware-upgrade.so
+1eb087a97ea4ea316f9d586d0cfa56bc  usr/lib/debug/usr/sbin/fw_upgrade
+bb0c1990fb1f31fe97596133df9fba77  usr/lib/debug/usr/sbin/fw_upgrade_display
+4c67b1bc4291fcca076c9856ec6083a0  usr/lib/debug/usr/sbin/fw_upgrade_start
+f7dfa53a1ce63cffc74e4b2ccc82eccc  usr/share/doc/firmware-upgrade-dbg/changelog

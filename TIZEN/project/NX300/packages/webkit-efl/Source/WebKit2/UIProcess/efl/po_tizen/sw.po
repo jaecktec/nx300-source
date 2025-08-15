@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Ukurasa wa kosa"
+
+msgid "Web page temporarily not available"
+msgstr "Ukurasa wa wavuti haupatikani kwa muda"
+
+msgid "Web page not available"
+msgstr "Ukurasa wa wavuti haupatikani"
+
+msgid "Failed to load frames"
+msgstr "Imeshindwa kupakia fremu"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Wakati wa kuepua Ukurasa wa wavuti %s, kosa linalofuata lilitokea."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Haiwezi kuepua Ukurasa wavuti. (Ukurasa wavuti huenda uko chini kwa muda au umeondolewa hadi URL mpya)"
+
+msgid "The most likely cause is given below"
+msgstr "Sababu ziwezekanazo nyingi zimetolewa hapo chini"
+
+msgid "Network connection not established normally"
+msgstr "Muunganisho wa mtandao haujaimarishwa kikawaida"
+
+msgid "Check Web page URL"
+msgstr "Kagua URL ya Ukurasa wavuti"
+
+msgid "Reload Web page later"
+msgstr "Pakia upya Ukurasa wa wavuti baadaye"
+

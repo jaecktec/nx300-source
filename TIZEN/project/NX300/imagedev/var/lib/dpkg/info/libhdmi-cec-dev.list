@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/include
+/usr/include/hdmi-cec
+/usr/include/hdmi-cec/cec.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libhdmi-cec-dev
+/usr/share/doc/libhdmi-cec-dev/changelog
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libhdmi-cec.pc

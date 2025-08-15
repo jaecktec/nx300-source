@@ -1,0 +1,5 @@
+6c8fe545dddcca583aa0f739419fbfbe  usr/include/dictionary.h
+ad1c850dedea70cf3da7837d8a435bcf  usr/include/iniparser.h
+c16ac481012595e52f440c7d250322ba  usr/include/strlib.h
+e6b9a748299d487a5e9849fe461de13f  usr/lib/libiniparser.a
+9105d87a4d0580bfc62ca1b7b12766cf  usr/lib/pkgconfig/iniparser.pc

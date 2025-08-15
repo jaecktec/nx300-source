@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "എറര്‍ പേജ്"
+
+msgid "Web page temporarily not available"
+msgstr "വെബ് പേജ് താല്‍ക്കാലികമായി ലഭ്യമല്ല"
+
+msgid "Web page not available"
+msgstr "വെബ് പേജ് ലഭ്യമല്ല"
+
+msgid "Failed to load frames"
+msgstr "പ്രെയിമുകള്‍ ലോഡ് ചെയ്യുന്നതില്‍ പരാജയപ്പെട്ടു"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "വെബ് പേജ് %s റിട്രീവ് ചെയ്യുമ്പോള്‍, ഇനിപ്പറയുന്ന പിശക് സംഭവിച്ചു."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "വെബ് പേജ് റിട്രീവ് ചെയ്യാനാവുന്നില്ല. (വെബ് പേജ് താല്‍ക്കാലികമായി ഡൌണ്‍ ആയിരിക്കാം അല്ലെങ്കില്‍ പുതിയ URL-ലേക്ക് നീക്കിയിരിക്കാം)"
+
+msgid "The most likely cause is given below"
+msgstr "ഏറ്റവും സാധ്യമായ കാരണം താഴെ കൊടുത്തിരിക്കുന്നു"
+
+msgid "Network connection not established normally"
+msgstr "നെറ്റ്‌വര്‍ക്ക് കണക്ഷന്‍ സാധാരണ നിലയില്‍ സ്ഥാപിച്ചു"
+
+msgid "Check Web page URL"
+msgstr "വെബ് പേജ് URL പരിശോധിക്കുക"
+
+msgid "Reload Web page later"
+msgstr "വെബ് പേജ് പിന്നീട് വീണ്ടും ലോഡ് ചെയ്യുക"
+

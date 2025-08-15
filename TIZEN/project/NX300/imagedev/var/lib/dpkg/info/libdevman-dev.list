@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/bin
+/usr/include
+/usr/include/devman
+/usr/include/devman/SLP_devman_PG.h
+/usr/include/devman/devman.h
+/usr/sbin
+/usr/share
+/usr/share/doc
+/usr/share/doc/libdevman-dev
+/usr/share/doc/libdevman-dev/CMakeLists.txt
+/usr/share/doc/libdevman-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/devman.pc

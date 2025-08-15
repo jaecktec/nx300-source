@@ -1,0 +1,286 @@
+diff --git a/LayoutTests/ChangeLog b/LayoutTests/ChangeLog
+index 186312a..a8526de 100644
+--- a/LayoutTests/ChangeLog
++++ b/LayoutTests/ChangeLog
+@@ -1,3 +1,15 @@
++2012-02-12  Kangil Han  <kangil.han@samsung.com>
++
++        [EFL][DRT] Implement PlainTextController.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Implement PlainTextController of DRT in efl port.
++        'editing/text-iterator/basic-iteration.html' test will be passed by this patch.
++
++        * platform/efl/Skipped:
++
+ 2012-02-10  Jesus Sanchez-Palencia  <jesus.palencia@openbossa.org>
+ 
+         [Qt][WK2] Refactor on Qt5 Layout tests' structure
+diff --git a/LayoutTests/platform/efl/Skipped b/LayoutTests/platform/efl/Skipped
+index 4524026..4a540a3 100644
+--- a/LayoutTests/platform/efl/Skipped
++++ b/LayoutTests/platform/efl/Skipped
+@@ -232,9 +232,6 @@ sputnik/Conformance/10_Execution_Contexts/10.2_Entering_An_Execution_Context/10.
+ # EFL's DRT needs CONFIRM NAVIGATION messages
+ fast/loader/form-submission-after-beforeunload-cancel.html
+ 
+-# EFL's DRT needs a PlainTextController implementation
+-editing/text-iterator/basic-iteration.html
+-
+ # EFL's DRT needs a TextInputController
+ editing/input/ime-composition-clearpreedit.html
+ editing/input/password-echo-passnode.html
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 4401767..f37b37c 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,17 @@
++2012-02-12  Kangil Han  <kangil.han@samsung.com>
++
++        [EFL][DRT] Implement PlainTextController.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Implement PlainTextController of DRT in efl port.
++        'editing/text-iterator/basic-iteration.html' test will be passed by this patch.
++
++        * WebCoreSupport/DumpRenderTreeSupportEfl.cpp:
++        (DumpRenderTreeSupportEfl::jsValueToDOMRangePlainText):
++        * WebCoreSupport/DumpRenderTreeSupportEfl.h:
++
+ 2012-02-09  Gustavo Lima Chaves  <glima@profusion.mobi>
+ 
+         [EFL] Introducing functions to set local storage db path and clear
+diff --git a/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp b/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp
+index 1eb58d5..055753a 100644
+--- a/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp
+@@ -32,6 +32,7 @@
+ #include <FloatSize.h>
+ #include <FrameView.h>
+ #include <IntRect.h>
++#include <JSRange.h>
+ #include <PrintContext.h>
+ #include <RenderTreeAsText.h>
+ #include <Settings.h>
+@@ -402,3 +403,20 @@ void DumpRenderTreeSupportEfl::dumpConfigurationForViewport(Evas_Object* ewkView
+     restrictScaleFactorToInitialScaleIfNotUserScalable(attributes);
+     fprintf(stdout, "viewport size %dx%d scale %f with limits [%f, %f] and userScalable %f\n", attributes.layoutSize.width(), attributes.layoutSize.height(), attributes.initialScale, attributes.minimumScale, attributes.maximumScale, attributes.userScalable);
+ }
++
++String DumpRenderTreeSupportEfl::jsValueToDOMRangePlainText(JSContextRef context, JSValueRef value)
++{
++    if (!value)
++        return String();
++
++    JSC::ExecState* exec = toJS(context);
++    JSC::JSValue jsValue = toJS(exec, value);
++    WebCore::JSRange* jsRange = static_cast<WebCore::JSRange*>(JSC::asObject(jsValue));
++    WebCore::Range* range = static_cast<WebCore::Range*>(jsRange->impl());
++
++    if (!range)
++        return String();
++
++    return range->text();
++}
++
+diff --git a/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.h b/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.h
+index 0ba342a..ee90c00 100644
+--- a/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.h
++++ b/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.h
+@@ -21,6 +21,8 @@
+ #ifndef DumpRenderTreeSupportEfl_h
+ #define DumpRenderTreeSupportEfl_h
+ 
++#include "APICast.h"
++
+ #include <Eina.h>
+ #include <FindOptions.h>
+ #include <IntRect.h>
+@@ -76,6 +78,8 @@ public:
+     static void setMockScrollbarsEnabled(bool);
+ 
+     static void dumpConfigurationForViewport(Evas_Object* ewkView, int deviceDPI, const WebCore::IntSize& deviceSize, const WebCore::IntSize& availableSize);
++
++    static String jsValueToDOMRangePlainText(JSContextRef, JSValueRef);
+ };
+ 
+ #endif // DumpRenderTreeSupportEfl_h
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index 959b6cb..825b9c3 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,21 @@
++2012-02-12  Kangil Han  <kangil.han@samsung.com>
++
++        [EFL][DRT] Implement PlainTextController.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Implement PlainTextController of DRT in efl port.
++        'editing/text-iterator/basic-iteration.html' test will be passed by this patch.
++
++        * DumpRenderTree/efl/CMakeLists.txt:
++        * DumpRenderTree/efl/DumpRenderTreeChrome.cpp:
++        (DumpRenderTreeChrome::onWindowObjectCleared):
++        * DumpRenderTree/efl/PlainTextController.cpp: Added.
++        (plainTextCallback):
++        (makePlainTextController):
++        * DumpRenderTree/efl/PlainTextController.h: Added.
++
+ 2012-02-10  Jesus Sanchez-Palencia  <jesus.palencia@openbossa.org>
+ 
+         [Qt][WK2] Refactor on Qt5 Layout tests' structure
+diff --git a/Tools/DumpRenderTree/efl/CMakeLists.txt b/Tools/DumpRenderTree/efl/CMakeLists.txt
+index 09726f6..99fd9c9 100644
+--- a/Tools/DumpRenderTree/efl/CMakeLists.txt
++++ b/Tools/DumpRenderTree/efl/CMakeLists.txt
+@@ -15,6 +15,7 @@ SET(DumpRenderTree_SOURCES
+     ${TOOLS_DIR}/DumpRenderTree/efl/JSStringUtils.cpp
+     ${TOOLS_DIR}/DumpRenderTree/efl/LayoutTestControllerEfl.cpp
+     ${TOOLS_DIR}/DumpRenderTree/efl/PixelDumpSupportEfl.cpp
++    ${TOOLS_DIR}/DumpRenderTree/efl/PlainTextController.cpp
+     ${TOOLS_DIR}/DumpRenderTree/efl/WorkQueueItemEfl.cpp
+ )
+ 
+diff --git a/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp b/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp
+index ce7a00d..0c143e8 100644
+--- a/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp
++++ b/Tools/DumpRenderTree/efl/DumpRenderTreeChrome.cpp
+@@ -33,6 +33,7 @@
+ #include "GCController.h"
+ #include "LayoutTestController.h"
+ #include "NotImplemented.h"
++#include "PlainTextController.h"
+ #include "WebCoreSupport/DumpRenderTreeSupportEfl.h"
+ #include "WorkQueue.h"
+ #include "ewk_private.h" // FIXME: create some WebCoreSupport/DumpRenderTree.cpp instead
+@@ -210,6 +211,10 @@ void DumpRenderTreeChrome::onWindowObjectCleared(void* userData, Evas_Object*, v
+                         controllerName.get(),
+                         makeEventSender(objectClearedInfo->context, !DumpRenderTreeSupportEfl::frameParent(objectClearedInfo->frame)),
+                         kJSPropertyAttributeReadOnly | kJSPropertyAttributeDontDelete, 0);
++
++    JSRetainPtr<JSStringRef> plainTextControllerName(JSStringCreateWithUTF8CString("plainText"));
++    JSObjectSetProperty(objectClearedInfo->context, objectClearedInfo->windowObject, plainTextControllerName.get(),
++        makePlainTextController(objectClearedInfo->context), kJSPropertyAttributeReadOnly | kJSPropertyAttributeDontDelete, 0);
+ }
+ 
+ void DumpRenderTreeChrome::onLoadStarted(void*, Evas_Object* view, void*)
+diff --git a/Tools/DumpRenderTree/efl/PlainTextController.cpp b/Tools/DumpRenderTree/efl/PlainTextController.cpp
+new file mode 100644
+index 0000000..41866fa
+--- /dev/null
++++ b/Tools/DumpRenderTree/efl/PlainTextController.cpp
+@@ -0,0 +1,64 @@
++/*
++ * Copyright (C) 2011 Igalia S.L.
++ * Copyright (C) 2012 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ *
++ * 1.  Redistributions of source code must retain the above copyright
++ *     notice, this list of conditions and the following disclaimer.
++ * 2.  Redistributions in binary form must reproduce the above copyright
++ *     notice, this list of conditions and the following disclaimer in the
++ *     documentation and/or other materials provided with the distribution.
++ * 3.  Neither the name of Apple Computer, Inc. ("Apple") nor the names of
++ *     its contributors may be used to endorse or promote products derived
++ *     from this software without specific prior written permission.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE AND ITS CONTRIBUTORS "AS IS" AND ANY
++ * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++ * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++ * DISCLAIMED. IN NO EVENT SHALL APPLE OR ITS CONTRIBUTORS BE LIABLE FOR ANY
++ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
++ * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
++ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#include "config.h"
++#include "PlainTextController.h"
++
++#include "DumpRenderTree.h"
++#include "DumpRenderTreeChrome.h"
++#include "WebCoreSupport/DumpRenderTreeSupportEfl.h"
++#include <JavaScriptCore/JSObjectRef.h>
++#include <JavaScriptCore/JSRetainPtr.h>
++#include <JavaScriptCore/JSStringRef.h>
++
++static JSValueRef plainTextCallback(JSContextRef context, JSObjectRef function, JSObjectRef thisObject, size_t argumentCount, const JSValueRef arguments[], JSValueRef* exception)
++{
++    if (argumentCount != 1)
++        return JSValueMakeUndefined(context);
++
++    String plainText = DumpRenderTreeSupportEfl::jsValueToDOMRangePlainText(context, arguments[0]);
++    JSRetainPtr<JSStringRef> jsText(Adopt, JSStringCreateWithUTF8CString(plainText.utf8().data()));
++    return JSValueMakeString(context, jsText.get());
++}
++
++JSObjectRef makePlainTextController(JSContextRef context)
++{
++    static JSStaticFunction staticFunctions[] = {
++        { "plainText", plainTextCallback, kJSPropertyAttributeReadOnly | kJSPropertyAttributeDontDelete },
++        { 0, 0, 0 }
++    };
++
++    static JSClassRef plainTextControllerClass = 0;
++    if (!plainTextControllerClass) {
++        JSClassDefinition classDefinition = { 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0 };
++        classDefinition.staticFunctions = staticFunctions;
++        plainTextControllerClass = JSClassCreate(&classDefinition);
++    }
++    return JSObjectMake(context, plainTextControllerClass, 0);
++}
+diff --git a/Tools/DumpRenderTree/efl/PlainTextController.h b/Tools/DumpRenderTree/efl/PlainTextController.h
+new file mode 100644
+index 0000000..4767779
+--- /dev/null
++++ b/Tools/DumpRenderTree/efl/PlainTextController.h
+@@ -0,0 +1,38 @@
++/*
++ * Copyright (C) 2011 Igalia S.L.
++ * Copyright (C) 2012 Samsung Electronics
++ *
++ * Redistribution and use in source and binary forms, with or without
++ * modification, are permitted provided that the following conditions
++ * are met:
++ *
++ * 1.  Redistributions of source code must retain the above copyright
++ *     notice, this list of conditions and the following disclaimer.
++ * 2.  Redistributions in binary form must reproduce the above copyright
++ *     notice, this list of conditions and the following disclaimer in the
++ *     documentation and/or other materials provided with the distribution.
++ * 3.  Neither the name of Apple Computer, Inc. ("Apple") nor the names of
++ *     its contributors may be used to endorse or promote products derived
++ *     from this software without specific prior written permission.
++ *
++ * THIS SOFTWARE IS PROVIDED BY APPLE AND ITS CONTRIBUTORS "AS IS" AND ANY
++ * EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
++ * WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
++ * DISCLAIMED. IN NO EVENT SHALL APPLE OR ITS CONTRIBUTORS BE LIABLE FOR ANY
++ * DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
++ * (INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
++ * LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
++ * ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
++ * (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF
++ * THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
++ */
++
++#ifndef PlainTextController_h
++#define PlainTextController_h
++
++typedef const struct OpaqueJSContext* JSContextRef;
++typedef struct OpaqueJSValue* JSObjectRef;
++
++JSObjectRef makePlainTextController(JSContextRef);
++
++#endif

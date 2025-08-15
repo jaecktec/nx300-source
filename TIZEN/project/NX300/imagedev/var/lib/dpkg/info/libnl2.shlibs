@@ -1,0 +1,5 @@
+libnl-genl 2 libnl2 (>= 2.0)
+libnl-route 2 libnl2 (>= 2.0)
+libnl-cli 2 libnl2 (>= 2.0)
+libnl-nf 2 libnl2 (>= 2.0)
+libnl 2 libnl2 (>= 2.0)

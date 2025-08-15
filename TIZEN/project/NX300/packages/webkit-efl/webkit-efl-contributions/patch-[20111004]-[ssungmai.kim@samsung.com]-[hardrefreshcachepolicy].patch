@@ -1,0 +1,51 @@
+Index: Source/WebCore/ChangeLog
+===================================================================
+--- Source/WebCore/ChangeLog
++++ Source/WebCore/ChangeLog
+@@ -1,3 +1,21 @@
++2011-10-03  Sungman Kim  <ssungmai.kim@samsung.com>
++
++        Fixed hard refresh bug. Before a new document loader is created for reload, set the cache policy of initial request to ReloadIgnoringCacheData.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Hard refresh (No cache data use) is not working at first try, but working correctly after second try.
++        This is because the cache policy is copied from the previous document loader's policy, which is UseProtocalCachePolicy.
++        Even though the cache policy is set to ReloadIgnoringCacheData after document loader creation by setCachePolicy() on FrameLoader::reload(), the cache policy of m_originalRequest is still UseProtocolCachePolicy.
++        The cache policy of Subresource's request is set to 'documentLoader()->originalRequest().cachePolicy()' on FrameLoader::addExtraFieldsToRequest() function.
++        So it would be UseProtocolCachePolicy at first try, then the HTTPHeaderFields of "Cache-Control : no-cache" and "Pragma : no-cache" could not be added to
++        the Subresource's request. The Cache policy of Subresource's request must be ReloadIgnoringCacheData to be set with no-cache header fields.
++        This bug is caused by wrong position where the cache policy is set to ReloadIgnoringCacheData, we fixed it.
++
++        * loader/FrameLoader.cpp:
++        (WebCore::FrameLoader::reload):
++        Set Cache policy of initial request before create document loader for reload.
++
+ 2011-10-03  Shinya Kawanaka  <shinyak@google.com>
+
+         Should call checkTextOfParagraph() indirectly to make unifying spell-checking code path easy.
+Index: Source/WebCore/loader/FrameLoader.cpp
+===================================================================
+--- Source/WebCore/loader/FrameLoader.cpp
++++ Source/WebCore/loader/FrameLoader.cpp
+@@ -1487,16 +1487,15 @@
+     KURL unreachableURL = m_documentLoader->unreachableURL();
+     if (!unreachableURL.isEmpty())
+         initialRequest.setURL(unreachableURL);
+-
++
++    initialRequest.setCachePolicy(ReloadIgnoringCacheDate);
++
+     // Create a new document loader for the reload, this will become m_documentLoader eventually,
+     // but first it has to be the "policy" document loader, and then the "provisional" document loader.
+     RefPtr<DocumentLoader> loader = m_client->createDocumentLoader(initialRequest, SubstituteData());
+
+     ResourceRequest& request = loader->request();
+
+-    // FIXME: We don't have a mechanism to revalidate the main resource without reloading at the moment.
+-    request.setCachePolicy(ReloadIgnoringCacheData);
+-
+     // If we're about to re-post, set up action so the application can warn the user.
+     if (request.httpMethod() == "POST")
+         loader->setTriggeringAction(NavigationAction(request.url(), NavigationTypeFormResubmitted));

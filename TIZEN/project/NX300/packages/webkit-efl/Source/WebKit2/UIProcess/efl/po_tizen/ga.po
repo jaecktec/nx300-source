@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Leathanach earráide"
+
+msgid "Web page temporarily not available"
+msgstr "Níl leathanach Gréasáin ar fáil go sealadach"
+
+msgid "Web page not available"
+msgstr "Níl leathanach Gréasáin ar fáil"
+
+msgid "Failed to load frames"
+msgstr "Theip ar lódáil frámaí"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Tharla an earráid seo a leanas agus leathanach Gréasáin %s á aisghabháil."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Ní féidir an leathanach Gréasáin a aisghabháil. (Is féidir go bhfuil an leathanach Gréasáin as feidhm go sealadach nó gur bogadh chuig URL nua é)"
+
+msgid "The most likely cause is given below"
+msgstr "Tugtar an chúis is dóchúla thíos"
+
+msgid "Network connection not established normally"
+msgstr "Níor cruthaíodh an nasc líonra mar ba ghnáth"
+
+msgid "Check Web page URL"
+msgstr "Seiceáil URL an leathanaigh Ghréasáin"
+
+msgid "Reload Web page later"
+msgstr "Athlódáil an leathanach Gréasáin níos déanaí"
+

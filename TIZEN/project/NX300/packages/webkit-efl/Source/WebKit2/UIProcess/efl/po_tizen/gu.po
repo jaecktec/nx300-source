@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "ભૂલ પૃષ્ઠ"
+
+msgid "Web page temporarily not available"
+msgstr "વેબ પેજ અસ્થાયીરૂપે ઉપલબ્ધ નથી"
+
+msgid "Web page not available"
+msgstr "વેબ પેજ ઉપલબ્ધ નથી"
+
+msgid "Failed to load frames"
+msgstr "ફ્રેમ્સ લોડ કરવામાં નિષ્ફળ"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "વેબ પેજ %s પુનઃપ્રાપ્ત કરતી વખતે, નીચે આપેલ ભૂલ થઈ છે."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "વેબ પેજ પુનઃપ્રાપ્ત કરવામાં અસમર્થ. (વેબ પેજ અસ્થાયીરૂપે ડાઉન હોઈ શકે છે અથવા નવા URL પર ખસેડ્યા છે)"
+
+msgid "The most likely cause is given below"
+msgstr "વધુ સંભવિત કારણ નીચે ઉલ્લેખિત છે"
+
+msgid "Network connection not established normally"
+msgstr "નેટવર્ક જોડાણ સામાન્ય તરીકે સ્થાપિત નથી"
+
+msgid "Check Web page URL"
+msgstr "વેબ પેજ URL તપાસો"
+
+msgid "Reload Web page later"
+msgstr "વેબ પેજ પછી રીલોડ કરો"
+

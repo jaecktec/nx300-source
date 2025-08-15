@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/include
+/usr/include/X11
+/usr/include/X11/dri
+/usr/include/X11/dri/xf86dri.h
+/usr/include/X11/dri/xf86driproto.h
+/usr/include/X11/dri/xf86dristr.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/xf86driproto.pc

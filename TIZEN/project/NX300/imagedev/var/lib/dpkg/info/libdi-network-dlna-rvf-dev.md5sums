@@ -1,0 +1,17 @@
+dc9a6b773fbbf8af7a2e0c3fccde2351  usr/include/dlna-rvf/RVFAppMain.h
+c133a6ba340a6bbca926f55c33663bce  usr/include/dlna-rvf/RVFAppXmlTester.h
+0d3f7ae488092099f54f7c8c37b038e6  usr/include/dlna-rvf/UPnPCDSRVFAFRelease.h
+18151bca73744fb9ef44bbdaafa8c5af  usr/include/dlna-rvf/UPnPCDSRVFAdjustStream.h
+5258e6dbdd13ced426a66ca929922200  usr/include/dlna-rvf/UPnPCDSRVFGetInformation.h
+6fc84b00ad45b6629aad0d4a99aae836  usr/include/dlna-rvf/UPnPCDSRVFMultiAF.h
+fcc9fd163a63885c6588f13f2f7beba3  usr/include/dlna-rvf/UPnPCDSRVFSetFlash.h
+2328e7106abc0447a2df7ee04b7aca6c  usr/include/dlna-rvf/UPnPCDSRVFSetLED.h
+b7a77d83ea94de069d3eedd0696df62f  usr/include/dlna-rvf/UPnPCDSRVFSetQuality.h
+2798fa671f1ee8850ffa7be9aa676477  usr/include/dlna-rvf/UPnPCDSRVFSetResolution.h
+335b2d0a0ff171ce9af515c2faa505bd  usr/include/dlna-rvf/UPnPCDSRVFSetTouchAFOption.h
+d1a5882915a65fc62f272d583d12a738  usr/include/dlna-rvf/UPnPCDSRVFShotwithGPS.h
+111e6a64397c962b20d56c9c828e52fa  usr/include/dlna-rvf/UPnPCDSRVFSystemFunctions.h
+819e4496888b2b64a3cd3444e8ae67fb  usr/include/dlna-rvf/UPnPCDSRVFTouchAF.h
+72b224456c663e2bdbe41fa640f72e01  usr/include/dlna-rvf/UPnPCDSRVFZoomStart.h
+186e86951494dd5a6599eb9a986eefb8  usr/include/dlna-rvf/UPnPCDSRVFZoomStop.h
+3a5834ee192352c7e6d5e876b99fb15c  usr/lib/pkgconfig/di-network-dlna-rvf.pc

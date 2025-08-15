@@ -1,0 +1,5 @@
+d9915e07609f376040453296589c3302  sbin/mkswap
+4790e2d299f068a8fb0d5571d0591c11  sbin/swapon
+b0ed9b18c8b6657b2461f387664b3365  usr/share/man/man8/mkswap.8.gz
+8eafbc0cd23494cedd9471d47e55a36b  usr/share/man/man8/swapoff.8.gz
+927734082f847c2fbc99a5462ae857f9  usr/share/man/man8/swapon.8.gz

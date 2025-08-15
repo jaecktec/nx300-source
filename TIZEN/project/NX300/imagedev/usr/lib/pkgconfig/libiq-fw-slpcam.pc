@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=/usr/lib
+includedir=${prefix}/include/iq-fw-slpcam
+
+Name: iq-fw-slpcam
+Description: IQ Framework SLPCam package
+Version: $VERSION
+Libs: -L${libdir} -liq-fw-slpcam
+Libs.private: -ldl
+Cflags: -I${includedir}
+

@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/share
+/usr/share/install-info
+/usr/share/install-info/desktop.conf
+/usr/share/doc
+/usr/share/doc/libail-0
+/usr/share/doc/libail-0/changelog.gz
+/usr/share/doc/libail-0/CMakeLists.txt
+/usr/bin
+/usr/bin/ail_initdb
+/usr/lib
+/usr/lib/libail.so.0.1.0
+/usr/lib/libail.so.0

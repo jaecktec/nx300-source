@@ -1,0 +1,3 @@
+msgid "ERROR_OCCURRED_WHILE_LOADING"
+msgstr "加載網頁時發生錯誤。請稍後重試或確定連接正確設定。"
+

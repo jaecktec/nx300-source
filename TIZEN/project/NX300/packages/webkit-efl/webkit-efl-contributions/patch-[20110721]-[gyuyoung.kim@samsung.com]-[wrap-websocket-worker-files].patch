@@ -1,0 +1,273 @@
+diff --git a/Source/WebCore/CMakeLists.txt b/Source/WebCore/CMakeLists.txt
+index 7c78603..6708ff2 100644
+--- a/Source/WebCore/CMakeLists.txt
++++ b/Source/WebCore/CMakeLists.txt
+@@ -341,7 +341,6 @@ SET(WebCore_IDL_FILES
+     page/WebKitAnimation.idl
+     page/WebKitAnimationList.idl
+     page/WebKitPoint.idl
+-    page/WorkerNavigator.idl
+ 
+     plugins/DOMMimeType.idl
+     plugins/DOMMimeTypeArray.idl
+@@ -374,14 +373,6 @@ SET(WebCore_IDL_FILES
+     webaudio/LowPass2FilterNode.idl
+     webaudio/RealtimeAnalyserNode.idl
+ 
+-    workers/AbstractWorker.idl
+-    workers/DedicatedWorkerContext.idl
+-    workers/SharedWorker.idl
+-    workers/SharedWorkerContext.idl
+-    workers/Worker.idl
+-    workers/WorkerContext.idl
+-    workers/WorkerLocation.idl
+-
+     xml/DOMParser.idl
+     xml/XMLHttpRequest.idl
+     xml/XMLHttpRequestException.idl
+@@ -922,7 +913,6 @@ SET(WebCore_SOURCES
+     loader/SubresourceLoader.cpp
+     loader/TextResourceDecoder.cpp
+     loader/ThreadableLoader.cpp
+-    loader/WorkerThreadableLoader.cpp
+ 
+     loader/appcache/ApplicationCache.cpp
+     loader/appcache/ApplicationCacheGroup.cpp
+@@ -1003,7 +993,6 @@ SET(WebCore_SOURCES
+     page/WebKitAnimation.cpp
+     page/WebKitAnimationList.cpp
+     page/WindowFeatures.cpp
+-    page/WorkerNavigator.cpp
+ 
+     page/animation/AnimationBase.cpp
+     page/animation/AnimationController.cpp
+@@ -1335,30 +1324,6 @@ SET(WebCore_SOURCES
+     storage/StorageSyncManager.cpp
+     storage/StorageTracker.cpp
+ 
+-    websockets/ThreadableWebSocketChannel.cpp
+-    websockets/ThreadableWebSocketChannelClientWrapper.cpp
+-    websockets/WebSocket.cpp
+-    websockets/WebSocketChannel.cpp
+-    websockets/WebSocketHandshake.cpp
+-    websockets/WebSocketHandshakeRequest.cpp
+-    websockets/WebSocketHandshakeResponse.cpp
+-    websockets/WorkerThreadableWebSocketChannel.cpp
+-
+-    workers/AbstractWorker.cpp
+-    workers/DedicatedWorkerContext.cpp
+-    workers/DedicatedWorkerThread.cpp
+-    workers/DefaultSharedWorkerRepository.cpp
+-    workers/SharedWorker.cpp
+-    workers/SharedWorkerContext.cpp
+-    workers/SharedWorkerThread.cpp
+-    workers/Worker.cpp
+-    workers/WorkerContext.cpp
+-    workers/WorkerLocation.cpp
+-    workers/WorkerMessagingProxy.cpp
+-    workers/WorkerRunLoop.cpp
+-    workers/WorkerScriptLoader.cpp
+-    workers/WorkerThread.cpp
+-
+     xml/DOMParser.cpp
+     xml/NativeXPathNSResolver.cpp
+     xml/XMLErrors.cpp
+@@ -1985,12 +1950,65 @@ IF (ENABLE_VIDEO)
+ ENDIF()
+ 
+ IF (ENABLE_WEB_SOCKETS)
++    LIST(APPEND WebCore_SOURCES
++        websockets/ThreadableWebSocketChannel.cpp
++        websockets/ThreadableWebSocketChannelClientWrapper.cpp
++        websockets/WebSocket.cpp
++        websockets/WebSocketChannel.cpp
++        websockets/WebSocketHandshake.cpp
++        websockets/WebSocketHandshakeRequest.cpp
++        websockets/WebSocketHandshakeResponse.cpp
++    )
++
++    IF (ENABLE_WORKERS)
++        LIST(APPEND WebCore_SOURCES
++            websockets/WorkerThreadableWebSocketChannel.cpp
++        )
++    ENDIF ()
++
+     LIST(APPEND WebCore_IDL_FILES
+         websockets/CloseEvent.idl
+         websockets/WebSocket.idl
+     )
+ ENDIF ()
+ 
++IF (ENABLE_WORKERS)
++    LIST(APPEND WebCore_SOURCES
++        loader/WorkerThreadableLoader.cpp
++        page/WorkerNavigator.cpp
++        workers/AbstractWorker.cpp
++        workers/DedicatedWorkerContext.cpp
++        workers/DedicatedWorkerThread.cpp
++        workers/Worker.cpp
++        workers/WorkerContext.cpp
++        workers/WorkerLocation.cpp
++        workers/WorkerMessagingProxy.cpp
++        workers/WorkerRunLoop.cpp
++        workers/WorkerScriptLoader.cpp
++        workers/WorkerThread.cpp
++    )
++
++    LIST(APPEND WebCore_IDL_FILES
++        page/WorkerNavigator.idl
++        workers/AbstractWorker.idl
++        workers/DedicatedWorkerContext.idl
++        workers/SharedWorker.idl
++        workers/SharedWorkerContext.idl
++        workers/Worker.idl
++        workers/WorkerContext.idl
++        workers/WorkerLocation.idl
++    )
++ENDIF ()
++
++IF (ENABLE_SHARED_WORKERS)
++    LIST(APPEND WebCore_SOURCES
++        workers/DefaultSharedWorkerRepository.cpp
++        workers/SharedWorker.cpp
++        workers/SharedWorkerContext.cpp
++        workers/SharedWorkerThread.cpp
++    )
++ENDIF ()
++
+ IF (ENABLE_VIDEO_TRACK)
+     LIST(APPEND WebCore_SOURCES
+         html/CueIndex.cpp
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 4c9e338..86585f5 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,19 @@
++2011-07-21  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [CMAKE] Wrap files of websocket and worker in each macro.
++        https://bugs.webkit.org/show_bug.cgi?id=xxxxx
++
++        Move files of web socket and workers into each macro block.
++        In addition, build errors are fixed when disabling workers
++        on this patch.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * CMakeLists.txt:
++        * UseJSC.cmake:
++        * bindings/js/JSDOMWindowCustom.cpp:
++        * bindings/js/ScriptState.cpp:
++
+ 2011-07-20  Levi Weintraub  <leviw@chromium.org>
+ 
+         Switch getTransformFromContainer and its uses to new layout types
+diff --git a/Source/WebCore/UseJSC.cmake b/Source/WebCore/UseJSC.cmake
+index 42f84e4..7ebfc98 100644
+--- a/Source/WebCore/UseJSC.cmake
++++ b/Source/WebCore/UseJSC.cmake
+@@ -44,7 +44,6 @@ LIST(APPEND WebCore_SOURCES
+     bindings/js/JSDOMWindowCustom.cpp
+     bindings/js/JSDOMWindowShell.cpp
+     bindings/js/JSDOMWrapper.cpp
+-    bindings/js/JSDedicatedWorkerContextCustom.cpp
+     bindings/js/JSDeviceMotionEventCustom.cpp
+     bindings/js/JSDeviceOrientationEventCustom.cpp
+     bindings/js/JSDocumentCustom.cpp
+@@ -104,7 +103,6 @@ LIST(APPEND WebCore_SOURCES
+     bindings/js/JSPluginElementFunctions.cpp
+     bindings/js/JSProcessingInstructionCustom.cpp
+     bindings/js/JSScriptProfileNodeCustom.cpp
+-    bindings/js/JSSharedWorkerCustom.cpp
+     bindings/js/JSStyleSheetCustom.cpp
+     bindings/js/JSStyleSheetListCustom.cpp
+     bindings/js/JSTextCustom.cpp
+@@ -120,9 +118,6 @@ LIST(APPEND WebCore_SOURCES
+     bindings/js/JSWebKitCSSKeyframesRuleCustom.cpp
+     bindings/js/JSWebKitCSSMatrixCustom.cpp
+     bindings/js/JSWebKitPointCustom.cpp
+-    bindings/js/JSWorkerContextBase.cpp
+-    bindings/js/JSWorkerContextCustom.cpp
+-    bindings/js/JSWorkerCustom.cpp
+     bindings/js/JSXMLHttpRequestCustom.cpp
+     bindings/js/JSXMLHttpRequestUploadCustom.cpp
+     bindings/js/JSXSLTProcessorCustom.cpp
+@@ -142,8 +137,6 @@ LIST(APPEND WebCore_SOURCES
+     bindings/js/ScriptState.cpp
+     bindings/js/ScriptValue.cpp
+     bindings/js/SerializedScriptValue.cpp
+-    bindings/js/WorkerScriptController.cpp
+-    bindings/js/WorkerScriptDebugServer.cpp
+ 
+     bridge/IdentifierRep.cpp
+     bridge/NP_jsobject.cpp
+@@ -198,6 +191,23 @@ IF (ENABLE_WEB_SOCKETS)
+     )
+ ENDIF ()
+ 
++IF (ENABLE_WORKERS)
++    LIST(APPEND WebCore_SOURCES
++        bindings/js/JSDedicatedWorkerContextCustom.cpp
++        bindings/js/JSWorkerContextBase.cpp
++        bindings/js/JSWorkerContextCustom.cpp
++        bindings/js/JSWorkerCustom.cpp
++        bindings/js/WorkerScriptController.cpp
++        bindings/js/WorkerScriptDebugServer.cpp
++    )
++ENDIF ()
++
++IF (ENABLE_SHARED_WORKERS)
++    LIST(APPEND WebCore_SOURCES
++        bindings/js/JSSharedWorkerCustom.cpp
++    )
++ENDIF ()
++
+ IF (ENABLE_OFFLINE_WEB_APPLICATIONS)
+     LIST(APPEND WebCore_SOURCES
+         bindings/js/JSDOMApplicationCacheCustom.cpp
+diff --git a/Source/WebCore/bindings/js/JSDOMWindowCustom.cpp b/Source/WebCore/bindings/js/JSDOMWindowCustom.cpp
+index 868c6cc..f5bc129 100644
+--- a/Source/WebCore/bindings/js/JSDOMWindowCustom.cpp
++++ b/Source/WebCore/bindings/js/JSDOMWindowCustom.cpp
+@@ -47,7 +47,6 @@
+ #include "JSUint8Array.h"
+ #include "JSWebKitCSSMatrix.h"
+ #include "JSWebKitPoint.h"
+-#include "JSWorker.h"
+ #include "JSXMLHttpRequest.h"
+ #include "JSXSLTProcessor.h"
+ #include "Location.h"
+@@ -57,6 +56,10 @@
+ #include "SharedWorkerRepository.h"
+ #include <runtime/JSFunction.h>
+ 
++#if ENABLE(WORKERS)
++#include "JSWorker.h"
++#endif
++
+ #if ENABLE(SHARED_WORKERS)
+ #include "JSSharedWorker.h"
+ #endif
+diff --git a/Source/WebCore/bindings/js/ScriptState.cpp b/Source/WebCore/bindings/js/ScriptState.cpp
+index 6020a9c..124982c 100644
+--- a/Source/WebCore/bindings/js/ScriptState.cpp
++++ b/Source/WebCore/bindings/js/ScriptState.cpp
+@@ -33,7 +33,6 @@
+ 
+ #include "Frame.h"
+ #include "JSDOMWindowBase.h"
+-#include "JSWorkerContext.h"
+ #include "Node.h"
+ #include "Page.h"
+ #include "WorkerContext.h"
+@@ -41,6 +40,10 @@
+ #include <interpreter/CallFrame.h>
+ #include <runtime/JSGlobalObject.h>
+ 
++#if ENABLE(WORKERS)
++#include "JSWorkerContext.h"
++#endif
++
+ namespace WebCore {
+ 
+ ScriptStateProtectedPtr::~ScriptStateProtectedPtr()

@@ -1,0 +1,15 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/di-alg-panorama.pc
+/usr/include
+/usr/include/alg
+/usr/include/alg/asvloffscreen.h
+/usr/include/alg/arcsoft_3d_panorama.h
+/usr/include/alg/amcomdef.h
+/usr/include/alg/merror.h
+/usr/include/alg/arcsoft_2d_panorama.h
+/usr/include/alg/ammem.h
+/usr/include/alg/arcsoft_panorama_videocapture.h
+/usr/include/alg/arcsoft_3d_panorama_video.h

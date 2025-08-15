@@ -1,0 +1,6 @@
+'Enable Codec':1:1
+'DIT1 SRC':1:4
+'DIGITAL MIXER Dir2 Switch':1:1
+'DIR#2 Switch':2:1,1
+'DIT#1 Capture Switch':2:1,1
+'Disable Codec':1:1

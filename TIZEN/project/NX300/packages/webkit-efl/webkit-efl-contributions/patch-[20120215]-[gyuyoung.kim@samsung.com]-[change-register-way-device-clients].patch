@@ -1,0 +1,90 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 0da81d9..b6d3494 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,18 @@
++2012-02-14  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL][GTK] change the way of registering DeviceOrientation clients.
++        https://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        Bug 78085 removed deviceOrientationClient and deviceMotionClient from PageClients. Instead,
++        DeviceOrientationClient and DeviceMotionClient should be registered by PageSupplement class.
++        Chromium, mac and qt ports are already changed by Bug 78085.
++
++        * ewk/ewk_view.cpp:
++        (_Ewk_View_Private_Data):
++        (_ewk_view_priv_new):
++
+ 2012-02-13  Raphael Kubo da Costa  <kubo@profusion.mobi>
+ 
+         [CMake] Merge WebKitEfl.cmake into FindEFL.cmake.
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 9789c1c..1577893 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -605,8 +605,8 @@ static Ewk_View_Private_Data* _ewk_view_priv_new(Ewk_View_Smart_Data* smartData)
+     pageClients.dragClient = new WebCore::DragClientEfl;
+     pageClients.inspectorClient = new WebCore::InspectorClientEfl;
+ #if ENABLE(DEVICE_ORIENTATION)
+-    pageClients.deviceMotionClient = new WebCore::DeviceMotionClientEfl;
+-    pageClients.deviceOrientationClient = new WebCore::DeviceOrientationClientEfl;
++    WebCore::provideDeviceMotionTo(priv->page, new WebCore::DeviceMotionClientEfl);
++    WebCore::provideDeviceOrientationTo(priv->page, new WebCore::DeviceOrientationClientEfl);
+ #endif
+     priv->page = new WebCore::Page(pageClients);
+     if (!priv->page) {
+diff --git a/Source/WebKit/gtk/ChangeLog b/Source/WebKit/gtk/ChangeLog
+index adc5bfb..339a1c5 100644
+--- a/Source/WebKit/gtk/ChangeLog
++++ b/Source/WebKit/gtk/ChangeLog
+@@ -1,3 +1,19 @@
++2012-02-14  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL][GTK] change the way of registering DeviceOrientation clients.
++        https://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        Bug 78085 removed deviceOrientationClient and deviceMotionClient from PageClients. Instead,
++        DeviceOrientationClient and DeviceMotionClient should be registered by PageSupplement class.
++        Chromium, mac and qt ports are already changed by Bug 78085.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * webkit/webkitwebview.cpp:
++        (webkit_web_view_init):
++
+ 2012-02-11  Nikolas Zimmermann  <nzimmermann@rim.com>
+ 
+         Convert svg/animations to use SMIL methods for driving the timeline
+diff --git a/Source/WebKit/gtk/webkit/webkitwebview.cpp b/Source/WebKit/gtk/webkit/webkitwebview.cpp
+index 38d9401..88cf6df 100644
+--- a/Source/WebKit/gtk/webkit/webkitwebview.cpp
++++ b/Source/WebKit/gtk/webkit/webkitwebview.cpp
+@@ -3444,11 +3444,6 @@ static void webkit_web_view_init(WebKitWebView* webView)
+     pageClients.dragClient = new WebKit::DragClient(webView);
+     pageClients.inspectorClient = new WebKit::InspectorClient(webView);
+ 
+-#if ENABLE(DEVICE_ORIENTATION)
+-    pageClients.deviceMotionClient = static_cast<WebCore::DeviceMotionClient*>(new DeviceMotionClientGtk);
+-    pageClients.deviceOrientationClient = static_cast<WebCore::DeviceOrientationClient*>(new DeviceOrientationClientGtk);
+-#endif
+-
+ #if ENABLE(CLIENT_BASED_GEOLOCATION)
+     if (DumpRenderTreeSupportGtk::dumpRenderTreeModeEnabled())
+         pageClients.geolocationClient = new GeolocationClientMock;
+@@ -3458,6 +3453,11 @@ static void webkit_web_view_init(WebKitWebView* webView)
+ 
+     priv->corePage = new Page(pageClients);
+ 
++#if ENABLE(DEVICE_ORIENTATION)
++    WebCore::provideDeviceMotionTo(priv->corePage, new DeviceMotionClientGtk);
++    WebCore::provideDeviceOrientationTo(priv->corePage, new DeviceOrientationClientGtk);
++#endif
++
+ #if ENABLE(CLIENT_BASED_GEOLOCATION)
+     if (DumpRenderTreeSupportGtk::dumpRenderTreeModeEnabled())
+         static_cast<GeolocationClientMock*>(pageClients.geolocationClient)->setController(priv->corePage->geolocationController());

@@ -1,0 +1,10 @@
+'DAC1R Mixer AIF1.1 Switch':1:1
+'DAC1L Mixer AIF1.1 Switch':1:1
+'DAC1 Switch':2:1,1
+'Right Output Mixer DAC Switch':1:1
+'Left Output Mixer DAC Switch':1:1
+'LINEOUT2N Mixer Left Output Switch':1:1
+'LINEOUT2P Mixer Right Output Switch':1:1
+'LINEOUT2N Switch':1:1
+'LINEOUT2P Switch':1:1
+'LINE Switch':1:1

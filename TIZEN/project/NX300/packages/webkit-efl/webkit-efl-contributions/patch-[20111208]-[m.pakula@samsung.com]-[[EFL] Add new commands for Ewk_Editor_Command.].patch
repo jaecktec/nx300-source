@@ -1,0 +1,182 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index eaf856e..c69e28f 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,20 @@
++2011-12-08  Michał Pakuła vel Rutka  <m.pakula@samsung.com>
++
++        [EFL] Add new commands for Ewk_Editor_Command.
++        https://bugs.webkit.org/show_bug.cgi?id=?????
++
++        Reviewed by NOBODY (OOPS!).
++
++        This extends Ewk_Editor_Command with new commands. Also a table of editor command
++        strings was introduced. Numerous calls of _ewk_view_editor_command for each case in
++        ewk_view_execute_editor_command were replaced by one call of functions obtaining a command
++        string from a table for given Ewk_Editor_Command value.
++
++        * ewk/ewk_view.cpp: Added static table containing command strings.
++        (ewk_view_editor_command_string_get): Implemented function returning command string.
++        (ewk_view_execute_editor_command): Adjusted to use ewk_view_editor_command_string_get.
++        * ewk/ewk_view.h: Added new Ewk_Editor_Command values.
++
+ 2011-12-07  Mary Wu  <mary.wu@torchmobile.com.cn>
+ 
+         Change function name InitializeLoggingChannelsIfNecessary to follow coding style guideline
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 765e6b5..439faf2 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -118,6 +118,48 @@ static const Evas_Smart_Cb_Description _ewk_view_callback_names[] = {
+     { 0, 0 }
+ };
+ 
++static const char* _ewk_view_editor_commands[] = {
++    "InsertImage", // EWK_EDITOR_COMMAND_INSERT_IMAGE,
++    "InsertText", // EWK_EDITOR_COMMAND_INSERT_TEXT,
++    "SelectNone", // EWK_EDITOR_COMMAND_SELECT_NONE,
++    "SelectAll", // EWK_EDITOR_COMMAND_SELECT_ALL,
++    "SelectParagraph", // EWK_EDITOR_COMMAND_SELECT_PARAGRAPH,
++    "SelectSentence", // EWK_EDITOR_COMMAND_SELECT_SENTENCE,
++    "SelectLine", // EWK_EDITOR_COMMAND_SELECT_LINE,
++    "SelectWord", // EWK_EDITOR_COMMAND_SELECT_WORD,
++    "MoveForward", // EWK_EDITOR_COMMAND_MOVE_TO_NEXT_CHAR,
++    "MoveBackward", // EWK_EDITOR_COMMAND_MOVE_TO_PREVIOUS_CHAR,
++    "MoveWordForward", // EWK_EDITOR_COMMAND_MOVE_TO_NEXT_WORD,
++    "MoveWordBackward", // EWK_EDITOR_COMMAND_MOVE_TO_PREVIOUS_WORD,
++    "MoveDown", // EWK_EDITOR_COMMAND_MOVE_TO_NEXT_LINE,
++    "MoveUp", // EWK_EDITOR_COMMAND_MOVE_TO_PREVIOUS_LINE,
++    "MoveToBeginningOfLine", // EWK_EDITOR_COMMAND_MOVE_TO_BEGINNING_OF_LINE,
++    "MoveToEndOfLine", // EWK_EDITOR_COMMAND_MOVE_TO_END_OF_LINE,
++    "MoveToBeginningOfParagraph", // EWK_EDITOR_COMMAND_MOVE_TO_BEGINNING_OF_PARAGRAPH,
++    "MoveToEndOfParagraph", // EWK_EDITOR_COMMAND_MOVE_TO_END_OF_PARAGRAPH,
++    "MoveToBeginningOfDocument", // EWK_EDITOR_COMMAND_MOVE_TO_BEGINNING_OF_DOCUMENT,
++    "MoveToEndOfDocument", // EWK_EDITOR_COMMAND_MOVE_TO_END_OF_DOCUMENT,
++    "MoveForwardAndModifySelection", // EWK_EDITOR_COMMAND_SELECT_NEXT_CHAR,
++    "MoveBackwardAndModifySelection", // EWK_EDITOR_COMMAND_SELECT_PREVIOUS_CHAR,
++    "MoveWordForwardAndModifySelection", // EWK_EDITOR_COMMAND_SELECT_NEXT_WORD,
++    "MoveWordBackwardAndModifySelection", // EWK_EDITOR_COMMAND_SELECT_PREVIOUS_WORD,
++    "MoveDownAndModifySelection", // EWK_EDITOR_COMMAND_SELECT_NEXT_LINE,
++    "MoveUpAndModifySelection", // EWK_EDITOR_COMMAND_SELECT_PREVIOUS_LINE,
++    "MoveToBeginningOfLineAndModifySelection", // EWK_EDITOR_COMMAND_SELECT_START_OF_LINE,
++    "MoveToEndOfLineAndModifySelection", // EWK_EDITOR_COMMAND_SELECT_END_OF_LINE,
++    "MoveToBeginningOfParagraphAndModifySelection", // EWK_EDITOR_COMMAND_SELECT_START_OF_PARAGRAPH,
++    "MoveToEndOfParagraphAndModifySelection", // EWK_EDITOR_COMMAND_SELECT_END_OF_PARAGRAPH,
++    "MoveToBeginningOfDocumentAndModifySelection", // EWK_EDITOR_COMMAND_SELECT_START_OF_DOCUMENT,
++    "MoveToEndOfDocumentAndModifySelection", // EWK_EDITOR_COMMAND_SELECT_END_OF_DOCUMENT,
++    "DeleteWordBackward", // EWK_EDITOR_COMMAND_DELETE_WORD_BACKWARD,
++    "DeleteWordForward", // EWK_EDITOR_COMMAND_DELETE_WORD_FORWARD,
++    "InsertNewline", // EWK_EDITOR_COMMAND_INSERT_PARAGRAPH_SEPARATOR,
++    "InsertLineBreak", // EWK_EDITOR_COMMAND_INSERT_LINE_SEPARATOR,
++    "Strikethrough", // EWK_EDITOR_COMMAND_STRIKETHROUGH,
++    "Subscript", // EWK_EDITOR_COMMAND_SUBSCRIPT,
++    "Superscript", // EWK_EDITOR_COMMAND_SUPERSCIPT
++};
++
+ /**
+  * @brief Private data that is used internally by EFL WebKit
+  * and should never be modified from outside.
+@@ -1422,31 +1464,31 @@ static Eina_Bool _ewk_view_editor_command(Ewk_View_Private_Data* priv, const cha
+     return priv->page->focusController()->focusedOrMainFrame()->editor()->command(WTF::String::fromUTF8(command)).execute(WTF::String::fromUTF8(value));
+ }
+ 
++/**
++ * @internal
++ * Gets editor command string from given Ewk_Editor_Command value.
++ *
++ * @param command Ewk_Editor_Command to execute.
++ *
++ * @return command string if Ewk_Editor_Command was correct or @c 0 otherwise.
++ */
++static const char* _ewk_view_editor_command_string_get(const Ewk_Editor_Command command)
++{
++    if ((command > EWK_EDITOR_COMMAND_NONE)
++            && (command < static_cast<int>(sizeof(_ewk_view_editor_commands) / sizeof(const char*))))
++        return _ewk_view_editor_commands[command];
++    return 0;
++}
++
+ Eina_Bool ewk_view_execute_editor_command(Evas_Object* ewkView, const Ewk_Editor_Command command, const char* value)
+ {
+     EWK_VIEW_SD_GET_OR_RETURN(ewkView, smartData, false);
+     EWK_VIEW_PRIV_GET_OR_RETURN(smartData, priv, false);
+ 
+-    switch (command) {
+-    case EWK_EDITOR_COMMAND_INSERT_IMAGE:
+-        return _ewk_view_editor_command(priv, "InsertImage", value);
+-    case EWK_EDITOR_COMMAND_INSERT_TEXT:
+-        return _ewk_view_editor_command(priv, "InsertText", value);
+-    case EWK_EDITOR_COMMAND_SELECT_NONE:
+-        return _ewk_view_editor_command(priv, "Unselect");
+-    case EWK_EDITOR_COMMAND_SELECT_ALL:
+-        return _ewk_view_editor_command(priv, "SelectAll");
+-    case EWK_EDITOR_COMMAND_SELECT_PARAGRAPH:
+-        return _ewk_view_editor_command(priv, "SelectParagraph");
+-    case EWK_EDITOR_COMMAND_SELECT_SENTENCE:
+-        return _ewk_view_editor_command(priv, "SelectSentence");
+-    case EWK_EDITOR_COMMAND_SELECT_LINE:
+-        return _ewk_view_editor_command(priv, "SelectLine");
+-    case EWK_EDITOR_COMMAND_SELECT_WORD:
+-        return _ewk_view_editor_command(priv, "SelectWord");
+-    default:
+-        return false;
+-    }
++    const char* commandString = _ewk_view_editor_command_string_get(command);
++    if (commandString)
++        return _ewk_view_editor_command(priv, commandString, value);
++    return false;
+ }
+ 
+ Eina_Bool ewk_view_context_menu_forward_event(Evas_Object* ewkView, const Evas_Event_Mouse_Down* downEvent)
+diff --git a/Source/WebKit/efl/ewk/ewk_view.h b/Source/WebKit/efl/ewk/ewk_view.h
+index 00bd002..d4633fb 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.h
++++ b/Source/WebKit/efl/ewk/ewk_view.h
+@@ -716,6 +716,7 @@ EAPI Eina_Bool    ewk_view_context_menu_forward_event(Evas_Object *o, const Evas
+ 
+ /// Contains commands to execute.
+ enum _Ewk_Editor_Command {
++    EWK_EDITOR_COMMAND_NONE = -1,
+     EWK_EDITOR_COMMAND_INSERT_IMAGE = 0,
+     EWK_EDITOR_COMMAND_INSERT_TEXT,
+     EWK_EDITOR_COMMAND_SELECT_NONE,
+@@ -723,7 +724,38 @@ enum _Ewk_Editor_Command {
+     EWK_EDITOR_COMMAND_SELECT_PARAGRAPH,
+     EWK_EDITOR_COMMAND_SELECT_SENTENCE,
+     EWK_EDITOR_COMMAND_SELECT_LINE,
+-    EWK_EDITOR_COMMAND_SELECT_WORD
++    EWK_EDITOR_COMMAND_SELECT_WORD,
++    EWK_EDITOR_COMMAND_MOVE_TO_NEXT_CHAR,
++    EWK_EDITOR_COMMAND_MOVE_TO_PREVIOUS_CHAR,
++    EWK_EDITOR_COMMAND_MOVE_TO_NEXT_WORD,
++    EWK_EDITOR_COMMAND_MOVE_TO_PREVIOUS_WORD,
++    EWK_EDITOR_COMMAND_MOVE_TO_NEXT_LINE,
++    EWK_EDITOR_COMMAND_MOVE_TO_PREVIOUS_LINE,
++    EWK_EDITOR_COMMAND_MOVE_TO_BEGINNING_OF_LINE,
++    EWK_EDITOR_COMMAND_MOVE_TO_END_OF_LINE,
++    EWK_EDITOR_COMMAND_MOVE_TO_BEGINNING_OF_PARAGRAPH,
++    EWK_EDITOR_COMMAND_MOVE_TO_END_OF_PARAGRAPH,
++    EWK_EDITOR_COMMAND_MOVE_TO_BEGINNING_OF_DOCUMENT,
++    EWK_EDITOR_COMMAND_MOVE_TO_END_OF_DOCUMENT,
++    EWK_EDITOR_COMMAND_SELECT_NEXT_CHAR,
++    EWK_EDITOR_COMMAND_SELECT_PREVIOUS_CHAR,
++    EWK_EDITOR_COMMAND_SELECT_NEXT_WORD,
++    EWK_EDITOR_COMMAND_SELECT_PREVIOUS_WORD,
++    EWK_EDITOR_COMMAND_SELECT_NEXT_LINE,
++    EWK_EDITOR_COMMAND_SELECT_PREVIOUS_LINE,
++    EWK_EDITOR_COMMAND_SELECT_START_OF_LINE,
++    EWK_EDITOR_COMMAND_SELECT_END_OF_LINE,
++    EWK_EDITOR_COMMAND_SELECT_START_OF_PARAGRAPH,
++    EWK_EDITOR_COMMAND_SELECT_END_OF_PARAGRAPH,
++    EWK_EDITOR_COMMAND_SELECT_START_OF_DOCUMENT,
++    EWK_EDITOR_COMMAND_SELECT_END_OF_DOCUMENT,
++    EWK_EDITOR_COMMAND_DELETE_WORD_BACKWARD,
++    EWK_EDITOR_COMMAND_DELETE_WORD_FORWARD,
++    EWK_EDITOR_COMMAND_INSERT_PARAGRAPH_SEPARATOR,
++    EWK_EDITOR_COMMAND_INSERT_LINE_SEPARATOR,
++    EWK_EDITOR_COMMAND_STRIKETHROUGH,
++    EWK_EDITOR_COMMAND_SUBSCRIPT,
++    EWK_EDITOR_COMMAND_SUPERSCRIPT
+ };
+ /// Creates a type name for @a _Ewk_Editor_Command.
+ typedef enum _Ewk_Editor_Command Ewk_Editor_Command;

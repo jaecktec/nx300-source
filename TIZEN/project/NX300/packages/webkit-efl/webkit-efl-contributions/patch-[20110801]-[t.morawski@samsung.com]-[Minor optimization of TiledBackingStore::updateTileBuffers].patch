@@ -1,0 +1,59 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 77ac092..a8cdebf 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,15 @@
++2011-08-24  Tomasz Morawski  <t.morawski@samsung.com>
++
++        Minor optimization of TiledBackingStore::updateTileBuffers
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Avoid temporary store dirty tiles in separate dirtyTiles vector.
++
++        * platform/graphics/TiledBackingStore.cpp:
++        (WebCore::TiledBackingStore::updateTileBuffers):
++
+ 2011-08-24  James Robinson  <jamesr@chromium.org>
+ 
+         Some layerTreeAsText compositing tests are flaky
+diff --git a/Source/WebCore/platform/graphics/TiledBackingStore.cpp b/Source/WebCore/platform/graphics/TiledBackingStore.cpp
+index d876f0f..cf08afe 100644
+--- a/Source/WebCore/platform/graphics/TiledBackingStore.cpp
++++ b/Source/WebCore/platform/graphics/TiledBackingStore.cpp
+@@ -103,27 +103,19 @@ void TiledBackingStore::updateTileBuffers()
+     m_client->tiledBackingStorePaintBegin();
+ 
+     Vector<IntRect> paintedArea;
+-    Vector<RefPtr<Tile> > dirtyTiles;
++
++    // FIXME: In single threaded case, tile back buffers could be updated asynchronously
++    // one by one and then swapped to front in one go. This would minimize the time spent
++    // blocking on tile updates.
++
+     TileMap::iterator end = m_tiles.end();
+     for (TileMap::iterator it = m_tiles.begin(); it != end; ++it) {
+         if (!it->second->isDirty())
+             continue;
+-        dirtyTiles.append(it->second);
+-    }
+-    
+-    if (dirtyTiles.isEmpty()) {
+-        m_client->tiledBackingStorePaintEnd(paintedArea);
+-        return;
+-    }
+ 
+-    // FIXME: In single threaded case, tile back buffers could be updated asynchronously 
+-    // one by one and then swapped to front in one go. This would minimize the time spent
+-    // blocking on tile updates.
+-    unsigned size = dirtyTiles.size();
+-    for (unsigned n = 0; n < size; ++n) {
+-        Vector<IntRect> paintedRects = dirtyTiles[n]->updateBackBuffer();
++        Vector<IntRect> paintedRects = it->second->updateBackBuffer();
+         paintedArea.append(paintedRects);
+-        dirtyTiles[n]->swapBackBufferToFront();
++        it->second->swapBackBufferToFront();
+     }
+ 
+     m_client->tiledBackingStorePaintEnd(paintedArea);

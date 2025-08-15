@@ -1,0 +1,14 @@
+553c1c6b75df0341fd6a9a2576f2d1d8  usr/bin/curl-config
+f2df2ced146ab98ded7192b9e303dbe5  usr/include/curl/curl.h
+73ca70316779b72e9dee8d8e4d846dbb  usr/include/curl/curlbuild.h
+985b80d52e37d6a658f3835d206a4c3f  usr/include/curl/curlrules.h
+87e9fd51c681ccb671471f6a92e29c82  usr/include/curl/curlver.h
+57ee9f9249b5feb8d5fd03ed326391f4  usr/include/curl/easy.h
+aa358cbaa44e19f43cc05ea772d037af  usr/include/curl/mprintf.h
+63dd390e82a97e3115abc2795d9e77ab  usr/include/curl/multi.h
+18c029ed6fdad0ce85ac094ca2841515  usr/include/curl/stdcheaders.h
+7f91ae03618b1c6470913df04055fd79  usr/include/curl/typecheck-gcc.h
+e88c020b90f40480b8138550bf6439fa  usr/include/curl/types.h
+75bdcf1a890c75a93137ef4795afcdec  usr/lib/libcurl.a
+5d2c5301a9e0e4f6288093645b26000e  usr/lib/libcurl.la
+ecd3db16311cb0950967fb09eba7af44  usr/lib/pkgconfig/libcurl.pc

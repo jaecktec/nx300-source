@@ -1,0 +1,65 @@
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index 017a36f..4dfb9d3 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,14 @@
++2012-01-23  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [GTK] Build failure: missing 'libgpg-error' and 'atk' dependencies with Ubuntu 10.10.
++
++        Reviewed by NOBODY (OOPS!).
++
++        Add 'libgpg-error' and 'atk' libraries that are required with higher
++        version for successfully compile WebKitGTK in Ubuntu 10.10.
++
++        * gtk/jhbuild.modules:
++
+ 2012-01-20  Tor Arne Vestbø  <tor.arne.vestbo@nokia.com>
+ 
+         [Qt] Change how build-webkit decides when to do full incremental builds
+diff --git a/Tools/gtk/jhbuild.modules b/Tools/gtk/jhbuild.modules
+index 19910d5..7c56b90 100644
+--- a/Tools/gtk/jhbuild.modules
++++ b/Tools/gtk/jhbuild.modules
+@@ -73,12 +73,22 @@
+   </tarball>
+ 
+   <autotools id="libgcrypt" autogen-sh="./autogen.sh; configure">
++    <dependencies>
++      <dep package="libgpg-error"/>
++    </dependencies>
+     <branch module="/gcrypt/libgcrypt/libgcrypt-1.5.0.tar.bz2" version="1.5.0"
+              repo="gnupg.org"
+              hash="sha256:4b62fc516004940a0571025401a0581d49199f1a76dfb5ce6fd63f50db8173fa"
+              md5sum="693f9c64d50c908bc4d6e01da3ff76d8"/>
+   </autotools>
+ 
++  <autotools id="libgpg-error" autogen-sh="./autogen.sh; configure">
++    <branch module="/gcrypt/libgpg-error/libgpg-error-1.9.tar.bz2" version="1.9.0"
++             repo="gnupg.org"
++             hash="sha256:54d9326bfbd46c705963c507953f65a40576d04b374e131008dc5b732ff1e3c3"
++             md5sum="521b98aa9395e7eaf0ef2236233a0796"/>
++  </autotools>
++
+   <autotools id="p11-kit">
+     <branch module="/releases/p11-kit-0.9.tar.gz" version="0.9"
+              repo="p11-glue.freedesktop.org"
+@@ -182,9 +192,18 @@
+             md5sum="19646097aca25a9c1b8ba7ab8d172916">
+     </branch>
+     <dependencies>
++      <dep package="atk"/>
+       <dep package="glib"/>
+       <dep package="at-spi2-core"/>
+     </dependencies>
+   </autotools>
+ 
++  <autotools id="atk">
++    <branch module="pub/GNOME/sources/atk/2.2/atk-2.2.0.tar.xz"    version="2.2.0"
++            repo="ftp.gnome.org"
++            hash="sha256:8b22f0e7803dd3734c676ccd68ea999ff1156ca49d99c3de5c1d269ad0c3739d"
++            md5sum="377ab03f5a1c32141fd9dfa86c6a714a">
++    </branch>
++  </autotools>
++
+ </moduleset>

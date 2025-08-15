@@ -1,0 +1,162 @@
+Index: Source/WebKit2/ChangeLog
+===================================================================
+--- Source/WebKit2/ChangeLog	(revision 103764)
++++ Source/WebKit2/ChangeLog	(working copy)
+@@ -1,3 +1,28 @@
++2011-12-28  Keunsoon Lee  <keunsoon.lee@samsung.com>
++
++        [WK2][EFL] implemented Download module for Efl port.
++        https://bugs.webkit.org/show_bug.cgi?id=75246
++
++        dummy functions for Download class on Efl port
++
++        Reviewed by NOBODY (OOPS!).
++
++        * PlatformEfl.cmake: add new file to compile
++        * WebProcess/Downloads/efl: Added.
++        * WebProcess/Downloads/efl/DownloadEfl.cpp: Added.
++        (WebKit::Download::start):
++        (WebKit::Download::startWithHandle):
++        (WebKit::Download::cancel):
++        (WebKit::Download::platformInvalidate):
++        (WebKit::Download::didDecideDestination):
++        (WebKit::Download::platformDidFinish):
++        (WebKit::Download::receivedCredential):
++        (WebKit::Download::receivedRequestToContinueWithoutCredential):
++        (WebKit::Download::receivedCancellation):
++        (WebKit::Download::useCredential):
++        (WebKit::Download::continueWithoutCredential):
++        (WebKit::Download::cancelAuthenticationChallenge):
++
+ 2011-12-28  Balazs Kelemen  <kbalazs@webkit.org>
+ 
+         [Qt][WK2] Crash in ~WebGraphicsLayer when running fast/multicol/pagination-* tests
+Index: Source/WebKit2/PlatformEfl.cmake
+===================================================================
+--- Source/WebKit2/PlatformEfl.cmake	(revision 103758)
++++ Source/WebKit2/PlatformEfl.cmake	(working copy)
+@@ -44,6 +44,8 @@
+     UIProcess/Plugins/efl/PluginInfoStoreEfl.cpp
+     UIProcess/Plugins/efl/PluginProcessProxyEfl.cpp
+ 
++    WebProcess/Downloads/efl/DownloadEfl.cpp
++
+     WebProcess/efl/WebProcessEfl.cpp
+     WebProcess/efl/WebProcessMainEfl.cpp
+ 
+@@ -116,7 +118,6 @@
+     LIST(APPEND WebKit2_LIBRARIES ${LIBSOUP24_LIBRARIES})
+     LIST(APPEND WebKit2_SOURCES
+         WebProcess/Cookies/soup/WebCookieManagerSoup.cpp
+-        WebProcess/Downloads/soup/DownloadSoup.cpp
+     )
+ 
+     ADD_CUSTOM_TARGET(forwarding-headerSoup
+@@ -133,7 +134,6 @@
+     LIST(APPEND WebKit2_LIBRARIES ${CURL_LIBRARIES})
+     LIST(APPEND WebKit2_SOURCES
+         WebProcess/Cookies/curl/WebCookieManagerCurl.cpp
+-        WebProcess/Downloads/curl/DownloadCurl.cpp
+     )
+ ENDIF ()
+ 
+Index: Source/WebKit2/WebProcess/Downloads/efl/DownloadEfl.cpp
+===================================================================
+--- Source/WebKit2/WebProcess/Downloads/efl/DownloadEfl.cpp	(revision 0)
++++ Source/WebKit2/WebProcess/Downloads/efl/DownloadEfl.cpp	(revision 0)
+@@ -0,0 +1,89 @@
++/*
++ * Copyright (C) 2012 Samsung Electronics
++ *
++ * This library is free software; you can redistribute it and/or
++ * modify it under the terms of the GNU Library General Public
++ * License as published by the Free Software Foundation; either
++ * version 2 of the License, or (at your option) any later version.
++ *
++ * This library is distributed in the hope that it will be useful,
++ * but WITHOUT ANY WARRANTY; without even the implied warranty of
++ * MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++ * Library General Public License for more details.
++ *
++ * You should have received a copy of the GNU Library General Public
++ * License along with this library; if not, write to the
++ * Free Software Foundation, Inc., 51 Franklin St, Fifth Floor,
++ * Boston, MA  02110-1301, USA.
++ */
++
++#include "config.h"
++#include "Download.h"
++
++#include <WebCore/NotImplemented.h>
++
++using namespace WebCore;
++
++namespace WebKit {
++
++void Download::start(WebPage* initiatingWebPage)
++{
++    notImplemented();
++}
++
++void Download::startWithHandle(WebPage* initiatingPage, ResourceHandle* handle, const ResourceResponse& response)
++{
++    notImplemented();
++}
++
++void Download::cancel()
++{
++    notImplemented();
++}
++
++void Download::platformInvalidate()
++{
++    notImplemented();
++}
++
++void Download::didDecideDestination(const String& destination, bool allowOverwrite)
++{
++    notImplemented();
++}
++
++void Download::platformDidFinish()
++{
++    notImplemented();
++}
++
++void Download::receivedCredential(const AuthenticationChallenge& authenticationChallenge, const Credential& credential)
++{
++    notImplemented();
++}
++
++void Download::receivedRequestToContinueWithoutCredential(const AuthenticationChallenge& authenticationChallenge)
++{
++    notImplemented();
++}
++
++void Download::receivedCancellation(const AuthenticationChallenge& authenticationChallenge)
++{
++    notImplemented();
++}
++
++void Download::useCredential(const WebCore::AuthenticationChallenge& authenticationChallenge, const WebCore::Credential& credential)
++{
++    notImplemented();
++}
++
++void Download::continueWithoutCredential(const WebCore::AuthenticationChallenge& authenticationChallenge)
++{
++    notImplemented();
++}
++
++void Download::cancelAuthenticationChallenge(const WebCore::AuthenticationChallenge& authenticationChallenge)
++{
++    notImplemented();
++}
++
++} // namespace WebKit
+
+Property changes on: Source/WebKit2/WebProcess/Downloads/efl/DownloadEfl.cpp
+___________________________________________________________________
+Added: svn:executable
+   + *
+

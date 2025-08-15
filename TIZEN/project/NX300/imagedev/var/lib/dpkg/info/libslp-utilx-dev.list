@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/include
+/usr/include/utilX.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libslp-utilx-dev
+/usr/share/doc/libslp-utilx-dev/CMakeLists.txt
+/usr/share/doc/libslp-utilx-dev/copyright
+/usr/share/doc/libslp-utilx-dev/README.Debian
+/usr/share/doc/libslp-utilx-dev/changelog.Debian.gz
+/usr/sbin
+/usr/bin
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/utilX.pc

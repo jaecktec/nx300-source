@@ -1,0 +1,9 @@
+88cddaa52272a06f0481b3dc2d87f9e4  usr/bin/dtree
+529a31b72c2b2788efb48107b34ba6ea  usr/bin/rtc_s
+dc571dbcb927f1c887d07ab9c2921dcc  usr/bin/st
+4fe606071b08bac56208af75c53e5aaa  usr/lib/libslp-shell-command.so
+027efec611957b25f4919f3b9b040ed9  usr/scripts/capture.sh
+999e14751609cd1d2dd0725f009189f8  usr/scripts/dial_change.sh
+d975268e5dd02d669705f3ad63f49b59  usr/scripts/record_play.sh
+ebcf22ebf974e16feb987b65b0985574  usr/scripts/smart_and_wifi.sh
+7e07586502e9e7eb06b8f0ca914dd6a5  usr/share/doc/slp-shell-command/changelog

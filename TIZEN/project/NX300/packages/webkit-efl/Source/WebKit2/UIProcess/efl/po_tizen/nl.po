@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Foutpagina"
+
+msgid "Web page temporarily not available"
+msgstr "Webpagina tijdelijk niet beschikbaar"
+
+msgid "Web page not available"
+msgstr "Webpagina niet beschikbaar"
+
+msgid "Failed to load frames"
+msgstr "Kan frames niet laden"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "De volgende fout is opgetreden bij het ophalen van webpagina %s."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Kan de webpagina niet ophalen. (Webpagina is mogelijk tijdelijk uitgeschakeld of naar een nieuwe URL verplaatst)"
+
+msgid "The most likely cause is given below"
+msgstr "Hieronder wordt de meest waarschijnlijke oorzaak vermeld"
+
+msgid "Network connection not established normally"
+msgstr "Netwerkverbinding niet normaal tot stand gekomen"
+
+msgid "Check Web page URL"
+msgstr "URL webpagina controleren"
+
+msgid "Reload Web page later"
+msgstr "Webpagina later opnieuw laden"
+

@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "صفحه خطا"
+
+msgid "Web page temporarily not available"
+msgstr "صفحه وب به طور موقت در دسترس نیست"
+
+msgid "Web page not available"
+msgstr "صفحه وب موجود نیست"
+
+msgid "Failed to load frames"
+msgstr "بارگیری قاب ها انجام نشد"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "هنگام بازیابی صفحه وب %s، خطای ناشناخته ای رخ داد"
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "بازیابی صفحه وب ممکن نیست. (صفحه وب ممکن است به طور موقت خراب شده یا به URL جدید منتقل شده باشد)"
+
+msgid "The most likely cause is given below"
+msgstr "علت احتمالی در زیر نشان داده شده است"
+
+msgid "Network connection not established normally"
+msgstr "اتصال به شبکه به طور معمول برقرار نشد"
+
+msgid "Check Web page URL"
+msgstr "بررسی URL صفحه وب"
+
+msgid "Reload Web page later"
+msgstr "صفحه وب بعدا بارگیری شود"
+

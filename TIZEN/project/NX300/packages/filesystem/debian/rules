@@ -1,0 +1,60 @@
+#!/usr/bin/make -f
+
+#ifneq (,$(findstring arm,$(DEB_HOST_ARCH)))
+#	export ARCH = arm
+#else
+#	export ARCH = i686
+#endif
+
+
+configure: configure-stamp
+configure-stamp:
+	@dh_testdir
+	@touch configure-stamp
+
+
+clean:
+	@dh_testdir
+	@dh_testroot
+	@rm -f build-stamp configure-stamp
+
+	@-$(MAKE) clean
+
+	@dh_clean
+
+
+build: 
+	@echo "Building meta package for SLP2.0 - arch is $(ARCH)"
+	@-$(MAKE) -s
+
+build: build-stamp
+
+build-stamp: configure-stamp
+	@dh_testdir
+
+	@touch $@
+
+
+
+
+install: 
+	@dh_testdir
+	@dh_testroot
+	@dh_prep
+	@dh_installdirs
+
+	@$(MAKE) DESTDIR=$(CURDIR)/debian/filesystem install
+
+# Build architecture-dependent files here.
+binary-arch: install
+	@dh_testdir
+	@dh_testroot
+	@dh_installchangelogs 
+	@dh_install --sourcedir=debian/tmp
+	@dh_installdeb
+	@dh_gencontrol
+	@dh_md5sums
+	@dh_builddeb
+
+binary: binary-arch
+.PHONY: binary-arch binary install

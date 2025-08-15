@@ -1,0 +1,42 @@
+webkit2-efl (1:102717-0.1.2) unstable; urgency=low
+
+  * Git : slp/pkgs/w/webkit2-efl
+  * Tag : webkit2-efl_102717-0.1.2
+
+  * Eunmi Lee : Set default git_repo name to webkit2-efl for webkit2.
+  * Eunmi Lee : [WK2] Add gestreamer dependency for WebAudio.
+  * Eunmi Lee : [WK2] Align Depends to recognize well.
+  * Eunmi Lee : [WK2] Disable gesture when ewk_view_zoom_by() is started. The page flicker without this patch when we press zoom buttons during flicking.
+  * Eunmi Lee : [WK2] Stop flick animator and set gesture state to GestureInactive when gesture is disabled.
+  * Eunmi Lee : [WK2] Set m_zooming to false in the displayViewport() because displayViewportIfNeeded() is not called when gestureState is active.
+  * dw im : [Upversion] [B] [WK2] Fix Source/WebKit2/CMakeLists.txt
+  * Eunmi Lee : [WK2] Adjust scrollPosition for weak zoom of ewk_view_zoom_by() and zoom. The scrollPosition is wrong after zooming without this patch. The scrollPosition should be set when scaleFactor is set to adjust visibleContentRect correctly.
+  * youngtaeck.song : [WK2][AC][EarlyMerge] Fix the bug that child layers appear in wrong position when scrolling
+  * Ko Minhyung : Accelerated compositing is On in tizen_sdk
+  * Eunmi Lee : [WK2] Fix the condition to include all existing tiles. separate x and y condition to check correctly.
+  * youngtaeck.song : [WK2][AC] Fix the build error for Upversioning
+  * Eunmi Lee : [WK2] Apply correct scroll position for zoom.
+  * dw im : [Upversion] [WK2] Fix Source/WebKit2/CMakeLists.txt
+  * Eunsol Park : [WK2] Tiled AC using XPixmap sharing
+  * Eunmi Lee : [WK2] Call DrawingArea::displayViewport() instead of DrawingArea::displayViewportIfNeeded() in the PageClientImpl::displayViewport(). DrawingArea::displayViewportIfNeeded() should be called only if tile is updated.
+  * Eunmi Lee : [WK2] Fix the commented codes by webkit open-source merging.
+  * Heejin Chung : [WK2] Fix WebGL Error (caused by Change-Id: If3d3c593d9b9307fad90fb46a75c9945efc9d3db)
+  * youngtaeck.song : [WK2][AC] Enable CSS animation
+  * Heejin Chung : [WK2] Fix build break for tiled-ac
+  * commit-queue@webkit.org : [Early Merge] [EFL] Add visible field into ewk_tiled_backing_store's data. https://bugs.webkit.org/show_bug.cgi?id=76165
+  * hyeonji.kim : [WK2] Fixed Recording surface performance issue
+  * dw im : [Upversion] [WK2] Build fix
+  * dw im : [Upversion] [WK2] Fix Source/WebKit2/CMakeLists.txt
+  * Eunmi Lee : [WK2] Set deviceDPI to the Preference because it is used in the WebProcess to calculate layout size.
+  * dw im : [WK2] Fix build error of DownloadEfl
+  * Eunmi Lee : [WK2] Prevent weak(image) zoom during weak(image) zooming.
+  * Eunmi Lee : [WK2] Redraw viewport using displayViewport() function only if tiles in the viewport are updated.
+  * youngtaeck.song : [WK2][AC] Fix the drawing position for new URL bar
+
+ -- Eunmi Lee <eunmi15.lee@samsung.com>  Wed, 01 Feb 2012 16:42:17 +0900
+
+webkit2-efl (1:1.3.12r90964-1slp2+0) unstable; urgency=low
+
+  * FIXME: We will not drop webkit2 package yet.
+
+ -- Ryuan Choi <ryuan.choi@samsung.com>  Wed, 17 Aug 2011 19:47:00 +0900

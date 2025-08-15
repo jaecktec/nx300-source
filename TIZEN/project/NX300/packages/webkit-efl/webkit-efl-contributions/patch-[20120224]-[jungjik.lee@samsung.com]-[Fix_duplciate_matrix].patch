@@ -1,0 +1,169 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index c51356d..3a7404f 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,5 +1,27 @@
+ 2012-02-27  JungJik Lee  <jungjik.lee@samsung.com>
+ 
++        [EFL] Fix to create a duplicated matrix entry.
++        https://bugs.webkit.org/show_bug.cgi?id=79362
++
++        Reviewed by NOBODY (OOPS!).
++
++        A matrix is created inside ewk_tile_matrix_new.
++        At the same time another matrix is created inside ewk_tile_matrix_zoom_level_set.
++        This patch is for getting rid of a duplicated creation of the matrix.
++
++        * ewk/ewk_tiled_backing_store.cpp:
++        (_Ewk_Tiled_Backing_Store_Item):
++        (_ewk_tiled_backing_store_zoom_set_internal):
++        * ewk/ewk_tiled_matrix.cpp:
++        (ewk_tile_matrix_new):
++        (ewk_tile_matrix_zoom_level_set):
++        (ewk_tile_matrix_entry_new):
++        (ewk_tile_matrix_current_size_get):
++        (ewk_tile_matrix_current_size_set):
++        * ewk/ewk_tiled_matrix.h:
++
++2012-02-27  JungJik Lee  <jungjik.lee@samsung.com>
++
+         [EFL] Pairing up between evas_object_image_data_get and evas_object_image_data_set.
+         https://bugs.webkit.org/show_bug.cgi?id=79031
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
+index e0dde4d..28be149 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.cpp
+@@ -1509,7 +1509,10 @@ static Eina_Bool _ewk_tiled_backing_store_zoom_set_internal(Ewk_Tiled_Backing_St
+     priv->view.offset.zoomCenter.x = currentX;
+     priv->view.offset.zoomCenter.y = currentY;
+ 
+-    ewk_tile_matrix_zoom_level_set(priv->model.matrix, *zoom);
++    unsigned long rows, columns;
++    if (!ewk_tile_matrix_zoom_level_set(priv->model.matrix, *zoom))
++        ewk_tile_matrix_entry_new(priv->model.matrix, *zoom);
++    ewk_tile_matrix_current_size_set(priv->model.matrix, rows, columns);
+ 
+     if (!priv->view.width || !priv->view.height) {
+         priv->view.offset.base.x = 0;
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+index 5d991b4..7e9845a 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.cpp
+@@ -201,14 +201,9 @@ Ewk_Tile_Matrix* ewk_tile_matrix_new(Ewk_Tile_Unused_Cache* tileUnusedCache, uns
+     if (!tileMatrix)
+         return 0;
+ 
+-    tileMatrix->matrix = eina_matrixsparse_new(rows, columns, _ewk_tile_matrix_cell_free, tileMatrix);
+-    if (!tileMatrix->matrix) {
+-        ERR("could not create sparse matrix.");
+-        free(tileMatrix);
+-        return 0;
+-    }
+-
+-    ewk_tile_matrix_zoom_level_set(tileMatrix, zoomLevel);
++    if (!ewk_tile_matrix_zoom_level_set(tileMatrix, zoomLevel))
++        ewk_tile_matrix_entry_new(tileMatrix, zoomLevel);
++    ewk_tile_matrix_current_size_set(tileMatrix, rows, columns);
+ 
+     if (tileUnusedCache)
+         tileMatrix->tileUnusedCache = ewk_tile_unused_cache_ref(tileUnusedCache);
+@@ -231,38 +226,58 @@ Ewk_Tile_Matrix* ewk_tile_matrix_new(Ewk_Tile_Unused_Cache* tileUnusedCache, uns
+     return tileMatrix;
+ }
+ 
+-void ewk_tile_matrix_zoom_level_set(Ewk_Tile_Matrix* tileMatrix, float zoom)
++bool ewk_tile_matrix_zoom_level_set(Ewk_Tile_Matrix* tileMatrix, float zoom)
+ {
+-    EINA_SAFETY_ON_NULL_RETURN(tileMatrix);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(tileMatrix, false);
+     Ewk_Tile_Matrix_Entry* iterator = 0;
+     Ewk_Tile_Matrix_Entry* entry = 0;
+-    unsigned long rows = 0, columns = 0;
+ 
+-    eina_matrixsparse_size_get(tileMatrix->matrix, &rows, &columns);
+-
+-    EINA_INLIST_FOREACH(tileMatrix->matrices, iterator) {
+-        if (iterator->zoom != zoom)
+-            continue;
+-        entry = iterator;
+-        tileMatrix->matrices = eina_inlist_promote(tileMatrix->matrices, EINA_INLIST_GET(entry));
+-        eina_matrixsparse_size_set(entry->matrix, rows, columns);
++    if (eina_inlist_count(tileMatrix->matrices)) {
++        EINA_INLIST_FOREACH(tileMatrix->matrices, iterator) {
++            if (iterator->zoom != zoom)
++                continue;
++            entry = iterator;
++            tileMatrix->matrices = eina_inlist_promote(tileMatrix->matrices, EINA_INLIST_GET(entry));
++            tileMatrix->matrix = entry->matrix;
++            return true;
++        }
+     }
++    return false;
++}
+ 
++void ewk_tile_matrix_entry_new(Ewk_Tile_Matrix* tileMatrix, float zoom)
++{
++    EINA_SAFETY_ON_NULL_RETURN(tileMatrix);
++
++    Ewk_Tile_Matrix_Entry* entry = static_cast<Ewk_Tile_Matrix_Entry*>(calloc(1, sizeof(Ewk_Tile_Matrix_Entry)));
+     if (!entry) {
+-        entry = static_cast<Ewk_Tile_Matrix_Entry*>(calloc(1, sizeof(Ewk_Tile_Matrix_Entry)));
+-        entry->zoom = zoom;
+-        entry->matrix = eina_matrixsparse_new(rows, columns, _ewk_tile_matrix_cell_free, tileMatrix);
+-        if (!entry->matrix) {
+-            ERR("could not create sparse matrix.");
+-            free(entry);
+-            return;
+-        }
+-        tileMatrix->matrices = eina_inlist_prepend(tileMatrix->matrices, EINA_INLIST_GET(entry));
++        ERR("could not create matrix entry.");
++        return;
+     }
+-
++    entry->zoom = zoom;
++    entry->count = 0;
++    entry->matrix = eina_matrixsparse_new(1, 1, _ewk_tile_matrix_cell_free, tileMatrix);
++    if (!entry->matrix) {
++        ERR("could not create sparse matrix.");
++        free(entry);
++        return;
++    }
++    tileMatrix->matrices = eina_inlist_prepend(tileMatrix->matrices, EINA_INLIST_GET(entry));
+     tileMatrix->matrix = entry->matrix;
+ }
+ 
++void ewk_tile_matrix_current_size_get(Ewk_Tile_Matrix* tileMatrix, unsigned long* rows, unsigned long* columns)
++{
++    EINA_SAFETY_ON_NULL_RETURN(tileMatrix);
++    eina_matrixsparse_size_get(tileMatrix->matrix , rows, columns);
++}
++
++void ewk_tile_matrix_current_size_set(Ewk_Tile_Matrix* tileMatrix, unsigned long rows, unsigned long columns)
++{
++    EINA_SAFETY_ON_NULL_RETURN(tileMatrix);
++    eina_matrixsparse_size_set(tileMatrix->matrix , rows, columns);
++}
++
+ void ewk_tile_matrix_invalidate(Ewk_Tile_Matrix* tileMatrix)
+ {
+     EINA_SAFETY_ON_NULL_RETURN(tileMatrix);
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.h b/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
+index 98b9592..1a9812d 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
+@@ -27,10 +27,13 @@
+ 
+ /* matrix of tiles */
+ Ewk_Tile_Matrix *ewk_tile_matrix_new(Ewk_Tile_Unused_Cache *tuc, unsigned long cols, unsigned long rows, float zoom_level, Evas_Colorspace color_space, void (*render_callback)(void *data, Ewk_Tile *t, const Eina_Rectangle *update), const void *render_data);
++void ewk_tile_matrix_entry_new(Ewk_Tile_Matrix *tm, float zoom);
+ void ewk_tile_matrix_free(Ewk_Tile_Matrix *tm);
+ 
+ void ewk_tile_matrix_resize(Ewk_Tile_Matrix *tm, unsigned long cols, unsigned long rows);
+-void ewk_tile_matrix_zoom_level_set(Ewk_Tile_Matrix *tm, float zoom);
++bool ewk_tile_matrix_zoom_level_set(Ewk_Tile_Matrix* tm, float zoom);
++void ewk_tile_matrix_current_size_get(Ewk_Tile_Matrix* tm, unsigned long *rows, unsigned long *columns);
++void ewk_tile_matrix_current_size_set(Ewk_Tile_Matrix* tm, unsigned long rows, unsigned long columns);
+ void ewk_tile_matrix_invalidate(Ewk_Tile_Matrix *tm);
+ 
+ Ewk_Tile_Unused_Cache *ewk_tile_matrix_unused_cache_get(const Ewk_Tile_Matrix *tm);

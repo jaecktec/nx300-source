@@ -1,0 +1,41 @@
+ise-engine-sunpinyin (0.0.1119) unstable; urgency=low
+
+  * dont replace ^ to "..." 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Wed, 23 Jan 2013 19:37:19 +0900
+
+ise-engine-sunpinyin (0.0.1118) unstable; urgency=low
+
+  * Sync NX2000 
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Wed, 16 Jan 2013 19:39:43 +0900
+
+ise-engine-sunpinyin (0.0.1117) unstable; urgency=low
+
+  * Customize code for NX300
+
+ -- jg1023.kim <jg1023.kim@samsung.com>  Thu, 10 Jan 2013 10:14:34 +0900
+
+ise-engine-sunpinyin (0.0.1116) unstable; urgency=low
+
+  * [N_SE-12861]Always show candidate.
+  * Git: 165.213.149.219:framework/uifw/ise-engine-sunpinyin
+  * Tag: ise-engine-sunpinyin_0.0.1116-1
+
+ -- Li Zhang <li2012.zhang@samsung.com>  Fri, 16 Nov 2012 18:30:00 +0800
+
+ise-engine-sunpinyin (0.0.1108) unstable; urgency=low
+
+  * [N_SE-12903][N_SE-12802]flush to commit the first candidate.
+  * Git: 165.213.149.219:framework/uifw/ise-engine-sunpinyin
+  * Tag: ise-engine-sunpinyin_0.0.1108-1
+
+ -- Li Zhang <li2012.zhang@samsung.com>  Thu, 08 Nov 2012 14:30:00 +0800
+
+ise-engine-sunpinyin (0.0.0910) unstable; urgency=low
+
+  * Initial Release.
+  * Git: 165.213.149.219:framework/uifw/ise-engine-sunpinyin
+  * Tag: ise-engine-sunpinyin_0.0.0910-2
+
+ -- Li Zhang <li2012.zhang@samsung.com>  Mon, 10 Sep 2012 11:30:44 +0800

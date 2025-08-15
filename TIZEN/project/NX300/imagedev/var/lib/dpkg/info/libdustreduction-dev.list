@@ -1,0 +1,7 @@
+/.
+/usr
+/usr/include
+/usr/include/dr.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libdustreduction.pc

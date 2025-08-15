@@ -1,0 +1,6 @@
+'IN2R Switch':1:1
+'MIXINR IN2R Switch':1:1
+'ADCR Mux':1:0
+'AIF1ADC1R Mixer ADC/DMIC Switch':1:1
+'AIF1ADCR Source':1:1
+'AIF1ADCL Source':1:1

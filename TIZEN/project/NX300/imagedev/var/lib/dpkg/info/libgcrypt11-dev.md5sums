@@ -1,0 +1,11 @@
+f06cd7e599e2cdf8ee6eb6541489dcc2  usr/include/gcrypt-module.h
+5e79e7185aebdd29f11e962e31033ca2  usr/include/gcrypt.h
+c1b0ba9935b80b6125372b66148e4331  usr/lib/libgcrypt.a
+e6b3fd0ce8adaee26b5ffddd98b75ffa  usr/lib/libgcrypt.la
+1682d5a00364d41c8a22f1c631a254f4  usr/share/doc/libgcrypt11-dev/NEWS.gz
+ee5ad0f824cda5e371e75dd69ad2dacc  usr/share/doc/libgcrypt11-dev/README.SVN
+a538271777dfb85e0751886e33f008f6  usr/share/doc/libgcrypt11-dev/README.gz
+42d5aeb24838e95e47cf9edf16cad5f0  usr/share/doc/libgcrypt11-dev/TODO
+6c913862b27e13820b43e84b10e3d5b0  usr/share/doc/libgcrypt11-dev/changelog.Debian.gz
+91ff828af57315bf3841f3acf3510f5c  usr/share/doc/libgcrypt11-dev/changelog.gz
+f92ea364af633bef45ac04ab1649f09c  usr/share/doc/libgcrypt11-dev/copyright

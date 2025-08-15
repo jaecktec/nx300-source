@@ -1,0 +1,10 @@
+214eb6e2330e763a2feac50a31ed04d6  usr/include/productivity-internal-mode/pim_call.h
+b0425691a4729a32ad0d7e4ea7132051  usr/include/productivity-internal-mode/pim_common.h
+2a5c22029d9281c715c478a59c9e938a  usr/include/productivity-internal-mode/pim_dust.h
+b69869709c09314f2912c47ee0965c66  usr/include/productivity-internal-mode/pim_mot.h
+3f61432de9e7846bea84cff83292dc9f  usr/include/productivity-internal-mode/pim_movie.h
+2358aa6249f2dfe9b0fa2038c5728e2f  usr/include/productivity-internal-mode/pim_noise.h
+90b56f3c97c475dfeb6437009d1e630e  usr/include/productivity-internal-mode/pim_platform.h
+c240e5759f19f58156191cafc3f4fe90  usr/include/productivity-internal-mode/pim_platform_def.h
+e31ea7ef2b1f1afdbe02a52856444172  usr/lib/pkgconfig/productivity-internal-mode.pc
+b8661f0b077c7fd54e2c2f706b7fc881  usr/share/doc/productivity-internal-mode-dev/changelog

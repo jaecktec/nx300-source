@@ -1,0 +1,12 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: ecore
+Description: Ecore event abstraction library
+Requires.private: glib-2.0 eina >= 1.2.0 
+Version: 1.2.0-beta
+Libs: -L${libdir} -lecore -pthread -leina  
+Libs.private: -lm
+Cflags: -I${includedir}/ecore-1 -I/usr/include/eina-1 -I/usr/include/eina-1/eina  

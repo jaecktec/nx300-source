@@ -1,0 +1,1251 @@
+diff --git a/ChangeLog b/ChangeLog
+index 516e32d..629ff16 100644
+--- a/ChangeLog
++++ b/ChangeLog
+@@ -1,3 +1,14 @@
++2012-02-28  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Refactor ewk_view_context_paint code.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Exports new symbols releated to ewk_paint_context.
++
++        * Source/cmake/eflsymbols.filter:
++
+ 2012-02-27  Shinya Kawanaka  <shinyak@chromium.org>
+ 
+         Element::removeShadowRoot() and setShadowRoot() should be moved into ShadowTree.
+diff --git a/Source/WebKit/ChangeLog b/Source/WebKit/ChangeLog
+index 25d3f78..dee6fe6 100644
+--- a/Source/WebKit/ChangeLog
++++ b/Source/WebKit/ChangeLog
+@@ -1,3 +1,14 @@
++2012-02-27  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Refactor ewk_view_context_paint code.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Added new ewk_paint_context.cpp file to source list.
++
++        * PlatformEfl.cmake:
++
+ 2012-02-24  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
+ 
+         [EFL][DRT] Implement setValueForUser and setAutofilled.
+diff --git a/Source/WebKit/PlatformEfl.cmake b/Source/WebKit/PlatformEfl.cmake
+index 1debe36..4992b76 100644
+--- a/Source/WebKit/PlatformEfl.cmake
++++ b/Source/WebKit/PlatformEfl.cmake
+@@ -90,6 +90,7 @@ LIST(APPEND WebKit_SOURCES
+     efl/ewk/ewk_js.cpp
+     efl/ewk/ewk_main.cpp
+     efl/ewk/ewk_network.cpp
++    efl/ewk/ewk_paint_context.cpp
+     efl/ewk/ewk_security_policy.cpp
+     efl/ewk/ewk_settings.cpp
+     efl/ewk/ewk_tiled_backing_store.cpp
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index c51356d..88403b3 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,48 @@
++2012-02-28  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Refactor ewk_view_context_paint code.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        The main purpose of this change is reduce size of ewk_view.h/cpp files and make use of ewk_view_context_paint
++        object by ewk_view_single and ewk_view_tiled instead of direct operations on cairo.
++        The code is more objective and looks very simple now.
++        Remove ewk_view_context_paint code from ewk_view h/cpp file and move it to separate new ewk_context_paint file.
++        The ewk_view_context_paint has been renamed to ewk_context_paint and it is not binded to view on creation time.
++
++        * ewk/ewk_paint_context.cpp: Added.
++        Functions renamed and moved from ewk_view to ewk_paint_context file.
++        (ewk_paint_context_new):
++        (ewk_paint_context_from_image_new): New function.
++        (ewk_paint_context_from_image_data_new): New function.
++        (ewk_paint_context_free):
++        (ewk_paint_context_save):
++        (ewk_paint_context_restore):
++        (ewk_paint_context_clip):
++        (ewk_paint_context_scale):
++        (ewk_paint_context_translate):
++        (ewk_paint_context_paint): Added FrameView parameter.
++        (ewk_paint_context_paint_contents): Added FrameView parameter.
++        * ewk/ewk_paint_context.h: Added.
++        (_Ewk_Paint_Context):
++        * ewk/ewk_private.h: Functions ewk_view_paint and ewk_view_paint_contents moved from ewk_view.h.
++        * ewk/ewk_tiled_backing_store.h: Removed unused include.
++        * ewk/ewk_view.cpp: Moved all function releated to paint context object to new ewk_paint_context file.
++        (_Ewk_View_Private_Data):
++        (ewk_view_paint): Changed function according change in ewk_paint_context_paint function.
++        (ewk_view_paint_contents): Changed function according change in ewk_paint_context_paint_contents function.
++        * ewk/ewk_view.h: Removed all paint context functions and ewk_view_paint, ewk_view_paint_contents function from
++        public API.
++        * ewk/ewk_view_single.cpp:
++        (_ewk_view_single_smart_repaints_process):
++        Refactor of _ewk_view_single_smart_repaints_process function.
++        Removed goto statements.
++        Removed variables declaration from function beginning.
++        * ewk/ewk_view_tiled.cpp:
++        (_ewk_view_tiled_render_cb): Make use of ewk_paint_context object instead of direction operation on cairo.
++        Looks simpler and more objective.
++
+ 2012-02-27  JungJik Lee  <jungjik.lee@samsung.com>
+ 
+         [EFL] Pairing up between evas_object_image_data_get and evas_object_image_data_set.
+diff --git a/Source/WebKit/efl/ewk/ewk_paint_context.cpp b/Source/WebKit/efl/ewk/ewk_paint_context.cpp
+new file mode 100644
+index 0000000..f633f91
+--- /dev/null
++++ b/Source/WebKit/efl/ewk/ewk_paint_context.cpp
+@@ -0,0 +1,171 @@
++/*
++    Copyright (C) 2009-2012 Samsung Electronics
++    Copyright (C) 2009-2010 ProFUSION embedded systems
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++*/
++
++#include "config.h"
++#include "ewk_paint_context.h"
++
++#include "ewk_logging.h"
++
++Ewk_Paint_Context* ewk_paint_context_new(cairo_t* cairo)
++{
++    EINA_SAFETY_ON_NULL_RETURN_VAL(cairo, 0);
++
++    Ewk_Paint_Context* context = new Ewk_Paint_Context;
++    context->graphicContext = adoptPtr(new WebCore::GraphicsContext(cairo));
++    context->cairo = adoptRef(cairo_reference(cairo));
++    context->image = 0;
++    context->pixels = 0;
++
++    return context;
++}
++
++Ewk_Paint_Context* ewk_paint_context_from_image_new(Evas_Object* image)
++{
++    EINA_SAFETY_ON_NULL_RETURN_VAL(image, 0);
++
++    Evas_Coord width, height;
++    uint8_t* pixels = static_cast<uint8_t*>(evas_object_image_data_get(image, true));
++    evas_object_image_size_get(image, &width, &height);
++
++    Ewk_Paint_Context *context = ewk_paint_context_from_image_data_new(pixels, width, height, EVAS_COLORSPACE_ARGB8888);
++    if (context) {
++        context->pixels = pixels;
++        context->image = image;
++    }
++
++    return context;
++}
++
++Ewk_Paint_Context* ewk_paint_context_from_image_data_new(uint8_t* pixels, int width, int height, int colorSpace)
++{
++    EINA_SAFETY_ON_NULL_RETURN_VAL(pixels, 0);
++
++    OwnPtr<Ewk_Paint_Context> context = adoptPtr(new Ewk_Paint_Context);
++    context->pixels = pixels;
++    context->image = 0;
++
++    cairo_format_t format;
++    int stride;
++    switch (colorSpace) {
++    case EVAS_COLORSPACE_ARGB8888:
++        stride = width * 4;
++        format = CAIRO_FORMAT_ARGB32;
++        break;
++    case EVAS_COLORSPACE_RGB565_A5P:
++        stride = width * 2;
++        format = CAIRO_FORMAT_RGB16_565;
++        break;
++    default:
++        ERR("unknown color space: %d", colorSpace);
++        return 0;
++    }
++
++    context->surface = adoptRef(cairo_image_surface_create_for_data(pixels, format, width, height, stride));
++    cairo_status_t status = cairo_surface_status(context->surface.get());
++    if (status != CAIRO_STATUS_SUCCESS) {
++        ERR("could not create surface from data %dx%d: %s", width, height, cairo_status_to_string(status));
++        return 0;
++    }
++
++    context->cairo = adoptRef(cairo_create(context->surface.get()));
++    status = cairo_status(context->cairo.get());
++    if (status != CAIRO_STATUS_SUCCESS) {
++        ERR("could not create cairo from surface %dx%d: %s", width, height, cairo_status_to_string(status));
++        return 0;
++    }
++
++    context->graphicContext = adoptPtr(new WebCore::GraphicsContext(context->cairo.get()));
++
++    return context.release().leakPtr();
++}
++
++void ewk_paint_context_free(Ewk_Paint_Context* context)
++{
++    EINA_SAFETY_ON_NULL_RETURN(context);
++
++    if (context->image && context->pixels)
++        // Decrease refcount inside image object.
++        evas_object_image_data_set(context->image, context->pixels);
++    delete context;
++}
++
++void ewk_paint_context_save(Ewk_Paint_Context* context)
++{
++    EINA_SAFETY_ON_NULL_RETURN(context);
++
++    cairo_save(context->cairo.get());
++    context->graphicContext->save();
++}
++
++void ewk_paint_context_restore(Ewk_Paint_Context* context)
++{
++    EINA_SAFETY_ON_NULL_RETURN(context);
++
++    context->graphicContext->restore();
++    cairo_restore(context->cairo.get());
++}
++
++void ewk_paint_context_clip(Ewk_Paint_Context* context, const Eina_Rectangle* area)
++{
++    EINA_SAFETY_ON_NULL_RETURN(context);
++    EINA_SAFETY_ON_NULL_RETURN(area);
++
++    context->graphicContext->clip(WebCore::IntRect(*area));
++}
++
++void ewk_paint_context_scale(Ewk_Paint_Context* context, float scaleX, float scaleY)
++{
++    EINA_SAFETY_ON_NULL_RETURN(context);
++
++    context->graphicContext->scale(WebCore::FloatSize(scaleX, scaleY));
++}
++
++void ewk_paint_context_translate(Ewk_Paint_Context* context, float x, float y)
++{
++    EINA_SAFETY_ON_NULL_RETURN(context);
++
++    context->graphicContext->translate(x, y);
++}
++
++void ewk_paint_context_paint(Ewk_Paint_Context* context, WebCore::FrameView* view, const Eina_Rectangle* area)
++{
++    EINA_SAFETY_ON_NULL_RETURN(context);
++    EINA_SAFETY_ON_NULL_RETURN(view);
++    EINA_SAFETY_ON_NULL_RETURN(area);
++
++    WebCore::IntRect rect(*area);
++
++    if (view->isTransparent())
++        context->graphicContext->clearRect(rect);
++    view->paint(context->graphicContext.get(), rect);
++}
++
++void ewk_paint_context_paint_contents(Ewk_Paint_Context* context, WebCore::FrameView* view, const Eina_Rectangle* area)
++{
++    EINA_SAFETY_ON_NULL_RETURN(context);
++    EINA_SAFETY_ON_NULL_RETURN(view);
++    EINA_SAFETY_ON_NULL_RETURN(area);
++
++    WebCore::IntRect rect(*area);
++
++    if (view->isTransparent())
++        context->graphicContext->clearRect(rect);
++    view->paintContents(context->graphicContext.get(), rect);
++}
+\ No newline at end of file
+diff --git a/Source/WebKit/efl/ewk/ewk_paint_context.h b/Source/WebKit/efl/ewk/ewk_paint_context.h
+new file mode 100644
+index 0000000..2a7924a
+--- /dev/null
++++ b/Source/WebKit/efl/ewk/ewk_paint_context.h
+@@ -0,0 +1,210 @@
++/*
++    Copyright (C) 2009-2012 Samsung Electronics
++    Copyright (C) 2009-2010 ProFUSION embedded systems
++
++    This library is free software; you can redistribute it and/or
++    modify it under the terms of the GNU Library General Public
++    License as published by the Free Software Foundation; either
++    version 2 of the License, or (at your option) any later version.
++
++    This library is distributed in the hope that it will be useful,
++    but WITHOUT ANY WARRANTY; without even the implied warranty of
++    MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the GNU
++    Library General Public License for more details.
++
++    You should have received a copy of the GNU Library General Public License
++    along with this library; see the file COPYING.LIB.  If not, write to
++    the Free Software Foundation, Inc., 51 Franklin Street, Fifth Floor,
++    Boston, MA 02110-1301, USA.
++*/
++
++/**
++ * @file    ewk_paint_context.h
++ * @brief   Describes the paint context API.
++ */
++ 
++#ifndef ewk_paint_context_h
++#define ewk_paint_context_h
++
++#include "FrameView.h"
++#include "GraphicsContext.h"
++#include "RefPtrCairo.h"
++#include <cairo.h>
++#include <Evas.h>
++
++/// Creates a type name for @a _Ewk_Paint_Context.
++typedef struct _Ewk_Paint_Context Ewk_Paint_Context;
++
++/**
++ * @brief Structure that keeps the paint context.
++ *
++ * @internal
++ *
++ * @note This is not for general use but just for subclasses that want
++ *       to define their own backing store.
++ */
++struct _Ewk_Paint_Context {
++    OwnPtr<WebCore::GraphicsContext> graphicContext;
++    RefPtr<cairo_t> cairo;
++    RefPtr<cairo_surface_t> surface; /**< surface used to create cairo object */
++    Evas_Object* image; /**< image used to create cairo surface */
++    unsigned char* pixels; /**< pixels form image */
++};
++
++/**
++ * Creates a new paint context using a cairo as output.
++ *
++ * @param cairo context to use as paint destination, a new
++ *        reference is taken, so it's safe to call @c cairo_destroy()
++ *        after this function returns.
++ *
++ * @return a newly allocated instance of @c Ewk_Paint_Context on success,
++ *         or @c 0 on failure
++ *
++ * @note This is not for general use but just for subclasses that want
++ *       to define their own backing store.
++ */
++Ewk_Paint_Context* ewk_paint_context_new(cairo_t* cairo);
++
++/**
++ * Creates a new paint context using an image as output.
++ *
++ * @param image to use as paint destination
++ *
++ * @return a newly allocated instance of @c Ewk_Paint_Context on success,
++ *         or @c 0 on failure
++ *
++ * @note This is not for general use but just for subclasses that want
++ *       to define their own backing store.
++ */
++Ewk_Paint_Context* ewk_paint_context_from_image_new(Evas_Object* image);
++
++/**
++ * Creates a new paint context using an image as output.
++ *
++ * @param pixel pointer to pixel buffer
++ * @param width size of pixel buffer
++ * @param height size of pixel buffer
++ * @param colorSpace Evas_Colorspace of pixel buffer
++ *
++ * @return a newly allocated instance of @c Ewk_Paint_Context on success,
++ *         or @c 0 on failure
++ *
++ * @note This is not for general use but just for subclasses that want
++ *       to define their own backing store.
++ */
++Ewk_Paint_Context* ewk_paint_context_from_image_data_new(uint8_t* pixels, int width, int height, int colorSpace);
++
++/**
++ * Destroys the previously created the paint context.
++ *
++ * @param context the paint context to destroy, must @b not be @c 0
++ *
++ * @note This is not for general use but just for subclasses that want
++ *       to define their own backing store.
++ */
++void ewk_paint_context_free(Ewk_Paint_Context* context);
++
++/**
++ * Saves (push to stack) the paint context status.
++ *
++ * @param context the paint context to save, must @b not be @c 0
++ *
++ * @see ewk_paint_context_restore()
++ *
++ * @note This is not for general use but just for subclasses that want
++ *       to define their own backing store.
++ */
++void ewk_paint_context_save(Ewk_Paint_Context* context);
++
++/**
++ * Restores (pop from stack) the paint context status.
++ *
++ * @param context the paint context to restore, must @b not be @c 0
++ *
++ * @see ewk_paint_context_save()
++ *
++ * @note This is not for general use but just for subclasses that want
++ *       to define their own backing store.
++ */
++void ewk_paint_context_restore(Ewk_Paint_Context* context);
++
++/**
++ * Clips the paint context drawings to the given area.
++ *
++ * @param context the paint context to clip, must @b not be @c 0
++ * @param area clip area to use, must @b not be @c 0
++ *
++ * @see ewk_paint_context_save()
++ * @see ewk_paint_context_restore()
++ *
++ * @note This is not for general use but just for subclasses that want
++ *       to define their own backing store.
++ */
++void ewk_paint_context_clip(Ewk_Paint_Context* context, const Eina_Rectangle* area);
++
++/**
++ * Scales the contents by the given factors.
++ *
++ * This function applies a scaling transformation using Cairo.
++ *
++ * @param context the paint context to scale, must @b not be @c 0
++ * @param scale_x the scale factor for the X dimension
++ * @param scale_y the scale factor for the Y dimension
++ */
++void ewk_paint_context_scale(Ewk_Paint_Context* context, float scale_x, float scale_y);
++
++/**
++ * Performs a translation of the origin coordinates.
++ *
++ * This function moves the origin coordinates by @a x and @a y pixels.
++ *
++ * @param context the paint context to translate, must @b not be @c 0
++ * @param x amount of pixels to translate in the X dimension
++ * @param y amount of pixels to translate in the Y dimension
++ */
++void ewk_paint_context_translate(Ewk_Paint_Context* context, float x, float y);
++
++/**
++ * Paints the context using given area.
++ *
++ * @param context the paint context to paint, must @b not be @c 0
++ * @param view the view to paint
++ * @param area the paint area to use, coordinates are relative to current viewport,
++ *        thus "scrolled", must @b not be @c 0
++ *
++ * @note One may use cairo functions on the cairo context to
++ *       translate, scale or any modification that may fit his desires.
++ *
++ * @see ewk_paint_context_clip()
++ * @see ewk_paint_context_paint_contents()
++ *
++ * @note This is not for general use but just for subclasses that want
++ *       to define their own backing store.
++ */
++void ewk_paint_context_paint(Ewk_Paint_Context* context, WebCore::FrameView* view, const Eina_Rectangle* area);
++
++/**
++ * Paints just contents using context using given area.
++ *
++ * Unlike ewk_paint_context_paint(), this function paint just
++ * bare contents and ignores any scrolling, scrollbars and extras. It
++ * will walk the rendering tree and paint contents inside the given
++ * area to the cairo context specified in @a context.
++ *
++ * @param context the paint context to paint, must @b not be @c 0.
++ * @param view the view to paint
++ * @param area the paint area to use, coordinates are absolute to page, must @b not be @c 0
++ *
++ * @note One may use cairo functions on the cairo context to
++ *       translate, scale or any modification that may fit his desires.
++ *
++ * @see ewk_paint_context_clip()
++ * @see ewk_paint_context_paint()
++ *
++ * @note This is not for general use but just for subclasses that want
++ *       to define their own backing store.
++ */
++void ewk_paint_context_paint_contents(Ewk_Paint_Context* context, WebCore::FrameView* view, const Eina_Rectangle* area);
++
++#endif // ewk_paint_context_h
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index b4a8dd9..d8214ef 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -34,6 +34,7 @@
+ #include "Widget.h"
+ #include "ewk_history.h"
+ #include "ewk_js.h"
++#include "ewk_paint_context.h"
+ #include "ewk_view.h"
+ #include <Evas.h>
+ #include <wtf/PassRefPtr.h>
+@@ -157,6 +158,9 @@ void ewk_view_editor_client_selection_changed(Evas_Object* ewkView);
+ bool ewk_view_focus_can_cycle(Evas_Object* ewkView, Ewk_Focus_Direction direction);
+ void ewk_view_frame_view_creation_notify(Evas_Object* ewkView);
+ 
++Eina_Bool ewk_view_paint(Ewk_View_Private_Data* priv, Ewk_Paint_Context* context, const Eina_Rectangle* area);
++Eina_Bool ewk_view_paint_contents(Ewk_View_Private_Data* priv, Ewk_Paint_Context* context, const Eina_Rectangle* area);
++
+ #if ENABLE(NETSCAPE_PLUGIN_API)
+ void ewk_view_js_window_object_clear(Evas_Object* ewkView, Evas_Object* frame);
+ #endif
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h
+index 9e5a048..d0baa1c 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h
+@@ -43,7 +43,6 @@ const float zoomStepMinimum = 0.01;
+ #define ROUNDED_ZOOM(SIZE, ZOOM) ((float)(SIZE) / (float)(((int)roundf((SIZE) / (ZOOM)))))
+ 
+ #include <Evas.h>
+-#include <cairo.h>
+ 
+ typedef struct _Ewk_Tile                     Ewk_Tile;
+ typedef struct _Ewk_Tile_Stats               Ewk_Tile_Stats;
+diff --git a/Source/WebKit/efl/ewk/ewk_view.cpp b/Source/WebKit/efl/ewk/ewk_view.cpp
+index 8a96740..3d407fb 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view.cpp
+@@ -54,6 +54,7 @@
+ #include "Settings.h"
+ #include "c_instance.h"
+ #include "ewk_logging.h"
++#include "ewk_paint_context.h"
+ #include "ewk_private.h"
+ #include <Ecore.h>
+ #include <Eina.h>
+@@ -2562,154 +2563,96 @@ void ewk_view_scrolls_process(Ewk_View_Smart_Data* smartData)
+     _ewk_view_scrolls_flush(priv);
+ }
+ 
++/* internal methods ****************************************************/
+ /**
+- * @brief Structure that keeps the paint context.
+- *
+  * @internal
++ * Paints using given graphics context the given area.
++ *
++ * This uses viewport relative area and will also handle scrollbars
++ * and other extra elements. See ewk_view_paint_contents() for the
++ * alternative function.
++ *
++ * @param priv the pointer to the private data of the view to use as paint source
++ * @param cr the cairo context to use as paint destination, its state will
++ *        be saved before operation and restored afterwards
++ * @param area viewport relative geometry to paint
++ *
++ * @return @c EINA_TRUE on success or @c EINA_FALSE on failure
++ *
++ * @note This is an easy to use version, but internal structures are
++ *       always created, then graphics context is clipped, then
++ *       painted, restored and destroyed. This might not be optimum,
++ *       so using @a Ewk_Paint_Context may be a better solutions
++ *       for large number of operations.
++ *
++ * @see ewk_view_paint_contents()
++ * @see ewk_paint_context_paint()
+  *
+  * @note This is not for general use but just for subclasses that want
+  *       to define their own backing store.
+  */
+-struct _Ewk_View_Paint_Context {
+-    WebCore::FrameView* view;
+-    OwnPtr<WebCore::GraphicsContext> graphicContext;
+-    RefPtr<cairo_t> cairo;
+-};
+-
+-Ewk_View_Paint_Context* ewk_view_paint_context_new(Ewk_View_Private_Data* priv, cairo_t* cairo)
+-{
+-    EINA_SAFETY_ON_NULL_RETURN_VAL(priv, 0);
+-    EINA_SAFETY_ON_NULL_RETURN_VAL(cairo, 0);
+-    EINA_SAFETY_ON_NULL_RETURN_VAL(priv->mainFrame, 0);
+-    EINA_SAFETY_ON_NULL_RETURN_VAL(priv->mainFrame->view(), 0);
+-
+-    Ewk_View_Paint_Context* context = new Ewk_View_Paint_Context;
+-    context->view = priv->mainFrame->view();
+-    context->graphicContext = adoptPtr(new WebCore::GraphicsContext(cairo));
+-    context->cairo = adoptRef(cairo_reference(cairo));
+-
+-    return context;
+-}
+-
+-void ewk_view_paint_context_free(Ewk_View_Paint_Context* context)
+-{
+-    EINA_SAFETY_ON_NULL_RETURN(context);
+-
+-    delete context;
+-}
+-
+-void ewk_view_paint_context_save(Ewk_View_Paint_Context* context)
+-{
+-    EINA_SAFETY_ON_NULL_RETURN(context);
+-
+-    cairo_save(context->cairo.get());
+-    context->graphicContext->save();
+-}
+-
+-void ewk_view_paint_context_restore(Ewk_View_Paint_Context* context)
+-{
+-    EINA_SAFETY_ON_NULL_RETURN(context);
+-
+-    context->graphicContext->restore();
+-    cairo_restore(context->cairo.get());
+-}
+-
+-void ewk_view_paint_context_clip(Ewk_View_Paint_Context* context, const Eina_Rectangle* area)
+-{
+-    EINA_SAFETY_ON_NULL_RETURN(context);
+-    EINA_SAFETY_ON_NULL_RETURN(area);
+-    context->graphicContext->clip(WebCore::IntRect(*area));
+-}
+-
+-void ewk_view_paint_context_paint(Ewk_View_Paint_Context* context, const Eina_Rectangle* area)
+-{
+-    EINA_SAFETY_ON_NULL_RETURN(context);
+-    EINA_SAFETY_ON_NULL_RETURN(area);
+-
+-    WebCore::IntRect rect(*area);
+-
+-    if (context->view->isTransparent())
+-        context->graphicContext->clearRect(rect);
+-    context->view->paint(context->graphicContext.get(), rect);
+-}
+-
+-void ewk_view_paint_context_paint_contents(Ewk_View_Paint_Context* context, const Eina_Rectangle* area)
+-{
+-    EINA_SAFETY_ON_NULL_RETURN(context);
+-    EINA_SAFETY_ON_NULL_RETURN(area);
+-
+-    WebCore::IntRect rect(*area);
+-
+-    if (context->view->isTransparent())
+-        context->graphicContext->clearRect(rect);
+-
+-    context->view->paintContents(context->graphicContext.get(), rect);
+-}
+-
+-void ewk_view_paint_context_scale(Ewk_View_Paint_Context* context, float scaleX, float scaleY)
+-{
+-    EINA_SAFETY_ON_NULL_RETURN(context);
+-
+-    context->graphicContext->scale(WebCore::FloatSize(scaleX, scaleY));
+-}
+-
+-void ewk_view_paint_context_translate(Ewk_View_Paint_Context* context, float x, float y)
+-{
+-    EINA_SAFETY_ON_NULL_RETURN(context);
+-
+-    context->graphicContext->translate(x, y);
+-}
+-
+-Eina_Bool ewk_view_paint(Ewk_View_Private_Data* priv, cairo_t* cr, const Eina_Rectangle* area)
++Eina_Bool ewk_view_paint(Ewk_View_Private_Data* priv, Ewk_Paint_Context* context, const Eina_Rectangle* area)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(priv, false);
+-    EINA_SAFETY_ON_NULL_RETURN_VAL(cr, false);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(context, false);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(area, false);
+     WebCore::FrameView* view = priv->mainFrame->view();
+     EINA_SAFETY_ON_NULL_RETURN_VAL(view, false);
+ 
+     if (view->needsLayout())
+         view->forceLayout();
+-    WebCore::GraphicsContext graphicsContext(cr);
+-    WebCore::IntRect rect(*area);
+-
+-    cairo_save(cr);
+-    graphicsContext.save();
+-    graphicsContext.clip(rect);
+-    if (view->isTransparent())
+-        graphicsContext.clearRect(rect);
+-    view->paint(&graphicsContext, rect);
+-    graphicsContext.restore();
+-    cairo_restore(cr);
++
++    ewk_paint_context_save(context);
++    ewk_paint_context_clip(context, area);
++    ewk_paint_context_paint(context, view, area);
++    ewk_paint_context_restore(context);
+ 
+     return true;
+ }
+ 
+-Eina_Bool ewk_view_paint_contents(Ewk_View_Private_Data* priv, cairo_t* cr, const Eina_Rectangle* area)
++/**
++ * @internal
++ * Paints just contents using given graphics context the given area.
++ *
++ * This uses absolute coordinates for area and will just handle
++ * contents, no scrollbars or extras. See ewk_view_paint() for the
++ * alternative solution.
++ *
++ * @param priv the pointer to the private data of the view to use as paint source
++ * @param cr the cairo context to use as paint destination, its state will
++ *        be saved before operation and restored afterwards
++ * @param area absolute geometry to paint
++ *
++ * @return @c EINA_TRUE on success or @c EINA_FALSE on failure
++ *
++ * @note This is an easy to use version, but internal structures are
++ *       always created, then graphics context is clipped, then
++ *       painted, restored and destroyed. This might not be optimum,
++ *       so using @a Ewk_Paint_Context may be a better solutions
++ *       for large number of operations.
++ *
++ * @see ewk_view_paint()
++ * @see ewk_paint_context_paint_contents()
++ *
++ * @note This is not for general use but just for subclasses that want
++ *       to define their own backing store.
++ */
++Eina_Bool ewk_view_paint_contents(Ewk_View_Private_Data* priv, Ewk_Paint_Context* context, const Eina_Rectangle* area)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(priv, false);
+-    EINA_SAFETY_ON_NULL_RETURN_VAL(cr, false);
++    EINA_SAFETY_ON_NULL_RETURN_VAL(context, false);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(area, false);
+     WebCore::FrameView* view = priv->mainFrame->view();
+     EINA_SAFETY_ON_NULL_RETURN_VAL(view, false);
+ 
+-    WebCore::GraphicsContext graphicsContext(cr);
+-    WebCore::IntRect rect(*area);
+-
+-    cairo_save(cr);
+-    graphicsContext.save();
+-    graphicsContext.clip(rect);
+-    if (view->isTransparent())
+-        graphicsContext.clearRect(rect);
+-    view->paintContents(&graphicsContext,  rect);
+-    graphicsContext.restore();
+-    cairo_restore(cr);
++    ewk_paint_context_save(context);
++    ewk_paint_context_clip(context, area);
++    ewk_paint_context_paint_contents(context, view, area);
++    ewk_paint_context_restore(context);
+ 
+     return true;
+ }
+ 
+-
+-/* internal methods ****************************************************/
+ /**
+  * @internal
+  * Reports the view is ready to be displayed as all elements are aready.
+diff --git a/Source/WebKit/efl/ewk/ewk_view.h b/Source/WebKit/efl/ewk/ewk_view.h
+index 7de0e46..402f32a 100644
+--- a/Source/WebKit/efl/ewk/ewk_view.h
++++ b/Source/WebKit/efl/ewk/ewk_view.h
+@@ -1960,191 +1960,6 @@ EAPI Ewk_View_Smart_Data *ewk_view_smart_data_get(const Evas_Object *o);
+  */
+ EAPI void ewk_view_scrolls_process(Ewk_View_Smart_Data *sd);
+ 
+-/// Creates a type name for @a _Ewk_View_Paint_Context.
+-typedef struct _Ewk_View_Paint_Context Ewk_View_Paint_Context;
+-
+-/**
+- * Creates a new paint context using the view as source and cairo as output.
+- *
+- * @param priv the pointer to the private data of the view to use as paint source
+- * @param cr cairo context to use as paint destination, a new
+- *        reference is taken, so it's safe to call @c cairo_destroy()
+- *        after this function returns.
+- *
+- * @return a newly allocated instance of @c Ewk_View_Paint_Context on success,
+- *         or @c 0 on failure
+- *
+- * @note This is not for general use but just for subclasses that want
+- *       to define their own backing store.
+- */
+-EAPI Ewk_View_Paint_Context *ewk_view_paint_context_new(Ewk_View_Private_Data *priv, cairo_t *cr);
+-
+-/**
+- * Destroys the previously created the paint context.
+- *
+- * @param ctxt the paint context to destroy, must @b not be @c 0
+- *
+- * @note This is not for general use but just for subclasses that want
+- *       to define their own backing store.
+- */
+-EAPI void ewk_view_paint_context_free(Ewk_View_Paint_Context *ctxt);
+-
+-/**
+- * Saves (push to stack) the paint context status.
+- *
+- * @param ctxt the paint context to save, must @b not be @c 0
+- *
+- * @see ewk_view_paint_context_restore()
+- *
+- * @note This is not for general use but just for subclasses that want
+- *       to define their own backing store.
+- */
+-EAPI void ewk_view_paint_context_save(Ewk_View_Paint_Context *ctxt);
+-
+-/**
+- * Restores (pop from stack) the paint context status.
+- *
+- * @param ctxt the paint context to restore, must @b not be @c 0
+- *
+- * @see ewk_view_paint_context_save()
+- *
+- * @note This is not for general use but just for subclasses that want
+- *       to define their own backing store.
+- */
+-EAPI void ewk_view_paint_context_restore(Ewk_View_Paint_Context *ctxt);
+-
+-/**
+- * Clips the paint context drawings to the given area.
+- *
+- * @param ctxt the paint context to clip, must @b not be @c 0
+- * @param area clip area to use, must @b not be @c 0
+- *
+- * @see ewk_view_paint_context_save()
+- * @see ewk_view_paint_context_restore()
+- *
+- * @note This is not for general use but just for subclasses that want
+- *       to define their own backing store.
+- */
+-EAPI void ewk_view_paint_context_clip(Ewk_View_Paint_Context *ctxt, const Eina_Rectangle *area);
+-
+-/**
+- * Paints the context using given area.
+- *
+- * @param ctxt the paint context to paint, must @b not be @c 0
+- * @param area the paint area to use, coordinates are relative to current viewport,
+- *        thus "scrolled", must @b not be @c 0
+- *
+- * @note One may use cairo functions on the cairo context to
+- *       translate, scale or any modification that may fit his desires.
+- *
+- * @see ewk_view_paint_context_clip()
+- * @see ewk_view_paint_context_paint_contents()
+- *
+- * @note This is not for general use but just for subclasses that want
+- *       to define their own backing store.
+- */
+-EAPI void ewk_view_paint_context_paint(Ewk_View_Paint_Context *ctxt, const Eina_Rectangle *area);
+-
+-/**
+- * Paints just contents using context using given area.
+- *
+- * Unlike ewk_view_paint_context_paint(), this function paint just
+- * bare contents and ignores any scrolling, scrollbars and extras. It
+- * will walk the rendering tree and paint contents inside the given
+- * area to the cairo context specified in @a ctxt.
+- *
+- * @param ctxt the paint context to paint, must @b not be @c 0.
+- * @param area the paint area to use, coordinates are absolute to page, must @b not be @c 0
+- *
+- * @note One may use cairo functions on the cairo context to
+- *       translate, scale or any modification that may fit his desires.
+- *
+- * @see ewk_view_paint_context_clip()
+- * @see ewk_view_paint_context_paint()
+- *
+- * @note This is not for general use but just for subclasses that want
+- *       to define their own backing store.
+- */
+-EAPI void ewk_view_paint_context_paint_contents(Ewk_View_Paint_Context *ctxt, const Eina_Rectangle *area);
+-
+-/**
+- * Scales the contents by the given factors.
+- *
+- * This function applies a scaling transformation using Cairo.
+- *
+- * @param ctxt the paint context to scale, must @b not be @c 0
+- * @param scale_x the scale factor for the X dimension
+- * @param scale_y the scale factor for the Y dimension
+- */
+-EAPI void ewk_view_paint_context_scale(Ewk_View_Paint_Context *ctxt, float scale_x, float scale_y);
+-
+-/**
+- * Performs a translation of the origin coordinates.
+- *
+- * This function moves the origin coordinates by @a x and @a y pixels.
+- *
+- * @param ctxt the paint context to translate, must @b not be @c 0
+- * @param x amount of pixels to translate in the X dimension
+- * @param y amount of pixels to translate in the Y dimension
+- */
+-EAPI void ewk_view_paint_context_translate(Ewk_View_Paint_Context *ctxt, float x, float y);
+-
+-/**
+- * Paints using given graphics context the given area.
+- *
+- * This uses viewport relative area and will also handle scrollbars
+- * and other extra elements. See ewk_view_paint_contents() for the
+- * alternative function.
+- *
+- * @param priv the pointer to the private data of the view to use as paint source
+- * @param cr the cairo context to use as paint destination, its state will
+- *        be saved before operation and restored afterwards
+- * @param area viewport relative geometry to paint
+- *
+- * @return @c EINA_TRUE on success or @c EINA_FALSE on failure
+- *
+- * @note This is an easy to use version, but internal structures are
+- *       always created, then graphics context is clipped, then
+- *       painted, restored and destroyed. This might not be optimum,
+- *       so using @a Ewk_View_Paint_Context may be a better solutions
+- *       for large number of operations.
+- *
+- * @see ewk_view_paint_contents()
+- * @see ewk_view_paint_context_paint()
+- *
+- * @note This is not for general use but just for subclasses that want
+- *       to define their own backing store.
+- */
+-EAPI Eina_Bool ewk_view_paint(Ewk_View_Private_Data *priv, cairo_t *cr, const Eina_Rectangle *area);
+-
+-/**
+- * Paints just contents using given graphics context the given area.
+- *
+- * This uses absolute coordinates for area and will just handle
+- * contents, no scrollbars or extras. See ewk_view_paint() for the
+- * alternative solution.
+- *
+- * @param priv the pointer to the private data of the view to use as paint source
+- * @param cr the cairo context to use as paint destination, its state will
+- *        be saved before operation and restored afterwards
+- * @param area absolute geometry to paint
+- *
+- * @return @c EINA_TRUE on success or @c EINA_FALSE on failure
+- *
+- * @note This is an easy to use version, but internal structures are
+- *       always created, then graphics context is clipped, then
+- *       painted, restored and destroyed. This might not be optimum,
+- *       so using @a Ewk_View_Paint_Context may be a better solutions
+- *       for large number of operations.
+- *
+- * @see ewk_view_paint()
+- * @see ewk_view_paint_context_paint_contents()
+- *
+- * @note This is not for general use but just for subclasses that want
+- *       to define their own backing store.
+- */
+-EAPI Eina_Bool ewk_view_paint_contents(Ewk_View_Private_Data *priv, cairo_t *cr, const Eina_Rectangle *area);
+-
+ /**
+  * Gets the attributes of the viewport meta tag.
+  *
+diff --git a/Source/WebKit/efl/ewk/ewk_view_single.cpp b/Source/WebKit/efl/ewk/ewk_view_single.cpp
+index 4981ef0..581ea4f 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_single.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_single.cpp
+@@ -212,125 +212,73 @@ static Eina_Bool _ewk_view_single_smart_scrolls_process(Ewk_View_Smart_Data* sma
+ 
+ static Eina_Bool _ewk_view_single_smart_repaints_process(Ewk_View_Smart_Data* smartData)
+ {
+-    Ewk_View_Paint_Context* context;
+-    Evas_Coord ow, oh;
+-    void* pixels;
+-    Eina_Rectangle* rect;
+-    const Eina_Rectangle* paintRequest;
+-    const Eina_Rectangle* paintRequestEnd;
+-    Eina_Tiler* tiler;
+-    Eina_Iterator* iterator;
+-    cairo_status_t status;
+-    cairo_surface_t* surface;
+-    cairo_format_t format;
+-    cairo_t* cairo;
+-    size_t count;
+-    Eina_Bool result = true;
+-
+     if (smartData->animated_zoom.zoom.current < 0.00001) {
+         Evas_Object* clip = evas_object_clip_get(smartData->backing_store);
+-        Evas_Coord width, height, centerWidth, centerHeight;
++
+         // reset effects of zoom_weak_set()
+-        evas_object_image_fill_set
+-            (smartData->backing_store, 0, 0, smartData->view.w, smartData->view.h);
++        evas_object_image_fill_set(smartData->backing_store, 0, 0, smartData->view.w, smartData->view.h);
+         evas_object_move(clip, smartData->view.x, smartData->view.y);
+ 
+-        width = smartData->view.w;
+-        height = smartData->view.h;
++        Evas_Coord width = smartData->view.w;
++        Evas_Coord height = smartData->view.h;
+ 
++        Evas_Coord centerWidth, centerHeight;
+         ewk_frame_contents_size_get(smartData->main_frame, &centerWidth, &centerHeight);
+         if (width > centerWidth)
+             width = centerWidth;
++
+         if (height > centerHeight)
+             height = centerHeight;
+-        evas_object_resize(clip, width, height);
+-    }
+ 
+-    pixels = evas_object_image_data_get(smartData->backing_store, 1);
+-    evas_object_image_size_get(smartData->backing_store, &ow, &oh);
+-    format = CAIRO_FORMAT_ARGB32;
+-
+-    surface = cairo_image_surface_create_for_data
+-                  (static_cast<unsigned char*>(pixels), format, ow, oh, ow * 4);
+-    status = cairo_surface_status(surface);
+-    if (status != CAIRO_STATUS_SUCCESS) {
+-        ERR("could not create surface from data %dx%d: %s",
+-            ow, oh, cairo_status_to_string(status));
+-        result = false;
+-        goto error_cairo_surface;
+-    }
+-    cairo = cairo_create(surface);
+-    status = cairo_status(cairo);
+-    if (status != CAIRO_STATUS_SUCCESS) {
+-        ERR("could not create cairo from surface %dx%d: %s",
+-            ow, oh, cairo_status_to_string(status));
+-        result = false;
+-        goto error_cairo;
++        evas_object_resize(clip, width, height);
+     }
+ 
+-    context = ewk_view_paint_context_new(smartData->_priv, cairo);
+-    if (!context) {
+-        ERR("could not create paint context");
+-        result = false;
+-        goto error_paint_context;
+-    }
++    Evas_Coord imageWidth, imageHeight;
++    evas_object_image_size_get(smartData->backing_store, &imageWidth, &imageHeight);
+ 
+-    tiler = eina_tiler_new(ow, oh);
++    Eina_Tiler* tiler = eina_tiler_new(imageWidth, imageHeight);
+     if (!tiler) {
+-        ERR("could not create tiler %dx%d", ow, oh);
+-        result = false;
+-        goto error_tiler;
++        ERR("could not create tiler %dx%d", imageWidth, imageHeight);
++        return false;
+     }
+ 
+     ewk_view_layout_if_needed_recursive(smartData->_priv);
+ 
+-    paintRequest = ewk_view_repaints_pop(smartData->_priv, &count);
+-    paintRequestEnd = paintRequest + count;
++    size_t count;
++    const Eina_Rectangle* paintRequest = ewk_view_repaints_pop(smartData->_priv, &count);
++    const Eina_Rectangle* paintRequestEnd = paintRequest + count;
+     for (; paintRequest < paintRequestEnd; paintRequest++)
+         eina_tiler_rect_add(tiler, paintRequest);
+ 
+-    iterator = eina_tiler_iterator_new(tiler);
++    Eina_Iterator* iterator = eina_tiler_iterator_new(tiler);
+     if (!iterator) {
+         ERR("could not get iterator for tiler");
+-        result = false;
+-        goto error_iterator;
++        eina_tiler_free(tiler);
++        return false;
+     }
+ 
++    Ewk_Paint_Context* context = ewk_paint_context_from_image_new(smartData->backing_store);
++    ewk_paint_context_save(context);
++
+     int scrollX, scrollY;
+     ewk_frame_scroll_pos_get(smartData->main_frame, &scrollX, &scrollY);
++    if (scrollX || scrollY)
++        ewk_paint_context_translate(context, -scrollX, -scrollY);
+ 
++    Eina_Rectangle* rect;
+     EINA_ITERATOR_FOREACH(iterator, rect) {
+-        Eina_Rectangle scrolled_rect = {
+-            rect->x + scrollX, rect->y + scrollY,
+-            rect->w, rect->h
+-        };
+-
+-        ewk_view_paint_context_save(context);
+-
+-        if ((scrollX) || (scrollY))
+-            ewk_view_paint_context_translate(context, -scrollX, -scrollY);
++        Eina_Rectangle scrolledRect = { rect->x + scrollX, rect->y + scrollY, rect->w, rect->h };
++        ewk_view_paint_contents(smartData->_priv, context, &scrolledRect);
++        evas_object_image_data_update_add(smartData->backing_store, rect->x, rect->y, rect->w, rect->h);
++    }
+ 
+-        ewk_view_paint_context_clip(context, &scrolled_rect);
+-        ewk_view_paint_context_paint_contents(context, &scrolled_rect);
++    ewk_paint_context_restore(context);
++    ewk_paint_context_free(context);
+ 
+-        ewk_view_paint_context_restore(context);
+-        evas_object_image_data_update_add
+-            (smartData->backing_store, rect->x, rect->y, rect->w, rect->h);
+-    }
++    eina_tiler_free(tiler);
+     eina_iterator_free(iterator);
+ 
+-error_iterator:
+-    eina_tiler_free(tiler);
+-error_tiler:
+-    ewk_view_paint_context_free(context);
+-error_paint_context:
+-    cairo_destroy(cairo);
+-error_cairo:
+-    cairo_surface_destroy(surface);
+-error_cairo_surface:
+-    evas_object_image_data_set(smartData->backing_store, pixels); /* dec refcount */
+-
+-    return result;
++    return true;
+ }
+ 
+ static Eina_Bool _ewk_view_single_smart_zoom_weak_set(Ewk_View_Smart_Data* smartData, float zoom, Evas_Coord centerX, Evas_Coord centerY)
+diff --git a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+index 342cc4e..522b3a4 100644
+--- a/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
++++ b/Source/WebKit/efl/ewk/ewk_view_tiled.cpp
+@@ -25,7 +25,6 @@
+ #include "ewk_private.h"
+ 
+ #include <Evas.h>
+-#include <RefPtrCairo.h>
+ #include <eina_safety_checks.h>
+ #include <ewk_tiled_backing_store.h>
+ 
+@@ -34,44 +33,17 @@ static Ewk_View_Smart_Class _parent_sc = EWK_VIEW_SMART_CLASS_INIT_NULL;
+ static Eina_Bool _ewk_view_tiled_render_cb(void* data, Ewk_Tile* tile, const Eina_Rectangle* area)
+ {
+     Ewk_View_Private_Data* priv = static_cast<Ewk_View_Private_Data*>(data);
+-    Eina_Rectangle rect = {area->x + tile->x, area->y + tile->y, area->w, area->h};    
+-    int stride;
+-    cairo_format_t format;
+-
+-    if (tile->cspace == EVAS_COLORSPACE_ARGB8888) {
+-        stride = tile->width * 4;
+-        format = CAIRO_FORMAT_ARGB32;
+-    } else if (tile->cspace == EVAS_COLORSPACE_RGB565_A5P) {
+-        stride = tile->width * 2;
+-        format = CAIRO_FORMAT_RGB16_565;
+-    } else {
+-        ERR("unknown color space: %d", tile->cspace);
+-        return false;
+-    }
++    Eina_Rectangle rect = {area->x + tile->x, area->y + tile->y, area->w, area->h};
+ 
+     uint8_t* pixels = static_cast<uint8_t*>(evas_object_image_data_get(tile->image, true));
+-    if (!pixels) {
+-        ERR("fail to get the pixel data from the image object");
+-        return false;
+-    }
+-    RefPtr<cairo_surface_t> surface = adoptRef(cairo_image_surface_create_for_data(pixels, format, tile->width, tile->height, stride));
+-    cairo_status_t status = cairo_surface_status(surface.get());
+-    if (status != CAIRO_STATUS_SUCCESS) {
+-        ERR("failed to create cairo surface: %s", cairo_status_to_string(status));
+-        return false;
+-    }
++    Ewk_Paint_Context* context = ewk_paint_context_from_image_data_new(pixels, tile->width, tile->height, tile->cspace);
+ 
+-    RefPtr<cairo_t> cairo = adoptRef(cairo_create(surface.get()));
+-    status = cairo_status(cairo.get());
+-    if (status != CAIRO_STATUS_SUCCESS) {
+-        ERR("failed to create cairo: %s", cairo_status_to_string(status));
+-        return false;
+-    }
++    ewk_paint_context_translate(context, -tile->x, -tile->y);
++    Eina_Bool result = ewk_view_paint_contents(priv, context, &rect);
++    ewk_paint_context_free(context);
+ 
+-    cairo_translate(cairo.get(), -tile->x, -tile->y);
+-
+-    bool result = ewk_view_paint_contents(priv, cairo.get(), &rect);
+     evas_object_image_data_set(tile->image, pixels);
++
+     return result;
+ }
+ 
+diff --git a/Source/cmake/eflsymbols.filter b/Source/cmake/eflsymbols.filter
+index 2bcb3ce..db12235 100644
+--- a/Source/cmake/eflsymbols.filter
++++ b/Source/cmake/eflsymbols.filter
+@@ -4,6 +4,8 @@
+ 
+                 extern "C++" {
+                        DumpRenderTreeSupportEfl*;
++                       ewk_view_paint*;
++                       ewk_paint_context*;
+                 };
+ 
+         local:
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index 86b11c8..c4de3a3 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,16 @@
++2012-02-28  Tomasz Morawski  <t.morawski@samsung.com>
++
++        [EFL] Refactor ewk_view_context_paint code.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Use OwnPtr for graphicContext object and include new ewk_paint_context.h header file.
++
++        * DumpRenderTree/efl/CMakeLists.txt: Added include directory.
++        * DumpRenderTree/efl/PixelDumpSupportEfl.cpp: Use OwnPtr and include ewk_paint_context.h header file.
++        (createBitmapContextFromWebView):
++
+ 2012-02-27  Sheriff Bot  <webkit.review.bot@gmail.com>
+ 
+         Unreviewed, rolling out r109041.
+diff --git a/Tools/DumpRenderTree/efl/CMakeLists.txt b/Tools/DumpRenderTree/efl/CMakeLists.txt
+index 436dd6d..bedf6c0 100644
+--- a/Tools/DumpRenderTree/efl/CMakeLists.txt
++++ b/Tools/DumpRenderTree/efl/CMakeLists.txt
+@@ -58,6 +58,7 @@ SET(DumpRenderTree_INCLUDE_DIRECTORIES
+     ${WEBCORE_DIR}/platform/text
+     ${WEBCORE_DIR}/platform/graphics
+     ${WEBCORE_DIR}/platform/graphics/cairo
++    ${WEBCORE_DIR}/platform/graphics/transforms
+     ${WEBCORE_DIR}/platform/network
+     ${WEBCORE_DIR}/platform/network/soup
+     ${WEBCORE_DIR}/plugins
+diff --git a/Tools/DumpRenderTree/efl/PixelDumpSupportEfl.cpp b/Tools/DumpRenderTree/efl/PixelDumpSupportEfl.cpp
+index 109374e..39cd0be 100644
+--- a/Tools/DumpRenderTree/efl/PixelDumpSupportEfl.cpp
++++ b/Tools/DumpRenderTree/efl/PixelDumpSupportEfl.cpp
+@@ -37,6 +37,7 @@
+ #include "PixelDumpSupportCairo.h"
+ #include "RefPtrCairo.h"
+ #include "WebCoreSupport/DumpRenderTreeSupportEfl.h"
++#include "ewk_paint_context.h"
+ #include "ewk_private.h"
+ 
+ PassRefPtr<BitmapContext> createBitmapContextFromWebView(bool, bool, bool, bool drawSelectionRect)
+@@ -51,9 +52,10 @@ PassRefPtr<BitmapContext> createBitmapContextFromWebView(bool, bool, bool, bool
+ 
+     RefPtr<cairo_surface_t> surface = adoptRef(cairo_image_surface_create(CAIRO_FORMAT_ARGB32, width, height));
+     RefPtr<cairo_t> context = adoptRef(cairo_create(surface.get()));
++    OwnPtr<Ewk_Paint_Context> graphicContext = adoptPtr(ewk_paint_context_new(context.get()));
+ 
+     const Eina_Rectangle rect = { x, y, width, height };
+-    if (!ewk_view_paint(privateData, context.get(), &rect))
++    if (!ewk_view_paint(privateData, graphicContext.get(), &rect))
+         return 0;
+ 
+     if (drawSelectionRect) {

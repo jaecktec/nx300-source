@@ -1,0 +1,5 @@
+kcontrol "Enable Codec" = "1"
+kcontrol "DIR#1 ATT Volume" = "1"
+kcontrol "DIR#1 Volume" = "1"
+kcontrol "DIT#2 Capture Volume" = "1"
+kcontrol "Disable Codec" = "1"

@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${prefix}/lib
+includedir=${prefix}/include/capture-fw-slpcam
+
+Name: capture-fw-slpcam
+Description: Capture Framework SLPCam package
+Version: $VERSION
+Libs: -L${libdir} -lcapture-fw-slpcam
+Libs.private: -ldl
+Cflags: -I${includedir}
+

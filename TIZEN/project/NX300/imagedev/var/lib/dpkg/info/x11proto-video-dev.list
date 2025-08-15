@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/include
+/usr/include/X11
+/usr/include/X11/extensions
+/usr/include/X11/extensions/XvMCproto.h
+/usr/include/X11/extensions/Xv.h
+/usr/include/X11/extensions/vldXvMC.h
+/usr/include/X11/extensions/Xvproto.h
+/usr/include/X11/extensions/XvMC.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/videoproto.pc

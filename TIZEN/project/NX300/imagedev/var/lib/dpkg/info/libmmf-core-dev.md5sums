@@ -1,0 +1,8 @@
+d00eac2664d034b8f207821798462298  usr/include/mmf/iMmfAnalyzer.h
+607f4afb275ae3f2f3e4d5098fb13c0d  usr/include/mmf/iMmfCommon.h
+36e4209283a19f7565a8f51a28cd8d2f  usr/include/mmf/iMmfMovieMaker.h
+0fc63af4dd7e69c260d096150038e758  usr/include/mmf/iMmfPlayer.h
+9f4a3ba9af8775a9d32f6da87f208596  usr/include/mmf/iMmfRecorder.h
+dbc521c0291a303d566bc658b36e3db5  usr/lib/libmmfcore.la
+7ca0aafa7705610d5b424b4e4ba4b263  usr/lib/pkgconfig/mmf-core.pc
+141eb210f7e102997aa147cf71f6b811  usr/share/doc/libmmf-core-dev/changelog.Debian.gz

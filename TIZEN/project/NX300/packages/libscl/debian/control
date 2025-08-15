@@ -1,0 +1,24 @@
+Source: libscl
+Section: libs
+Priority: optional
+Maintainer: Ji Hoon Lee <dalton.lee@samsung.com>, Jihoon Kim <jihoon48.kim@samsung.com>
+Uploaders: Haifeng Deng <haifeng.deng@samsung.com>
+Build-Depends: debhelper (>= 5), autotools-dev, pkg-config, libelm-dev, libslp-utilx-dev, libsvi-dev, dlog-dev, libxml2-dev, libisf-dev
+Standards-Version: 3.7.2
+
+Package: libscl
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: A library for developing XML-based software keyboards
+
+Package: libscl-dbg
+Section: debug
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: A library for developing XML-based software keyboards
+
+Package: libscl-dev
+Section: libdevel
+Architecture: any
+Depends: libscl (= ${Source-Version})
+Description: A library for developing XML-based software keyboards

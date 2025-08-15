@@ -1,0 +1,49 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 28b290b..354678e 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,16 @@
++2011-09-02  KwangHyuk Kim  <hyuki.kim@samsung.com>
++
++        [EFL] Remove useless assignment code in _ewk_tiled_backing_store_zoom_set_internal.
++        https://bugs.webkit.org/show_bug.cgi?id=xxxxx
++
++        As the 1st assignment of local variable bx in _ewk_tiled_backing_store_zoom_set_internal
++        isn't effective at all, this patch just removes it.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_tiled_backing_store.c:
++        (_ewk_tiled_backing_store_zoom_set_internal):
++
+ 2011-09-01  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Allow controlling minimum DOMTimer interval on a per-page basis
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
+index 76a99f8..b325135 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
+@@ -1500,8 +1500,6 @@ static Eina_Bool _ewk_tiled_backing_store_zoom_set_internal(Ewk_Tiled_Backing_St
+ 
+     Evas_Coord new_x = cx + (priv->view.offset.cur.x - cx) * scale;
+     Evas_Coord new_y = cy + (priv->view.offset.cur.y - cy) * scale;
+-    Evas_Coord bx = cx + (priv->view.offset.base.x - cx) * scale;
+-    Evas_Coord by = cy + (priv->view.offset.base.y - cy) * scale;
+ 
+     Evas_Coord model_width = priv->model.width * scale;
+     Evas_Coord model_height = priv->model.height * scale;
+@@ -1516,10 +1514,10 @@ static Eina_Bool _ewk_tiled_backing_store_zoom_set_internal(Ewk_Tiled_Backing_St
+     else if (-new_y + priv->view.h >= model_height)
+         new_y = -model_height + priv->view.h;
+ 
+-    bx = new_x % tw;
+-    priv->model.base.col = - new_x / tw;
+-    by = new_y % th;
+-    priv->model.base.row = - new_y / th;
++    Evas_Coord bx = new_x % tw;
++    Evas_Coord by = new_y % th;
++    priv->model.base.col = -new_x / tw;
++    priv->model.base.row = -new_y / th;
+ 
+     priv->changed.size = EINA_TRUE;
+     priv->changed.model = EINA_TRUE;

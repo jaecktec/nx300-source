@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/include
+/usr/include/mmf
+/usr/include/mmf/iMmfPlayer.h
+/usr/include/mmf/iMmfRecorder.h
+/usr/include/mmf/iMmfMovieMaker.h
+/usr/include/mmf/iMmfAnalyzer.h
+/usr/include/mmf/iMmfCommon.h
+/usr/lib
+/usr/lib/libmmfcore.la
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/mmf-core.pc
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmmf-core-dev
+/usr/share/doc/libmmf-core-dev/changelog.Debian.gz

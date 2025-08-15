@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-common-internal-dev
+/usr/share/doc/libmm-common-internal-dev/copyright
+/usr/share/doc/libmm-common-internal-dev/changelog.Debian.gz
+/usr/include
+/usr/include/mmf
+/usr/include/mmf/mm_attrs_private.h
+/usr/include/mmf/mm_debug.h
+/usr/include/mmf/mm_attrs.h

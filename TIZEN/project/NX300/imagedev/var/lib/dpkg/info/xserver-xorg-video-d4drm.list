@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/lib
+/usr/lib/xorg
+/usr/lib/xorg/modules
+/usr/lib/xorg/modules/drivers
+/usr/lib/xorg/modules/drivers/d4drm_drv.so
+/usr/lib/xorg/modules/drivers/d4drm_drv.la
+/usr/share
+/usr/share/doc
+/usr/share/doc/xserver-xorg-video-d4drm
+/usr/share/doc/xserver-xorg-video-d4drm/copyright
+/usr/share/doc/xserver-xorg-video-d4drm/changelog.Debian.gz
+/usr/share/doc/xserver-xorg-video-d4drm/changelog.gz
+/usr/share/man
+/usr/share/man/man4
+/usr/share/man/man4/d4drm.4.gz

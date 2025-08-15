@@ -1,0 +1,3 @@
+597d30a166930880b49a486ec67f4c39  usr/include/X11/extensions/dmx.h
+40baa6c636372d5f3523188172aa0c92  usr/include/X11/extensions/dmxproto.h
+616ef1f39b39db3655a3b31c1806f0f5  usr/lib/pkgconfig/dmxproto.pc

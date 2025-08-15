@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libedje
+/usr/share/doc/libedje/changelog.gz
+/usr/share/doc/libedje/AUTHORS
+/usr/share/doc/libedje/copyright
+/usr/share/doc/libedje/buildinfo.gz
+/usr/share/doc/libedje/NEWS.gz
+/usr/share/doc/libedje/README
+/usr/lib
+/usr/lib/libedje.so.1.2.0
+/usr/lib/libedje.so.1

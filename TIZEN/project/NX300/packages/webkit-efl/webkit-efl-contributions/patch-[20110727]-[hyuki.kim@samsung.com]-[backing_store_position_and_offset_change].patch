@@ -1,0 +1,35 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 7823595..d4c3558 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,16 @@
++2011-07-27  KwangHyuk Kim  <hyuki.kim@samsung.com>
++
++        [EFL] Change condition checking logic related with both change of position and offset for backing store.
++        https://bugs.webkit.org/show_bug.cgi?id=xxxxx
++
++        As backing store's position and offset change can be occurred at the same time,
++        the checking of offset change shouldn't be a "else if" statement.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_tiled_backing_store.c:
++        (_ewk_tiled_backing_store_smart_calculate):
++
+ 2011-07-26  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Fix pointer operator coding style in ewk_view.
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
+index 3c1d20e..af5a91a 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
+@@ -1341,7 +1341,8 @@ static void _ewk_tiled_backing_store_smart_calculate(Evas_Object *o)
+     if (priv->changed.pos && (priv->view.x != x || priv->view.y != y)) {
+         _ewk_tiled_backing_store_smart_calculate_pos(priv, x, y);
+         priv->changed.pos = EINA_FALSE;
+-    } else if (priv->changed.offset) {
++    }
++    if (priv->changed.offset) {
+         _ewk_tiled_backing_store_smart_calculate_offset(priv, x, y);
+         priv->changed.offset = EINA_FALSE;
+     }

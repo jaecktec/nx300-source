@@ -1,0 +1,11 @@
+4054721eb12723d627850a5773e16f36  usr/lib/debug/usr/bin/mm_sound_testsuite
+685f884d080785a9ca4594835652fa4e  usr/lib/debug/usr/bin/sound_server
+854a26a23ee30818dea2d74f065458d2  usr/lib/debug/usr/lib/libmmfkeysound.so.0.0.0
+e072a76b05ec74f481fc4ed38b2da172  usr/lib/debug/usr/lib/libmmfsound.so.0.1.0
+91ca05efc307d737a21f49f218f20202  usr/lib/debug/usr/lib/libmmfsoundcommon.so.0.0.0
+ce7bbf6e7e11e57a37cd76c807b5d185  usr/lib/debug/usr/lib/libsoundpluginkeytone.so.0.0.0
+b2118528975228f23faf3a137d81bbbd  usr/lib/debug/usr/lib/libsoundplugintone.so.0.0.0
+448b57c0ee2ba077ccd266903297d98c  usr/lib/debug/usr/lib/libsoundpluginwave.so.0.0.0
+af98ebb47fd85f4ef7c9168d2c98ab5f  usr/share/doc/libmm-sound-0-dbg/buildinfo.gz
+50cecd249e3d10287c08921dcd4598a2  usr/share/doc/libmm-sound-0-dbg/changelog.Debian.gz
+2d30e3b1214b4beb3ce8b88a3a2e7fc9  usr/share/doc/libmm-sound-0-dbg/copyright

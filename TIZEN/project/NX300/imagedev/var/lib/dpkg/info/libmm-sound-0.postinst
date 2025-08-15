@@ -1,0 +1,30 @@
+#!/bin/sh
+
+echo "postinst: make vconf keys"
+if [ ${USER} = "root" ]
+then
+/usr/bin/vconftool set -t int db/volume/system 1285 -g 29
+/usr/bin/vconftool set -t int db/volume/notification 1799 -g 29
+/usr/bin/vconftool set -t int db/volume/alarm 1542 -g 29
+/usr/bin/vconftool set -t int db/volume/ringtone 3341 -g 29
+/usr/bin/vconftool set -t int db/volume/media 1799 -g 29
+/usr/bin/vconftool set -t int db/volume/call 1799 -g 29
+/usr/bin/vconftool set -t int db/volume/fixed 0 -g 29
+/usr/bin/vconftool set -t int db/volume/java 3084 -g 29
+else
+/usr/bin/vconftool set -t int db/volume/system 1285
+/usr/bin/vconftool set -t int db/volume/notification 1799
+/usr/bin/vconftool set -t int db/volume/alarm 1542
+/usr/bin/vconftool set -t int db/volume/ringtone 3341
+/usr/bin/vconftool set -t int db/volume/media 1799
+/usr/bin/vconftool set -t int db/volume/call 1799
+/usr/bin/vconftool set -t int db/volume/fixed 0
+/usr/bin/vconftool set -t int db/volume/java 3084
+fi
+
+if [ -n "`env|grep SBOX`" ]; then
+    echo "postinst: sbox installation skip lauching daemon"
+else
+	echo "postinst: run sound server again"
+	/usr/bin/sound_server -S&
+fi

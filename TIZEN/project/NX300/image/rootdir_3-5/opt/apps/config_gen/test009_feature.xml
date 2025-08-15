@@ -1,0 +1,9 @@
+<?xml version="1.0"?>
+<widget xmlns="http://www.w3.org/ns/widgets" xmlns:tizen="http://tizen.org/ns/widgets">
+  <feature name="http://tizen.org/api/application" required="true">
+    <param/>
+    <param name="accuracy"/>
+    <param name="accuracy" value="low"/>
+    <param name="enabled" value="false"/>
+  </feature>
+</widget>

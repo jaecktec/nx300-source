@@ -1,0 +1,13 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=/usr/bin
+libdir=/usr/lib
+includedir=/usr/include/drime4
+
+Name: d4clibrary
+Description: d4c library support
+Version: @VERSION@
+Libs: -L${libdir} -ld4c
+Cflags: -I/usr/include/drime4/d4c
+

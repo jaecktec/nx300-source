@@ -1,0 +1,11 @@
+# Package Information for pkg-config
+
+prefix=/usr
+libdir=${prefix}/lib
+includedir=${prefix}/include/pmode/util
+
+Name: libproduction-util
+Description: Provide adjust data control & display OSD & control PTP
+Version: 0.0.1
+Libs: -L${libdir} -lproduction-mode -llogutil -lcapture-fw-plat -lvconf -lprefman
+Cflags: -I${includedir}

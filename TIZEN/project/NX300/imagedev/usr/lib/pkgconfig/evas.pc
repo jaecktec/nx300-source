@@ -1,0 +1,12 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: evas
+Description: Evas canvas display library
+Requires.private: eet >= 1.6.0 pixman-1 harfbuzz fribidi fontconfig freetype2 eina >= 1.2.0 
+Version: 1.2.0-beta
+Libs: -L${libdir} -levas -pthread -leina   -lrt
+Libs.private:  -pthread
+Cflags: -I${includedir}/evas-1 -I/usr/include/eina-1 -I/usr/include/eina-1/eina  

@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-log-sdk-dev
+/usr/share/doc/libmm-log-sdk-dev/copyright
+/usr/share/doc/libmm-log-sdk-dev/changelog.Debian.gz
+/usr/lib
+/usr/lib/libmm_log.a
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/mm-log.pc
+/usr/lib/libmm_log.la

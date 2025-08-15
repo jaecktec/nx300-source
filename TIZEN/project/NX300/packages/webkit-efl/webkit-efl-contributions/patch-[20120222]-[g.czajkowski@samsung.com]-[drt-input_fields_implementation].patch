@@ -1,0 +1,223 @@
+diff --git a/LayoutTests/ChangeLog b/LayoutTests/ChangeLog
+index e63026e..b7037eb 100644
+--- a/LayoutTests/ChangeLog
++++ b/LayoutTests/ChangeLog
+@@ -1,3 +1,19 @@
++2012-02-21  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL][DRT] Implements setValueForUser and setAutofilled.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXXXXXXXXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Add missing implementation setValueForUser and setAutofilled to EFL's LayoutTestController.
++        Those implementations are related with input fields and allow to pass following tests:
++
++        fast/forms/onchange-setvalueforuser.html
++        fast/forms/input-autofilled.html
++        fast/forms/reset-autofilled.html
++
++        * platform/efl/Skipped:
++
+ 2012-02-20  Shinya Kawanaka  <shinyak@chromium.org>
+ 
+         Attached/Detached state must be testable
+diff --git a/LayoutTests/platform/efl/Skipped b/LayoutTests/platform/efl/Skipped
+index 5a51272..fd4c017 100644
+--- a/LayoutTests/platform/efl/Skipped
++++ b/LayoutTests/platform/efl/Skipped
+@@ -494,9 +494,6 @@ svg/custom/manually-parsed-embedded-svg-disallowed-in-dashboard.html
+ svg/custom/manually-parsed-svg-disallowed-in-dashboard.html
+ svg/custom/svg-disallowed-in-dashboard-object.html
+ 
+-# EFL's LayoutTestController does not implement setValueForUser
+-fast/forms/onchange-setvalueforuser.html
+-
+ # EFL's LayoutTestController does not implement setViewModeMediaFeature
+ fast/media/media-query-list-02.html
+ fast/media/media-query-list-03.html
+@@ -543,10 +540,6 @@ fast/xmlhttprequest/xmlhttprequest-nonexistent-file.html
+ # EFL's LayoutTestController does not implement setAuthorAndUserStylesEnabled
+ fast/css/disabled-author-styles.html
+ 
+-# EFL's LayoutTestController does not implement setAutofilled
+-fast/forms/input-autofilled.html
+-fast/forms/reset-autofilled.html
+-
+ # EFL's LayoutTestController does not implement disableImageLoading
+ http/tests/misc/favicon-loads-with-icon-loading-override.html
+ http/tests/misc/favicon-loads-with-images-disabled.html
+diff --git a/Source/WebKit/efl/CMakeListsEfl.txt b/Source/WebKit/efl/CMakeListsEfl.txt
+index aefdb98..b8c2083 100644
+--- a/Source/WebKit/efl/CMakeListsEfl.txt
++++ b/Source/WebKit/efl/CMakeListsEfl.txt
+@@ -6,8 +6,10 @@ LIST(APPEND WebKit_LINK_FLAGS
+ )
+ 
+ LIST(APPEND WebKit_INCLUDE_DIRECTORIES
++    "${CMAKE_SOURCE_DIR}/Source"
+     "${WEBKIT_DIR}/efl/ewk"
+     "${WEBKIT_DIR}/efl/WebCoreSupport"
++    "${JAVASCRIPTCORE_DIR}/ForwardingHeaders"
+     "${JAVASCRIPTCORE_DIR}/wtf/gobject"
+     "${WEBCORE_DIR}/platform/efl"
+     "${WEBCORE_DIR}/platform/graphics/cairo"
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 53dc356..778e710 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,18 @@
++2012-02-21  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL][DRT] Implements setValueForUser and setAutofilled.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXXXXXXXXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Add missing implementation setValueForUser and setAutofilled to EFL's DumpRenderTreeSupport.
++
++        * CMakeListsEfl.txt: add the main directory of WebKit's source to find headers of JavaScriptCore
++        * WebCoreSupport/DumpRenderTreeSupportEfl.cpp:
++        (DumpRenderTreeSupportEfl::setValueForUser):
++        (DumpRenderTreeSupportEfl::setAutofilled):
++        * WebCoreSupport/DumpRenderTreeSupportEfl.h:
++
+ 2012-02-17  Raphael Kubo da Costa  <kubo@profusion.mobi>
+ 
+         [EFL] Unreviewed, adapt to the changes introduced in r107973.
+diff --git a/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp b/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp
+index 2a4a9fc..a951d64 100644
+--- a/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.cpp
+@@ -31,15 +31,19 @@
+ #include <FindOptions.h>
+ #include <FloatSize.h>
+ #include <FrameView.h>
++#include <HTMLInputElement.h>
+ #include <IntRect.h>
++#include <JSElement.h>
+ #include <PrintContext.h>
+ #include <RenderTreeAsText.h>
+ #include <Settings.h>
+ #include <bindings/js/GCController.h>
+ #include <history/HistoryItem.h>
+ #include <workers/WorkerThread.h>
++#include <wtf/OwnArrayPtr.h>
+ #include <wtf/text/AtomicString.h>
+ 
++
+ unsigned DumpRenderTreeSupportEfl::activeAnimationsCount(const Evas_Object* ewkFrame)
+ {
+     WebCore::Frame* frame = EWKPrivate::coreFrame(ewkFrame);
+@@ -279,6 +283,35 @@ void DumpRenderTreeSupportEfl::suspendAnimations(Evas_Object* ewkFrame)
+         animationController->suspendAnimations();
+ }
+ 
++void DumpRenderTreeSupportEfl::setValueForUser(JSContextRef context, JSValueRef nodeObject, JSStringRef value)
++{
++    JSC::ExecState* exec = toJS(context);
++    WebCore::Element* element = WebCore::toElement(toJS(exec, nodeObject));
++    if (!element)
++        return;
++    WebCore::HTMLInputElement* inputElement = element->toInputElement();
++    if (!inputElement)
++        return;
++
++    size_t bufferSize = JSStringGetMaximumUTF8CStringSize(value);
++    OwnArrayPtr<char> valueBuffer = adoptArrayPtr(new char[bufferSize]);
++    JSStringGetUTF8CString(value, valueBuffer.get(), bufferSize);
++    inputElement->setValueForUser(String::fromUTF8(valueBuffer.get()));
++}
++
++void DumpRenderTreeSupportEfl::setAutofilled(JSContextRef context, JSValueRef nodeObject, bool autofilled)
++{
++    JSC::ExecState* exec = toJS(context);
++    WebCore::Element* element = WebCore::toElement(toJS(exec, nodeObject));
++    if (!element)
++        return;
++    WebCore::HTMLInputElement* inputElement = element->toInputElement();
++    if (!inputElement)
++        return;
++
++    inputElement->setAutofilled(autofilled);
++}
++
+ bool DumpRenderTreeSupportEfl::findString(const Evas_Object* ewkView, const char* text, WebCore::FindOptions options)
+ {
+     WebCore::Page* page = EWKPrivate::corePage(ewkView);
+diff --git a/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.h b/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.h
+index 42af811..950a78d 100644
+--- a/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.h
++++ b/Source/WebKit/efl/WebCoreSupport/DumpRenderTreeSupportEfl.h
+@@ -24,6 +24,8 @@
+ #include <Eina.h>
+ #include <FindOptions.h>
+ #include <IntRect.h>
++#include <JavaScriptCore/APICast.h>
++#include <JavaScriptCore/JSStringRef.h>
+ #include <wtf/Vector.h>
+ #include <wtf/text/WTFString.h>
+ 
+@@ -60,6 +62,8 @@ public:
+     static WebCore::IntRect selectionRectangle(const Evas_Object* ewkFrame);
+     static String suitableDRTFrameName(const Evas_Object* ewkFrame);
+     static void suspendAnimations(Evas_Object* ewkFrame);
++    static void setValueForUser(JSContextRef, JSValueRef nodeObject, JSStringRef value);
++    static void setAutofilled(JSContextRef, JSValueRef nodeObject, bool autofilled);
+ 
+     static bool findString(const Evas_Object* ewkView, const char* text, WebCore::FindOptions);
+ 
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index 497ed90..22f3dd4 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,21 @@
++2012-02-21  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL][DRT] Implements setValueForUser and setAutofilled.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXXXXXXXXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Add missing implementation setValueForUser and setAutofilled to EFL's LayoutTestController.
++        Those implementations are related with input fields and allow to pass following tests:
++
++        fast/forms/onchange-setvalueforuser.html
++        fast/forms/input-autofilled.html
++        fast/forms/reset-autofilled.html
++
++        * DumpRenderTree/efl/LayoutTestControllerEfl.cpp:
++        (LayoutTestController::setValueForUser):
++        (LayoutTestController::setAutofilled):
++
+ 2012-02-20  Jochen Eisinger  <jochen@chromium.org>
+ 
+         [chromium] check that we're not running multiple modal dialogs at the same time
+diff --git a/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp b/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp
+index 1998c2e..da0c7ca 100644
+--- a/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp
++++ b/Tools/DumpRenderTree/efl/LayoutTestControllerEfl.cpp
+@@ -256,9 +256,9 @@ void LayoutTestController::setUserStyleSheetLocation(JSStringRef path)
+         setUserStyleSheetEnabled(true);
+ }
+ 
+-void LayoutTestController::setValueForUser(JSContextRef, JSValueRef, JSStringRef)
++void LayoutTestController::setValueForUser(JSContextRef context, JSValueRef nodeObject, JSStringRef value)
+ {
+-    notImplemented();
++    DumpRenderTreeSupportEfl::setValueForUser(context, nodeObject, value);
+ }
+ 
+ void LayoutTestController::setViewModeMediaFeature(JSStringRef)
+@@ -337,9 +337,9 @@ void LayoutTestController::setAuthorAndUserStylesEnabled(bool)
+     notImplemented();
+ }
+ 
+-void LayoutTestController::setAutofilled(JSContextRef, JSValueRef, bool)
++void LayoutTestController::setAutofilled(JSContextRef context, JSValueRef nodeObject, bool autofilled)
+ {
+-    notImplemented();
++    DumpRenderTreeSupportEfl::setAutofilled(context, nodeObject, autofilled);
+ }
+ 
+ void LayoutTestController::disableImageLoading()

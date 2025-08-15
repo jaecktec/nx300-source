@@ -1,0 +1,11 @@
+73faa670fd95cc9acc688cc9ed98cecb  usr/bin/mm_camcorder_testsuite
+2183e2a852a9b99d4fac7997dc8bfeb5  usr/lib/libmmfcamcorder.so.0.0.0
+6d1158f6fddbd7984906ab5ed804217f  usr/share/doc/libmm-camcorder/changelog.Debian.gz
+4aeb01ff152fd7120a39490652007b70  usr/share/doc/libmm-camcorder/copyright
+bc2dc608bcf9ee0438aa4fb5113ad818  usr/share/sounds/mm-camcorder/af_fail.wav
+64042dbf258b039db0a94f3263a6f035  usr/share/sounds/mm-camcorder/af_succeed.wav
+9711b8402bb0a0a253e84750e231da96  usr/share/sounds/mm-camcorder/capture_shutter_01.wav
+057c7bb81fb2d99e345795c6b23e1e39  usr/share/sounds/mm-camcorder/capture_shutter_02.wav
+4112096ffae700efe0114191ba8485e4  usr/share/sounds/mm-camcorder/no_sound.wav
+89decc57c64646fc04a57bab4dae9ae5  usr/share/sounds/mm-camcorder/recording_start_01.wav
+89decc57c64646fc04a57bab4dae9ae5  usr/share/sounds/mm-camcorder/recording_stop_01.wav

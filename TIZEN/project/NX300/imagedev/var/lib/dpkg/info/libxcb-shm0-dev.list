@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/include
+/usr/include/xcb
+/usr/include/xcb/shm.h
+/usr/lib
+/usr/lib/libxcb-shm.a
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/xcb-shm.pc
+/usr/lib/libxcb-shm.la
+/usr/lib/libxcb-shm.so

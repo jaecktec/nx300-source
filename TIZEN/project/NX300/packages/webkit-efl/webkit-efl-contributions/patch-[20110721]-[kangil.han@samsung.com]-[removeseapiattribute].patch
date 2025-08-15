@@ -1,0 +1,201 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index ff1b62b..53d1069 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,16 @@
++2011-07-20  Kangil Han  <kangil.han@samsung.com>
++
++        [EFL] Removes EAPI attribute in internal headers.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Removes EAPI attribute in three header files because API in these files is internally used.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_tiled_backing_store.h:
++        * ewk/ewk_tiled_matrix.h:
++        * ewk/ewk_tiled_model.h:
++
+ 2011-07-19  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+
+         [EFL] Add ewk_network.cpp|h files.
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h
+index e3533e2..e5a185a 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.h
+@@ -93,38 +93,38 @@ struct _Ewk_Tile {
+ #include "ewk_tiled_model.h"
+
+ /* view */
+-EAPI Evas_Object *ewk_tiled_backing_store_add(Evas *e);
+-
+-EAPI void ewk_tiled_backing_store_render_cb_set(Evas_Object *o, Eina_Bool (*cb)(void *data, Ewk_Tile *t, const Eina_Rectangle *area), const void *data);
+-
+-EAPI Eina_Bool    ewk_tiled_backing_store_scroll_full_offset_set(Evas_Object *o, Evas_Coord x, Evas_Coord y);
+-EAPI Eina_Bool    ewk_tiled_backing_store_scroll_full_offset_add(Evas_Object *o, Evas_Coord dx, Evas_Coord dy);
+-EAPI Eina_Bool    ewk_tiled_backing_store_scroll_inner_offset_add(Evas_Object *o, Evas_Coord dx, Evas_Coord dy, Evas_Coord x, Evas_Coord y, Evas_Coord w, Evas_Coord h);
+-
+-EAPI Eina_Bool    ewk_tiled_backing_store_zoom_set(Evas_Object *o, float *zoom, Evas_Coord cx, Evas_Coord cy, Evas_Coord *offx, Evas_Coord *offy);
+-EAPI Eina_Bool    ewk_tiled_backing_store_zoom_weak_set(Evas_Object *o, float zoom, Evas_Coord cx, Evas_Coord cy);
+-EAPI void ewk_tiled_backing_store_fix_offsets(Evas_Object *o, Evas_Coord w, Evas_Coord h);
+-EAPI void ewk_tiled_backing_store_zoom_weak_smooth_scale_set(Evas_Object *o, Eina_Bool smooth_scale);
+-EAPI Eina_Bool    ewk_tiled_backing_store_update(Evas_Object *o, const Eina_Rectangle *update);
+-EAPI void ewk_tiled_backing_store_updates_process_pre_set(Evas_Object *o, void *(*cb)(void *data, Evas_Object *o), const void *data);
+-EAPI void ewk_tiled_backing_store_updates_process_post_set(Evas_Object *o, void *(*cb)(void *data, void *pre_data, Evas_Object *o), const void *data);
+-EAPI void ewk_tiled_backing_store_process_entire_queue_set(Evas_Object *o, Eina_Bool value);
+-EAPI void ewk_tiled_backing_store_updates_process(Evas_Object *o);
+-EAPI void ewk_tiled_backing_store_updates_clear(Evas_Object *o);
+-EAPI void ewk_tiled_backing_store_contents_resize(Evas_Object *o, Evas_Coord width, Evas_Coord height);
+-EAPI void ewk_tiled_backing_store_disabled_update_set(Evas_Object *o, Eina_Bool value);
+-EAPI void ewk_tiled_backing_store_flush(Evas_Object *o);
+-EAPI void ewk_tiled_backing_store_enable_scale_set(Evas_Object *o, Eina_Bool value);
+-
+-EAPI Ewk_Tile_Unused_Cache *ewk_tiled_backing_store_tile_unused_cache_get(const Evas_Object *o);
+-EAPI void                   ewk_tiled_backing_store_tile_unused_cache_set(Evas_Object *o, Ewk_Tile_Unused_Cache *tuc);
+-
+-EAPI Eina_Bool ewk_tiled_backing_store_pre_render_region(Evas_Object *o, Evas_Coord x, Evas_Coord y, Evas_Coord w, Evas_Coord h, float zoom);
+-EAPI Eina_Bool ewk_tiled_backing_store_pre_render_relative_radius(Evas_Object *o, unsigned int n, float zoom);
+-EAPI void ewk_tiled_backing_store_pre_render_cancel(Evas_Object *o);
+-
+-EAPI Eina_Bool ewk_tiled_backing_store_disable_render(Evas_Object *o);
+-EAPI Eina_Bool ewk_tiled_backing_store_enable_render(Evas_Object *o);
++Evas_Object *ewk_tiled_backing_store_add(Evas *e);
++
++void ewk_tiled_backing_store_render_cb_set(Evas_Object *o, Eina_Bool (*cb)(void *data, Ewk_Tile *t, const Eina_Rectangle *area), const void *data);
++
++Eina_Bool ewk_tiled_backing_store_scroll_full_offset_set(Evas_Object *o, Evas_Coord x, Evas_Coord y);
++Eina_Bool ewk_tiled_backing_store_scroll_full_offset_add(Evas_Object *o, Evas_Coord dx, Evas_Coord dy);
++Eina_Bool ewk_tiled_backing_store_scroll_inner_offset_add(Evas_Object *o, Evas_Coord dx, Evas_Coord dy, Evas_Coord x, Evas_Coord y, Evas_Coord w, Evas_Coord h);
++
++Eina_Bool ewk_tiled_backing_store_zoom_set(Evas_Object *o, float *zoom, Evas_Coord cx, Evas_Coord cy, Evas_Coord *offx, Evas_Coord *offy);
++Eina_Bool ewk_tiled_backing_store_zoom_weak_set(Evas_Object *o, float zoom, Evas_Coord cx, Evas_Coord cy);
++void ewk_tiled_backing_store_fix_offsets(Evas_Object *o, Evas_Coord w, Evas_Coord h);
++void ewk_tiled_backing_store_zoom_weak_smooth_scale_set(Evas_Object *o, Eina_Bool smooth_scale);
++Eina_Bool ewk_tiled_backing_store_update(Evas_Object *o, const Eina_Rectangle *update);
++void ewk_tiled_backing_store_updates_process_pre_set(Evas_Object *o, void *(*cb)(void *data, Evas_Object *o), const void *data);
++void ewk_tiled_backing_store_updates_process_post_set(Evas_Object *o, void *(*cb)(void *data, void *pre_data, Evas_Object *o), const void *data);
++void ewk_tiled_backing_store_process_entire_queue_set(Evas_Object *o, Eina_Bool value);
++void ewk_tiled_backing_store_updates_process(Evas_Object *o);
++void ewk_tiled_backing_store_updates_clear(Evas_Object *o);
++void ewk_tiled_backing_store_contents_resize(Evas_Object *o, Evas_Coord width, Evas_Coord height);
++void ewk_tiled_backing_store_disabled_update_set(Evas_Object *o, Eina_Bool value);
++void ewk_tiled_backing_store_flush(Evas_Object *o);
++void ewk_tiled_backing_store_enable_scale_set(Evas_Object *o, Eina_Bool value);
++
++Ewk_Tile_Unused_Cache *ewk_tiled_backing_store_tile_unused_cache_get(const Evas_Object *o);
++void ewk_tiled_backing_store_tile_unused_cache_set(Evas_Object *o, Ewk_Tile_Unused_Cache *tuc);
++
++Eina_Bool ewk_tiled_backing_store_pre_render_region(Evas_Object *o, Evas_Coord x, Evas_Coord y, Evas_Coord w, Evas_Coord h, float zoom);
++Eina_Bool ewk_tiled_backing_store_pre_render_relative_radius(Evas_Object *o, unsigned int n, float zoom);
++void ewk_tiled_backing_store_pre_render_cancel(Evas_Object *o);
++
++Eina_Bool ewk_tiled_backing_store_disable_render(Evas_Object *o);
++Eina_Bool ewk_tiled_backing_store_enable_render(Evas_Object *o);
+ #ifdef __cplusplus
+ }
+ #endif
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.h b/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
+index acf7910..4ed5066 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
+@@ -26,28 +26,28 @@
+ #include <Evas.h>
+
+ /* matrix of tiles */
+-EAPI Ewk_Tile_Matrix *ewk_tile_matrix_new(Ewk_Tile_Unused_Cache *tuc, unsigned long cols, unsigned long rows, Evas_Colorspace cspace, void (*render_cb)(void *data, Ewk_Tile *t, const Eina_Rectangle *update), const void *data);
+-EAPI void         ewk_tile_matrix_free(Ewk_Tile_Matrix *tm);
++Ewk_Tile_Matrix *ewk_tile_matrix_new(Ewk_Tile_Unused_Cache *tuc, unsigned long cols, unsigned long rows, Evas_Colorspace cspace, void (*render_cb)(void *data, Ewk_Tile *t, const Eina_Rectangle *update), const void *data);
++void ewk_tile_matrix_free(Ewk_Tile_Matrix *tm);
+
+-EAPI void         ewk_tile_matrix_resize(Ewk_Tile_Matrix *tm, unsigned long cols, unsigned long rows);
++void ewk_tile_matrix_resize(Ewk_Tile_Matrix *tm, unsigned long cols, unsigned long rows);
+
+-EAPI Ewk_Tile_Unused_Cache *ewk_tile_matrix_unused_cache_get(const Ewk_Tile_Matrix *tm);
++Ewk_Tile_Unused_Cache *ewk_tile_matrix_unused_cache_get(const Ewk_Tile_Matrix *tm);
+
+-EAPI Ewk_Tile     *ewk_tile_matrix_tile_exact_get(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, float zoom);
+-EAPI Eina_Bool     ewk_tile_matrix_tile_exact_exists(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, float zoom);
+-EAPI Ewk_Tile     *ewk_tile_matrix_tile_nearest_get(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, float zoom);
+-EAPI Ewk_Tile     *ewk_tile_matrix_tile_new(Ewk_Tile_Matrix *tm, Evas *evas, unsigned long col, unsigned int row, float zoom);
+-EAPI Eina_Bool ewk_tile_matrix_tile_put(Ewk_Tile_Matrix *tm, Ewk_Tile *t, double last_used);
++Ewk_Tile *ewk_tile_matrix_tile_exact_get(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, float zoom);
++Eina_Bool ewk_tile_matrix_tile_exact_exists(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, float zoom);
++Ewk_Tile *ewk_tile_matrix_tile_nearest_get(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, float zoom);
++Ewk_Tile *ewk_tile_matrix_tile_new(Ewk_Tile_Matrix *tm, Evas *evas, unsigned long col, unsigned int row, float zoom);
++Eina_Bool ewk_tile_matrix_tile_put(Ewk_Tile_Matrix *tm, Ewk_Tile *t, double last_used);
+
+-EAPI Eina_Bool ewk_tile_matrix_tile_update(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, const Eina_Rectangle *update);
+-EAPI Eina_Bool ewk_tile_matrix_tile_update_full(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row);
+-EAPI void ewk_tile_matrix_tile_updates_clear(Ewk_Tile_Matrix *tm, Ewk_Tile *t);
++Eina_Bool ewk_tile_matrix_tile_update(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row, const Eina_Rectangle *update);
++Eina_Bool ewk_tile_matrix_tile_update_full(Ewk_Tile_Matrix *tm, unsigned long col, unsigned int row);
++void ewk_tile_matrix_tile_updates_clear(Ewk_Tile_Matrix *tm, Ewk_Tile *t);
+
+-EAPI Eina_Bool ewk_tile_matrix_update(Ewk_Tile_Matrix *tm, const Eina_Rectangle *update, float zoom);
+-EAPI void      ewk_tile_matrix_updates_process(Ewk_Tile_Matrix *tm);
+-EAPI void      ewk_tile_matrix_updates_clear(Ewk_Tile_Matrix *tm);
+-EAPI void      ewk_tile_matrix_freeze(Ewk_Tile_Matrix *tm);
+-EAPI void      ewk_tile_matrix_thaw(Ewk_Tile_Matrix *tm);
++Eina_Bool ewk_tile_matrix_update(Ewk_Tile_Matrix *tm, const Eina_Rectangle *update, float zoom);
++void ewk_tile_matrix_updates_process(Ewk_Tile_Matrix *tm);
++void ewk_tile_matrix_updates_clear(Ewk_Tile_Matrix *tm);
++void ewk_tile_matrix_freeze(Ewk_Tile_Matrix *tm);
++void ewk_tile_matrix_thaw(Ewk_Tile_Matrix *tm);
+
+ // remove me!
+     void ewk_tile_matrix_dbg(const Ewk_Tile_Matrix *tm);
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_model.h b/Source/WebKit/efl/ewk/ewk_tiled_model.h
+index 798f5ba..1033616 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_model.h
++++ b/Source/WebKit/efl/ewk/ewk_tiled_model.h
+@@ -26,31 +26,31 @@
+ #include <Evas.h>
+
+ /* model */
+-EAPI Ewk_Tile *ewk_tile_new(Evas *evas, Evas_Coord w, Evas_Coord h, float zoom, Evas_Colorspace cspace);
+-EAPI void ewk_tile_free(Ewk_Tile *t);
+-EAPI void ewk_tile_unused_cache_clear(Ewk_Tile_Unused_Cache *tuc);
+-EAPI void ewk_tile_show(Ewk_Tile *t);
+-EAPI void ewk_tile_hide(Ewk_Tile *t);
++Ewk_Tile *ewk_tile_new(Evas *evas, Evas_Coord w, Evas_Coord h, float zoom, Evas_Colorspace cspace);
++void ewk_tile_free(Ewk_Tile *t);
++void ewk_tile_unused_cache_clear(Ewk_Tile_Unused_Cache *tuc);
++void ewk_tile_show(Ewk_Tile *t);
++void ewk_tile_hide(Ewk_Tile *t);
+ Eina_Bool ewk_tile_visible_get(Ewk_Tile *t);
+-EAPI void ewk_tile_update_full(Ewk_Tile *t);
+-EAPI void ewk_tile_update_area(Ewk_Tile *t, const Eina_Rectangle *r);
+-EAPI void ewk_tile_updates_process(Ewk_Tile *t, void (*cb)(void *data, Ewk_Tile *t, const Eina_Rectangle *update), const void *data);
+-EAPI void ewk_tile_updates_clear(Ewk_Tile *t);
++void ewk_tile_update_full(Ewk_Tile *t);
++void ewk_tile_update_area(Ewk_Tile *t, const Eina_Rectangle *r);
++void ewk_tile_updates_process(Ewk_Tile *t, void (*cb)(void *data, Ewk_Tile *t, const Eina_Rectangle *update), const void *data);
++void ewk_tile_updates_clear(Ewk_Tile *t);
+
+ /* cache of unused tiles */
+-EAPI Ewk_Tile_Unused_Cache *ewk_tile_unused_cache_new(size_t max);
+-EAPI void ewk_tile_unused_cache_lock_area(Ewk_Tile_Unused_Cache *tuc, Evas_Coord x, Evas_Coord y, Evas_Coord w, Evas_Coord h, float zoom);
+-EAPI void ewk_tile_unused_cache_unlock_area(Ewk_Tile_Unused_Cache *tuc);
+-EAPI Ewk_Tile_Unused_Cache *ewk_tile_unused_cache_ref(Ewk_Tile_Unused_Cache *tuc);
+-EAPI void ewk_tile_unused_cache_unref(Ewk_Tile_Unused_Cache *tuc);
++Ewk_Tile_Unused_Cache *ewk_tile_unused_cache_new(size_t max);
++void ewk_tile_unused_cache_lock_area(Ewk_Tile_Unused_Cache *tuc, Evas_Coord x, Evas_Coord y, Evas_Coord w, Evas_Coord h, float zoom);
++void ewk_tile_unused_cache_unlock_area(Ewk_Tile_Unused_Cache *tuc);
++Ewk_Tile_Unused_Cache *ewk_tile_unused_cache_ref(Ewk_Tile_Unused_Cache *tuc);
++void ewk_tile_unused_cache_unref(Ewk_Tile_Unused_Cache *tuc);
+
+-EAPI void ewk_tile_unused_cache_dirty(Ewk_Tile_Unused_Cache *tuc);
++void ewk_tile_unused_cache_dirty(Ewk_Tile_Unused_Cache *tuc);
+
+-EAPI void ewk_tile_unused_cache_freeze(Ewk_Tile_Unused_Cache *tuc);
+-EAPI void ewk_tile_unused_cache_thaw(Ewk_Tile_Unused_Cache *tuc);
++void ewk_tile_unused_cache_freeze(Ewk_Tile_Unused_Cache *tuc);
++void ewk_tile_unused_cache_thaw(Ewk_Tile_Unused_Cache *tuc);
+
+-EAPI Eina_Bool ewk_tile_unused_cache_tile_get(Ewk_Tile_Unused_Cache *tuc, Ewk_Tile *t);
+-EAPI Eina_Bool ewk_tile_unused_cache_tile_put(Ewk_Tile_Unused_Cache *tuc, Ewk_Tile *t, void (*tile_free_cb)(void *data, Ewk_Tile *t), const void *data);
++Eina_Bool ewk_tile_unused_cache_tile_get(Ewk_Tile_Unused_Cache *tuc, Ewk_Tile *t);
++Eina_Bool ewk_tile_unused_cache_tile_put(Ewk_Tile_Unused_Cache *tuc, Ewk_Tile *t, void (*tile_free_cb)(void *data, Ewk_Tile *t), const void *data);
+
+ #endif // ewk_tiled_model_h
+

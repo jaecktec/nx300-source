@@ -1,0 +1,7 @@
+kcontrol "Enable Codec" = "1"
+kcontrol "DIT0 SRC" = "1"
+kcontrol "DIGITAL MIXER Dir2 Switch" = "1"
+kcontrol "DIR#2 ATT Switch" = "1"
+kcontrol "DIR#2 Switch" = "1"
+kcontrol "DIT#0 Capture Switch" = "1"
+kcontrol "Disable Codec" = "1"

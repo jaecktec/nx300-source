@@ -1,0 +1,6 @@
+003c53ff918a9464936cba82cbb83692  usr/include/mmf/mm_camcorder.h
+afb30c4a16e8476b44aecfb6a73a4414  usr/lib/libmmfcamcorder.a
+aa59f42242c335cfbe86203f6a52dc24  usr/lib/libmmfcamcorder.la
+d82520abaf9ca9221647347704f8ae78  usr/lib/pkgconfig/mm-camcorder.pc
+6d1158f6fddbd7984906ab5ed804217f  usr/share/doc/libmm-camcorder-dev/changelog.Debian.gz
+4aeb01ff152fd7120a39490652007b70  usr/share/doc/libmm-camcorder-dev/copyright

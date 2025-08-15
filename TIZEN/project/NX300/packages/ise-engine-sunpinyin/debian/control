@@ -1,0 +1,25 @@
+Source: ise-engine-sunpinyin
+Section: utils
+Priority: optional
+Maintainer: Wei Ye <wei.ye@samsung.com>, Jihoon Kim <jihoon48.kim@samsung.com>
+Build-Depends: debhelper (>= 5), autotools-dev, pkg-config, libisf-dev, libsqlite3-dev
+Standards-Version: 0.3.2
+
+Package: ise-engine-sunpinyin
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: ..
+ .
+
+Package: ise-engine-sunpinyin-dbg
+Section: debug
+Architecture: any
+Depends: ${shlibs:Depends}, ${misc:Depends}
+Description: ise-engine-sunpinyin (unstripped)
+ ...
+ 
+Package: ise-engine-sunpinyin-dev
+Section: libdevel
+Architecture: any
+Depends: ise-engine-sunpinyin (= ${Source-Version})
+Description: ..

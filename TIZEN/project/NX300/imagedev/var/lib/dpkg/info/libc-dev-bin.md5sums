@@ -1,0 +1,13 @@
+1341b2a453832cf654759292cde06906  usr/bin/gencat
+7d247e210d4a1f845d3252a21fb617b2  usr/bin/mtrace
+764cda1fcc336c0deec8cd5a3ec1ce2b  usr/bin/rpcgen
+941d4d76af79f0aff6f1303e90a566e8  usr/bin/sprof
+039375bfcf309152873e7e547d1e1031  usr/share/doc/libc-dev-bin/NAMESPACE
+de9c9e8694c11e9a7fdf95316cbe1c53  usr/share/doc/libc-dev-bin/NOTES.gz
+fb78a50174ded10bb60093b33e4f607b  usr/share/doc/libc-dev-bin/changelog.Debian.gz
+85a219f31bac5c3da91cac1e72f6f54f  usr/share/doc/libc-dev-bin/changelog.gz
+22f49588436ac7ef39b0cc89bab5d21f  usr/share/doc/libc-dev-bin/copyright
+85945a1f91ea40a22739ea057821ac14  usr/share/man/man1/gencat.1.gz
+9940c1c5f128fba753717903ab5a4088  usr/share/man/man1/mtrace.1.gz
+e7501412929317893d78ec4ea50acce8  usr/share/man/man1/rpcgen.1.gz
+ae24c251d7b8779a8d817888c3e646f4  usr/share/man/man1/sprof.1.gz

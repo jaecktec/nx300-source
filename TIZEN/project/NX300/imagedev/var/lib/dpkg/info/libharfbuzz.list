@@ -1,0 +1,16 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libharfbuzz
+/usr/share/doc/libharfbuzz/copyright
+/usr/share/doc/libharfbuzz/TODO
+/usr/share/doc/libharfbuzz/buildinfo.gz
+/usr/share/doc/libharfbuzz/NEWS.gz
+/usr/share/doc/libharfbuzz/README
+/usr/share/doc/libharfbuzz/changelog.Debian.gz
+/usr/sbin
+/usr/bin
+/usr/lib
+/usr/lib/libharfbuzz.so.0.700.0
+/usr/lib/libharfbuzz.so.0

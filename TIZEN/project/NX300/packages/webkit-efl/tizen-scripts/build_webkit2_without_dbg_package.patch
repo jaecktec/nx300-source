@@ -1,0 +1,28 @@
+diff --git a/debian-for-webkit2-efl/control b/debian-for-webkit2-efl/control
+index 3ec3efc..4b81cdf 100755
+--- a/debian-for-webkit2-efl/control
++++ b/debian-for-webkit2-efl/control
+@@ -74,11 +74,3 @@ Depends: libwebkit2-efl (= ${Source-Version}),
+          opengl-es-dev,
+          libslp-sensor-dev
+ Description: Browser Engine Developement Library (Development)
+-
+-Package: libwebkit2-efl-dbg
+-Section: debug
+-Architecture: any
+-Depends: ${shlibs:Depends},
+-         ${misc:Depends},
+-         libwebkit2-efl (= ${Source-Version})
+-Description: Browser Engine based on Webkit (Shared Library) (unstripped)
+diff --git a/debian-for-webkit2-efl/rules b/debian-for-webkit2-efl/rules
+index 50a33d1..8867863 100755
+--- a/debian-for-webkit2-efl/rules
++++ b/debian-for-webkit2-efl/rules
+@@ -90,7 +90,6 @@ binary-arch: build install
+ 	dh_install --sourcedir=debian/tmp
+ 	dh_installman
+ 	dh_link
+-	dh_strip --dbg-package=libwebkit2-efl-dbg
+ 	dh_compress
+ 	dh_fixperms
+ #	dh_perl

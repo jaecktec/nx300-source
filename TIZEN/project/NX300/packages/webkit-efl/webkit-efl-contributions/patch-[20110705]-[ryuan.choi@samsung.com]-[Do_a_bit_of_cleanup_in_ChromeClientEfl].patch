@@ -1,0 +1,70 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 993df73..b346058 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,19 @@
++2011-07-04  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        [EFL] A bit of cleanup in ChromeClientEfl.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Remove cancelGeolocationPermissionRequstForFrame(Frame*) and cancelGeolocationPermissionForFrame(Frame*, Geolocation*).
++        There are three similar methods in ChromeClientEfl, but WebCore::ChromeClient
++        requires only cancelGeolocationPermissionRequestForFrame(Frame*, Geolocation*)
++        after being refactored at r56851.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * WebCoreSupport/ChromeClientEfl.cpp:
++        * WebCoreSupport/ChromeClientEfl.h:
++
+ 2011-06-29  Kangil Han  <kangil.han@samsung.com>
+ 
+         Reviewed by Kenneth Rohde Christiansen.
+diff --git a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
+index 4e00fb1..c6870eb 100644
+--- a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.cpp
+@@ -463,11 +463,6 @@ void ChromeClientEfl::cancelGeolocationPermissionRequestForFrame(Frame*, Geoloca
+     notImplemented();
+ }
+ 
+-void ChromeClientEfl::cancelGeolocationPermissionForFrame(Frame*, Geolocation*)
+-{
+-    notImplemented();
+-}
+-
+ void ChromeClientEfl::invalidateContents(const IntRect& updateRect, bool immediate)
+ {
+     notImplemented();
+@@ -502,11 +497,6 @@ void ChromeClientEfl::scroll(const IntSize& scrollDelta, const IntRect& rectToSc
+     ewk_view_scroll(m_view, scrollDelta.width(), scrollDelta.height(), rectToScroll.x(), rectToScroll.y(), rectToScroll.width(), rectToScroll.height(), clipRect.x(), clipRect.y(), clipRect.width(), clipRect.height(), EINA_TRUE);
+ }
+ 
+-void ChromeClientEfl::cancelGeolocationPermissionRequestForFrame(Frame*)
+-{
+-    notImplemented();
+-}
+-
+ void ChromeClientEfl::iconForFiles(const Vector<String, 0u>&, PassRefPtr<FileChooser>)
+ {
+     notImplemented();
+diff --git a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h
+index 577a6fe..5d00d9b 100644
+--- a/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h
++++ b/Source/WebKit/efl/WebCoreSupport/ChromeClientEfl.h
+@@ -142,14 +142,12 @@ public:
+ 
+     virtual void requestGeolocationPermissionForFrame(Frame*, Geolocation*);
+     virtual void cancelGeolocationPermissionRequestForFrame(Frame*, Geolocation*);
+-    virtual void cancelGeolocationPermissionForFrame(Frame*, Geolocation*);
+ 
+     virtual void invalidateContents(const IntRect&, bool);
+     virtual void invalidateWindow(const IntRect&, bool);
+     virtual void invalidateContentsAndWindow(const IntRect&, bool);
+     virtual void invalidateContentsForSlowScroll(const IntRect&, bool);
+     virtual void scroll(const IntSize&, const IntRect&, const IntRect&);
+-    virtual void cancelGeolocationPermissionRequestForFrame(Frame*);
+     virtual void iconForFiles(const Vector<String, 0u>&, PassRefPtr<FileChooser>);
+ 
+     virtual void dispatchViewportDataDidChange(const ViewportArguments&) const;

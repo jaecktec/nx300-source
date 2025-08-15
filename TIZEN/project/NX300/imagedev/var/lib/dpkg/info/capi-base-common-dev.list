@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/include
+/usr/include/tizen_error.h
+/usr/include/tizen_type.h
+/usr/include/tizen.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/capi-base-common-dev
+/usr/share/doc/capi-base-common-dev/changelog.Debian
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/capi-base-common.pc

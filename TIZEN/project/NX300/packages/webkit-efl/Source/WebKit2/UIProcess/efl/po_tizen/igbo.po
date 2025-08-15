@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Ibe mperi"
+
+msgid "Web page temporarily not available"
+msgstr "Ibe weebụ pụrụ ntakịrị oge"
+
+msgid "Web page not available"
+msgstr "Ibe weebụ adịghị"
+
+msgid "Failed to load frames"
+msgstr "Ịdọnye eku agaghị"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Ka a na-eweghachite ibe Weebụ %s, mperi ndị a dapụtara."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Enweghị ike iweghachite ibe Weebụ. (Enwere ike ọ bụrụ na ibe weebụ pụrụ ntakịrị oge ma ọ bụ agaala na URL ọhụrụ)"
+
+msgid "The most likely cause is given below"
+msgstr "Enyere ihe nwekwarịchara ike ibute ya"
+
+msgid "Network connection not established normally"
+msgstr "Emepụtaghị njikọ netwọk otu kwesịrị"
+
+msgid "Check Web page URL"
+msgstr "Lelee URL ibe Weebụ"
+
+msgid "Reload Web page later"
+msgstr "Dọnyegharịa ibe Weebụ ma emechaa"
+

@@ -1,0 +1,185 @@
+;=================================
+; LPDDR2 Initialization for D4 ES 
+; Target SDRAM Freq : 533MHz
+; 2011.11.30	by 16 
+; Version : 0.8
+;=================================
+
+local &tmp_reg
+
+
+;;-------------------------------------
+;; CMU DDR 40.5MHz
+;;-------------------------------------
+;DDR_CKSEL1
+&tmp_reg=data.long(D:0x30120000);
+&tmp_reg=(&tmp_reg)&(0xFFFFFFFB);
+&tmp_reg=&tmp_reg|0x00000002;
+d.s 0x30120000 %LONG &tmp_reg;
+
+&tmp_reg=data.long(D:0x30120028);
+&tmp_reg=&tmp_reg|0x00000001;
+d.s 0x30120028 %LONG &tmp_reg;
+;;-------------------------------------
+
+;;-------------------------------------
+;; PLL for DDR 400/500/533MHz
+;;-------------------------------------
+;PLL change Start
+;d.s 0x50010004 %LONG 0x00000000;
+;d.s 0x30110000 %LONG 0x00000008;
+
+;400mhz
+;d.s 0x30120030 %LONG 0x27690001;
+
+;500mhz
+;d.s 0x30120030 %LONG 0x25c8a001;
+
+;d.s 0x30110000 %LONG 0x00000000;
+;d.s 0x50010004 %LONG 0x00000003;
+;PLL change End
+;-------------------------------------
+
+;;-------------------------------------
+;; Setting For 40MHz 
+;;-------------------------------------
+;ManSet DDRPHY_DLL
+d.s EAHB:0x50000018 %LONG 0x8010100E;
+d.s EAHB:0x50000018 %LONG 0x8010100F;
+d.s EAHB:0x50000018 %LONG 0x8010100E;
+d.s EAHB:0x50000018 %LONG 0xFF10100C;
+d.s EAHB:0x50000024 %LONG 0x3F3F3F3F;
+wait 0.01s;
+d.s EAHB:0x5000001C %LONG 0x00800004;
+d.s EAHB:0x5000001C %LONG 0x0080000C;
+d.s EAHB:0x5000001C %LONG 0x00800004;
+
+d.s EAHB:0x50000000 %LONG 0x0FFF201A;		
+d.s EAHB:0x50000004 %LONG 0x00202500;		
+d.s EAHB:0x50000008 %LONG 0xC0E01323;		
+d.s EAHB:0x5000000C %LONG 0xC0E01323;		
+d.s EAHB:0x50000014 %LONG 0xFF000000;		
+d.s EAHB:0x50000028 %LONG 0xFFFF00FF;	
+d.s EAHB:0x50000030 %LONG 0x00000026;
+d.s EAHB:0x50000034 %LONG 0x062330C3;		
+d.s EAHB:0x50000038 %LONG 0x23230103;		
+d.s EAHB:0x5000003C %LONG 0x20060235;
+
+;CKE assert
+d.s EAHB:0x50000010 %LONG 0x07000000;
+wait 0.01s;
+;RESET MRS (MA:3F OP:FF)
+d.s EAHB:0x50000010 %LONG 0x00071FFC;
+wait 0.001s;
+;MRR (MA:00)
+d.s EAHB:0x50000010 %LONG 0x09000000;
+print "  Check Memory DAI Status "
+&tmp_reg=data.long(D:0x50000054);
+while ((&tmp_reg&0x00000001)==0x00000001)
+(
+	print " In DAI Progress !!!!  "
+	wait 0.001s;	
+	d.s EAHB:0x50000010 %LONG 0x09000000;
+	&tmp_reg=data.long(D:0x50000054);
+)
+print "  Memory DAI Complete !!"
+wait 0.01s;
+
+;Calibration MRS (MA:0A OP:FF)
+d.s EAHB:0x50000010 %LONG 0x00010BFC;
+wait 0.01s;
+;nWR MRS (MA:01 OP:C2)
+d.s EAHB:0x50000010 %LONG 0x00000708;
+;RL&WL MRS (MA:02 OP:06)
+d.s EAHB:0x50000010 %LONG 0x00000818;
+wait 0.01s;
+;I/O MRS (MA:03 OP:04)
+d.s EAHB:0x50000010 %LONG 0x00000C10;
+;wait 0.01s;
+;;-------------------------------------
+
+;;-------------------------------------
+;; Setting For 533MHz 
+;;-------------------------------------
+
+;Self Refresh Enter
+d.s EAHB:0x50000010 %LONG 0x04000000;
+wait 0.01s;
+
+;;-------------------------------------
+;; CMU DDR 533MHz
+;;-------------------------------------
+;DDR_CKSEL1
+&tmp_reg=data.long(D:0x30120000);
+&tmp_reg=&tmp_reg&0xFFFFFFF9;
+d.s 0x30120000 %LONG &tmp_reg;
+
+&tmp_reg=data.long(D:0x30120028);
+&tmp_reg=&tmp_reg|0x00000001;
+d.s 0x30120028 %LONG &tmp_reg;
+;-------------------------------------
+
+d.s EAHB:0x50000024 %LONG 0x00000000;
+d.s EAHB:0x5000001C %LONG 0x000000F4;
+d.s EAHB:0x50000018 %LONG 0x0010100A;
+d.s EAHB:0x50000018 %LONG 0x0010100B;
+d.s EAHB:0x50000044 %LONG 0x80073331;
+d.s EAHB:0x50000044 %LONG 0x80073333;
+
+d.s EAHB:0x50000000 %LONG 0x00FF30CA;		
+d.s EAHB:0x50000030 %LONG 0x00000207;
+d.s EAHB:0x50000034 %LONG 0x466CA897;
+d.s EAHB:0x50000038 %LONG 0x48480408;		
+d.s EAHB:0x5000003C %LONG 0x6c4B0485;
+
+print "  Check ZQ Calibration "
+&tmp_reg=data.long(D:0x50000040);
+while ((&tmp_reg&0x00030000)==0x0)
+(
+	print "  Now In Calibration !!!!"
+	wait 0.01s;
+	&tmp_reg=data.long(D:0x50000040);
+)
+if ((&tmp_reg&0x00020000)!=0x0)
+(
+	print "  ZQ Cal ERROR !!!!!!!!!!"
+)
+else if ((&tmp_reg&0x00010000)!=0x0)
+(
+	print "  DDR ZQ Calibration Complete !!!!!"
+)
+else
+(
+	print "  DDR ZQ Calibration Something wrong!!"
+)
+
+&tmp_reg=data.long(D:0x50000040);
+while ((&tmp_reg&0x00000003)!=0x00000003)
+(
+        wait 0.01s;
+        &tmp_reg=data.long(D:0x50000040);
+)
+print "  DLL Locked ~~!!  "
+
+&tmp_reg=data.long(D:0x5000001C);
+&tmp_reg= (&tmp_reg|0x00000008);
+d.s EAHB:0x5000001C %LONG &tmp_reg;
+&tmp_reg=data.long(D:0x5000001C);
+&tmp_reg= (&tmp_reg&0xFFFFFFF7);
+d.s EAHB:0x5000001C %LONG &tmp_reg;
+
+;Self Refresh Exit
+d.s EAHB:0x50000010 %LONG 0x08000000;
+d.s EAHB:0x50000000 %LONG 0x00FF30EA;
+d.s EAHB:0x50000010 %LONG 0x07000000;
+wait 0.01s;
+d.s EAHB:0x50000010 %LONG 0x07000000;
+wait 0.01s;
+
+
+print "  Initialization Done "
+;;-------------------------------------
+;;-------------------------------------
+
+
+

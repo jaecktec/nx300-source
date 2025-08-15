@@ -1,0 +1,979 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 7823595..6717e59 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,115 @@
++2011-07-27  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Fix coding style of pointer type in ewk files.
++        https://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Move '*' operator to variable side according to efl coding style.
++        Because, '*' operator is next to variable in EFL coding style.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_auth.cpp:
++        (ewk_auth_credentials_set):
++        * ewk/ewk_auth.h:
++        * ewk/ewk_auth_soup.cpp:
++        (_Ewk_Auth_Data::ewk_auth_soup_dialog_class_init):
++        (_Ewk_Auth_Data::ewk_auth_soup_dialog_init):
++        (_Ewk_Auth_Data::ewk_auth_soup_credentials_set):
++        (_Ewk_Auth_Data::session_authenticate):
++        (_Ewk_Auth_Data::free_auth_data):
++        (_Ewk_Auth_Data::attach):
++        (_Ewk_Auth_Data::detach):
++        * ewk/ewk_auth_soup.h:
++        * ewk/ewk_contextmenu.cpp:
++        (ewk_context_menu_ref):
++        (ewk_context_menu_unref):
++        (ewk_context_menu_destroy):
++        (ewk_context_menu_item_list_get):
++        (ewk_context_menu_item_new):
++        (ewk_context_menu_item_select):
++        (ewk_context_menu_item_free):
++        (ewk_context_menu_item_type_get):
++        (ewk_context_menu_item_type_set):
++        (ewk_context_menu_item_action_get):
++        (ewk_context_menu_item_action_set):
++        (ewk_context_menu_item_title_get):
++        (ewk_context_menu_item_title_set):
++        (ewk_context_menu_item_checked_get):
++        (ewk_context_menu_item_checked_set):
++        (ewk_context_menu_item_enabled_get):
++        (ewk_context_menu_new):
++        (ewk_context_menu_free):
++        (ewk_context_menu_item_append):
++        (ewk_context_menu_custom_get):
++        (ewk_context_menu_show):
++        * ewk/ewk_contextmenu.h:
++        * ewk/ewk_cookies.cpp:
++        (ewk_cookies_file_set):
++        (ewk_cookies_clear):
++        (ewk_cookies_get_all):
++        (ewk_cookies_cookie_del):
++        (ewk_cookies_policy_set):
++        (ewk_cookies_policy_get):
++        * ewk/ewk_history.cpp:
++        (_ewk_history_item_new):
++        (_ewk_history_item_list_get):
++        (ewk_history_forward):
++        (ewk_history_back):
++        (ewk_history_history_item_add):
++        (ewk_history_history_item_set):
++        (ewk_history_history_item_back_get):
++        (ewk_history_history_item_current_get):
++        (ewk_history_history_item_forward_get):
++        (ewk_history_history_item_nth_get):
++        (ewk_history_history_item_contains):
++        (ewk_history_forward_list_get):
++        (ewk_history_forward_list_get_with_limit):
++        (ewk_history_forward_list_length):
++        (ewk_history_back_list_get):
++        (ewk_history_back_list_get_with_limit):
++        (ewk_history_back_list_length):
++        (ewk_history_limit_get):
++        (ewk_history_limit_set):
++        (ewk_history_item_new):
++        (_ewk_history_item_free):
++        (ewk_history_item_free):
++        (ewk_history_item_list_free):
++        (ewk_history_item_title_get):
++        (ewk_history_item_title_alternate_get):
++        (ewk_history_item_title_alternate_set):
++        (ewk_history_item_uri_get):
++        (ewk_history_item_uri_original_get):
++        (ewk_history_item_time_last_visited_get):
++        (ewk_history_item_icon_surface_get):
++        (ewk_history_item_icon_object_add):
++        (ewk_history_item_page_cache_exists):
++        (ewk_history_item_visit_count):
++        (ewk_history_item_visit_last_failed):
++        (ewk_history_new):
++        (ewk_history_free):
++        * ewk/ewk_main.cpp:
++        (_ewk_init_body):
++        * ewk/ewk_network.cpp:
++        (ewk_network_proxy_uri_set):
++        (ewk_network_proxy_uri_get):
++        * ewk/ewk_network.h:
++        * ewk/ewk_private.h:
++        * ewk/ewk_settings.cpp:
++        (ewk_settings_icon_database_path_get):
++        (ewk_settings_icon_database_icon_surface_get):
++        (ewk_settings_icon_database_icon_object_add):
++        (ewk_settings_default_user_agent_get):
++        * ewk/ewk_util.cpp:
++        (ewk_util_image_from_cairo_surface_add):
++        * ewk/ewk_util.h:
++        * ewk/ewk_window_features.cpp:
++        (ewk_window_features_unref):
++        (ewk_window_features_ref):
++        (ewk_window_features_bool_property_get):
++        (ewk_window_features_int_property_get):
++        (ewk_window_features_new_from_core):
++        * ewk/ewk_window_features.h:
++
+ 2011-07-26  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
+ 
+         [EFL] Fix pointer operator coding style in ewk_view.
+diff --git a/Source/WebKit/efl/ewk/ewk_auth.cpp b/Source/WebKit/efl/ewk/ewk_auth.cpp
+index ef212e7..4dd93c6 100644
+--- a/Source/WebKit/efl/ewk/ewk_auth.cpp
++++ b/Source/WebKit/efl/ewk/ewk_auth.cpp
+@@ -36,7 +36,7 @@ void ewk_auth_show_dialog_callback_set(Ewk_Auth_Show_Dialog_Callback callback)
+ #endif
+ }
+ 
+-void ewk_auth_credentials_set(char* username, char* password, void* data)
++void ewk_auth_credentials_set(char *username, char *password, void *data)
+ {
+ #if USE(SOUP)
+     ewk_auth_soup_credentials_set(username, password, data);
+diff --git a/Source/WebKit/efl/ewk/ewk_auth.h b/Source/WebKit/efl/ewk/ewk_auth.h
+index 6c81e80..a475635 100644
+--- a/Source/WebKit/efl/ewk/ewk_auth.h
++++ b/Source/WebKit/efl/ewk/ewk_auth.h
+@@ -38,7 +38,7 @@ extern "C" {
+  * @param uri uri
+  * @param data points to WebKitAuthData
+  */
+-typedef void (*Ewk_Auth_Show_Dialog_Callback)(const char* realm, const char* uri, void* data);
++typedef void (*Ewk_Auth_Show_Dialog_Callback)(const char *realm, const char *uri, void *data);
+ 
+ /**
+  * Sets callback to be called when authentication is required
+@@ -52,7 +52,7 @@ EAPI void ewk_auth_show_dialog_callback_set(Ewk_Auth_Show_Dialog_Callback);
+  * @param password user password
+  * @param data soup authentication data
+  */
+-EAPI void ewk_auth_credentials_set(char* username, char* password, void* data);
++EAPI void ewk_auth_credentials_set(char *username, char *password, void *data);
+ 
+ #ifdef __cplusplus
+ }
+diff --git a/Source/WebKit/efl/ewk/ewk_auth_soup.cpp b/Source/WebKit/efl/ewk/ewk_auth_soup.cpp
+index 9587e13..390e8bd 100644
+--- a/Source/WebKit/efl/ewk/ewk_auth_soup.cpp
++++ b/Source/WebKit/efl/ewk/ewk_auth_soup.cpp
+@@ -40,9 +40,9 @@ extern "C" {
+  */
+ 
+ typedef struct _Ewk_Auth_Data {
+-    SoupMessage* msg;
+-    SoupAuth* auth;
+-    SoupSession* session;
++    SoupMessage *msg;
++    SoupAuth *auth;
++    SoupSession *session;
+ } Ewk_Auth_Data;
+ 
+ static Ewk_Auth_Show_Dialog_Callback ewk_auth_show_dialog_callback = 0;
+@@ -55,11 +55,11 @@ static void free_auth_data(Ewk_Auth_Data*);
+ G_DEFINE_TYPE_WITH_CODE(Ewk_Soup_Auth_Dialog, ewk_auth_soup_dialog, G_TYPE_OBJECT,
+                         G_IMPLEMENT_INTERFACE(SOUP_TYPE_SESSION_FEATURE, ewk_auth_soup_dialog_session_feature_init))
+ 
+-static void ewk_auth_soup_dialog_class_init(Ewk_Soup_Auth_DialogClass* klass)
++static void ewk_auth_soup_dialog_class_init(Ewk_Soup_Auth_DialogClass *klass)
+ {
+ }
+ 
+-static void ewk_auth_soup_dialog_init(Ewk_Soup_Auth_Dialog* instance)
++static void ewk_auth_soup_dialog_init(Ewk_Soup_Auth_Dialog *instance)
+ {
+ }
+ 
+@@ -74,27 +74,27 @@ void ewk_auth_soup_show_dialog_callback_set(Ewk_Auth_Show_Dialog_Callback callba
+     ewk_auth_show_dialog_callback = callback;
+ }
+ 
+-void ewk_auth_soup_credentials_set(const char* username, const char* password, void* data)
++void ewk_auth_soup_credentials_set(const char *username, const char *password, void *data)
+ {
+     if (!data)
+         return;
+ 
+-    Ewk_Auth_Data* auth_data = (Ewk_Auth_Data*)data;
++    Ewk_Auth_Data *auth_data = (Ewk_Auth_Data *)data;
+     soup_auth_authenticate(auth_data->auth, username, password);
+     soup_session_unpause_message(auth_data->session, auth_data->msg);
+     free_auth_data(auth_data);
+ }
+ 
+-static void session_authenticate(SoupSession* session, SoupMessage* msg, SoupAuth* auth, gboolean retrying, gpointer /* user_data */)
++static void session_authenticate(SoupSession *session, SoupMessage *msg, SoupAuth *auth, gboolean retrying, gpointer /* user_data */)
+ {
+-    SoupURI* uri;
+-    Ewk_Auth_Data* auth_data;
+-    const char* realm;
++    SoupURI *uri;
++    Ewk_Auth_Data *auth_data;
++    const char *realm;
+ 
+     if (!ewk_auth_show_dialog_callback)
+         return;
+ 
+-    auth_data = (Ewk_Auth_Data*)calloc(1, sizeof(Ewk_Auth_Data));
++    auth_data = (Ewk_Auth_Data *)calloc(1, sizeof(Ewk_Auth_Data));
+ 
+     if (!auth_data) {
+         CRITICAL("could not allocate Ewk_Auth_Data");
+@@ -118,7 +118,7 @@ static void session_authenticate(SoupSession* session, SoupMessage* msg, SoupAut
+     ewk_auth_show_dialog_callback(realm, soup_uri_to_string(uri, TRUE), auth_data);
+ }
+ 
+-static void free_auth_data(Ewk_Auth_Data* auth_data)
++static void free_auth_data(Ewk_Auth_Data *auth_data)
+ {
+     g_object_unref(auth_data->msg);
+     g_object_unref(auth_data->session);
+@@ -126,14 +126,14 @@ static void free_auth_data(Ewk_Auth_Data* auth_data)
+     free(auth_data);
+ }
+ 
+-static void attach(SoupSessionFeature* manager, SoupSession* session)
++static void attach(SoupSessionFeature *manager, SoupSession *session)
+ {
+     g_signal_connect(session, "authenticate", G_CALLBACK(session_authenticate), manager);
+ }
+ 
+-static void detach(SoupSessionFeature* manager, SoupSession* session)
++static void detach(SoupSessionFeature *manager, SoupSession *session)
+ {
+-    g_signal_handlers_disconnect_by_func(session, (void*)session_authenticate, manager);
++    g_signal_handlers_disconnect_by_func(session, (void *)session_authenticate, manager);
+ }
+ 
+ #ifdef __cplusplus
+diff --git a/Source/WebKit/efl/ewk/ewk_auth_soup.h b/Source/WebKit/efl/ewk/ewk_auth_soup.h
+index 8efceaa..bd26b04 100644
+--- a/Source/WebKit/efl/ewk/ewk_auth_soup.h
++++ b/Source/WebKit/efl/ewk/ewk_auth_soup.h
+@@ -58,7 +58,7 @@ void ewk_auth_soup_show_dialog_callback_set(Ewk_Auth_Show_Dialog_Callback callba
+  *  @param password password
+  *  @param data soup authentication data
+  */
+-void ewk_auth_soup_credentials_set(const char* username, const char* password, void* data);
++void ewk_auth_soup_credentials_set(const char *username, const char *password, void *data);
+ 
+ #ifdef __cplusplus
+ }
+diff --git a/Source/WebKit/efl/ewk/ewk_contextmenu.cpp b/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
+index d7a014a..f3e8c82 100644
+--- a/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
++++ b/Source/WebKit/efl/ewk/ewk_contextmenu.cpp
+@@ -38,11 +38,11 @@
+ struct _Ewk_Context_Menu {
+     unsigned int __ref; /**< the reference count of the object */
+ #if ENABLE(CONTEXT_MENUS)
+-    WebCore::ContextMenuController* controller; /**< the WebCore's object which is responsible for the context menu */
++    WebCore::ContextMenuController *controller; /**< the WebCore's object which is responsible for the context menu */
+ #endif
+-    Evas_Object* view; /**< the view object */
++    Evas_Object *view; /**< the view object */
+ 
+-    Eina_List* items; /**< the list of items */
++    Eina_List *items; /**< the list of items */
+ };
+ 
+ /**
+@@ -53,8 +53,8 @@ struct _Ewk_Context_Menu_Item {
+     Ewk_Context_Menu_Item_Type type; /**< contains the type of the item */
+     Ewk_Context_Menu_Action action; /**< contains the action of the item */
+ 
+-    const char* title; /**< contains the title of the item */
+-    Ewk_Context_Menu* submenu; /**< contains the pointer to the submenu of the item */
++    const char *title; /**< contains the title of the item */
++    Ewk_Context_Menu *submenu; /**< contains the pointer to the submenu of the item */
+ 
+     Eina_Bool checked:1;
+     Eina_Bool enabled:1;
+@@ -65,7 +65,7 @@ struct _Ewk_Context_Menu_Item {
+  *
+  * @param menu the context menu object to increase the reference count
+  */
+-void ewk_context_menu_ref(Ewk_Context_Menu* menu)
++void ewk_context_menu_ref(Ewk_Context_Menu *menu)
+ {
+     EINA_SAFETY_ON_NULL_RETURN(menu);
+     menu->__ref++;
+@@ -78,10 +78,10 @@ void ewk_context_menu_ref(Ewk_Context_Menu* menu)
+  *
+  * @param menu the context menu object to decrease the reference count
+  */
+-void ewk_context_menu_unref(Ewk_Context_Menu* menu)
++void ewk_context_menu_unref(Ewk_Context_Menu *menu)
+ {
+     EINA_SAFETY_ON_NULL_RETURN(menu);
+-    void* item;
++    void *item;
+ 
+     if (--menu->__ref)
+         return;
+@@ -100,7 +100,7 @@ void ewk_context_menu_unref(Ewk_Context_Menu* menu)
+  *
+  * @see ewk_context_menu_item_free
+  */
+-Eina_Bool ewk_context_menu_destroy(Ewk_Context_Menu* menu)
++Eina_Bool ewk_context_menu_destroy(Ewk_Context_Menu *menu)
+ {
+ #if ENABLE(CONTEXT_MENUS)
+     EINA_SAFETY_ON_NULL_RETURN_VAL(menu, EINA_FALSE);
+@@ -118,7 +118,7 @@ Eina_Bool ewk_context_menu_destroy(Ewk_Context_Menu* menu)
+  * @param o the context menu object to get list of the items
+  * @return the list of the items on success or @c 0 on failure
+  */
+-const Eina_List* ewk_context_menu_item_list_get(Ewk_Context_Menu* o)
++const Eina_List *ewk_context_menu_item_list_get(Ewk_Context_Menu *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, 0);
+ 
+@@ -138,11 +138,11 @@ const Eina_List* ewk_context_menu_item_list_get(Ewk_Context_Menu* o)
+  *
+  * @note The return value @b should @b be freed after use.
+  */
+-Ewk_Context_Menu_Item* ewk_context_menu_item_new(Ewk_Context_Menu_Item_Type type,
+-        Ewk_Context_Menu_Action action, Ewk_Context_Menu* submenu,
+-        const char* title, Eina_Bool checked, Eina_Bool enabled)
++Ewk_Context_Menu_Item *ewk_context_menu_item_new(Ewk_Context_Menu_Item_Type type,
++        Ewk_Context_Menu_Action action, Ewk_Context_Menu *submenu,
++        const char *title, Eina_Bool checked, Eina_Bool enabled)
+ {
+-    Ewk_Context_Menu_Item* item = (Ewk_Context_Menu_Item*) malloc(sizeof(*item));
++    Ewk_Context_Menu_Item *item = (Ewk_Context_Menu_Item *) malloc(sizeof(*item));
+     if (!item)
+         return 0;
+ 
+@@ -163,7 +163,7 @@ Ewk_Context_Menu_Item* ewk_context_menu_item_new(Ewk_Context_Menu_Item_Type type
+  * @param item the item is selected
+  * @return @c EINA_TRUE on success or @c EINA_FALSE on failure
+  */
+-Eina_Bool ewk_context_menu_item_select(Ewk_Context_Menu* menu, Ewk_Context_Menu_Item* item)
++Eina_Bool ewk_context_menu_item_select(Ewk_Context_Menu *menu, Ewk_Context_Menu_Item *item)
+ {
+ #if ENABLE(CONTEXT_MENUS)
+     EINA_SAFETY_ON_NULL_RETURN_VAL(menu, EINA_FALSE);
+@@ -188,7 +188,7 @@ Eina_Bool ewk_context_menu_item_select(Ewk_Context_Menu* menu, Ewk_Context_Menu_
+  * @see ewk_context_menu_destroy
+  * @see ewk_context_menu_unref
+  */
+-void ewk_context_menu_item_free(Ewk_Context_Menu_Item* item)
++void ewk_context_menu_item_free(Ewk_Context_Menu_Item *item)
+ {
+     EINA_SAFETY_ON_NULL_RETURN(item);
+ 
+@@ -204,7 +204,7 @@ void ewk_context_menu_item_free(Ewk_Context_Menu_Item* item)
+  *
+  * @see ewk_context_menu_item_type_set
+  */
+-Ewk_Context_Menu_Item_Type ewk_context_menu_item_type_get(Ewk_Context_Menu_Item* o)
++Ewk_Context_Menu_Item_Type ewk_context_menu_item_type_get(Ewk_Context_Menu_Item *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, EWK_ACTION_TYPE);
+     return o->type;
+@@ -219,7 +219,7 @@ Ewk_Context_Menu_Item_Type ewk_context_menu_item_type_get(Ewk_Context_Menu_Item*
+  *
+  * @see ewk_context_menu_item_type_get
+  */
+-Eina_Bool ewk_context_menu_item_type_set(Ewk_Context_Menu_Item* o, Ewk_Context_Menu_Item_Type type)
++Eina_Bool ewk_context_menu_item_type_set(Ewk_Context_Menu_Item *o, Ewk_Context_Menu_Item_Type type)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, EINA_FALSE);
+     o->type = type;
+@@ -234,7 +234,7 @@ Eina_Bool ewk_context_menu_item_type_set(Ewk_Context_Menu_Item* o, Ewk_Context_M
+  *
+  * @see ewk_context_menu_item_action_set
+  */
+-Ewk_Context_Menu_Action ewk_context_menu_item_action_get(Ewk_Context_Menu_Item* o)
++Ewk_Context_Menu_Action ewk_context_menu_item_action_get(Ewk_Context_Menu_Item *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, EWK_CONTEXT_MENU_ITEM_TAG_NO_ACTION);
+     return o->action;
+@@ -249,7 +249,7 @@ Ewk_Context_Menu_Action ewk_context_menu_item_action_get(Ewk_Context_Menu_Item*
+  *
+  * @see ewk_context_menu_item_action_get
+  */
+-Eina_Bool ewk_context_menu_item_action_set(Ewk_Context_Menu_Item* o, Ewk_Context_Menu_Action action)
++Eina_Bool ewk_context_menu_item_action_set(Ewk_Context_Menu_Item *o, Ewk_Context_Menu_Action action)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, EINA_FALSE);
+     o->action = action;
+@@ -264,7 +264,7 @@ Eina_Bool ewk_context_menu_item_action_set(Ewk_Context_Menu_Item* o, Ewk_Context
+  *
+  * @see ewk_context_menu_item_title_set
+  */
+-const char* ewk_context_menu_item_title_get(Ewk_Context_Menu_Item* o)
++const char *ewk_context_menu_item_title_get(Ewk_Context_Menu_Item *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, 0);
+     return o->title;
+@@ -279,20 +279,20 @@ const char* ewk_context_menu_item_title_get(Ewk_Context_Menu_Item* o)
+  *
+  * @see ewk_context_menu_item_title_get
+  */
+-const char* ewk_context_menu_item_title_set(Ewk_Context_Menu_Item* o, const char* title)
++const char *ewk_context_menu_item_title_set(Ewk_Context_Menu_Item *o, const char *title)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, 0);
+     eina_stringshare_replace(&o->title, title);
+     return o->title;
+ }
+ 
+-Eina_Bool ewk_context_menu_item_checked_get(Ewk_Context_Menu_Item* o)
++Eina_Bool ewk_context_menu_item_checked_get(Ewk_Context_Menu_Item *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, EINA_FALSE);
+     return o->checked;
+ }
+ 
+-Eina_Bool ewk_context_menu_item_checked_set(Ewk_Context_Menu_Item* o, Eina_Bool checked)
++Eina_Bool ewk_context_menu_item_checked_set(Ewk_Context_Menu_Item *o, Eina_Bool checked)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, EINA_FALSE);
+     o->checked = checked;
+@@ -307,7 +307,7 @@ Eina_Bool ewk_context_menu_item_checked_set(Ewk_Context_Menu_Item* o, Eina_Bool
+  *
+  * @see ewk_context_menu_item_enabled_set
+  */
+-Eina_Bool ewk_context_menu_item_enabled_get(Ewk_Context_Menu_Item* o)
++Eina_Bool ewk_context_menu_item_enabled_get(Ewk_Context_Menu_Item *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, EINA_FALSE);
+     return o->enabled;
+@@ -344,7 +344,7 @@ Eina_Bool ewk_context_menu_item_enabled_set(Ewk_Context_Menu_Item *o, Eina_Bool
+  *
+  * @note emits a signal "contextmenu,new"
+  */
+-Ewk_Context_Menu* ewk_context_menu_new(Evas_Object* view, WebCore::ContextMenuController* controller)
++Ewk_Context_Menu *ewk_context_menu_new(Evas_Object *view, WebCore::ContextMenuController *controller)
+ {
+     Ewk_Context_Menu* menu;
+     EINA_SAFETY_ON_NULL_RETURN_VAL(view, 0);
+@@ -378,7 +378,7 @@ Ewk_Context_Menu* ewk_context_menu_new(Evas_Object* view, WebCore::ContextMenuCo
+  * @see ewk_context_menu_unref
+  * @see ewk_context_menu_destroy
+  */
+-Eina_Bool ewk_context_menu_free(Ewk_Context_Menu* o)
++Eina_Bool ewk_context_menu_free(Ewk_Context_Menu *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, EINA_FALSE);
+     evas_object_smart_callback_call(o->view, "contextmenu,free", o);
+@@ -397,12 +397,12 @@ Eina_Bool ewk_context_menu_free(Ewk_Context_Menu* o)
+  *
+  * @see ewk_context_menu_item_new
+  */
+-void ewk_context_menu_item_append(Ewk_Context_Menu* o, WebCore::ContextMenuItem& core)
++void ewk_context_menu_item_append(Ewk_Context_Menu *o, WebCore::ContextMenuItem &core)
+ {
+     Ewk_Context_Menu_Item_Type type = static_cast<Ewk_Context_Menu_Item_Type>(core.type());
+     Ewk_Context_Menu_Action action = static_cast<Ewk_Context_Menu_Action>(core.action());
+ 
+-    Ewk_Context_Menu_Item* menu_item = ewk_context_menu_item_new
++    Ewk_Context_Menu_Item *menu_item = ewk_context_menu_item_new
+         (type, action, 0, core.title().utf8().data(), core.checked(),
+          core.enabled());
+     EINA_SAFETY_ON_NULL_RETURN(menu_item);
+@@ -423,7 +423,7 @@ void ewk_context_menu_item_append(Ewk_Context_Menu* o, WebCore::ContextMenuItem&
+  *
+  * @see ewk_context_menu_item_list_get
+  */
+-Ewk_Context_Menu* ewk_context_menu_custom_get(Ewk_Context_Menu* o)
++Ewk_Context_Menu *ewk_context_menu_custom_get(Ewk_Context_Menu *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(o, 0);
+ 
+@@ -438,7 +438,7 @@ Ewk_Context_Menu* ewk_context_menu_custom_get(Ewk_Context_Menu* o)
+  *
+  * @param o the context menu object
+  */
+-void ewk_context_menu_show(Ewk_Context_Menu* o)
++void ewk_context_menu_show(Ewk_Context_Menu *o)
+ {
+     EINA_SAFETY_ON_NULL_RETURN(o);
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_contextmenu.h b/Source/WebKit/efl/ewk/ewk_contextmenu.h
+index 0d0b4f9..b2d0792 100644
+--- a/Source/WebKit/efl/ewk/ewk_contextmenu.h
++++ b/Source/WebKit/efl/ewk/ewk_contextmenu.h
+@@ -151,25 +151,25 @@ typedef struct _Ewk_Context_Menu_Item       Ewk_Context_Menu_Item;
+ 
+ /************************** Exported functions ***********************/
+ 
+-EAPI void                        ewk_context_menu_ref(Ewk_Context_Menu* menu);
+-EAPI void                        ewk_context_menu_unref(Ewk_Context_Menu* menu);
+-EAPI Eina_Bool                   ewk_context_menu_destroy(Ewk_Context_Menu* menu);
+-
+-EAPI const Eina_List*            ewk_context_menu_item_list_get(Ewk_Context_Menu* o);
+-
+-EAPI Ewk_Context_Menu_Item*      ewk_context_menu_item_new(Ewk_Context_Menu_Item_Type type, Ewk_Context_Menu_Action action, Ewk_Context_Menu* submenu, const char* title, Eina_Bool checked, Eina_Bool enabled);
+-EAPI void                        ewk_context_menu_item_free(Ewk_Context_Menu_Item* item);
+-EAPI Eina_Bool                   ewk_context_menu_item_select(Ewk_Context_Menu* menu, Ewk_Context_Menu_Item* item);
+-EAPI Ewk_Context_Menu_Item_Type  ewk_context_menu_item_type_get(Ewk_Context_Menu_Item* o);
+-EAPI Eina_Bool                   ewk_context_menu_item_type_set(Ewk_Context_Menu_Item* o, Ewk_Context_Menu_Item_Type type);
+-EAPI Ewk_Context_Menu_Action     ewk_context_menu_item_action_get(Ewk_Context_Menu_Item* o);
+-EAPI Eina_Bool                   ewk_context_menu_item_action_set(Ewk_Context_Menu_Item* o, Ewk_Context_Menu_Action action);
+-EAPI const char*                 ewk_context_menu_item_title_get(Ewk_Context_Menu_Item* o);
+-EAPI const char*                 ewk_context_menu_item_title_set(Ewk_Context_Menu_Item* o, const char* title);
+-EAPI Eina_Bool                   ewk_context_menu_item_checked_get(Ewk_Context_Menu_Item* o);
+-EAPI Eina_Bool                   ewk_context_menu_item_checked_set(Ewk_Context_Menu_Item* o, Eina_Bool checked);
+-EAPI Eina_Bool                   ewk_context_menu_item_enabled_get(Ewk_Context_Menu_Item* o);
+-EAPI Eina_Bool                   ewk_context_menu_item_enabled_set(Ewk_Context_Menu_Item* o, Eina_Bool enabled);
++EAPI void                        ewk_context_menu_ref(Ewk_Context_Menu *menu);
++EAPI void                        ewk_context_menu_unref(Ewk_Context_Menu *menu);
++EAPI Eina_Bool                   ewk_context_menu_destroy(Ewk_Context_Menu *menu);
++
++EAPI const Eina_List            *ewk_context_menu_item_list_get(Ewk_Context_Menu *o);
++
++EAPI Ewk_Context_Menu_Item      *ewk_context_menu_item_new(Ewk_Context_Menu_Item_Type type, Ewk_Context_Menu_Action action, Ewk_Context_Menu *submenu, const char *title, Eina_Bool checked, Eina_Bool enabled);
++EAPI void                        ewk_context_menu_item_free(Ewk_Context_Menu_Item *item);
++EAPI Eina_Bool                   ewk_context_menu_item_select(Ewk_Context_Menu *menu, Ewk_Context_Menu_Item *item);
++EAPI Ewk_Context_Menu_Item_Type  ewk_context_menu_item_type_get(Ewk_Context_Menu_Item *o);
++EAPI Eina_Bool                   ewk_context_menu_item_type_set(Ewk_Context_Menu_Item *o, Ewk_Context_Menu_Item_Type type);
++EAPI Ewk_Context_Menu_Action     ewk_context_menu_item_action_get(Ewk_Context_Menu_Item *o);
++EAPI Eina_Bool                   ewk_context_menu_item_action_set(Ewk_Context_Menu_Item *o, Ewk_Context_Menu_Action action);
++EAPI const char                 *ewk_context_menu_item_title_get(Ewk_Context_Menu_Item *o);
++EAPI const char                 *ewk_context_menu_item_title_set(Ewk_Context_Menu_Item *o, const char *title);
++EAPI Eina_Bool                   ewk_context_menu_item_checked_get(Ewk_Context_Menu_Item *o);
++EAPI Eina_Bool                   ewk_context_menu_item_checked_set(Ewk_Context_Menu_Item *o, Eina_Bool checked);
++EAPI Eina_Bool                   ewk_context_menu_item_enabled_get(Ewk_Context_Menu_Item *o);
++EAPI Eina_Bool                   ewk_context_menu_item_enabled_set(Ewk_Context_Menu_Item *o, Eina_Bool enabled);
+ 
+ #ifdef __cplusplus
+ }
+diff --git a/Source/WebKit/efl/ewk/ewk_cookies.cpp b/Source/WebKit/efl/ewk/ewk_cookies.cpp
+index 891ceab..d98ad66 100644
+--- a/Source/WebKit/efl/ewk/ewk_cookies.cpp
++++ b/Source/WebKit/efl/ewk/ewk_cookies.cpp
+@@ -48,7 +48,7 @@
+ Eina_Bool ewk_cookies_file_set(const char *filename)
+ {
+ #if USE(SOUP)
+-    SoupCookieJar* cookieJar = 0;
++    SoupCookieJar *cookieJar = 0;
+     if (filename)
+         cookieJar = soup_cookie_jar_text_new(filename, FALSE);
+     else
+@@ -59,8 +59,8 @@ Eina_Bool ewk_cookies_file_set(const char *filename)
+ 
+     soup_cookie_jar_set_accept_policy(cookieJar, SOUP_COOKIE_JAR_ACCEPT_NO_THIRD_PARTY);
+ 
+-    SoupSession* session = WebCore::ResourceHandle::defaultSession();
+-    SoupSessionFeature* oldjar = soup_session_get_feature(session, SOUP_TYPE_COOKIE_JAR);
++    SoupSession *session = WebCore::ResourceHandle::defaultSession();
++    SoupSessionFeature *oldjar = soup_session_get_feature(session, SOUP_TYPE_COOKIE_JAR);
+     if (oldjar)
+         soup_session_remove_feature(session, oldjar);
+ 
+@@ -79,13 +79,13 @@ Eina_Bool ewk_cookies_file_set(const char *filename)
+ void ewk_cookies_clear(void)
+ {
+ #if USE(SOUP)
+-    GSList* l;
+-    GSList* p;
+-    SoupCookieJar* cookieJar = WebCore::defaultCookieJar();
++    GSList *l;
++    GSList *p;
++    SoupCookieJar *cookieJar = WebCore::defaultCookieJar();
+ 
+     l = soup_cookie_jar_all_cookies(cookieJar);
+     for (p = l; p; p = p->next)
+-        soup_cookie_jar_delete_cookie(cookieJar, (SoupCookie*)p->data);
++        soup_cookie_jar_delete_cookie(cookieJar, (SoupCookie *)p->data);
+ 
+     soup_cookies_free(l);
+ #endif
+@@ -96,18 +96,18 @@ void ewk_cookies_clear(void)
+  *
+  * @return an @c Eina_List with all the cookies in the cookie jar.
+  */
+-Eina_List* ewk_cookies_get_all(void)
++Eina_List *ewk_cookies_get_all(void)
+ {
+-    Eina_List* el = 0;
++    Eina_List *el = 0;
+ #if USE(SOUP)
+-    GSList* l;
+-    GSList* p;
+-    SoupCookieJar* cookieJar = WebCore::defaultCookieJar();
++    GSList *l;
++    GSList *p;
++    SoupCookieJar *cookieJar = WebCore::defaultCookieJar();
+ 
+     l = soup_cookie_jar_all_cookies(cookieJar);
+     for (p = l; p; p = p->next) {
+-        SoupCookie* cookie = static_cast<SoupCookie*>(p->data);
+-        Ewk_Cookie* c = static_cast<Ewk_Cookie*>(malloc(sizeof(*c)));
++        SoupCookie *cookie = static_cast<SoupCookie*>(p->data);
++        Ewk_Cookie *c = static_cast<Ewk_Cookie*>(malloc(sizeof(*c)));
+         c->name = strdup(cookie->name);
+         c->value = strdup(cookie->value);
+         c->domain = strdup(cookie->domain);
+@@ -137,13 +137,13 @@ void ewk_cookies_cookie_del(Ewk_Cookie *cookie)
+     EINA_SAFETY_ON_NULL_RETURN(cookie);
+     GSList* l;
+     GSList* p;
+-    SoupCookieJar* cookieJar = WebCore::defaultCookieJar();
+-    SoupCookie* c1 = soup_cookie_new(
++    SoupCookieJar *cookieJar = WebCore::defaultCookieJar();
++    SoupCookie *c1 = soup_cookie_new(
+         cookie->name, cookie->value, cookie->domain, cookie->path, -1);
+ 
+     l = soup_cookie_jar_all_cookies(cookieJar);
+     for (p = l; p; p = p->next) {
+-        SoupCookie* c2 = static_cast<SoupCookie*>(p->data);
++        SoupCookie *c2 = static_cast<SoupCookie*>(p->data);
+         if (soup_cookie_equal(c1, c2)) {
+             soup_cookie_jar_delete_cookie(cookieJar, c2);
+             break;
+@@ -181,7 +181,7 @@ void ewk_cookies_cookie_free(Ewk_Cookie *cookie)
+ void ewk_cookies_policy_set(Ewk_Cookie_Policy p)
+ {
+ #if USE(SOUP)
+-    SoupCookieJar* cookieJar = WebCore::defaultCookieJar();
++    SoupCookieJar *cookieJar = WebCore::defaultCookieJar();
+     SoupCookieJarAcceptPolicy policy;
+ 
+     policy = SOUP_COOKIE_JAR_ACCEPT_ALWAYS;
+@@ -211,7 +211,7 @@ Ewk_Cookie_Policy ewk_cookies_policy_get(void)
+ {
+     Ewk_Cookie_Policy ewk_policy = EWK_COOKIE_JAR_ACCEPT_ALWAYS;
+ #if USE(SOUP)
+-    SoupCookieJar* cookieJar = WebCore::defaultCookieJar();
++    SoupCookieJar *cookieJar = WebCore::defaultCookieJar();
+     SoupCookieJarAcceptPolicy policy;
+ 
+     policy = soup_cookie_jar_get_accept_policy(cookieJar);
+diff --git a/Source/WebKit/efl/ewk/ewk_main.cpp b/Source/WebKit/efl/ewk/ewk_main.cpp
+index 751955b..3fabf3b 100644
+--- a/Source/WebKit/efl/ewk/ewk_main.cpp
++++ b/Source/WebKit/efl/ewk/ewk_main.cpp
+@@ -207,7 +207,7 @@ Eina_Bool _ewk_init_body(void)
+     // TODO: this should move to WebCore, already reported to webkit-gtk folks:
+ #if USE(SOUP)
+     if (1) {
+-        SoupSession* session = WebCore::ResourceHandle::defaultSession();
++        SoupSession *session = WebCore::ResourceHandle::defaultSession();
+         soup_session_add_feature_by_type(session, SOUP_TYPE_CONTENT_SNIFFER);
+         soup_session_add_feature_by_type(session, SOUP_TYPE_CONTENT_DECODER);
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_network.cpp b/Source/WebKit/efl/ewk/ewk_network.cpp
+index e829403..3d9f826 100644
+--- a/Source/WebKit/efl/ewk/ewk_network.cpp
++++ b/Source/WebKit/efl/ewk/ewk_network.cpp
+@@ -35,10 +35,10 @@
+  *
+  * @param proxy URI to set.
+  */
+-void ewk_network_proxy_uri_set(const char* proxy)
++void ewk_network_proxy_uri_set(const char *proxy)
+ {
+ #if USE(SOUP)
+-    SoupSession* session = WebCore::ResourceHandle::defaultSession();
++    SoupSession *session = WebCore::ResourceHandle::defaultSession();
+ 
+     if (!proxy) {
+         ERR("no proxy uri. remove proxy feature in soup.");
+@@ -46,7 +46,7 @@ void ewk_network_proxy_uri_set(const char* proxy)
+         return;
+     }
+ 
+-    SoupURI* uri = soup_uri_new(proxy);
++    SoupURI *uri = soup_uri_new(proxy);
+     EINA_SAFETY_ON_NULL_RETURN(uri);
+ 
+     g_object_set(session, SOUP_SESSION_PROXY_URI, uri, NULL);
+@@ -63,11 +63,11 @@ void ewk_network_proxy_uri_set(const char* proxy)
+  *
+  * @return current proxy URI or @c 0 if it's not set.
+  */
+-const char* ewk_network_proxy_uri_get(void)
++const char *ewk_network_proxy_uri_get(void)
+ {
+ #if USE(SOUP)
+-    SoupURI* uri;
+-    SoupSession* session = WebCore::ResourceHandle::defaultSession();
++    SoupURI *uri;
++    SoupSession *session = WebCore::ResourceHandle::defaultSession();
+     g_object_get(session, SOUP_SESSION_PROXY_URI, &uri, NULL);
+ 
+     if (!uri) {
+diff --git a/Source/WebKit/efl/ewk/ewk_network.h b/Source/WebKit/efl/ewk/ewk_network.h
+index e2f8d57..c0fb18d 100644
+--- a/Source/WebKit/efl/ewk/ewk_network.h
++++ b/Source/WebKit/efl/ewk/ewk_network.h
+@@ -31,8 +31,8 @@
+ extern "C" {
+ #endif
+ 
+-EAPI void             ewk_network_proxy_uri_set(const char* proxy);
+-EAPI const char*      ewk_network_proxy_uri_get(void);
++EAPI void             ewk_network_proxy_uri_set(const char *proxy);
++EAPI const char      *ewk_network_proxy_uri_get(void);
+ 
+ EAPI void             ewk_network_state_notifier_online_set(Eina_Bool online);
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_private.h b/Source/WebKit/efl/ewk/ewk_private.h
+index 1076c66..33318d6 100644
+--- a/Source/WebKit/efl/ewk/ewk_private.h
++++ b/Source/WebKit/efl/ewk/ewk_private.h
+@@ -54,7 +54,7 @@ struct ContextMenuItem;
+ }
+ 
+ void ewk_view_ready(Evas_Object *o);
+-void ewk_view_input_method_state_set(Evas_Object* o, Eina_Bool active);
++void ewk_view_input_method_state_set(Evas_Object *o, Eina_Bool active);
+ void ewk_view_title_set(Evas_Object *o, const char *title);
+ void ewk_view_uri_changed(Evas_Object *o);
+ void ewk_view_load_started(Evas_Object *o);
+@@ -65,9 +65,9 @@ void ewk_view_frame_main_icon_received(Evas_Object *o);
+ void ewk_view_load_finished(Evas_Object *o, const Ewk_Frame_Load_Error *error);
+ void ewk_view_load_error(Evas_Object *o, const Ewk_Frame_Load_Error *error);
+ void ewk_view_load_progress_changed(Evas_Object *o);
+-void ewk_view_load_show(Evas_Object* o);
++void ewk_view_load_show(Evas_Object *o);
+ void ewk_view_restore_state(Evas_Object *o, Evas_Object *frame);
+-Evas_Object *ewk_view_window_create(Evas_Object *o, Eina_Bool javascript, const WebCore::WindowFeatures* coreFeatures);
++Evas_Object *ewk_view_window_create(Evas_Object *o, Eina_Bool javascript, const WebCore::WindowFeatures *coreFeatures);
+ void ewk_view_window_close(Evas_Object *o);
+ 
+ void ewk_view_mouse_link_hover_in(Evas_Object *o, void *data);
+@@ -96,22 +96,22 @@ Eina_Bool ewk_view_run_javascript_prompt(Evas_Object *o, Evas_Object *frame, con
+ Eina_Bool ewk_view_should_interrupt_javascript(Evas_Object *o);
+ uint64_t ewk_view_exceeded_database_quota(Evas_Object *o, Evas_Object *frame, const char *databaseName, uint64_t current_size, uint64_t expected_size);
+ 
+-Eina_Bool ewk_view_run_open_panel(Evas_Object* o, Evas_Object* frame, Eina_Bool allows_multiple_files, const char* accept_types, Eina_List** selected_filenames);
++Eina_Bool ewk_view_run_open_panel(Evas_Object *o, Evas_Object *frame, Eina_Bool allows_multiple_files, const char *accept_types, Eina_List **selected_filenames);
+ 
+ void ewk_view_repaint(Evas_Object *o, Evas_Coord x, Evas_Coord y, Evas_Coord w, Evas_Coord h);
+ void ewk_view_scroll(Evas_Object *o, Evas_Coord dx, Evas_Coord dy, Evas_Coord sx, Evas_Coord sy, Evas_Coord sw, Evas_Coord sh, Evas_Coord cx, Evas_Coord cy, Evas_Coord cw, Evas_Coord ch, Eina_Bool main_frame);
+ WebCore::Page *ewk_view_core_page_get(const Evas_Object *o);
+ 
+-WTF::PassRefPtr<WebCore::Frame> ewk_view_frame_create(Evas_Object *o, Evas_Object *frame, const WTF::String& name, WebCore::HTMLFrameOwnerElement* ownerElement, const WebCore::KURL& url, const WTF::String& referrer);
++WTF::PassRefPtr<WebCore::Frame> ewk_view_frame_create(Evas_Object *o, Evas_Object *frame, const WTF::String& name, WebCore::HTMLFrameOwnerElement *ownerElement, const WebCore::KURL &url, const WTF::String &referrer);
+ 
+-WTF::PassRefPtr<WebCore::Widget> ewk_view_plugin_create(Evas_Object* o, Evas_Object* frame, const WebCore::IntSize& pluginSize, WebCore::HTMLPlugInElement* element, const WebCore::KURL& url, const WTF::Vector<WTF::String>& paramNames, const WTF::Vector<WTF::String>& paramValues, const WTF::String& mimeType, bool loadManually);
++WTF::PassRefPtr<WebCore::Widget> ewk_view_plugin_create(Evas_Object *o, Evas_Object *frame, const WebCore::IntSize &pluginSize, WebCore::HTMLPlugInElement *element, const WebCore::KURL &url, const WTF::Vector<WTF::String> &paramNames, const WTF::Vector<WTF::String> &paramValues, const WTF::String &mimeType, bool loadManually);
+ 
+-void ewk_view_popup_new(Evas_Object *o, WebCore::PopupMenuClient* client, int selected, const WebCore::IntRect& rect);
+-void ewk_view_viewport_attributes_set(Evas_Object *o, const WebCore::ViewportArguments& arguments);
++void ewk_view_popup_new(Evas_Object *o, WebCore::PopupMenuClient *client, int selected, const WebCore::IntRect &rect);
++void ewk_view_viewport_attributes_set(Evas_Object *o, const WebCore::ViewportArguments &arguments);
+ 
+ void ewk_view_download_request(Evas_Object *o, Ewk_Download *download);
+ 
+-void ewk_view_editor_client_selection_changed(Evas_Object* o);
++void ewk_view_editor_client_selection_changed(Evas_Object *o);
+ 
+ int ewk_util_dpi_get(void);
+ 
+@@ -126,7 +126,7 @@ void ewk_history_free(Ewk_History *history);
+ #if ENABLE(CONTEXT_MENUS)
+ Ewk_Context_Menu *ewk_context_menu_new(Evas_Object *view, WebCore::ContextMenuController *controller);
+ Eina_Bool ewk_context_menu_free(Ewk_Context_Menu *o);
+-void ewk_context_menu_item_append(Ewk_Context_Menu *o, WebCore::ContextMenuItem& core);
++void ewk_context_menu_item_append(Ewk_Context_Menu *o, WebCore::ContextMenuItem &core);
+ Ewk_Context_Menu *ewk_context_menu_custom_get(Ewk_Context_Menu *o);
+ void ewk_context_menu_show(Ewk_Context_Menu *o);
+ #endif
+@@ -138,11 +138,11 @@ void ewk_view_repaint_add(Ewk_View_Private_Data *priv, Evas_Coord x, Evas_Coord
+ 
+ void ewk_view_layout_if_needed_recursive(Ewk_View_Private_Data *priv);
+ 
+-Ewk_Window_Features *ewk_window_features_new_from_core(const WebCore::WindowFeatures* core);
++Ewk_Window_Features *ewk_window_features_new_from_core(const WebCore::WindowFeatures *core);
+ 
+ Evas_Object *ewk_frame_add(Evas *e);
+ Eina_Bool ewk_frame_init(Evas_Object *o, Evas_Object *view, WebCore::Frame *frame);
+-Evas_Object *ewk_frame_child_add(Evas_Object *o, WTF::PassRefPtr<WebCore::Frame> child, const WTF::String& name, const WebCore::KURL& url, const WTF::String& referrer);
++Evas_Object *ewk_frame_child_add(Evas_Object *o, WTF::PassRefPtr<WebCore::Frame> child, const WTF::String &name, const WebCore::KURL &url, const WTF::String &referrer);
+ 
+ WebCore::Frame *ewk_frame_core_get(const Evas_Object *o);
+ void ewk_frame_core_gone(Evas_Object *o);
+@@ -169,9 +169,9 @@ void ewk_frame_view_create_for_view(Evas_Object *o, Evas_Object *view);
+ Eina_Bool ewk_frame_uri_changed(Evas_Object *o);
+ void ewk_frame_force_layout(Evas_Object *o);
+ 
+-WTF::PassRefPtr<WebCore::Widget> ewk_frame_plugin_create(Evas_Object* o, const WebCore::IntSize& pluginSize, WebCore::HTMLPlugInElement* element, const WebCore::KURL& url, const WTF::Vector<WTF::String>& paramNames, const WTF::Vector<WTF::String>& paramValues, const WTF::String& mimeType, bool loadManually);
++WTF::PassRefPtr<WebCore::Widget> ewk_frame_plugin_create(Evas_Object *o, const WebCore::IntSize &pluginSize, WebCore::HTMLPlugInElement *element, const WebCore::KURL &url, const WTF::Vector<WTF::String> &paramNames, const WTF::Vector<WTF::String> &paramValues, const WTF::String &mimeType, bool loadManually);
+ 
+-Eina_Bool ewk_view_navigation_policy_decision(Evas_Object* o, Ewk_Frame_Resource_Request* request);
++Eina_Bool ewk_view_navigation_policy_decision(Evas_Object *o, Ewk_Frame_Resource_Request *request);
+ 
+ void ewk_view_contents_size_changed(Evas_Object *o, Evas_Coord w, Evas_Coord h);
+ 
+@@ -179,7 +179,7 @@ WebCore::FloatRect ewk_view_page_rect_get(Evas_Object *o);
+ 
+ const char* ewk_settings_default_user_agent_get(void);
+ 
+-void ewk_frame_editor_client_selection_changed(Evas_Object* o);
++void ewk_frame_editor_client_selection_changed(Evas_Object *o);
+ 
+ #ifdef __cplusplus
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_settings.cpp b/Source/WebKit/efl/ewk/ewk_settings.cpp
+index 7781480..db8a57c 100644
+--- a/Source/WebKit/efl/ewk/ewk_settings.cpp
++++ b/Source/WebKit/efl/ewk/ewk_settings.cpp
+@@ -197,7 +197,7 @@ Eina_Bool ewk_settings_icon_database_path_set(const char *directory)
+  *
+  * @return database path or @c 0 if none is set or database is closed
+  */
+-const char* ewk_settings_icon_database_path_get(void)
++const char *ewk_settings_icon_database_path_get(void)
+ {
+     if (!WebCore::iconDatabase().isEnabled())
+         return 0;
+@@ -237,7 +237,7 @@ Eina_Bool ewk_settings_icon_database_clear(void)
+  *
+  * @return cairo surface if any, or @c 0 on failure
+  */
+-cairo_surface_t* ewk_settings_icon_database_icon_surface_get(const char *url)
++cairo_surface_t *ewk_settings_icon_database_icon_surface_get(const char *url)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(url, 0);
+ 
+@@ -268,14 +268,14 @@ cairo_surface_t* ewk_settings_icon_database_icon_surface_get(const char *url)
+  * @return newly allocated Evas_Object instance or @c 0 on
+  *         errors. Delete the object with evas_object_del().
+  */
+-Evas_Object* ewk_settings_icon_database_icon_object_add(const char* url, Evas* canvas)
++Evas_Object *ewk_settings_icon_database_icon_object_add(const char *url, Evas *canvas)
+ {
+     EINA_SAFETY_ON_NULL_RETURN_VAL(url, 0);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(canvas, 0);
+ 
+     WebCore::KURL kurl(WebCore::KURL(), WTF::String::fromUTF8(url));
+-    WebCore::Image* icon = WebCore::iconDatabase().synchronousIconForPageURL(kurl.string(), WebCore::IntSize(16, 16));
+-    cairo_surface_t* surface;
++    WebCore::Image *icon = WebCore::iconDatabase().synchronousIconForPageURL(kurl.string(), WebCore::IntSize(16, 16));
++    cairo_surface_t *surface;
+ 
+     if (!icon) {
+         ERR("no icon for url %s", url);
+@@ -359,7 +359,7 @@ void ewk_settings_repaint_throttling_set(double deferred_repaint_delay, double i
+  *
+  * @return a pointer to an eina_stringshare containing the user agent string
+  */
+-const char* ewk_settings_default_user_agent_get(void)
++const char *ewk_settings_default_user_agent_get(void)
+ {
+     WTF::String ua_version = makeString(String::number(WEBKIT_USER_AGENT_MAJOR_VERSION), '.', String::number(WEBKIT_USER_AGENT_MINOR_VERSION), '+');
+     WTF::String static_ua = makeString("Mozilla/5.0 (", _ewk_settings_webkit_platform_get(), "; ", _ewk_settings_webkit_os_version_get(), ") AppleWebKit/", ua_version) + makeString(" (KHTML, like Gecko) Version/5.0 Safari/", ua_version);
+diff --git a/Source/WebKit/efl/ewk/ewk_util.cpp b/Source/WebKit/efl/ewk/ewk_util.cpp
+index bbec172..81319eb 100644
+--- a/Source/WebKit/efl/ewk/ewk_util.cpp
++++ b/Source/WebKit/efl/ewk/ewk_util.cpp
+@@ -35,15 +35,15 @@
+  * @param surface cairo representation of an image
+  * @return converted cairo_surface object to the Evas_Object
+  */
+-Evas_Object* ewk_util_image_from_cairo_surface_add(Evas* canvas, cairo_surface_t* surface)
++Evas_Object *ewk_util_image_from_cairo_surface_add(Evas *canvas, cairo_surface_t *surface)
+ {
+     cairo_status_t status;
+     cairo_surface_type_t type;
+     cairo_format_t format;
+     int w, h, stride;
+-    Evas_Object* image;
+-    const void* src;
+-    void* dst;
++    Evas_Object *image;
++    const void *src;
++    void *dst;
+ 
+     EINA_SAFETY_ON_NULL_RETURN_VAL(canvas, 0);
+     EINA_SAFETY_ON_NULL_RETURN_VAL(surface, 0);
+diff --git a/Source/WebKit/efl/ewk/ewk_util.h b/Source/WebKit/efl/ewk/ewk_util.h
+index 2371888..3b32d9c 100644
+--- a/Source/WebKit/efl/ewk/ewk_util.h
++++ b/Source/WebKit/efl/ewk/ewk_util.h
+@@ -29,6 +29,6 @@
+ #include <Evas.h>
+ #include <cairo.h>
+ 
+-Evas_Object* ewk_util_image_from_cairo_surface_add(Evas* canvas, cairo_surface_t* surface);
++Evas_Object *ewk_util_image_from_cairo_surface_add(Evas *canvas, cairo_surface_t *surface);
+ 
+ #endif // ewk_util_h
+diff --git a/Source/WebKit/efl/ewk/ewk_window_features.cpp b/Source/WebKit/efl/ewk/ewk_window_features.cpp
+index abce4b6..1a72e37 100644
+--- a/Source/WebKit/efl/ewk/ewk_window_features.cpp
++++ b/Source/WebKit/efl/ewk/ewk_window_features.cpp
+@@ -32,7 +32,7 @@
+  */
+ struct _Ewk_Window_Features {
+     unsigned int __ref;
+-    WebCore::WindowFeatures* core;
++    WebCore::WindowFeatures *core;
+ };
+ 
+ /**
+@@ -42,7 +42,7 @@ struct _Ewk_Window_Features {
+  *
+  * @param window_features the object to decrease reference count
+  */
+-void ewk_window_features_unref(Ewk_Window_Features* window_features)
++void ewk_window_features_unref(Ewk_Window_Features *window_features)
+ {
+     EINA_SAFETY_ON_NULL_RETURN(window_features);
+     EINA_SAFETY_ON_FALSE_RETURN(window_features->__ref > 0);
+@@ -60,7 +60,7 @@ void ewk_window_features_unref(Ewk_Window_Features* window_features)
+  *
+  * @param window_features the object to increase reference count
+  */
+-void ewk_window_features_ref(Ewk_Window_Features* window_features)
++void ewk_window_features_ref(Ewk_Window_Features *window_features)
+ {
+     EINA_SAFETY_ON_NULL_RETURN(window_features);
+     window_features->__ref++;
+@@ -82,7 +82,7 @@ void ewk_window_features_ref(Ewk_Window_Features* window_features)
+  *
+  * @see ewk_window_features_int_property_get
+  */
+-void ewk_window_features_bool_property_get(Ewk_Window_Features* window_features, Eina_Bool* toolbar_visible, Eina_Bool* statusbar_visible, Eina_Bool* scrollbars_visible, Eina_Bool* menubar_visible, Eina_Bool* locationbar_visible, Eina_Bool* fullscreen)
++void ewk_window_features_bool_property_get(Ewk_Window_Features *window_features, Eina_Bool *toolbar_visible, Eina_Bool *statusbar_visible, Eina_Bool *scrollbars_visible, Eina_Bool *menubar_visible, Eina_Bool *locationbar_visible, Eina_Bool *fullscreen)
+ {
+     EINA_SAFETY_ON_NULL_RETURN(window_features);
+     EINA_SAFETY_ON_NULL_RETURN(window_features->core);
+@@ -123,7 +123,7 @@ void ewk_window_features_bool_property_get(Ewk_Window_Features* window_features,
+  *
+  * @see ewk_window_features_bool_property_get
+  */
+-void ewk_window_features_int_property_get(Ewk_Window_Features* window_features, int* x, int* y, int* w, int* h)
++void ewk_window_features_int_property_get(Ewk_Window_Features *window_features, int *x, int *y, int *w, int *h)
+ {
+     EINA_SAFETY_ON_NULL_RETURN(window_features);
+     EINA_SAFETY_ON_NULL_RETURN(window_features->core);
+@@ -152,9 +152,9 @@ void ewk_window_features_int_property_get(Ewk_Window_Features* window_features,
+  * it is embedded inside the Ewk_Window_Features whose ref count is initialized, if core is @c 0 a new one is created with the default features.
+  * @returns a new allocated the Ewk_Window_Features object
+  */
+-Ewk_Window_Features* ewk_window_features_new_from_core(const WebCore::WindowFeatures* core)
++Ewk_Window_Features *ewk_window_features_new_from_core(const WebCore::WindowFeatures *core)
+ {
+-    Ewk_Window_Features* window_features = static_cast<Ewk_Window_Features*>(malloc(sizeof(*window_features)));
++    Ewk_Window_Features *window_features = static_cast<Ewk_Window_Features*>(malloc(sizeof(*window_features)));
+ 
+     if (core)
+         window_features->core = new WebCore::WindowFeatures(*core);
+diff --git a/Source/WebKit/efl/ewk/ewk_window_features.h b/Source/WebKit/efl/ewk/ewk_window_features.h
+index 04d6f04..bf20396 100644
+--- a/Source/WebKit/efl/ewk/ewk_window_features.h
++++ b/Source/WebKit/efl/ewk/ewk_window_features.h
+@@ -35,11 +35,11 @@ extern "C" {
+ /** Creates a type name for _Ewk_Window_Features. */
+ typedef struct _Ewk_Window_Features Ewk_Window_Features;
+ 
+-EAPI void         ewk_window_features_unref(Ewk_Window_Features* window_features);
+-EAPI void         ewk_window_features_ref(Ewk_Window_Features* window_features);
++EAPI void         ewk_window_features_unref(Ewk_Window_Features *window_features);
++EAPI void         ewk_window_features_ref(Ewk_Window_Features *window_features);
+ 
+-EAPI void         ewk_window_features_bool_property_get(Ewk_Window_Features* window_features, Eina_Bool* toolbar_visible, Eina_Bool* statusbar_visible, Eina_Bool* scrollbars_visible, Eina_Bool* menubar_visible, Eina_Bool* locationbar_visible, Eina_Bool* fullscreen);
+-EAPI void         ewk_window_features_int_property_get(Ewk_Window_Features* window_features, int* x, int* y, int* w, int* h);
++EAPI void         ewk_window_features_bool_property_get(Ewk_Window_Features *window_features, Eina_Bool *toolbar_visible, Eina_Bool *statusbar_visible, Eina_Bool *scrollbars_visible, Eina_Bool *menubar_visible, Eina_Bool *locationbar_visible, Eina_Bool *fullscreen);
++EAPI void         ewk_window_features_int_property_get(Ewk_Window_Features *window_features, int *x, int *y, int *w, int *h);
+ 
+ #ifdef __cplusplus
+ }

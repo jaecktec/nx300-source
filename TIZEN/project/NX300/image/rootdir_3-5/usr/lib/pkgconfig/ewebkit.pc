@@ -1,0 +1,13 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+datadir=/opt/data/ewebkit-0
+
+Name: WebKi-EFL
+Description: Web content engine for EFL applications
+Version: 0.12.23
+Requires: cairo evas ecore
+Libs: -L${libdir} -lewebkit 
+Libs.private: 
+Cflags: -I${includedir}/ewebkit-0

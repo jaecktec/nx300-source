@@ -1,0 +1,52 @@
+<html>
+<head>
+<meta name='viewport' content='width=device-width, initial-scale=1.0, user-scalable=no'>
+<meta http-equiv='Content-Type' content='text/html; charset=UTF-8'>
+<title>%errorPageTitle%</title>
+<style type=text/css>
+#body {
+ background-color: #fff;
+ margin: 0;
+ padding: 0;
+}
+#Content {
+padding:15px;
+}
+#Box {
+ background: #fff;
+ width: 80%%;
+ min-width: 150px;
+ max-width: 750px;
+ margin: auto;
+ padding: 15px;
+ border: 3px solid #eee;
+ border-radius: 10px;
+ word-wrap:break-word
+}
+#errorTitle {
+font-size:100%%;
+}
+#errorMsg {
+font-size:70%%;
+}
+</style>
+</head>
+<body>
+<div id=Content>
+<div id=errorTitle>
+<p id=TitleText><strong>%errorMessageTitle%</strong></p>
+</div>
+<div id=errorMsg>
+<script type='text/javascript'>
+document.write("<p style=word-break:break-all>%errorMessage%</p>");
+document.write("<p><ul><li><strong>%errorCause%</strong></ul></br>");
+document.write("%errorSuggestionsHeader% <ul><li>%errorSuggestions1%</li><li>%errorSuggestions2%</li><li>%errorSuggestions3%</li></ul></p>");
+</script>
+</div>
+<p align=center>
+<span style=COLOR:#4d4dff;FONT-SIZE:60%><strong>TIZEN Browser <br></strong></span>
+<span style=COLOR:#7b7b7b;FONT-SIZE:60%>Copyright 2010-2012 Samsung Electronics Ltd.<br> All Rights Reserved</span>
+</p>
+</div>
+</body>
+</html>

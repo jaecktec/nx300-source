@@ -1,0 +1,62 @@
+!Mode dial
+keycode 67 = F1
+keycode 68 = F2
+keycode 69 = F3
+keycode 70 = F4
+keycode 71 = F5
+keycode 72 = F6
+keycode 73 = F7
+keycode 74 = F8
+keycode 75 = F9
+keycode 76 = F10
+!Key
+keycode 124 = XF86PowerOff
+keycode 133 = Super_L
+keycode 134 = Super_R
+keycode 83 = KP_Left
+keycode 80 = KP_Up
+keycode 85 = KP_Right
+keycode 88 = KP_Down
+keycode 104 = KP_Enter
+keycode 91 =  KP_Delete
+keycode 179 = XF86Tools
+keycode 180 = XF86HomePage
+keycode 135 = Menu
+keycode 181 = XF86Reload
+keycode 220 = XF86WebCam
+!Jog dial
+keycode 185 = XF86ScrollUp
+keycode 186 = XF86ScrollDown
+!wheel dial
+keycode 113 = Left
+keycode 114 = Right
+!Lens
+keycode 165 = XF86MyComputer
+keycode 166 = XF86Back
+keycode 167 = XF86Forward
+
+!HDMI-CEC
+!keycode 189
+keycode 190 = KP_Up
+keycode 191 = KP_Down
+keycode 192 = KP_Left
+keycode 193 = KP_Right
+!keycode 194
+!keycode 195
+!keycode 196
+!keycode 197
+!keycode 198
+
+
+
+
+
+
+
+
+
+
+
+
+
+

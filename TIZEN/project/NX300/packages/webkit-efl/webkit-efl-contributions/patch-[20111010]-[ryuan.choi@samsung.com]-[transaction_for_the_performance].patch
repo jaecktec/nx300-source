@@ -1,0 +1,46 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index 58a987a..3e21572 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,21 @@
++2011-10-09  Ryuan Choi  <ryuan.choi@samsung.com>
++
++        StorageAreaSync::sync needs a transaction for the performance.
++        https://bugs.webkit.org/show_bug.cgi?id=57694
++
++        For now, StorageAreaSync::sync execute SQLite operations for all items outside transaction.
++        However, SQLite operations outside a transaction are all atomic and thus writes will block on I/O, which makes the process slow during heavy I/O.
++        This wrapped them with BEGIN TRANSACTION and END TRANSACTION for the better performance.
++
++        Reviewed by NOBODY (OOPS!).
++
++        No new tests required.
++        No functional changes if transaction doesn't fail.
++        And also, it is difficult to test the case of transaction fails.
++
++        * storage/StorageAreaSync.cpp:
++        (WebCore::StorageAreaSync::sync):
++
+ 2011-10-09  Daniel Bates  <dbates@webkit.org>
+ 
+         Another attempt to fix the Leopard Intel Debug build after changeset 97034 <http://trac.webkit.org/changeset/97034>
+diff --git a/Source/WebCore/storage/StorageAreaSync.cpp b/Source/WebCore/storage/StorageAreaSync.cpp
+index 3b8e094..20474fb 100644
+--- a/Source/WebCore/storage/StorageAreaSync.cpp
++++ b/Source/WebCore/storage/StorageAreaSync.cpp
+@@ -431,6 +431,7 @@ void StorageAreaSync::sync(bool clearItems, const HashMap<String, String>& items
+ 
+     HashMap<String, String>::const_iterator end = items.end();
+ 
++    m_database.executeCommand("BEGIN TRANSACTION");
+     for (HashMap<String, String>::const_iterator it = items.begin(); it != end; ++it) {
+         // Based on the null-ness of the second argument, decide whether this is an insert or a delete.
+         SQLiteStatement& query = it->second.isNull() ? remove : insert;
+@@ -449,6 +450,7 @@ void StorageAreaSync::sync(bool clearItems, const HashMap<String, String>& items
+ 
+         query.reset();
+     }
++    m_database.executeCommand("COMMIT TRANSACTION");
+ }
+ 
+ void StorageAreaSync::performSync()

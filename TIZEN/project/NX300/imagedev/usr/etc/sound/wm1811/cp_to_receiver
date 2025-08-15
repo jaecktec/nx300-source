@@ -1,0 +1,13 @@
+'Left Output Mixer DAC Switch':1:1
+'Right Output Mixer DAC Switch':1:1
+'Earpiece Mixer Left Output Switch':1:1
+'Earpiece Mixer Right Output Switch':1:1
+'Output Switch':2:1,1
+'Right Headphone Mux':1:1
+'Left Headphone Mux':1:1
+'DAC1L Mixer AIF2 Switch':1:1
+'DAC1R Mixer AIF2 Switch':1:1
+'DAC1 Switch':2:1,1
+'Earpiece Switch':1:1
+'RCV Switch':1:1
+'AIF2 Mode':1:0

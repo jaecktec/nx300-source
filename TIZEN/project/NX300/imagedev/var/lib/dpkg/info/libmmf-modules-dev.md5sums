@@ -1,0 +1,9 @@
+f8b8f491a99ee53bae6324258e0157bc  usr/include/mmf/iMmfEditor.h
+533f6b478db3100095fdcfa4e2fc6f77  usr/include/mmf/iMmfSound.h
+4ed0433b70aa39c124590572d75f7e49  usr/include/mmf/iMmfTrimmer.h
+d3a742be53e7f4f3c7cf6401c3243e03  usr/lib/libmmfeditor.la
+3241a566b05813aa33a69e9faa702f8a  usr/lib/libmmfhal.la
+f44f276f29819787ff465fd94367ea3c  usr/lib/libmmfsnd.la
+8d6debcdca94374d07b39855fc66fda1  usr/lib/libmmftrimmer.la
+e1eff43ace4dddf984c159f2994f6859  usr/lib/pkgconfig/mmf-modules.pc
+d4b8487d668c18f9d56a01fd7db25d35  usr/share/doc/libmmf-modules-dev/changelog.Debian.gz

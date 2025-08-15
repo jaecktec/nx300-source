@@ -1,0 +1,5 @@
+kcontrol "IN2R Volume" = "1"
+kcontrol "MIXINR IN2R Volume" = "1"
+kcontrol "Speaker Mixer Volume" = "3"
+kcontrol "Speaker Volume" = "63"
+kcontrol "Speaker Boost Volume" = "7"

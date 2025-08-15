@@ -1,0 +1,11 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: eukit
+Description: udisks/upower convenience library
+Requires.private: edbus >= 1.2.0
+Version: 1.2.0-beta
+Libs: -L${libdir} -leukit
+Cflags: -I${includedir}/e_dbus-1

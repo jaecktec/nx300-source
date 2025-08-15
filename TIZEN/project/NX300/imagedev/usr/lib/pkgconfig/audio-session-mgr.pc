@@ -1,0 +1,11 @@
+prefix=/usr
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+includedir=${prefix}/include
+
+Name: audio-session-mgr
+Description: audio-session-mgr
+Version: 1.0 
+Requires: vconf sysman mm-log
+Libs: -L${libdir} -laudio-session-mgr
+Cflags: -I${includedir}/mmf

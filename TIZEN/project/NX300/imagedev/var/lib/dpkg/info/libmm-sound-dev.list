@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libmm-sound-dev
+/usr/share/doc/libmm-sound-dev/changelog.Debian.gz
+/usr/share/doc/libmm-sound-dev/copyright
+/usr/share/doc/libmm-sound-dev/buildinfo.gz
+/usr/include
+/usr/include/mmf
+/usr/include/mmf/mm_sound_private.h

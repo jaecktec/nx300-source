@@ -1,0 +1,9 @@
+'Right Output Mixer IN2RP Switch':1:1
+'Left Output Mixer IN2RN Switch':1:1
+'Right Headphone Mux':1:0
+'Left Headphone Mux':1:0
+'Left Output Mixer DAC Switch':1:1
+'Right Output Mixer DAC Switch':1:1
+'Headphone Switch':2:1,1
+'HP Switch':1:1
+'FM In Switch':1:1

@@ -1,0 +1,4 @@
+0949b55cccc3e296148d527ac3eb3db0  usr/include/libstorage/CStorageConfig.h
+81a01542ead2cea5f31636a79cd7b39c  usr/include/libstorage/CStorageDevice.h
+58cf299bca872d13828755410cd59562  usr/include/libstorage/CStorageInterface.h
+46f2e3da8ce1901472496113ffa8b06e  usr/lib/pkgconfig/libstorage.pc

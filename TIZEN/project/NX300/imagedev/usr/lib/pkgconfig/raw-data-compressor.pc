@@ -1,0 +1,12 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=/usr/bin
+libdir=/usr/lib
+includedir=/usr/include
+
+Name: libraw-data-compressor-0
+Description: raw data compressor using SRP
+Version: @VERSION@
+Libs: -L${libdir} -lraw-data-compressor-0
+Cflags: -I${includedir}

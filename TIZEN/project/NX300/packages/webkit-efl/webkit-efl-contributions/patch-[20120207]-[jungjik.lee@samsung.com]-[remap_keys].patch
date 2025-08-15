@@ -1,0 +1,105 @@
+diff --git a/Tools/ChangeLog b/Tools/ChangeLog
+index eb19594..50f6460 100644
+--- a/Tools/ChangeLog
++++ b/Tools/ChangeLog
+@@ -1,3 +1,18 @@
++2012-02-06  JungJik Lee  <jungjik.lee@samsung.com>
++
++        [EFL] Use modifier keys to execute pre-rendering.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Use modifier key to execute pre-rendering instead of using reserved function keys.
++
++        * EWebLauncher/main.c:
++        (on_key_down):
++        (on_key_up):
++        (on_browser_del):
++        (browserCreate):
++
+ 2012-02-02  Hajime Morrita  <morrita@chromium.org>
+ 
+         [PerformanceTests] Each Dromaeo test needs its landing html.
+diff --git a/Tools/EWebLauncher/main.c b/Tools/EWebLauncher/main.c
+index 2d64d4a..7d248af 100644
+--- a/Tools/EWebLauncher/main.c
++++ b/Tools/EWebLauncher/main.c
+@@ -135,6 +135,8 @@ static const Ecore_Getopt options = {
+     }
+ };
+ 
++static unsigned int modifierKey = 0;
++
+ typedef struct _ELauncher {
+     Ecore_Evas *ee;
+     Evas *evas;
+@@ -430,6 +432,9 @@ on_key_down(void *data, Evas *e, Evas_Object *obj, void *event_info)
+     };
+     static int currentEncoding = -1;
+ 
++    if (!strcmp(ev->key,"Control_L"))
++        modifierKey = modifierKey | ECORE_EVENT_MODIFIER_CTRL;
++
+     if (!strcmp(ev->key, "Escape")) {
+         closeWindow(app->ee);
+     } else if (!strcmp(ev->key, "F1")) {
+@@ -527,7 +532,7 @@ on_key_down(void *data, Evas *e, Evas_Object *obj, void *event_info)
+         browserCreate("http://www.google.com",
+                        app->theme, app->userAgent, geometry, app-> backingStore,
+                        NULL, app->isFlattening, 0, NULL);
+-    } else if (!strcmp(ev->key, "F10")) {
++    } else if (!strcmp(ev->key, "g") && (modifierKey & ECORE_EVENT_MODIFIER_CTRL)) {
+         Evas_Coord x, y, w, h;
+         Evas_Object *frame = ewk_view_frame_main_get(obj);
+         float zoom = zoomLevels[currentZoomLevel] / 100.0;
+@@ -539,27 +544,37 @@ on_key_down(void *data, Evas *e, Evas_Object *obj, void *event_info)
+         h *= 4;
+         info("Pre-render %d,%d + %dx%d\n", x, y, w, h);
+         ewk_view_pre_render_region(obj, x, y, w, h, zoom);
+-    } else if (!strcmp(ev->key, "F11")) {
++    } else if (!strcmp(ev->key, "r") && (modifierKey & ECORE_EVENT_MODIFIER_CTRL)) {
+         info("Pre-render 1 extra column/row with current zoom");
+         ewk_view_pre_render_relative_radius(obj, 1);
++    } else if (!strcmp(ev->key, "p") && (modifierKey & ECORE_EVENT_MODIFIER_CTRL)) {
++        info("Pre-rendering start");
++        ewk_view_pre_render_start(obj);
+     } else if (!strcmp(ev->key, "d")) {
+         info("Render suspended");
+         ewk_view_disable_render(obj);
+     } else if (!strcmp(ev->key, "e")) {
+         info("Render resumed");
+         ewk_view_enable_render(obj);
+-    } else if (!strcmp(ev->key, "Insert")) {
+-        info("Pre-rendering start");
+-        ewk_view_pre_render_start(obj);
+     }
+ }
+ 
+ static void
++on_key_up(void *data, Evas *e, Evas_Object *obj, void *event_info)
++{
++    Evas_Event_Key_Up *ev = (Evas_Event_Key_Up*) event_info;
++
++    if (!strcmp(ev->key,"Control_L"))
++        modifierKey &= (0xFFFF ^ ECORE_EVENT_MODIFIER_CTRL);
++}
++
++static void
+ on_browser_del(void *data, Evas *evas, Evas_Object *browser, void *event)
+ {
+     ELauncher *app = (ELauncher*) data;
+ 
+     evas_object_event_callback_del(app->browser, EVAS_CALLBACK_KEY_DOWN, on_key_down);
++    evas_object_event_callback_del(app->browser, EVAS_CALLBACK_KEY_UP, on_key_up);
+     evas_object_event_callback_del(app->browser, EVAS_CALLBACK_MOUSE_DOWN, on_mouse_down);
+     evas_object_event_callback_del(app->browser, EVAS_CALLBACK_FOCUS_IN, on_focus_in);
+     evas_object_event_callback_del(app->browser, EVAS_CALLBACK_FOCUS_OUT, on_focus_out);
+@@ -664,6 +679,7 @@ browserCreate(const char *url, const char *theme, const char *userAgent, Eina_Re
+ /*     ewk_callback_resize_requested_add(app->browser, on_resize_requested, app->ee); */
+ 
+     evas_object_event_callback_add(app->browser, EVAS_CALLBACK_KEY_DOWN, on_key_down, app);
++    evas_object_event_callback_add(app->browser, EVAS_CALLBACK_KEY_UP, on_key_up, app);
+     evas_object_event_callback_add(app->browser, EVAS_CALLBACK_MOUSE_DOWN, on_mouse_down, app);
+     evas_object_event_callback_add(app->browser, EVAS_CALLBACK_FOCUS_IN, on_focus_in, app);
+     evas_object_event_callback_add(app->browser, EVAS_CALLBACK_FOCUS_OUT, on_focus_out, app);

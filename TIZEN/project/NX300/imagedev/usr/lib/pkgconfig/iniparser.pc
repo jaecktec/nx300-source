@@ -1,0 +1,9 @@
+prefix = /usr
+libdir = /usr/lib/
+includedir = /usr/include/
+
+Name : iniparser
+Description : This modules offers parsing of ini files from the C level.
+Version : 2.17
+Libs : -L${libdir} -liniparser
+Cflags : -I${includedir}

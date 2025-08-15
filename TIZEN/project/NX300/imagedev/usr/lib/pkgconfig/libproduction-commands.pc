@@ -1,0 +1,12 @@
+# Package Information for pkg-config
+
+prefix=/usr
+libdir=${prefix}/lib
+includedir=${prefix}/include/
+
+Name: libproduction-command-etc
+Description: Excute library for Adjustment ETC.
+Version: 0.0.1
+Libs: -L${libdir} -lproduction-commands -lproduction-mode -llogutil
+Cflags: -I${includedir}
+

@@ -1,0 +1,147 @@
+<?xml version="1.0" ?>
+<!--
+***************************************************************************************
+*  SAMSUNG UAProf ( User Agent Profile ) draft
+*
+*  Created: 10/01/2011
+*  Author: Bartosz Janiak
+*  Organization: SPRC (Samsung Poland R&D Center), Linux Team
+*
+*  Copyright 2011 SAMSUNG Electronics Co. Ltd.
+*
+***************************************************************************************
+-->
+
+<!-- TODO: update UAProf-WAC namespace to point to a publicly available schema -->
+<rdf:RDF
+    xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#"
+    xmlns:prf="http://www.openmobilealliance.org/tech/profiles/UAPROF/xmlschema-20030226#"
+    xmlns:wrt="https://members.wholesaleappcommunity.com/svn/rmprojects/waikikispec/trunk/WaikikiFR/html/core/ccppschema-wac-v2_0.xml#" >
+
+    <rdf:Description rdf:ID="A847DeviceProfile">
+
+    <!-- Hardware Platform Description -->
+    <prf:component>
+    <rdf:Description rdf:ID="HardwarePlatform">
+
+        <rdf:type rdf:resource="http://www.openmobilealliance.org/tech/profiles/UAPROF/ccppschema-20021212#HardwarePlatform" />
+
+        <!-- Vendor/model -->
+        <prf:Vendor>SAMSUNG</prf:Vendor>
+        <prf:Model>TIZEN</prf:Model>
+        <prf:CPU>ARM9</prf:CPU>
+
+        <!-- Display -->
+        <prf:ScreenSize>480x800</prf:ScreenSize>
+        <prf:ColorCapable>Yes</prf:ColorCapable>
+
+        <!-- TODO -->
+
+    </rdf:Description>
+    </prf:component>
+
+
+    <!-- Software Platform Description -->
+    <prf:component>
+    <rdf:Description rdf:ID="SoftwarePlatform">
+    <rdf:type rdf:resource="http://www.openmobilealliance.org/tech/profiles/UAPROF/ccppschema-20021212#SoftwarePlatform" />
+
+        <!-- TODO -->
+
+    </rdf:Description>
+    </prf:component>
+
+
+    <!-- Network Characteristics Description -->
+    <prf:component>
+    <rdf:Description rdf:ID="NetworkCharacteristics">
+    <rdf:type rdf:resource="http://www.openmobilealliance.org/tech/profiles/UAPROF/ccppschema-20021212#NetworkCharacteristics" />
+
+        <!-- TODO -->
+
+    </rdf:Description>
+    </prf:component>
+
+    <!-- Browser UA Description -->
+    <prf:component>
+    <rdf:Description rdf:ID="BrowserUA">
+    <rdf:type rdf:resource="http://www.openmobilealliance.org/tech/profiles/UAPROF/ccppschema-20021212#BrowserUA" />
+
+        <!-- TODO -->
+        <!--  Browser Identification -->
+        <prf:BrowserName>Webkit</prf:BrowserName>
+
+    </rdf:Description>
+    </prf:component>
+
+    <!-- WAP Characteristics Description -->
+    <prf:component>
+    <rdf:Description rdf:ID="WapCharacteristics">
+    <rdf:type rdf:resource="http://www.openmobilealliance.org/tech/profiles/UAPROF/ccppschema-20021212#WapCharacteristics" />
+
+        <!-- TODO -->
+
+    </rdf:Description>
+    </prf:component>
+
+    <!-- Push Characteristics Description -->
+    <prf:component>
+    <rdf:Description rdf:ID="PushCharacteristics">
+    <rdf:type rdf:resource="http://www.openmobilealliance.org/tech/profiles/UAPROF/ccppschema-20021212#PushCharacteristics" />
+
+        <!-- TODO -->
+
+    </rdf:Description>
+    </prf:component>
+
+    <!-- Web Runtime description -->
+    <prf:component>
+    <rdf:Description rdf:ID="WRT-UA">
+
+        <rdf:type rdf:resource="https://members.wholesaleappcommunity.com/svn/rmprojects/waikikispec/trunk/WaikikiFR/html/core/ccppschema-wac-v2_0.xml#WRT-UA" />
+        <wrt:WRT-WAC-Version>1.0, 2.0</wrt:WRT-WAC-Version>
+        <wrt:WRT-Name>WebRuntime</wrt:WRT-Name>
+        <wrt:WRT-Version>1.0</wrt:WRT-Version> <!-- TODO -->
+        <wrt:WRT-HtmlVersion>4.01, 5.0</wrt:WRT-HtmlVersion> <!-- TODO -->
+        <wrt:WRT-EcmascriptVersion>?</wrt:WRT-EcmascriptVersion> <!-- TODO -->
+        <wrt:WRT-SvgVersion>?</wrt:WRT-SvgVersion> <!-- TODO -->
+        <wrt:WRT-WAC-APIs>
+            <rdf:Bag>
+                <rdf:li rdf:resource="http://wacapps.net/api/deviceapis"/>
+                <rdf:li rdf:resource="http://wacapps.net/api/accelerometer"/>
+                <rdf:li rdf:resource="http://wacapps.net/api/orientation"/>
+                <rdf:li rdf:resource="http://wacapps.net/api/camera"/>
+                <rdf:li rdf:resource="http://wacapps.net/api/devicestatus"/>
+                <rdf:li rdf:resource="http://wacapps.net/api/filesystem"/>
+                <rdf:li rdf:resource="http://wacapps.net/api/messaging"/>
+                <rdf:li rdf:resource="http://wacapps.net/api/pim"/>
+                <rdf:li rdf:resource="http://wacapps.net/api/pim.contact"/>
+                <rdf:li rdf:resource="http://wacapps.net/api/pim.calendar"/>
+                <rdf:li rdf:resource="http://wacapps.net/api/pim.task"/>
+                <rdf:li rdf:resource="http://wacapps.net/api/deviceinteraction"/>
+                <!-- TODO update with finished plugins during commercialization -->
+             </rdf:Bag>
+        </wrt:WRT-WAC-APIs>
+        <wrt:WRT-Viewmodes>
+            <rdf:Bag>
+                <rdf:li rdf:resource="fullscreen"/>
+             </rdf:Bag>
+        </wrt:WRT-Viewmodes>
+        <wrt:WRT-BackgroundExecution>Yes</wrt:WRT-BackgroundExecution>
+        <wrt:WRT-ConcurrentExecution>Yes</wrt:WRT-ConcurrentExecution>
+        <wrt:WRT-IdleScreenDisplay>No</wrt:WRT-IdleScreenDisplay> <!-- TODO -->
+        <wrt:WRT-WidgetUpdate>Yes</wrt:WRT-WidgetUpdate> <!-- TODO -->
+        <wrt:WRT-HTML5Video>?</wrt:WRT-HTML5Video> <!-- TODO -->
+        <!-- TODO Audio/Video related:
+             WRT-VideoMIMEType, WRT-VideoAverageBitrate, WRT-VideoMaximumBitrate,
+             WRT-VideoHorizontalResolution, WRT-VideoVerticalResolution,
+             WRT-VideoTemporalResolution, WRT-VideoBufferSize, WRT-HTML5Audio,
+             WRT-AudioMIMEType, WRT-AudioAverageBitrate, WRT-AudioMaximumBitrate,
+             WRT-AudioBufferSize -->
+
+    </rdf:Description>
+    </prf:component>
+
+</rdf:Description>
+</rdf:RDF>
+

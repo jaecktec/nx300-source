@@ -1,0 +1,65 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index d4d047e..daa397a 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,17 @@
++2011-12-30  Tomasz Morawski  <t.morawski@samsung.com>
++
++        Added support of cairo_t and cairo_surface_t object for OwnPtr class.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        No new tests required.
++
++        * platform/graphics/cairo/OwnPtrCairo.cpp:
++        (WTF::cairo_t):
++        (WTF::cairo_surface_t):
++        * platform/graphics/cairo/OwnPtrCairo.h:
++
+ 2011-12-29  Pavel Feldman  <pfeldman@google.com>
+ 
+         Web Inspector: enable dock-to-right view (still need embedders to support it).
+diff --git a/Source/WebCore/platform/graphics/cairo/OwnPtrCairo.cpp b/Source/WebCore/platform/graphics/cairo/OwnPtrCairo.cpp
+index 1594e7b..ccb670b 100644
+--- a/Source/WebCore/platform/graphics/cairo/OwnPtrCairo.cpp
++++ b/Source/WebCore/platform/graphics/cairo/OwnPtrCairo.cpp
+@@ -49,4 +49,16 @@ template <> void deleteOwnedPtr<cairo_path_t>(cairo_path_t* ptr)
+         cairo_path_destroy(ptr);
+ }
+ 
++template <> void deleteOwnedPtr<cairo_t>(cairo_t* ptr)
++{
++    if (ptr)
++        cairo_destroy(ptr);
++}
++
++template <> void deleteOwnedPtr<cairo_surface_t>(cairo_surface_t* ptr)
++{
++    if (ptr)
++        cairo_surface_destroy(ptr);
++}
++
+ } // namespace WTF
+diff --git a/Source/WebCore/platform/graphics/cairo/OwnPtrCairo.h b/Source/WebCore/platform/graphics/cairo/OwnPtrCairo.h
+index bd517b2..dea4023 100644
+--- a/Source/WebCore/platform/graphics/cairo/OwnPtrCairo.h
++++ b/Source/WebCore/platform/graphics/cairo/OwnPtrCairo.h
+@@ -29,6 +29,8 @@ typedef struct _FcFontSet FcFontSet;
+ #endif
+ 
+ typedef struct cairo_path cairo_path_t;
++typedef struct _cairo cairo_t;
++typedef struct _cairo_surface cairo_surface_t;
+ 
+ namespace WTF {
+ 
+@@ -38,6 +40,8 @@ template <> void deleteOwnedPtr<FcFontSet>(FcFontSet*);
+ #endif
+ 
+ template <> void deleteOwnedPtr<cairo_path_t>(cairo_path_t*);
++template <> void deleteOwnedPtr<cairo_t>(cairo_t*);
++template <> void deleteOwnedPtr<cairo_surface_t>(cairo_surface_t*);
+ 
+ } // namespace WTF
+ 

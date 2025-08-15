@@ -1,0 +1,26 @@
+This is ise-default-tizen, written and maintained by Ji-hoon Lee <dalton.lee@samsung.com>
+on Tue, 21 Feb 2012 11:15:39 +0900
+
+Copyright Holder:  Ji Hoon Lee
+
+License:
+	Samsung Electronics Co., Ltd.
+
+/*
+ * Copyright (c) 2012 Samsung Electronics Co., Ltd. All rights reserved.
+ *
+ * PROPRIETARY/CONFIDENTIAL
+ *
+ * This software is the confidential and proprietary information of
+ * SAMSUNG ELECTRONICS ("Confidential Information"). You agree and
+ * acknowledge that this software is owned by Samsung and you shall
+ * not disclose such Confidential Information and shall use it only
+ * in accordance with the terms of the license agreement you entered
+ * into with SAMSUNG ELECTRONICS. SAMSUNG make no representations or
+ * warranties about the suitability of the software, either express
+ * or implied, including but not limited to the implied warranties
+ * of merchantability, fitness for a particular purpose, or
+ * non-infringement. SAMSUNG shall not be liable for any damages
+ * suffered by licensee arising out of or related to this software.
+ *
+ */

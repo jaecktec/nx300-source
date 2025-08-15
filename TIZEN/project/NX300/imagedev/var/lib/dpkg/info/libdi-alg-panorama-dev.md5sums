@@ -1,0 +1,9 @@
+7a16d3d8bc38341fb08c4f8179b37bf0  usr/include/alg/amcomdef.h
+fc7294318e80800a33937d791ae97624  usr/include/alg/ammem.h
+24862e4c81cc10693d1c8c02422187a3  usr/include/alg/arcsoft_2d_panorama.h
+ff5e93681fc349231883b606184ee860  usr/include/alg/arcsoft_3d_panorama.h
+cb191c65a40c4d2634f27f62b4b27b62  usr/include/alg/arcsoft_3d_panorama_video.h
+e4e2d24f799e57bb670b8aaf28692627  usr/include/alg/arcsoft_panorama_videocapture.h
+59fecd80860ecb4427c7a0cdc8b9be13  usr/include/alg/asvloffscreen.h
+a34f146a65c88a79c1a91b8729e9f111  usr/include/alg/merror.h
+a241c25f0059c40fac9510b7526e88af  usr/lib/pkgconfig/di-alg-panorama.pc

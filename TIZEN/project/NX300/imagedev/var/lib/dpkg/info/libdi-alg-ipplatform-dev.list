@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/include
+/usr/include/alg
+/usr/include/alg/ADE_IPC_Wrapper.h
+/usr/include/alg/ADE_Image.h
+/usr/include/alg/ADE_TypeDefs.h
+/usr/include/alg/ADE_MetaData.h
+/usr/include/alg/ADE_MnF_Wrapper.h
+/usr/include/alg/ADE_IP_Platform.h
+/usr/include/alg/ADE_def.h
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/di-alg-ipplatform.pc

@@ -1,0 +1,9 @@
+none            /proc           proc    defaults        0 0
+tmpfs           /tmp            tmpfs   defaults        0 0
+tmpfs           /var/run        tmpfs   defaults        0 0
+tmpfs           /var/lock       tmpfs   defaults        0 0
+tmpfs           /var/tmp        tmpfs   defaults        0 0
+ubi0!rootfs     /               ubifs   defaults        0 0
+#ubi0!datafs    /opt            ubifs   defaults        0 0
+/dev/mmcblk0    /mnt/mmc        exfat   user,umask=1000 0 0
+/dev/mmcblk0p1  /mnt/mmc        exfat   user,umask=1000 0 0

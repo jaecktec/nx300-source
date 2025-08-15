@@ -1,0 +1,13 @@
+/.
+/usr
+/usr/include
+/usr/include/sensor
+/usr/include/sensor/sensor_api.h
+/usr/include/sensor/csensor_module.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/di-sensor-dev
+/usr/share/doc/di-sensor-dev/changelog
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/di-sensor.pc

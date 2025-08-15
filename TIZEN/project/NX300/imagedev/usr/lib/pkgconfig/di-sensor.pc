@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${prefix}/lib
+includedir=${prefix}/include/sensor
+
+Name: sensor 
+Description: sensor devices
+Version: $VERSION
+Libs: -L${libdir} -ldi-sensor
+Libs.private: 
+Cflags: -I${includedir}
+

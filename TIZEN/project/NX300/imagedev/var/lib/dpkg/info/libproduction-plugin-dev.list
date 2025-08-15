@@ -1,0 +1,12 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libproduction-plugin.pc
+/usr/include
+/usr/include/pmode
+/usr/include/pmode/plugin
+/usr/include/pmode/plugin/PModeTypedef.h
+/usr/include/pmode/plugin/CWorkerFactory.h
+/usr/include/pmode/plugin/IPModeWorker.h
+/usr/include/pmode/plugin/PModeDefines.h

@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/include
+/usr/include/alsa
+/usr/include/alsa/ascenario.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/libascenario-dev
+/usr/share/doc/libascenario-dev/copyright
+/usr/share/doc/libascenario-dev/TODO
+/usr/share/doc/libascenario-dev/changelog.Debian.gz
+/usr/sbin
+/usr/bin
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/libascenario.pc
+/usr/lib/libascenario.la

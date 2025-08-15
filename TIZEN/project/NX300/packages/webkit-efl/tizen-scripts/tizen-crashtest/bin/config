@@ -1,0 +1,150 @@
+#
+
+
+
+
+############### Host Configuration ####################
+
+### Common
+if [ -z "$AUTOTEST_HOME" -o ! -e $AUTOTEST_HOME ]
+then
+	echo "AUTOTEST_HOME should be set" >&2
+	exit 1
+fi
+
+if [ -z "$AUTOTEST_GIT_HOME_DIR" -o ! -e $AUTOTEST_GIT_HOME_DIR ]
+then
+	echo "AUTOTEST_GIT_HOME_DIR should be set" >&2
+	exit 1
+fi
+
+if [ -z "$HOST_MOUNT_DIR" -o ! -e $HOST_MOUNT_DIR ]
+then
+	echo "HOST_MOUNT_DIR should be set" >&2
+	exit 1
+fi
+
+if [ -z "$SBS_BIN_PATH" -o ! -e $SBS_BIN_PATH ]
+then
+	echo "SBS_BIN_PATH should be set" >&2
+	exit 1
+fi
+
+if [ -z "$SBS_ARM_ROOT" -o ! -e $SBS_ARM_ROOT ]
+then
+	echo "SBS_ARM_ROOT should be set" >&2
+	exit 1
+fi
+
+if [ -z "$DB_DIR" -o ! -e $DB_DIR ]
+then
+	echo "DB_DIR should be set" >&2
+	exit 1
+fi
+
+if [ -z "$AUTOTEST_BINARY_DIR" -o ! -e $AUTOTEST_BINARY_DIR ]
+then
+	echo "AUTOTEST_BINARY_DIR should be set" >&2
+	exit 1
+fi
+
+if [ -z "$ADDR_LIST_FILE" -o ! -e $ADDR_LIST_FILE ]
+then
+	echo "ADDR_LIST_FILE should be set" >&2
+	exit 1
+fi
+
+if [ -z "$RELEASE_ACCOUNT" ]
+then
+	echo "RELEASE_ACCOUNT should be set" >&2
+	exit 1
+fi
+
+if [ -z "$FLASH_BINARY" -o ! -e $FLASH_BINARY ]
+then
+	echo "FLASH_BINARY should be set" >&2
+	exit 1
+fi
+
+
+DBPATH="$DB_DIR/.autotest_db"
+AUTOTEST_TARGET_TOOLS="$AUTOTEST_HOME/target_tools/tools"
+AUTOTEST_TEST_STATE="$AUTOTEST_HOME/tmp/test_state"
+
+TEST_STATE_DEFAULT="default"
+TEST_STATE_REGRESSION="regression"
+REG_ADDR_LIST_FILE="$AUTOTEST_HOME/tmp/.reg_addrlist.txt"
+
+set_test_bin_path() {
+	export PATH=$SBS_BIN_PATH:$AUTOTEST_HOME/bin:$PATH
+	echo "set_test_bin_path(): $PATH"
+}
+
+set_default_test_state() {
+	mkdir -p $AUTOTEST_HOME/tmp
+	echo "$TEST_STATE_DEFAULT" > $AUTOTEST_TEST_STATE
+	sync
+}
+
+set_regression_test_state() {
+	if [ $# -ne 2 ]
+	then
+		echo "set_regression_test_state(): <crash commit time> <success commit time>" >&2
+		exit 1
+	fi
+	echo "$TEST_STATE_REGRESSION $1 $2" > $AUTOTEST_TEST_STATE
+	sync
+}
+
+
+### USB Network Controller
+#TODO multiple target
+USB_IP="192.168.129.1"
+if [ -z "$USB_NAME" ]
+then
+	USB_NAME="usb0"
+fi
+TARGET_IP="192.168.129.3"
+
+
+
+### SSH Connection
+TMP_KNOWN_HOSTS="/tmp/.known_hosts"
+SSH_OPTION="-oUserKnownHostsFile=$TMP_KNOWN_HOSTS -oStrictHostKeyChecking=no -oConnectTimeout=3"
+TARGET_CONNECT="ssh $SSH_OPTION root@$TARGET_IP"
+
+
+
+### WebKit git repository
+WEBKIT_CHECK_DIR="$AUTOTEST_GIT_HOME_DIR/autotest/webkit-efl.check"
+WEBKIT_BUILD_DIR="$AUTOTEST_GIT_HOME_DIR/autotest/webkit-efl.build"
+
+
+
+### Target flashing
+RELEASE_SERVER_IP="165.213.149.206"
+RELEASE_PATH="/pub/I9500_C210_Release/release"
+RELEASE_HEADER="I9500"
+RELEASE_SUB_PATH="U1"
+RELEASE_CONNECT="ssh $SSH_OPTION $RELEASE_ACCOUNT@$RELEASE_SERVER_IP"
+GET_LATEST_RELEASE_NAME="ls $RELEASE_PATH | grep ^$RELEASE_HEADER | tail -n 1"
+
+
+
+### Reporting
+GITWEB_URL="http://slp-info.sec.samsung.net/gerrit/gitweb?p=slp/pkgs/w/webkit-efl.git;a=commit;h="
+TEST_PKG_DIR="/var/www/testpkgs"
+
+
+
+### etc
+AUTOTEST_USER_ID="1000"
+SOURCE_LIST_FILE="/etc/apt/sources.list"
+SL_VERSION_HEADER="slp2-target/snapshots"
+
+
+
+
+################# Target Configuration ###################
+source $AUTOTEST_TARGET_TOOLS/config
+

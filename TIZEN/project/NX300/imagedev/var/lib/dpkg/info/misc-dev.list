@@ -1,0 +1,15 @@
+/.
+/usr
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/misc.pc
+/usr/include
+/usr/include/misc
+/usr/include/misc/led_ctrl.h
+/usr/include/misc/wifi_off.h
+/usr/include/misc/common.h
+/usr/include/misc/script.h
+/usr/share
+/usr/share/doc
+/usr/share/doc/misc-dev
+/usr/share/doc/misc-dev/changelog

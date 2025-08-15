@@ -1,0 +1,322 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 597638a..a57fc35 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,29 @@
++2011-08-28  KwangHyuk Kim  <hyuki.kim@samsung.com>
++
++        [EFL] Add matrix list to reuse tile matrix for each different zoom level.
++        https://bugs.webkit.org/show_bug.cgi?id=xxxxx
++
++        Matrix list keeps each tiled matrix for different zoom level when zoom level is changed.
++        And then it will resue the tile matrix previously created by getting it from this matrix list.
++
++        Reviewed by NOBODY (OOPS!).
++
++        * ewk/ewk_tiled_backing_store.c:
++        (_ewk_tiled_backing_store_model_matrix_create):
++        (_ewk_tiled_backing_store_smart_calculate):
++        (_ewk_tiled_backing_store_zoom_set_internal):
++        (ewk_tiled_backing_store_contents_resize):
++        * ewk/ewk_tiled_matrix.c:
++        (_ewk_tile_matrix_cell_free):
++        (_ewk_tile_matrix_tile_free):
++        (ewk_tile_matrix_new):
++        (ewk_tile_matrix_change_matrix):
++        (ewk_tile_matrix_matrix_from_zoom_get):
++        (ewk_tile_matrix_invalidate_matrices):
++        (ewk_tile_matrix_free):
++        (ewk_tile_matrix_tile_new):
++        * ewk/ewk_tiled_matrix.h:
++
+ 2011-08-25  Raphael Kubo da Costa  <kubo@profusion.mobi>
+ 
+         [EFL] Add API to allow scripts to close windows automatically via JavaScript.
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
+index 1a8e09c..ac50ed6 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
++++ b/Source/WebKit/efl/ewk/ewk_tiled_backing_store.c
+@@ -117,6 +117,7 @@ struct _Ewk_Tiled_Backing_Store_Data {
+         Eina_Bool size:1;
+         Eina_Bool model:1;
+         Eina_Bool offset:1;
++        Eina_Bool layout:1;
+     } changed;
+ #ifdef DEBUG_MEM_LEAKS
+     Ecore_Event_Handler *sig_usr;
+@@ -633,7 +634,7 @@ static inline void _ewk_tiled_backing_store_model_matrix_create(Ewk_Tiled_Backin
+         ewk_tile_matrix_free(priv->model.matrix);
+     }
+ 
+-    priv->model.matrix = ewk_tile_matrix_new(tuc, priv->model.cur.cols, priv->model.cur.rows, priv->cspace, _ewk_tiled_backing_store_render, priv);
++    priv->model.matrix = ewk_tile_matrix_new(tuc, priv->model.cur.cols, priv->model.cur.rows, priv->view.tile.zoom, priv->cspace, _ewk_tiled_backing_store_render, priv);
+ }
+ 
+ static void _ewk_tiled_backing_store_smart_member_del(Evas_Object *o, Evas_Object *member)
+@@ -1307,6 +1308,10 @@ static void _ewk_tiled_backing_store_smart_calculate(Evas_Object *o)
+ 
+     ewk_tile_matrix_freeze(priv->model.matrix);
+ 
++    if (priv->changed.layout) {
++        ewk_tile_matrix_invalidate_matrices(priv->model.matrix);
++        priv->changed.layout = EINA_FALSE;
++    }
+     if (!priv->render.suspend && priv->changed.model) {
+         unsigned long cols, rows;
+ 
+@@ -1491,6 +1496,7 @@ static Eina_Bool _ewk_tiled_backing_store_zoom_set_internal(Ewk_Tiled_Backing_St
+     priv->view.offset.zoom_center.x = cx;
+     priv->view.offset.zoom_center.y = cy;
+ 
++    ewk_tile_matrix_change_matrix(priv->model.matrix, *zoom);
+ 
+     if (!priv->view.w || !priv->view.h) {
+         priv->view.offset.base.x = 0;
+@@ -1777,6 +1783,7 @@ void ewk_tiled_backing_store_contents_resize(Evas_Object *o, Evas_Coord width, E
+     priv->model.width = width;
+     priv->model.height = height;
+     priv->changed.model = EINA_TRUE;
++    priv->changed.layout = EINA_TRUE;
+ 
+     DBG("width,height=%d, %d", width, height);
+     _ewk_tiled_backing_store_changed(priv);
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.c b/Source/WebKit/efl/ewk/ewk_tiled_matrix.c
+index c2f9c84..4474dc4 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.c
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.c
+@@ -32,8 +32,18 @@
+ #include <stdlib.h>
+ #include <string.h>
+ 
++struct _Ewk_Tile_Matrix_Entry {
++    EINA_INLIST;
++    float zoom;
++    unsigned long count;
++    Eina_Matrixsparse *matrix;
++};
++
++typedef struct _Ewk_Tile_Matrix_Entry Ewk_Tile_Matrix_Entry;
++
+ struct _Ewk_Tile_Matrix {
+     Eina_Matrixsparse *matrix;
++    Eina_Inlist *matrices;
+     Ewk_Tile_Unused_Cache *tuc;
+     Evas_Colorspace cspace;
+     struct {
+@@ -59,6 +69,8 @@ static uint64_t tiles_leaked = 0;
+ static uint64_t bytes_leaked = 0;
+ #endif
+ 
++Ewk_Tile_Matrix_Entry *ewk_tile_matrix_matrix_from_zoom_get(Ewk_Tile_Matrix *tm, float zoom);
++
+ /* called when matrixsparse is resized or freed */
+ static void _ewk_tile_matrix_cell_free(void *user_data, void *cell_data)
+ {
+@@ -79,11 +91,17 @@ static void _ewk_tile_matrix_cell_free(void *user_data, void *cell_data)
+         if (!ewk_tile_unused_cache_tile_get(tm->tuc, t))
+             ERR("tile %p was not in cache %p? leaking...", t, tm->tuc);
+         else {
++            Ewk_Tile_Matrix_Entry *e;
+             DBG("tile cell does not exist anymore, free it %p", t);
+ #ifdef DEBUG_MEM_LEAKS
+             tm->stats.bytes.freed += t->bytes;
+             tm->stats.tiles.freed++;
+ #endif
++            e = ewk_tile_matrix_matrix_from_zoom_get(tm, t->zoom);
++            if (!e)
++                ERR("can't find matrix for zoom %0.3f", t->zoom);
++            else
++                e->count--;
+             ewk_tile_free(t);
+         }
+     }
+@@ -95,9 +113,16 @@ static void _ewk_tile_matrix_cell_free(void *user_data, void *cell_data)
+ static void _ewk_tile_matrix_tile_free(void *data, Ewk_Tile *t)
+ {
+     Ewk_Tile_Matrix *tm = data;
++    Ewk_Tile_Matrix_Entry *e;
+     Eina_Matrixsparse_Cell *cell;
+  
+-    if (!eina_matrixsparse_cell_idx_get(tm->matrix, t->row, t->col, &cell)) {
++    e = ewk_tile_matrix_matrix_from_zoom_get(tm, t->zoom);
++    if (!e) {
++        ERR("removing tile %p that was not in any matrix? Leaking...", t);
++        return;
++    }
++
++    if (!eina_matrixsparse_cell_idx_get(e->matrix, t->row, t->col, &cell)) {
+         ERR("removing tile %p that was not in the matrix? Leaking...", t);
+         return;
+     }
+@@ -125,6 +150,13 @@ static void _ewk_tile_matrix_tile_free(void *data, Ewk_Tile *t)
+     tm->stats.tiles.freed++;
+ #endif
+ 
++    e->count--;
++    if (!e->count && e->matrix != tm->matrix) {
++        eina_matrixsparse_free(e->matrix);
++        tm->matrices = eina_inlist_remove(tm->matrices, EINA_INLIST_GET(e));
++        free(e);
++    }
++
+     ewk_tile_free(t);
+ }
+ 
+@@ -140,15 +172,17 @@ static void _ewk_tile_matrix_tile_free(void *data, Ewk_Tile *t)
+  *        automatically.
+  * @param cols number of columns in the matrix.
+  * @param rows number of rows in the matrix.
++ * @param current_zoom current zoom level for the matrix.
+  * @param cspace the color space used to create tiles in this matrix.
+  * @param render_cb function used to render given tile update.
+  * @param render_data context to give back to @a render_cb.
+  *
+  * @return newly allocated instance on success, @c NULL on failure.
+  */
+-Ewk_Tile_Matrix *ewk_tile_matrix_new(Ewk_Tile_Unused_Cache *tuc, unsigned long cols, unsigned long rows, Evas_Colorspace cspace, void (*render_cb)(void *data, Ewk_Tile *t, const Eina_Rectangle *update), const void *render_data)
++Ewk_Tile_Matrix *ewk_tile_matrix_new(Ewk_Tile_Unused_Cache *tuc, unsigned long cols, unsigned long rows, float current_zoom, Evas_Colorspace cspace, void (*render_cb)(void *data, Ewk_Tile *t, const Eina_Rectangle *update), const void *render_data)
+ {
+     Ewk_Tile_Matrix *tm;
++    Ewk_Tile_Matrix_Entry *e;
+ 
+     CALLOC_OR_OOM_RET(tm, sizeof(Ewk_Tile_Matrix), NULL);
+ 
+@@ -159,6 +193,11 @@ Ewk_Tile_Matrix *ewk_tile_matrix_new(Ewk_Tile_Unused_Cache *tuc, unsigned long c
+         return NULL;
+     }
+ 
++    CALLOC_OR_OOM_RET(e, sizeof(Ewk_Tile_Matrix_Entry), NULL);
++    e->zoom = current_zoom;
++    e->count = 0;
++    e->matrix = tm->matrix;
++    tm->matrices = eina_inlist_append(NULL, EINA_INLIST_GET(e));
+     if (tuc)
+         tm->tuc = ewk_tile_unused_cache_ref(tuc);
+     else {
+@@ -180,6 +219,72 @@ Ewk_Tile_Matrix *ewk_tile_matrix_new(Ewk_Tile_Unused_Cache *tuc, unsigned long c
+     return tm;
+ }
+ 
++void ewk_tile_matrix_change_matrix(Ewk_Tile_Matrix *tm, float zoom)
++{
++    EINA_SAFETY_ON_NULL_RETURN(tm);
++    Ewk_Tile_Matrix_Entry *itr, *m = NULL;
++    unsigned long rows, cols;
++
++    eina_matrixsparse_size_get(tm->matrix, &rows, &cols);
++
++    EINA_INLIST_FOREACH(tm->matrices, itr) {
++        if (itr->zoom != zoom)
++            continue;
++        m = itr;
++        tm->matrices = eina_inlist_promote(tm->matrices, EINA_INLIST_GET(m));
++        eina_matrixsparse_size_set(m->matrix, rows, cols);
++    }
++
++    if (!m) {
++        CALLOC_OR_OOM_RET(m, sizeof(Ewk_Tile_Matrix_Entry));
++        m->zoom = zoom;
++        m->matrix = eina_matrixsparse_new(
++            rows, cols, _ewk_tile_matrix_cell_free, tm);
++        if (!m->matrix) {
++            ERR("could not create sparse matrix.");
++            free(m);
++            return;
++        }
++        tm->matrices = eina_inlist_prepend(tm->matrices, EINA_INLIST_GET(m));
++    }
++
++    tm->matrix = m->matrix;
++}
++
++Ewk_Tile_Matrix_Entry *ewk_tile_matrix_matrix_from_zoom_get(Ewk_Tile_Matrix *tm, float zoom)
++{
++    EINA_SAFETY_ON_NULL_RETURN_VAL(tm, NULL);
++    Ewk_Tile_Matrix_Entry *itr;
++
++    EINA_INLIST_FOREACH(tm->matrices, itr) {
++        if (itr->zoom == zoom)
++            return itr;
++    }
++
++    return NULL;
++}
++
++void ewk_tile_matrix_invalidate_matrices(Ewk_Tile_Matrix *tm)
++{
++    EINA_SAFETY_ON_NULL_RETURN(tm);
++    Ewk_Tile_Matrix_Entry *itr;
++    Eina_Inlist *l;
++
++    l = tm->matrices;
++    while (l) {
++        itr = EINA_INLIST_CONTAINER_GET(l, Ewk_Tile_Matrix_Entry);
++        Eina_Inlist *next = (l->next) ? l->next : NULL;
++
++        if (itr->matrix != tm->matrix) {
++            eina_matrixsparse_free(itr->matrix);
++            tm->matrices = eina_inlist_remove(tm->matrices, l);
++            free(itr);
++        }
++
++        l = next;
++    }
++}
++
+ /**
+  * Destroys tiles matrix, releasing its resources.
+  *
+@@ -192,9 +297,15 @@ void ewk_tile_matrix_free(Ewk_Tile_Matrix *tm)
+ #endif
+ 
+     EINA_SAFETY_ON_NULL_RETURN(tm);
++    Ewk_Tile_Matrix_Entry *m;
++
+     ewk_tile_unused_cache_freeze(tm->tuc);
+ 
+-    eina_matrixsparse_free(tm->matrix);
++    ewk_tile_matrix_invalidate_matrices(tm);
++    m = EINA_INLIST_CONTAINER_GET(tm->matrices, Ewk_Tile_Matrix_Entry);
++    eina_matrixsparse_free(m->matrix);
++    free(m);
++    tm->matrices = NULL;
+ 
+     ewk_tile_unused_cache_thaw(tm->tuc);
+     ewk_tile_unused_cache_unref(tm->tuc);
+@@ -327,10 +438,18 @@ Ewk_Tile *ewk_tile_matrix_tile_new(Ewk_Tile_Matrix *tm, Evas *evas, unsigned lon
+ {
+     Evas_Coord tw, th;
+     Ewk_Tile *t;
++    Ewk_Tile_Matrix_Entry *e;
+ 
+     EINA_SAFETY_ON_NULL_RETURN_VAL(tm, NULL);
+     EINA_SAFETY_ON_FALSE_RETURN_VAL(zoom > 0.0, NULL);
+ 
++    e = ewk_tile_matrix_matrix_from_zoom_get(tm, zoom);
++    if (!e) {
++        ERR("could not get matrix at zoom %f for tile", zoom);
++        return NULL;
++    }
++    e->count++;
++
+     tw = tm->tile.w;
+     th = tm->tile.h;
+ 
+diff --git a/Source/WebKit/efl/ewk/ewk_tiled_matrix.h b/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
+index 04eb3c9..c5fb34c 100644
+--- a/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
++++ b/Source/WebKit/efl/ewk/ewk_tiled_matrix.h
+@@ -26,10 +26,12 @@
+ #include <Evas.h>
+ 
+ /* matrix of tiles */
+-Ewk_Tile_Matrix *ewk_tile_matrix_new(Ewk_Tile_Unused_Cache *tuc, unsigned long cols, unsigned long rows, Evas_Colorspace cspace, void (*render_cb)(void *data, Ewk_Tile *t, const Eina_Rectangle *update), const void *render_data);
++Ewk_Tile_Matrix *ewk_tile_matrix_new(Ewk_Tile_Unused_Cache *tuc, unsigned long cols, unsigned long rows, float current_zoom, Evas_Colorspace cspace, void (*render_cb)(void *data, Ewk_Tile *t, const Eina_Rectangle *update), const void *render_data);
+ void ewk_tile_matrix_free(Ewk_Tile_Matrix *tm);
+ 
+ void ewk_tile_matrix_resize(Ewk_Tile_Matrix *tm, unsigned long cols, unsigned long rows);
++void ewk_tile_matrix_change_matrix(Ewk_Tile_Matrix *tm, float zoom);
++void ewk_tile_matrix_invalidate_matrices(Ewk_Tile_Matrix *tm);
+ 
+ Ewk_Tile_Unused_Cache *ewk_tile_matrix_unused_cache_get(const Ewk_Tile_Matrix *tm);
+ 

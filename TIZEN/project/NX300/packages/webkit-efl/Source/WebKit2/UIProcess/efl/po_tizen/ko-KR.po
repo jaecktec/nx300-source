@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "오류 페이지"
+
+msgid "Web page temporarily not available"
+msgstr "웹 페이지를 일시적으로 사용할 수 없습니다"
+
+msgid "Web page not available"
+msgstr "웹 페이지에 연결할 수 없습니다"
+
+msgid "Failed to load frames"
+msgstr "프레임을 불러오지 못하였습니다"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "웹 페이지 %s을(를) 가져오는 중에 다음 오류가 발생하였습니다."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "웹 페이지를 가져올 수 없습니다(웹 페이지를 일시적으로 사용할 수 없거나 새로운 URL로 이동되었을 수 있습니다)"
+
+msgid "The most likely cause is given below"
+msgstr "가능성이 높은 원인은 아래와 같습니다"
+
+msgid "Network connection not established normally"
+msgstr "네트워크에 연결할 수 없습니다"
+
+msgid "Check Web page URL"
+msgstr "웹 페이지 URL 확인"
+
+msgid "Reload Web page later"
+msgstr "나중에 웹 페이지 다시 불러오기"
+

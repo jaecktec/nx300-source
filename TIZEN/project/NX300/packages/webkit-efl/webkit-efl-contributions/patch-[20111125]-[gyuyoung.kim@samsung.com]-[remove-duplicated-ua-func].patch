@@ -1,0 +1,137 @@
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index f6d1f73..f1df8b6 100755
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,20 @@
++2011-11-24  Gyuyoung Kim  <gyuyoung.kim@samsung.com>
++
++        [EFL] Remove duplicated UA information function.
++        https://bugs.webkit.org/show_bug.cgi?id=xxxx
++
++        Reviewed by NOBODY (OOPS!).
++
++        Though ewk_setting already implemented an internal function for UA(user agent) information,
++        FrameLoaderClientEfl has used duplicated function for UA information. So, this patch removes
++        the UA information function of FrameLoaderClientEfl and uses an internal UA information function
++        of ewk_setting. In addition, UA infomation function is enhanced for other ports.
++
++        * WebCoreSupport/FrameLoaderClientEfl.cpp:
++        (WebCore::composeUserAgent):
++        * ewk/ewk_settings.cpp:
++        (ewk_settings_default_user_agent_get):
++
+ 2011-11-24  KwangHyuk Kim  <hyuki.kim@samsung.com>
+ 
+         [EFL] Add implementation considering ewk_tiled_backing_store's visible status.
+diff --git a/Source/WebKit/efl/WebCoreSupport/FrameLoaderClientEfl.cpp b/Source/WebKit/efl/WebCoreSupport/FrameLoaderClientEfl.cpp
+index 44fb630..0a2d2e7 100644
+--- a/Source/WebKit/efl/WebCoreSupport/FrameLoaderClientEfl.cpp
++++ b/Source/WebKit/efl/WebCoreSupport/FrameLoaderClientEfl.cpp
+@@ -56,12 +56,6 @@
+ #include <wtf/text/CString.h>
+ #include <wtf/text/StringConcatenate.h>
+ 
+-#if OS(UNIX)
+-#include <sys/utsname.h>
+-#elif OS(WINDOWS)
+-#include "SystemInfo.h"
+-#endif
+-
+ #include <Ecore_Evas.h>
+ 
+ using namespace WebCore;
+@@ -79,32 +73,9 @@ FrameLoaderClientEfl::FrameLoaderClientEfl(Evas_Object* view)
+ {
+ }
+ 
+-static String agentOS()
+-{
+-#if OS(DARWIN)
+-#if CPU(X86)
+-    return "Intel Mac OS X";
+-#else
+-    return "PPC Mac OS X";
+-#endif
+-#elif OS(UNIX)
+-    struct utsname name;
+-    if (uname(&name) != -1)
+-        return makeString(name.sysname, ' ', name.machine);
+-
+-    return "Unknown";
+-#elif OS(WINDOWS)
+-    return windowsVersionForUAString();
+-#else
+-    notImplemented();
+-    return "Unknown";
+-#endif
+-}
+-
+ static String composeUserAgent()
+ {
+-    String webKitVersion = String::format("%d.%d", WEBKIT_MAJOR_VERSION, WEBKIT_MINOR_VERSION);
+-    return makeString("Mozilla/5.0 (", agentOS(), ") AppleWebKit/", webKitVersion, " (KHTML, like Gecko) Safari/", webKitVersion);
++    return makeString(ewk_settings_default_user_agent_get());
+ }
+ 
+ void FrameLoaderClientEfl::setCustomUserAgent(const String& agent)
+diff --git a/Source/WebKit/efl/ewk/ewk_settings.cpp b/Source/WebKit/efl/ewk/ewk_settings.cpp
+index 21cc575..f5d6939 100644
+--- a/Source/WebKit/efl/ewk/ewk_settings.cpp
++++ b/Source/WebKit/efl/ewk/ewk_settings.cpp
+@@ -40,13 +40,18 @@
+ #include <eina_safety_checks.h>
+ #include <errno.h>
+ #include <string.h>
+-#include <sys/stat.h>
+-#include <sys/types.h>
+-#include <sys/utsname.h>
+ #include <unistd.h>
+ #include <wtf/text/CString.h>
+ #include <wtf/text/StringConcatenate.h>
+ 
++#if OS(UNIX)
++#include <sys/stat.h>
++#include <sys/types.h>
++#include <sys/utsname.h>
++#elif OS(WINDOWS)
++#include "SystemInfo.h"
++#endif
++
+ static const char* s_offlineAppCachePath = 0;
+ 
+ static const char* _ewk_icon_database_path = 0;
+@@ -68,13 +73,23 @@ static WTF::String _ewk_settings_webkit_platform_get()
+ static WTF::String _ewk_settings_webkit_os_version_get()
+ {
+     WTF::String uaOsVersion;
++#if OS(DARWIN)
++#if CPU(X86)
++    uaOsVersion = "Intel Mac OS X";
++#else
++    uaOsVersion = "PPC Mac OS X";
++#endif
++#elif OS(UNIX)
+     struct utsname name;
+-
+     if (uname(&name) != -1)
+         uaOsVersion = makeString(name.sysname, ' ', name.machine);
+     else
+         uaOsVersion = "Unknown";
+-
++#elif OS(WINDOWS)
++    uaOsVersion = windowsVersionFroUAString();
++#else
++    uaOsVersion = "Unknown";
++#endif
+     return uaOsVersion;
+ }
+ 
+@@ -250,7 +265,7 @@ void ewk_settings_repaint_throttling_set(double deferredRepaintDelay, double ini
+  *
+  * @return a pointer to an eina_stringshare containing the user agent string
+  */
+-const char* ewk_settings_default_user_agent_get(void)
++const char* ewk_settings_default_user_agent_get()
+ {
+     WTF::String uaVersion = makeString(String::number(WEBKIT_USER_AGENT_MAJOR_VERSION), '.', String::number(WEBKIT_USER_AGENT_MINOR_VERSION), '+');
+     WTF::String staticUa = makeString("Mozilla/5.0 (", _ewk_settings_webkit_platform_get(), "; ", _ewk_settings_webkit_os_version_get(), ") AppleWebKit/", uaVersion) + makeString(" (KHTML, like Gecko) Version/5.0 Safari/", uaVersion);

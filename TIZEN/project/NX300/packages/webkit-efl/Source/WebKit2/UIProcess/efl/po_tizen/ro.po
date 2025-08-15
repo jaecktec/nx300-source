@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Pagină de eroare"
+
+msgid "Web page temporarily not available"
+msgstr "Pagină Web temporar indisponibilă"
+
+msgid "Web page not available"
+msgstr "Pagină Web indisponibilă"
+
+msgid "Failed to load frames"
+msgstr "Încărcarea cadrelor nu a reuşit"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "S-a produs următoarea eroare la preluarea paginii Web %s."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Imposibil de preluat pagina Web. (Este posibil ca pagina Web să fie temporar dezactivată sau să se fi mutat la un URL nou)"
+
+msgid "The most likely cause is given below"
+msgstr "Cauza cea mai probabilă este dată mai jos"
+
+msgid "Network connection not established normally"
+msgstr "Conexiunea de reţea nu a fost stabilită în mod normal"
+
+msgid "Check Web page URL"
+msgstr "Verificare URL pagină Web"
+
+msgid "Reload Web page later"
+msgstr "Reîncărcaţi pagina Web ulterior"
+

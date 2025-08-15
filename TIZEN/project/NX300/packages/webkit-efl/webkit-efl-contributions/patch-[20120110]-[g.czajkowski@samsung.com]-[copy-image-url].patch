@@ -1,0 +1,167 @@
+diff --git a/Source/WebCore/ChangeLog b/Source/WebCore/ChangeLog
+index d8d28c2..871060b 100644
+--- a/Source/WebCore/ChangeLog
++++ b/Source/WebCore/ChangeLog
+@@ -1,3 +1,23 @@
++2012-01-11  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL] Add 'Copy Image Address' to context menu.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Enables 'Copy Image Address' option to context menu in WebKit-EFL as it is enabled in GTK and QT ports.
++
++        * page/ContextMenuController.cpp:
++        (WebCore::ContextMenuController::contextMenuItemSelected):
++        (WebCore::ContextMenuController::populate):
++        (WebCore::ContextMenuController::checkOrEnableIfNeeded):
++        * platform/ContextMenuItem.h:
++        * platform/LocalizationStrategy.h:
++        * platform/LocalizedStrings.cpp:
++        * platform/LocalizedStrings.h:
++        * platform/efl/LocalizedStringsEfl.cpp:
++        (WebCore::contextMenuItemTagCopyImageUrlToClipboard):
++
+ 2012-01-11  Dan Bernstein  <mitz@apple.com>
+ 
+         <rdar://problem/10674686> Implement the font-kerning CSS property
+diff --git a/Source/WebCore/page/ContextMenuController.cpp b/Source/WebCore/page/ContextMenuController.cpp
+index 121d6f7..a214352 100644
+--- a/Source/WebCore/page/ContextMenuController.cpp
++++ b/Source/WebCore/page/ContextMenuController.cpp
+@@ -222,7 +222,7 @@ void ContextMenuController::contextMenuItemSelected(ContextMenuItem* item)
+         // For now, call into the client. This is temporary!
+         frame->editor()->copyImage(m_hitTestResult);
+         break;
+-#if PLATFORM(QT) || PLATFORM(GTK)
++#if PLATFORM(QT) || PLATFORM(GTK) || PLATFORM(EFL)
+     case ContextMenuItemTagCopyImageUrlToClipboard:
+         frame->editor()->copyURL(m_hitTestResult.absoluteImageURL(), m_hitTestResult.textContent());
+         break;
+@@ -641,7 +641,7 @@ void ContextMenuController::populate()
+         contextMenuItemTagDownloadImageToDisk());
+     ContextMenuItem CopyImageItem(ActionType, ContextMenuItemTagCopyImageToClipboard, 
+         contextMenuItemTagCopyImageToClipboard());
+-#if PLATFORM(QT) || PLATFORM(GTK)
++#if PLATFORM(QT) || PLATFORM(GTK) || PLATFORM(EFL)
+     ContextMenuItem CopyImageUrlItem(ActionType, ContextMenuItemTagCopyImageUrlToClipboard, 
+         contextMenuItemTagCopyImageUrlToClipboard());
+ #endif
+@@ -725,7 +725,7 @@ void ContextMenuController::populate()
+             appendItem(DownloadImageItem, m_contextMenu.get());
+             if (imageURL.isLocalFile() || m_hitTestResult.image())
+                 appendItem(CopyImageItem, m_contextMenu.get());
+-#if PLATFORM(QT) || PLATFORM(GTK)
++#if PLATFORM(QT) || PLATFORM(GTK) || PLATFORM(EFL)
+             appendItem(CopyImageUrlItem, m_contextMenu.get());
+ #endif
+         }
+@@ -1189,7 +1189,7 @@ void ContextMenuController::checkOrEnableIfNeeded(ContextMenuItem& item) const
+         case ContextMenuItemTagOpenImageInNewWindow:
+         case ContextMenuItemTagDownloadImageToDisk:
+         case ContextMenuItemTagCopyImageToClipboard:
+-#if PLATFORM(QT) || PLATFORM(GTK)
++#if PLATFORM(QT) || PLATFORM(GTK) || PLATFORM(EFL)
+         case ContextMenuItemTagCopyImageUrlToClipboard:
+ #endif
+             break;
+diff --git a/Source/WebCore/platform/ContextMenuItem.h b/Source/WebCore/platform/ContextMenuItem.h
+index 98d4be2..c1c1825 100644
+--- a/Source/WebCore/platform/ContextMenuItem.h
++++ b/Source/WebCore/platform/ContextMenuItem.h
+@@ -64,7 +64,7 @@ namespace WebCore {
+         ContextMenuItemTagOpenImageInNewWindow,
+         ContextMenuItemTagDownloadImageToDisk,
+         ContextMenuItemTagCopyImageToClipboard,
+-#if PLATFORM(QT) || PLATFORM(GTK)
++#if PLATFORM(QT) || PLATFORM(GTK) || PLATFORM(EFL)
+         ContextMenuItemTagCopyImageUrlToClipboard,
+ #endif
+         ContextMenuItemTagOpenFrameInNewWindow,
+diff --git a/Source/WebCore/platform/LocalizationStrategy.h b/Source/WebCore/platform/LocalizationStrategy.h
+index b00ab13..8fab764 100644
+--- a/Source/WebCore/platform/LocalizationStrategy.h
++++ b/Source/WebCore/platform/LocalizationStrategy.h
+@@ -58,7 +58,7 @@ public:
+     virtual String contextMenuItemTagOpenImageInNewWindow() = 0;
+     virtual String contextMenuItemTagDownloadImageToDisk() = 0;
+     virtual String contextMenuItemTagCopyImageToClipboard() = 0;
+-#if PLATFORM(QT) || PLATFORM(GTK)
++#if PLATFORM(QT) || PLATFORM(GTK) || PLATFORM(EFL)
+     virtual String contextMenuItemTagCopyImageUrlToClipboard() = 0;
+ #endif
+     virtual String contextMenuItemTagOpenFrameInNewWindow() = 0;
+diff --git a/Source/WebCore/platform/LocalizedStrings.cpp b/Source/WebCore/platform/LocalizedStrings.cpp
+index a6a41ac..1409bbf 100644
+--- a/Source/WebCore/platform/LocalizedStrings.cpp
++++ b/Source/WebCore/platform/LocalizedStrings.cpp
+@@ -127,7 +127,7 @@ String contextMenuItemTagCopyImageToClipboard()
+     return localizationStrategy()->contextMenuItemTagCopyImageToClipboard();
+ }
+ 
+-#if PLATFORM(QT) || PLATFORM(GTK)
++#if PLATFORM(QT) || PLATFORM(GTK) || PLATFORM(EFL)
+ String contextMenuItemTagCopyImageUrlToClipboard()
+ {
+     return localizationStrategy()->contextMenuItemTagCopyImageUrlToClipboard();
+diff --git a/Source/WebCore/platform/LocalizedStrings.h b/Source/WebCore/platform/LocalizedStrings.h
+index edceb63..a73c991 100644
+--- a/Source/WebCore/platform/LocalizedStrings.h
++++ b/Source/WebCore/platform/LocalizedStrings.h
+@@ -54,7 +54,7 @@ namespace WebCore {
+     String contextMenuItemTagOpenImageInNewWindow();
+     String contextMenuItemTagDownloadImageToDisk();
+     String contextMenuItemTagCopyImageToClipboard();
+-#if PLATFORM(QT) || PLATFORM(GTK)
++#if PLATFORM(QT) || PLATFORM(GTK) || PLATFORM(EFL)
+     String contextMenuItemTagCopyImageUrlToClipboard();
+ #endif
+     String contextMenuItemTagOpenFrameInNewWindow();
+diff --git a/Source/WebCore/platform/efl/LocalizedStringsEfl.cpp b/Source/WebCore/platform/efl/LocalizedStringsEfl.cpp
+index ae530c1..27240e8 100644
+--- a/Source/WebCore/platform/efl/LocalizedStringsEfl.cpp
++++ b/Source/WebCore/platform/efl/LocalizedStringsEfl.cpp
+@@ -113,6 +113,11 @@ String contextMenuItemTagCopyImageToClipboard()
+     return String::fromUTF8("Copy Image");
+ }
+ 
++String contextMenuItemTagCopyImageUrlToClipboard()
++{
++    return String::fromUTF8("Copy Image Address");
++}
++
+ String contextMenuItemTagOpenVideoInNewWindow()
+ {
+     return String::fromUTF8("Open Video in New Window");
+diff --git a/Source/WebKit/efl/ChangeLog b/Source/WebKit/efl/ChangeLog
+index 9247d34..2ff4ba9 100644
+--- a/Source/WebKit/efl/ChangeLog
++++ b/Source/WebKit/efl/ChangeLog
+@@ -1,3 +1,14 @@
++2012-01-11  Grzegorz Czajkowski  <g.czajkowski@samsung.com>
++
++        [EFL] Add 'Copy Image Address' to context menu.
++        https://bugs.webkit.org/show_bug.cgi?id=XXXXXXXXXXXX
++
++        Reviewed by NOBODY (OOPS!).
++
++        Adds EWK_CONTEXT_MENU_ITEM_TAG_COPY_IMAGE_URL_TO_CLIPBOARD to Ewk_Context_Menu_Action to synchronize it with ContextMenuItem.h
++
++        * ewk/ewk_contextmenu.h:
++
+ 2012-01-11  KwangHyuk Kim  <hyuki.kim@samsung.com>
+ 
+         [EFL] Fix page rendering issue on ewk_view_tiled.
+diff --git a/Source/WebKit/efl/ewk/ewk_contextmenu.h b/Source/WebKit/efl/ewk/ewk_contextmenu.h
+index 4e8ef9e..e781f4d 100644
+--- a/Source/WebKit/efl/ewk/ewk_contextmenu.h
++++ b/Source/WebKit/efl/ewk/ewk_contextmenu.h
+@@ -57,6 +57,7 @@ enum _Ewk_Context_Menu_Action {
+     EWK_CONTEXT_MENU_ITEM_TAG_OPEN_IMAGE_IN_NEW_WINDOW,
+     EWK_CONTEXT_MENU_ITEM_TAG_DOWNLOAD_IMAGE_TO_DISK,
+     EWK_CONTEXT_MENU_ITEM_TAG_COPY_IMAGE_TO_CLIPBOARD,
++    EWK_CONTEXT_MENU_ITEM_TAG_COPY_IMAGE_URL_TO_CLIPBOARD,
+     EWK_CONTEXT_MENU_ITEM_TAG_OPEN_FRAME_IN_NEW_WINDOW,
+     EWK_CONTEXT_MENU_ITEM_TAG_COPY,
+     EWK_CONTEXT_MENU_ITEM_TAG_GO_BACK,

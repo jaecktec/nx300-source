@@ -1,0 +1,11 @@
+<?xml version="1.0" ?>
+<!DOCTYPE plugin-properties SYSTEM "/usr/etc/wrt-plugins/config.dtd">
+<plugin-properties>
+    <library-name></library-name>
+
+    <api-feature>
+        <name>http://www.w3.org/TR/geolocation-API/</name>
+        <device-capability>geolocation</device-capability>
+    </api-feature>
+
+</plugin-properties>

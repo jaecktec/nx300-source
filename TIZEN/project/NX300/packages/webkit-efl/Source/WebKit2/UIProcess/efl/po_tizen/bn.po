@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "ত্রুটি পৃষ্ঠা"
+
+msgid "Web page temporarily not available"
+msgstr "ওয়েব পেজ অস্থায়ীরূপে উপলব্ধ নয়"
+
+msgid "Web page not available"
+msgstr "ওয়েব পেজ উপলব্ধ নয়"
+
+msgid "Failed to load frames"
+msgstr "ফ্রেম লোড করতে ব্যর্থ"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "ওয়েব পেজ %s পুনরুদ্ধার করার সময় নিম্নোক্ত ত্রুটি ঘটেছে।"
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "ওয়েব পেজ পুনরুদ্ধার করতে অক্ষম। (ওয়েব পেজ অস্থায়ীরূপে ডাউন হতে পারে অথবা নতুন URL-এ স্থানান্তরিত করা হয়ে থাকতে পারে)"
+
+msgid "The most likely cause is given below"
+msgstr "সম্ভাব্য কারণ নিচে প্রদান করা হয়েছে"
+
+msgid "Network connection not established normally"
+msgstr "নেটওয়ার্ক সংযোগ স্বাভাবিকভাবে স্থাপিত হয়নি"
+
+msgid "Check Web page URL"
+msgstr "ওয়েব পেজ URL পরীক্ষা করুন"
+
+msgid "Reload Web page later"
+msgstr "ওয়েব পেজ পরে পুনরায় লোড করুন"
+

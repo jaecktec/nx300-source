@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${prefix}/lib
+includedir=${prefix}/include/libimprint
+
+Name: libimprint
+Description: libimprint
+Version: $VERSION
+Libs: -L${libdir} -limprint
+Libs.private:
+Cflags: -I${includedir}
+

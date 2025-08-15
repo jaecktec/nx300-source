@@ -1,0 +1,6 @@
+11619a50cb8f4481fbcfe5cd47e0f250  usr/include/misc/common.h
+0fd3900e1ae7eebb414994676d88970f  usr/include/misc/led_ctrl.h
+a7c96922c13da96c41b73950a500d932  usr/include/misc/script.h
+86466e29bd4e1022156e8f910c970219  usr/include/misc/wifi_off.h
+f804b10096f01c0575302aac6cae9849  usr/lib/pkgconfig/misc.pc
+8b04dadd2de66c0a4414115d249da54c  usr/share/doc/misc-dev/changelog

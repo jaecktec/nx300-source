@@ -1,0 +1,14 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/libecore-fb
+/usr/share/doc/libecore-fb/README
+/usr/share/doc/libecore-fb/buildinfo.gz
+/usr/share/doc/libecore-fb/NEWS.gz
+/usr/share/doc/libecore-fb/copyright
+/usr/share/doc/libecore-fb/AUTHORS
+/usr/share/doc/libecore-fb/changelog.gz
+/usr/lib
+/usr/lib/libecore_fb.so.1.2.0
+/usr/lib/libecore_fb.so.1

@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=${prefix}/lib
+includedir=${prefix}/include/productivity-internal-mode
+
+Name: productivity-internal-mode
+Description: productivity-internal-mode
+Version: $VERSION
+Libs: -L${libdir} -lproductivity-internal-mode
+Libs.private:
+Cflags: -I${includedir}
+

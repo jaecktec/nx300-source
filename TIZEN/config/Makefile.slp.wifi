@@ -1,0 +1,36 @@
+##
+## Makefile.slp.camera.web
+##
+## History:
+##    2012/05/30 - [Hyeog Man Kwon] created file
+##
+##
+
+# Mandatory packages
+SLP_PACKAGES += \
+	com.samsung.browser \
+	libdownload-agent-0 \
+	libmedia-plugin \
+	libgeoclue \
+	libpcre \
+	libiri \
+	libleveldb \
+	libwebkit-engine \
+	wrt \
+	wrt-commons \
+	wrt-installer \
+	wrt-plugins-common \
+	wrt-plugins-tizen \
+	wrt-plugins-wac \
+	wrt-security \
+	libug-picker-efl \
+	libug-calendar-picker-efl \
+	libug-browser-user-agent-efl \
+	com.samsung.download-provider \
+	libwebkit2-efl
+ 
+# Variant packages
+SLP_PACKAGES +=	
+
+
+

@@ -1,0 +1,27 @@
+#System startup
+::sysinit:/etc/rc.d/rc.sysinit
+#::once:/etc/rc.d/rc.network
+
+# Console
+#ttyS0::respawn:/bin/sh
+#::askfirst:/sbin/getty -L 115200 ttySAC2 vt100 
+::askfirst:/sbin/getty -L 115200 ttyS0 vt100
+#::askfirst:/bin/sh 
+
+#Logging , move to rc.sysinit
+#::sysinit:/bin/cp -rf /var/log/messages /var/log/messages.prev
+#::sysinit:/bin/cp -rf /var/log/messages.0 /var/log/messages.0.prev
+#::sysinit:/bin/touch /var/log/messages
+#::once:/sbin/syslogd
+#::once:/sbin/klogd
+
+#System shutdown
+::ctrlaltdel:/sbin/reboot 
+::shutdown:/etc/rc.d/rc.shutdown 
+::restart:/sbin/init 
+
+# Frambuffer Console
+#ttyS1::respawn:/bin/sh
+#tty1::respawn:/bin/sh
+#tty2::respawn:/bin/sh
+

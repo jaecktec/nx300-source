@@ -1,0 +1,6 @@
+2b4e0714976122cff2d43c8dc5b1040b  usr/include/sqlite3.h
+41586fd97964475e0668a74198532208  usr/include/sqlite3ext.h
+7f41f6ca432332e823d17b239d471a13  usr/lib/libsqlite3.la
+9efe6348e8dd87f3e61d585e815e2e50  usr/lib/pkgconfig/sqlite3.pc
+966589c989f51ecdb86abe44683645b7  usr/share/doc/libsqlite3-dev/changelog.Debian.gz
+dee08ee8492f32dfd4d1f7220703ef88  usr/share/doc/libsqlite3-dev/copyright

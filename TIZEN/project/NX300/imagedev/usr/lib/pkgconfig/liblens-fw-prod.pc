@@ -1,0 +1,14 @@
+# Package Information for pkg-config
+
+prefix=/usr
+exec_prefix=
+libdir=/usr/lib
+includedir=${prefix}/include/lens-fw-prod
+
+Name: lens-fw-prod
+Description: Lens Framework SLPCam package
+Version: $VERSION
+Libs: -L${libdir} -llens-fw-prod
+Libs.private: -ldl
+Cflags: -I${includedir}
+

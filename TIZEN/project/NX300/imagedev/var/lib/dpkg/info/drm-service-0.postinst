@@ -1,0 +1,18 @@
+#!/bin/sh
+if [ ${USER} = "root" ]
+then
+	# Change file owner
+	# 1. configurations
+	mkdir -p /opt/var/drm
+	chown 0:5000 -R /opt/var/drm
+	chmod 775 /opt/var/drm
+
+else
+	mkdir -p /opt/var/drm	
+	chmod 775 /opt/var/drm
+
+fi
+# 2. resources
+# Change file permissions
+# 1. configurations
+# 2. resources

@@ -1,0 +1,4 @@
+Name=web-browser-nx300
+Exec=/usr/bin/web-browser-nx300
+Icon=/usr/share/icons/icon_web-browser.png
+Type=Application

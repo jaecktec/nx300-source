@@ -1,0 +1,17 @@
+/.
+/usr
+/usr/share
+/usr/share/doc
+/usr/share/doc/ise-default-tizen-dbg
+/usr/share/doc/ise-default-tizen-dbg/copyright
+/usr/share/doc/ise-default-tizen-dbg/changelog.Debian.gz
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/scim-1.0
+/usr/lib/debug/usr/lib/scim-1.0/1.4.0
+/usr/lib/debug/usr/lib/scim-1.0/1.4.0/Helper
+/usr/lib/debug/usr/lib/scim-1.0/1.4.0/Helper/ise-default-tizen.so
+/usr/lib/debug/usr/lib/scim-1.0/1.4.0/SetupUI
+/usr/lib/debug/usr/lib/scim-1.0/1.4.0/SetupUI/ise-default-tizen-setup.so

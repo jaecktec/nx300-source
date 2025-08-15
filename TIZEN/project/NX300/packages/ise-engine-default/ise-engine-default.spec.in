@@ -1,0 +1,62 @@
+%define nam             @PACKAGE@
+%define ver             @VERSION@
+%define rel             1
+%define build_setup     @SCIM_BUILD_SETUP@
+
+# Something's not quite right with libtool....
+%define __libtoolize    echo
+
+Summary:        Normal Input Method Engine for ISF
+Name:           %{nam}
+Version:        %{ver}
+Release:        %{rel}
+License:        GPL
+Group:          System Environment/Libraries
+URL:            http://www.freedesktop.org/~suzhe
+BuildRoot:      %{_tmppath}/%{name}-%{version}-root
+
+Source0:        %{name}-%{version}.tar.gz
+#NoSource:	0
+
+PreReq:         /sbin/ldconfig, /bin/sh
+
+Requires:	isf >= @ISF_VERSION@
+BuildRequires:  isf-devel >= @ISF_VERSION@
+
+%description
+ISF is a developing platform to significant reduce the difficulty of 
+input method development. 
+
+%changelog
+- first release of ise-engine-default.
+
+#--------------------------------------------------
+
+%prep
+
+%setup -n %{name}-%{version}
+
+%build
+%configure --disable-static
+
+make 
+
+%install
+[ -n "$RPM_BUILD_ROOT" -a "$RPM_BUILD_ROOT" != / ] && rm -rf $RPM_BUILD_ROOT
+make DESTDIR=${RPM_BUILD_ROOT} install
+
+rm -f $RPM_BUILD_ROOT/@ISF_MODULEDIR@/IMEngine/ise-engine-default.{a,la}
+rm -f $RPM_BUILD_ROOT/@ISF_MODULEDIR@/SetupUI/default-imengine-setup.{a,la}
+
+%clean
+[ -n "$RPM_BUILD_ROOT" -a "$RPM_BUILD_ROOT" != / ] && rm -rf $RPM_BUILD_ROOT
+
+%files
+%defattr(-, root, root)
+%doc AUTHORS COPYING NEWS README ChangeLog
+@ISF_MODULEDIR@/IMEngine/ise-engine-default.so
+%if %{build_setup}
+@ISF_MODULEDIR@/SetupUI/default-imengine-setup.so
+%endif
+%{_datadir}/locale/*/LC_MESSAGES/ise-engine-default.mo
+@ISF_ICONDIR@/isf-default.png

@@ -1,0 +1,26 @@
+diff --git a/debian/control b/debian/control
+index 584a15d..435797b 100755
+--- a/debian/control
++++ b/debian/control
+@@ -15,9 +15,3 @@ Section: devel
+ Architecture: any
+ Depends: libwebkit-engine (= ${Source-Version}), libicu-dev, libjpeg7-dev, libpng12-dev, libeina-dev (>= 0.0.1), libevas-dev (>= 0.1), libecore-dev (>= 0.9), libedje-dev (>= 0.9), libcairo2-dev (>= 1.6), libfontconfig1-dev (>= 2.4), libfreetype6-dev, libsoup2.4-dev, libsqlite3-dev, libxslt1-dev (>= 1.1.7), libxml2-dev, libpango1.0-dev, libgeoclue-dev, libslp-location-dev, libxt-dev, libaul-1-dev, libbundle-dev, dlog-dev, libmedia-info-dev, libmm-player-dev, libmm-player-internal-dev, libslp-utilx-dev, libelm-dev, opengl-es-dev, libslp-sensor-dev
+ Description: Browser Engine Developement Library (Development)
+-
+-Package: libwebkit-engine-dbg
+-Section: debug
+-Architecture: any
+-Depends: ${shlibs:Depends}, ${misc:Depends}, libwebkit-engine (= ${Source-Version})
+-Description: Browser Engine based on Webkit (Shared Library) (unstripped)
+diff --git a/debian/rules b/debian/rules
+index 825f082..97e29e8 100755
+--- a/debian/rules
++++ b/debian/rules
+@@ -118,7 +118,6 @@ binary-arch: build install
+ #	dh_installinfo
+ 	dh_installman
+ 	dh_link
+-	dh_strip --dbg-package=libwebkit-engine-dbg
+ 	dh_compress
+ 	dh_fixperms
+ #	dh_perl

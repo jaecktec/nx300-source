@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "ਤਰੁੱਟੀ ਪੰਨਾ"
+
+msgid "Web page temporarily not available"
+msgstr "ਵੈੱਬ ਪੰਨਾ ਅਸਥਾਈ ਰੂਪ ਵਿੱਚ ਉਪਲਬਧ ਨਹੀਂ"
+
+msgid "Web page not available"
+msgstr "ਵੈੱਬ ਪੰਨਾ ਉਪਲਬਧ ਨਹੀਂ"
+
+msgid "Failed to load frames"
+msgstr "ਫ੍ਰੇਮਸ ਲੋਡ ਕਰਨ ਵਿੱਚ ਅਸਫਲ"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "ਵੈੱਬ ਪੰਨਾ %s ਪੁਨਰ ਪ੍ਰਾਪਤ ਕਰਦੇ ਸਮੇਂ, ਹੇਠਾਂ ਦਿੱਤੀ ਤਰੁੱਟੀ ਉਤਪੰਨ ਹੋਈ।"
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "ਵੈੱਬ ਪੰਨਾ ਪੁਨਰ ਪ੍ਰਾਪਤ ਕਰਨ ਵਿੱਚ ਅਸਮਰੱਥ। (ਹੋ ਸਕਦਾ ਹੈ ਵੈੱਬ ਪੰਨਾ ਅਸਥਾਈ ਤੌਰ ਤੇ ਡਾਉਨ ਹੋਵੇ ਜਾਂ ਨਵੇਂ URL ਵਿੱਚ ਮੂਵ ਕਰ ਗਿਆ)"
+
+msgid "The most likely cause is given below"
+msgstr "ਜ਼ਿਆਦਾ ਸਮਰੂਪ ਕਾਰਣ ਹੇਠਾਂ ਦਿੱਤਾ ਗਿਆ ਹੈ"
+
+msgid "Network connection not established normally"
+msgstr "ਨੈੱਟਵਰਕ ਕਨੈਕਸ਼ਨ ਸਧਾਰਨ ਰੂਪ ਵਿੱਚ ਸਥਾਪਿਤ ਨਹੀਂ"
+
+msgid "Check Web page URL"
+msgstr "ਵੈੱਬ ਪੰਨੇ URL ਦੀ ਜਾਂਚ ਕਰੋ"
+
+msgid "Reload Web page later"
+msgstr "ਵੈੱਬ ਪੰਨਾ ਬਾਅਦ ਵਿੱਚ ਮੁਡ਼-ਲੋਡ ਕਰੋ"
+

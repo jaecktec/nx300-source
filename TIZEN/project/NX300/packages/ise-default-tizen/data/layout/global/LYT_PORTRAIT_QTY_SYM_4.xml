@@ -1,0 +1,131 @@
+<?xml version="1.0"?>
+<layout direction="portrait" width="720" height="490" name="PORTRAIT_QTY_DEFAULT" magnifier="true">
+  <image_path>
+    <button_normal>textinput_panel_bg.png</button_normal>
+  </image_path>
+  <row x="4" y="28" key_width="64" key_height="91">
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="4" y="28" hit_left="4" hit_right="4" hit_top="22" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="76" y="28" hit_left="4" hit_right="4" hit_top="22" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="148" y="28" hit_left="4" hit_right="4" hit_top="22" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="220" y="28" hit_left="4" hit_right="4" hit_top="22" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="292" y="28" hit_left="4" hit_right="4" hit_top="22" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="364" y="28" hit_left="4" hit_right="4" hit_top="22" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="436" y="28" hit_left="4" hit_right="4" hit_top="22" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="508" y="28" hit_left="4" hit_right="4" hit_top="22" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="580" y="28" hit_left="4" hit_right="4" hit_top="22" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="652" y="28" hit_left="4" hit_right="4" hit_top="22" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="40" y="150" hit_left="40" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="112" y="150" hit_left="8" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="184" y="150" hit_left="8" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="256" y="150" hit_left="8" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="328" y="150" hit_left="8" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="400" y="150" hit_left="8" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="472" y="150" hit_left="8" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="544" y="150" hit_left="8" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="616" y="150" hit_right="40" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="control" use_magnifier="true" longkey_magnifier="true" x="4" y="272" width="88" hit_left="4" hit_right="16" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="112" y="272" hit_left="4" hit_right="4" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="184" y="272" hit_left="4" hit_right="4" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="256" y="272" hit_left="4" hit_right="4" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="328" y="272" hit_left="4" hit_right="4" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="400" y="272" hit_left="4" hit_right="4" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="472" y="272" hit_left="4" hit_right="4" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="544" y="272" hit_left="4" hit_right="4" hit_top="16" hit_bottom="15" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="control" use_magnifier="true" longkey_magnifier="true" x="628" y="272" width="88" hit_left="16" hit_right="4" hit_top="16" hit_bottom="15" use_repeate_key="true" label_type="label_name_9">
+      <key_value>
+        <rec>BackSpace</rec>
+      </key_value>
+    </key>
+    <key key_type="modechange" use_magnifier="true" longkey_magnifier="true" x="4" y="394" width="88" hit_left="4" hit_right="4" hit_top="16" hit_bottom="5" popup_offset_y="-225" long_key_value="Keypad" long_key_event="0xe" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="modechange" popup_type="context_popup" use_magnifier="true" longkey_magnifier="true" x="100" y="394" hit_left="4" hit_right="4" hit_top="16" hit_bottom="5" long_key_value="OptionWindow" long_key_event="0x18" label_type="QTY_BOTTOMLINE">
+      <popup_input_mode_record/>
+    </key>
+    <key key_type="control" use_magnifier="true" longkey_magnifier="true" x="172" y="394" hit_left="4" hit_right="4" hit_top="16" hit_bottom="5" popup_offset_y="-168" label_type="QTY_BOTTOMLINE">
+      <image_label>
+        <rec button="normal">textinput_icon_space.png</rec>
+        <rec button="pressed">textinput_icon_space_press.png</rec>
+      </image_label>
+      <background_image/>
+      <key_value>
+        <rec>Space</rec>
+      </key_value>
+    </key>
+    <key button_type="direction" key_type="string" popup_type="auto_popup" use_magnifier="true" longkey_magnifier="true" x="244" y="394" width="280" hit_left="4" hit_right="4" hit_top="16" hit_bottom="5" label_type="label_name_0">
+      <image_label>
+        <rec button="normal"> </rec>
+        <rec button="pressed"> </rec>
+      </image_label>
+      <key_value>
+        <rec shift="off" multichar_state="0">.</rec>
+        <rec shift="on" multichar_state="0">.</rec>
+        <rec shift="off" multichar_state="1">,</rec>
+        <rec shift="on" multichar_state="1">,</rec>
+      </key_value>
+      <key_event>
+        <rec shift="off" multichar_state="0">.</rec>
+        <rec shift="off" multichar_state="1">,</rec>
+        <rec shift="on" multichar_state="0">.</rec>
+        <rec shift="on" multichar_state="1">,</rec>
+      </key_event>
+    </key>
+    <key key_type="char" use_magnifier="true" longkey_magnifier="true" x="4" y="394" width="88" hit_left="4" hit_right="4" hit_top="16" hit_bottom="5" popup_offset_y="-225" label_type="label_name_9">
+      <popup_input_mode_record/>
+    </key>
+  </row>
+</layout>

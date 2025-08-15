@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Virhesivu"
+
+msgid "Web page temporarily not available"
+msgstr "Verkkosivu ei tällä hetkellä ole käytettävissä"
+
+msgid "Web page not available"
+msgstr "Verkkosivu ei ole käytettävissä"
+
+msgid "Failed to load frames"
+msgstr "Kehysten lataaminen epäonnistui"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Verkkosivua %s haettaessa tapahtui seuraava virhe."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Verkkosivua ei voi hakea. (Verkkosivu on ehkä väliaikaisesti poissa käytöstä tai se on siirretty uuteen URL-osoitteeseen)"
+
+msgid "The most likely cause is given below"
+msgstr "Todennäköisin syy on annettu alla"
+
+msgid "Network connection not established normally"
+msgstr "Verkkoyhteyttä ei ole muodostettu normaalisti"
+
+msgid "Check Web page URL"
+msgstr "Tarkista verkkosivun URL-osoite"
+
+msgid "Reload Web page later"
+msgstr "Lataa verkkosivu myöhemmin uudelleen"
+

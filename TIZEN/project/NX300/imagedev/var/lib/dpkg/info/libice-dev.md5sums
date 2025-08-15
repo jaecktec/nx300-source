@@ -1,0 +1,9 @@
+e2b54505a6e51968459adc1118861ef1  usr/include/X11/ICE/ICE.h
+613446e1566f8ae481e9e16046c83ca0  usr/include/X11/ICE/ICEconn.h
+535cd0498d21e359cc04582d3f718446  usr/include/X11/ICE/ICElib.h
+1a2b0a8d5422dfbd5718a8dc3d2cc54f  usr/include/X11/ICE/ICEmsg.h
+3354dc57b6275f02390ac9f11b20f809  usr/include/X11/ICE/ICEproto.h
+abdad01c6a56792c687f8b4092039bc0  usr/include/X11/ICE/ICEutil.h
+689442cbb625d28dfc2f1c767616710a  usr/lib/libICE.a
+4e57233b9a05a6e5ff61cb638c26e9df  usr/lib/libICE.la
+c4a1b564924edf109d0bc3d3082ad8d5  usr/lib/pkgconfig/ice.pc

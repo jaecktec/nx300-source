@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Страница за грешка"
+
+msgid "Web page temporarily not available"
+msgstr "Веб-страницата е привремено недостапна"
+
+msgid "Web page not available"
+msgstr "Веб-страницата е недостапна"
+
+msgid "Failed to load frames"
+msgstr "Неуспешно вчитување рамки"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Додека се отвораше веб-страницата %s, дојде до следнава грешка."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Не може да се отвори веб-страницата. (Веб-страницата може да е привремено неактивна или да е преместена на нов URL)"
+
+msgid "The most likely cause is given below"
+msgstr "Најверојатната причина е дадена подолу"
+
+msgid "Network connection not established normally"
+msgstr "Мрежното поврзување не е воспоставено нормално"
+
+msgid "Check Web page URL"
+msgstr "Провери URL на веб-страницата"
+
+msgid "Reload Web page later"
+msgstr "Превчитај ја веб-страницата подоцна"
+

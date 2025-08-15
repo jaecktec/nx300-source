@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/lib
+/usr/lib/debug
+/usr/lib/debug/usr
+/usr/lib/debug/usr/lib
+/usr/lib/debug/usr/lib/libmisc.so
+/usr/share
+/usr/share/doc
+/usr/share/doc/misc-dbg
+/usr/share/doc/misc-dbg/changelog

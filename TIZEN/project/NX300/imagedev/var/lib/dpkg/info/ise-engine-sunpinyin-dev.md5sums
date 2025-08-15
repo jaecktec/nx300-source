@@ -1,0 +1,11 @@
+5c6acc112dd0c25fbf2ef3cbe9cda924  usr/include/sunpinyin-2.0/imi_keys.h
+ea12d60b56dc5f61fb0782fba34185c7  usr/include/sunpinyin-2.0/imi_option_event.h
+fe20ebe6bdde6cd0ddbbf45c5f7cb039  usr/include/sunpinyin-2.0/imi_option_keys.h
+025735e85ed201d2b858e3c081ecb754  usr/include/sunpinyin-2.0/imi_options.h
+604f327da06e536dcd02135a299878b4  usr/include/sunpinyin-2.0/imi_uiobjects.h
+9d5fa64820d42f5789d97ff9e79ef3f2  usr/include/sunpinyin-2.0/imi_view.h
+40888ee9644a6c768f8e999fb2eee52c  usr/include/sunpinyin-2.0/imi_winHandler.h
+90e23cc63ed87669a5041cdece850238  usr/include/sunpinyin-2.0/portability.h
+f79a6e4bdd6e7a85f4827451bca6bf4f  usr/include/sunpinyin-2.0/sunpinyin.h
+9b899d6d6daef1415c0785352a6229af  usr/lib/pkgconfig/sunpinyin-2.0.pc
+a8f2c539ee82034ccdb89cb0e7d00a3e  usr/share/doc/ise-engine-sunpinyin-dev/changelog.gz

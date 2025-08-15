@@ -1,0 +1,11 @@
+/.
+/usr
+/usr/include
+/usr/include/db-util
+/usr/include/db-util/util-func.h
+/usr/include/db-util/db-util.h
+/usr/sbin
+/usr/bin
+/usr/lib
+/usr/lib/pkgconfig
+/usr/lib/pkgconfig/db-util.pc

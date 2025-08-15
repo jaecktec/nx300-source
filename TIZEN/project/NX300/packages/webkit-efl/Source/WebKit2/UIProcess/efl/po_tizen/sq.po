@@ -1,0 +1,30 @@
+msgid "Error Page"
+msgstr "Faqe gabimi"
+
+msgid "Web page temporarily not available"
+msgstr "Faqja e internetit nuk disponohet përkohësisht"
+
+msgid "Web page not available"
+msgstr "Faqja e internetit nuk disponohet"
+
+msgid "Failed to load frames"
+msgstr "Kuadratet nuk mund të ngarkoheshin"
+
+msgid "While retrieving Web page %s, the following error occurred."
+msgstr "Gjatë marrjes së faqes %s, ndodhi gabimi si më poshtë."
+
+msgid "Unable to retrieve Web page. (Web page might be temporarily down or have moved to new URL)"
+msgstr "Faqja e internetit nuk mund të gjendet. (Faqja e internetit mund të ketë problem teknik ose të ketë kaluar në URL të re)"
+
+msgid "The most likely cause is given below"
+msgstr "Shkaku më i mundshëm jepet më poshtë"
+
+msgid "Network connection not established normally"
+msgstr "Lidhja me rrjetin nuk u krye normalisht"
+
+msgid "Check Web page URL"
+msgstr "Kontrollo URL-në e faqes së internetit"
+
+msgid "Reload Web page later"
+msgstr "Ringarkoje faqen më vonë"
+
